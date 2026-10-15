@@ -1,0 +1,659 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Table-aware extraction and optional, exclusively created local assets."""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import math
+import pickle
+import re
+import subprocess
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from importlib.metadata import version
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from pypdfium2 import PdfiumError, raw
+
+from ._lock import serialized
+from .paper_columnfix import (
+    DEFAULT_PAGE_BOX, LAYOUT_VERSION, Box, PdfSource, Settings, _characters, _get_lines,
+    _reads_left_to_right, _split_upright, analyze_page, apply_rect, page_objects, page_size, visible_matrix,
+)
+from .tables import cell_rows, cells_bbox, find_cell_groups, ruling_edges, text_edges
+
+if TYPE_CHECKING:
+    from .document import Document
+
+MAX_JSON_BYTES = Settings.max_json_bytes
+# zlib level 3 encodes about 3.5x faster than Pillow's default 6 for ~1% larger pages.
+PNG_COMPRESS_LEVEL = 3
+_ASSET_NAME = re.compile(r"page-\d{4,}\.png|image-[0-9a-f]{64}\.(?:png|jpg)")
+# A first short block above this line is the page title (150 px at the default 96 DPI).
+TITLE_MAX_TOP_POINTS = 112.5
+
+
+@dataclass(frozen=True)
+class PixelBox:
+    x: int
+    y: int
+    w: int
+    h: int
+
+
+@dataclass(frozen=True)
+class Table:
+    bbox: Box
+    rows: tuple[tuple[str, ...], ...]
+    content: str
+    markdown: str
+
+
+@dataclass(frozen=True)
+class Block:
+    type: str
+    bbox: PixelBox
+    content: str
+    markdown: str
+    image_path: str | None = None
+    rows: tuple[tuple[str, ...], ...] | None = None
+    # The same area in visible-page top-left points, independent of DPI.
+    rect: Box | None = None
+
+
+@dataclass(frozen=True)
+class Diagnostics:
+    kind: str
+    confidence: float
+    split_x: float | None
+    warnings: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class PageResult:
+    number: int
+    width: float
+    height: float
+    width_px: int
+    height_px: int
+    rotation: int
+    title: str
+    blocks: tuple[Block, ...]
+    diagnostics: Diagnostics
+    image_path: str | None = None
+
+    @property
+    def text(self) -> str:
+        return "\n\n".join(b.content for b in self.blocks if b.type != "image" and b.content)
+
+    @property
+    def markdown(self) -> str:
+        return "\n\n".join(b.markdown for b in self.blocks if b.markdown)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class DocumentResult:
+    dpi: int
+    pages: tuple[PageResult, ...]
+    engine_version: str
+    schema_version: int = 1
+    engine: str = "pdfium"
+    layout_version: str = LAYOUT_VERSION
+
+    @property
+    def text(self) -> str:
+        return "\n\n".join(page.text for page in self.pages if page.text)
+
+    @property
+    def markdown(self) -> str:
+        return "\n\n".join(page.markdown for page in self.pages if page.markdown)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    def to_json(self, *, indent: int | None = 2, max_bytes: int = MAX_JSON_BYTES) -> str:
+        encoded = json.dumps(self.to_dict(), ensure_ascii=False, indent=indent)
+        if len(encoded.encode("utf-8")) > max_bytes:
+            raise ValueError("output_limit_exceeded")
+        return encoded
+
+
+def pixel_size(page_size: tuple[float, float], dpi: int, settings: Settings,
+               *, enforce_limit: bool = True) -> tuple[int, int]:
+    """Pixel size at ``dpi``; the render budget applies only when a bitmap is made."""
+    if isinstance(dpi, bool) or not isinstance(dpi, int) or not 36 <= dpi <= 300:
+        raise ValueError("invalid_dpi")
+    if not all(math.isfinite(value) and value > 0 for value in page_size):
+        raise ValueError("invalid_page_size")
+    width, height = (math.ceil(value * dpi / 72.0) for value in page_size)
+    if enforce_limit and width * height > settings.max_page_pixels:
+        raise ValueError("page_pixel_limit_exceeded")
+    return width, height
+
+
+def bbox_pixels(box: Box, dpi: int, size: tuple[int, int]) -> PixelBox:
+    scale = dpi / 72.0
+    left, top, right, bottom = (round(value * scale) for value in
+                               (box.x0, box.y0, box.x1, box.y1))
+    width, height = size
+    left, top = min(width - 1, max(0, left)), min(height - 1, max(0, top))
+    right, bottom = min(width, max(left + 1, right)), min(height, max(top + 1, bottom))
+    return PixelBox(left, top, right - left, bottom - top)
+
+
+def _table_strings(rows: list) -> tuple[tuple[tuple[str, ...], ...], str, str]:
+    cells = [[str(cell if cell is not None else "").replace("\n", " ").strip()
+              for cell in row] for row in rows]
+    width = max((len(row) for row in cells), default=0)
+    if not width:
+        return (), "", ""
+    cells = [row + [""] * (width - len(row)) for row in cells]
+    plain = "\n".join(" | ".join(row) for row in cells)
+    escaped = [[cell.replace("\\", "\\\\").replace("|", "\\|") for cell in row] for row in cells]
+    lines = ["| " + " | ".join(escaped[0]) + " |", "| " + " | ".join(["---"] * width) + " |"]
+    lines.extend("| " + " | ".join(row) + " |" for row in escaped[1:])
+    return tuple(tuple(row) for row in cells), plain, "\n".join(lines)
+
+
+def _short_cell(text: str) -> bool:
+    text = text.strip()
+    return (len(text) <= 60 and len(text.split()) <= 4
+            and not (len(text) >= 14 and text.endswith((".", "!", "?", "。", "！", "？"))))
+
+
+def find_tables(page, prepared, lines,
+                shapes: dict | None = None) -> tuple[list[Table], list[str], set[int]]:
+    """Ruled tables from vector rules; borderless ones only from aligned short cells.
+
+    Also returns the char indices of the glyphs placed in table cells. Each glyph
+    lands in at most one cell of one accepted table, and exactly those glyphs leave
+    the running text, so nothing is lost between a table's frame and its grid.
+    """
+    glyphs, raw = prepared
+    width, height = page_size(page)
+    horizontal, vertical, too_complex = ruling_edges(page, shapes)
+    warnings = ["vector_graphics_too_complex_for_tables"] if too_complex else []
+    groups = find_cell_groups(horizontal, vertical)
+    borderless = False
+    short_lines = [line for line in lines if _short_cell(line.text)
+                   and line.bbox.width <= width * 0.35]
+    aligned_rows: list[list] = []
+    for line in short_lines:
+        if aligned_rows and abs(aligned_rows[-1][0].y - line.y) <= 4:
+            aligned_rows[-1].append(line)
+        else:
+            aligned_rows.append([line])
+    if not groups and sum(len(row) >= 3 for row in aligned_rows) >= 3:
+        words = [word for line in lines for word in line.words]
+        groups = find_cell_groups(*text_edges(words))
+        borderless = True
+    result: list[Table] = []
+    taken: set[int] = set()
+    for cells in groups:
+        extracted, used = cell_rows(cells, glyphs, raw, taken)
+        if borderless:
+            filled = [row for row in extracted if any((cell or "").strip() for cell in row)]
+            # Long or sentence-like cells mean multi-column prose, not a table.
+            if not (len(filled) >= 3 and min(len(row) for row in filled) >= 3
+                    and all(_short_cell(cell or "") for row in filled for cell in row)):
+                continue
+        populated = [row for row in extracted if sum(bool((cell or "").strip()) for cell in row) >= 2]
+        # A decorative slide frame or one-cell paragraph box is not a table.
+        if len(populated) < 2:
+            continue
+        rows, plain, markdown = _table_strings(extracted)
+        if not plain.strip():
+            continue
+        box = Box(*cells_bbox(cells))
+        if box.x1 <= 0 or box.y1 <= 0 or box.x0 >= width or box.y0 >= height:
+            continue
+        # Do not expose cells outside CropBox or remove visible text for a partial table.
+        if box.x0 < -1 or box.y0 < -1 or box.x1 > width + 1 or box.y1 > height + 1:
+            warnings.append("partially_clipped_table_not_extracted")
+            continue
+        result.append(Table(box, rows, plain, markdown))
+        taken |= used
+    return result, list(dict.fromkeys(warnings)), taken
+
+
+def detect_tables(page, prepared, lines,
+                  shapes: dict | None = None) -> tuple[list[Table], list[str], set[int]]:
+    """Table detection never fails text extraction; problems become page warnings.
+
+    ``prepared`` is None when the page's text does not read left to right.
+    """
+    if prepared is None:
+        return [], ["rotated_tables_not_extracted" if page.get_rotation()
+                    else "text_direction_tables_not_extracted"], set()
+    try:
+        return find_tables(page, prepared, lines, shapes)
+    except MemoryError:
+        raise
+    except Exception:
+        return [], ["table_detection_failed"], set()
+
+
+def render_page(page, dpi: int, settings: Settings):
+    pixel_size(page.get_size(), dpi, settings)
+    bitmap = page.render(scale=dpi / 72.0)
+    try:
+        view = bitmap.to_pil()
+        try:
+            if view.width * view.height > settings.max_page_pixels:
+                raise ValueError("page_pixel_limit_exceeded")
+            return view.copy()
+        finally:
+            view.close()
+    finally:
+        # A detached PIL copy survives release of PDFium's native buffer.
+        bitmap.warn_on_close = False
+        bitmap.close()
+
+
+class _Assets:
+    """Exclusively created output files, encoded and written on background threads.
+
+    PNG encoding and file I/O release the GIL and never touch PDFium, so they
+    overlap with PDFium work on the calling thread. Names come from content
+    hashes, so they are known before encoding finishes.
+    """
+
+    MAX_IN_FLIGHT = 8
+
+    def __init__(self, directory: Path, settings: Settings, *, shared: bool = False):
+        self.directory = directory
+        self.settings = settings
+        # Worker processes share one directory; equal content hashes mean equal files.
+        self.shared = shared
+        self.created: list[Path] = []
+        self.saved: set[str] = set()
+        self.pixels = 0
+        self.images = 0
+        self._lock = threading.Lock()
+        self._pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="sailing-pdf-assets")
+        self._pending: list = []
+
+    def reserve_pixels(self, count: int) -> None:
+        if self.pixels + count > self.settings.max_total_pixels:
+            raise ValueError("total_pixel_limit_exceeded")
+        self.pixels += count
+
+    def write(self, name: str, data: bytes) -> None:
+        target = self.directory / name
+        try:
+            stream = target.open("xb")
+        except FileExistsError:
+            if self.shared and name.startswith("image-"):
+                return  # Another worker of this call wrote the same content.
+            raise
+        with stream:
+            # Recorded only once created, so cleanup never removes someone else's file.
+            with self._lock:
+                self.created.append(target)
+            stream.write(data)
+
+    def _submit(self, function, *args) -> None:
+        while len(self._pending) >= self.MAX_IN_FLIGHT:
+            self._pending.pop(0).result()  # Bound memory held by queued images.
+        self._pending.append(self._pool.submit(function, *args))
+
+    def _encode_png(self, image, name: str) -> None:
+        try:
+            buffer = io.BytesIO()
+            image.save(buffer, format="PNG", compress_level=PNG_COMPRESS_LEVEL)
+        finally:
+            image.close()
+        self.write(name, buffer.getvalue())
+
+    def png(self, image, name: str | None = None) -> str:
+        """Queue ``image`` (ownership passes here) as a PNG; returns its file name."""
+        if name is None:
+            digest = hashlib.sha256(f"{image.mode}{image.size}".encode())
+            digest.update(image.tobytes())
+            name = f"image-{digest.hexdigest()}.png"
+        if name in self.saved:
+            image.close()
+            return name
+        self.saved.add(name)
+        self._submit(self._encode_png, image, name)
+        return name
+
+    def original(self, data: bytes, extension: str) -> str:
+        """Queue already-encoded image data (an embedded JPEG) unchanged."""
+        name = f"image-{hashlib.sha256(data).hexdigest()}.{extension}"
+        if name not in self.saved:
+            self.saved.add(name)
+            self._submit(self.write, name, data)
+        return name
+
+    def finish(self, *, raise_errors: bool = True) -> None:
+        """Wait for queued files; the first failure is raised unless cleaning up."""
+        try:
+            for future in self._pending:
+                error = future.exception()
+                if error is not None and raise_errors:
+                    raise error
+        finally:
+            self._pending.clear()
+            self._pool.shutdown(wait=True)
+
+
+def _embedded_jpeg(image_object) -> bytes | None:
+    """The original JPEG stream of a DCT-encoded image, kept without re-encoding."""
+    try:
+        if image_object.get_filters(skip_simple=True) != ["DCTDecode"]:
+            return None
+        data = bytes(image_object.get_data(decode_simple=True))
+    except Exception:
+        return None
+    return data if data.startswith(b"\xff\xd8") else None
+
+
+def _image_blocks(page, number: int, dpi: int, size: tuple[int, int], assets: _Assets,
+                  warnings: list[str]) -> list[Block]:
+    """Embedded images as blocks. One unreadable or oversized image is skipped with a
+    warning; only the document-wide image count and pixel budgets fail the call."""
+    blocks = []
+    width, height = page_size(page)
+    visible = visible_matrix(page)
+    # Logos, headers and imported pages often sit inside Form XObjects, whose
+    # bounds PDFium reports in the form's own space.
+    for image_object, form in page_objects(page, (raw.FPDF_PAGEOBJ_IMAGE,)):
+        bounds = image_object.get_bounds()
+        if form is not None:
+            bounds = apply_rect(form, bounds)
+        box = Box(*apply_rect(visible, bounds))
+        if box.width <= 0 or box.height <= 0:
+            continue
+        if box.x1 <= 0 or box.y1 <= 0 or box.x0 >= width or box.y0 >= height:
+            continue
+        assets.images += 1
+        if assets.images > assets.settings.max_images:
+            raise ValueError("image_limit_exceeded")
+        try:
+            image_width, image_height = image_object.get_px_size()
+        except PdfiumError:
+            warnings.append("image_extraction_failed")
+            continue
+        jpeg = _embedded_jpeg(image_object)
+        if jpeg is not None:
+            # Copied without decoding, so the per-image decode budget does not apply.
+            assets.reserve_pixels(image_width * image_height)
+            name = assets.original(jpeg, "jpg")
+        else:
+            if image_width * image_height > assets.settings.max_image_pixels:
+                warnings.append("image_skipped_pixel_limit")
+                continue
+            try:
+                bitmap = image_object.get_bitmap(render=True)
+            except PdfiumError:
+                warnings.append("image_extraction_failed")
+                continue
+            try:
+                view = bitmap.to_pil()
+                try:
+                    if view.width * view.height > assets.settings.max_image_pixels:
+                        warnings.append("image_skipped_pixel_limit")
+                        continue
+                    assets.reserve_pixels(view.width * view.height)
+                    image = view.copy()
+                finally:
+                    view.close()
+            finally:
+                bitmap.warn_on_close = False
+                bitmap.close()
+            name = assets.png(image)
+        content = f"page-{number}-image"
+        blocks.append(Block("image", bbox_pixels(box, dpi, size), content,
+                            f"![{content}]({name})", name, rect=box))
+    return blocks
+
+
+def _insert_visuals(blocks: list[Block], visuals: list[Block]) -> list[Block]:
+    # Preserve ColumnFix's left-before-right text order; do not globally y-sort.
+    for block in sorted(visuals, key=lambda b: (b.bbox.y, b.bbox.x)):
+        same_column = [i for i, text in enumerate(blocks)
+                       if text.bbox.x <= block.bbox.x + block.bbox.w
+                       and text.bbox.x + text.bbox.w >= block.bbox.x]
+        position = next((i for i in same_column if blocks[i].bbox.y > block.bbox.y),
+                        same_column[-1] + 1 if same_column else len(blocks))
+        blocks.insert(position, block)
+    return blocks
+
+
+def _unreadable_page(document: Document, index: int, dpi: int) -> PageResult:
+    """Placeholder for a page PDFium cannot load (a broken page tree, for example)."""
+    try:
+        width, height = document._pdf.get_page_size(index)
+    except PdfiumError:
+        width, height = 0.0, 0.0
+    if not (math.isfinite(width) and math.isfinite(height) and width > 0 and height > 0):
+        width, height = DEFAULT_PAGE_BOX[2], DEFAULT_PAGE_BOX[3]
+    width_px, height_px = pixel_size((width, height), dpi, document.settings, enforce_limit=False)
+    return PageResult(index + 1, width, height, width_px, height_px, 0, "", (),
+                      Diagnostics("unreadable", 0.0, None, ("page_load_failed",)))
+
+
+def extract_page(document: Document, index: int, dpi: int = 96,
+                 assets: _Assets | None = None, *, render_pages: bool = False,
+                 extract_images: bool = False, tables: bool = True) -> PageResult:
+    # Without tables, renders or images, PDFium may skip vector paths (patched builds).
+    text_only = not tables and (assets is None or not (render_pages or extract_images))
+    try:
+        page = document._load(index, text_only)
+    except ValueError as error:
+        if str(error) != "page_load_failed":
+            raise
+        return _unreadable_page(document, index, dpi)
+    try:
+        width, height = page_size(page)
+        rendering = assets is not None and render_pages
+        size = pixel_size((width, height), dpi, document.settings, enforce_limit=False)
+        prepared = _characters(page, document.settings)
+        horizontal_text = _reads_left_to_right(prepared[0])
+        if tables:
+            upright = _split_upright(prepared[0])[0]
+            lines = _get_lines(upright, prepared[1], document.settings) if horizontal_text else []
+            tables, warnings, in_tables = detect_tables(
+                page, prepared if horizontal_text else None, lines, document._shapes)
+        else:
+            tables, warnings, in_tables = [], [], set()
+        layout = analyze_page(page, index + 1, document.settings, prepared=prepared,
+                              excluded_glyphs=in_tables)
+        blocks = [Block("text", bbox_pixels(p.bbox, dpi, size), p.text, p.text, rect=p.bbox)
+                  for p in layout.paragraphs]
+        visuals = [Block("table", bbox_pixels(t.bbox, dpi, size), t.content, t.markdown,
+                         rows=t.rows, rect=t.bbox) for t in tables]
+        if assets is not None and extract_images:
+            visuals.extend(_image_blocks(page, index + 1, dpi, size, assets, warnings))
+        blocks = _insert_visuals(blocks, visuals)
+        if sum(len(b.content) + len(b.markdown) for b in blocks) > document.settings.max_output_chars:
+            raise ValueError("output_limit_exceeded")
+        image_path = None
+        if rendering:
+            # A page too large to render, or with no renderable area, keeps its text.
+            try:
+                pixels = math.prod(pixel_size(page.get_size(), dpi, document.settings))
+                assets.reserve_pixels(pixels)
+                try:
+                    image = render_page(page, dpi, document.settings)
+                except PdfiumError:
+                    assets.pixels -= pixels
+                    raise ValueError("page_render_failed") from None
+            except ValueError as error:
+                if str(error) not in ("page_pixel_limit_exceeded", "invalid_page_size",
+                                      "page_render_failed"):
+                    raise
+                warnings.append("page_not_rendered")
+            else:
+                size = image.size
+                image_path = assets.png(image, f"page-{index + 1:04d}.png")
+        text_blocks = [b for b in blocks if b.type == "text"]
+        title = ""
+        if (text_blocks and text_blocks[0].rect.y0 < TITLE_MAX_TOP_POINTS
+                and len(text_blocks[0].content) < 80):
+            title = text_blocks[0].content.split("\n")[0].strip()
+        return PageResult(index + 1, width, height, *size, page.get_rotation(), title,
+                          tuple(blocks), Diagnostics(layout.kind, layout.confidence, layout.split_x,
+                                                     tuple(layout.warnings) + tuple(warnings)), image_path)
+    finally:
+        page.close()
+
+
+def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | None,
+                 render_pages: bool, extract_images: bool, tables: bool) -> list[PageResult]:
+    """Extract pages in ``workers`` processes, each with its own PDFium instance.
+
+    Pages are dealt round-robin for balance. Workers write assets straight into
+    the output directory; the parent adopts their files for cleanup and applies
+    the document-wide image and pixel budgets.
+    """
+    count = len(document)
+    # Import this very copy of the package (also when run from a source tree),
+    # without moving an installed site-packages ahead of the standard library.
+    launcher = ("import sys\nroot = {!r}\nif root not in sys.path:\n    sys.path.insert(0, root)\n"
+                "from sailing_pdf._worker import main\nmain()\n"
+                ).format(str(Path(__file__).resolve().parent.parent))
+    jobs = [pickle.dumps({"source": document._source, "password": document._password,
+                          "settings": document.settings, "pages": list(range(k, count, workers)),
+                          "dpi": dpi, "render_pages": render_pages,
+                          "extract_images": extract_images, "tables": tables,
+                          "directory": assets.directory if assets is not None else None})
+            for k in range(workers)]
+    processes = [subprocess.Popen([sys.executable, "-c", launcher],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL)
+                 for _ in jobs]
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        outputs = list(pool.map(lambda pair: pair[0].communicate(pair[1])[0],
+                                zip(processes, jobs)))
+    finally:
+        # On an interrupt, stop the workers first so the pipe readers can finish.
+        for process in processes:
+            if process.poll() is None:
+                process.kill()
+        pool.shutdown(wait=True)
+        for process in processes:
+            process.wait()
+    pages: list[PageResult] = []
+    failure: BaseException | None = None
+    crashed = False
+    pixels = images = 0
+    for process, output in zip(processes, outputs):
+        try:
+            status, value = pickle.loads(output)
+        except Exception:
+            status, value = "error", RuntimeError("worker_process_failed")
+            crashed = True
+        if status != "ok":
+            failure = failure or value
+            continue
+        worker_pages, created, worker_pixels, worker_images = value
+        pages.extend(worker_pages)
+        pixels += worker_pixels
+        images += worker_images
+        if assets is not None:
+            assets.created.extend(assets.directory / name for name in created)
+    if crashed and assets is not None:
+        # A worker that died could not report its files. The directory was empty when
+        # this call started, so files named like this call's assets are its own.
+        known = set(assets.created)
+        assets.created.extend(path for path in assets.directory.iterdir()
+                              if path not in known and _ASSET_NAME.fullmatch(path.name))
+    if failure is not None:
+        raise failure
+    if assets is not None:
+        if images > assets.settings.max_images:
+            raise ValueError("image_limit_exceeded")
+        assets.reserve_pixels(pixels)
+    return sorted(pages, key=lambda page: page.number)
+
+
+@serialized
+def extract_document(document: Document, output_dir: str | Path | None = None, *, dpi: int = 96,
+                     render_pages: bool = True, extract_images: bool = True,
+                     workers: int = 1, tables: bool = True) -> DocumentResult:
+    document._ensure_open()
+    if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
+        raise ValueError("invalid_workers")
+    # Validate before creating any output, including for an empty document.
+    pixel_size((1.0, 1.0), dpi, document.settings)
+    directory = None
+    assets = None
+    created_directory = False
+    if output_dir is not None:
+        directory = Path(output_dir).absolute()
+        if directory.is_symlink():
+            raise ValueError("invalid_output_directory")
+        if directory.exists():
+            if not directory.is_dir():
+                raise ValueError("invalid_output_directory")
+            if any(directory.iterdir()):
+                raise ValueError("output_directory_not_empty")
+        else:
+            directory.mkdir()
+            created_directory = True
+        assets = _Assets(directory, document.settings)
+    try:
+        # A worker costs about half a second to start: give each enough pages to pay off.
+        rendering = assets is not None and (render_pages or extract_images)
+        workers = min(workers, len(document) // (4 if rendering else 16 if tables else 48))
+        if workers > 1:
+            extracted = iter(_run_workers(document, workers, dpi, assets,
+                                          render_pages, extract_images, tables))
+        else:
+            extracted = (extract_page(document, index, dpi, assets, render_pages=render_pages,
+                                      extract_images=extract_images, tables=tables)
+                         for index in range(len(document)))
+        pages = []
+        characters = 0
+        for page in extracted:
+            characters += sum(len(b.content) + len(b.markdown) for b in page.blocks)
+            if characters > document.settings.max_output_chars:
+                raise ValueError("output_limit_exceeded")
+            pages.append(page)
+        result = DocumentResult(dpi, tuple(pages), version("pypdfium2"))
+        if assets is not None:
+            assets.finish()
+            encoded = result.to_json(max_bytes=document.settings.max_json_bytes).encode("utf-8")
+            assets.write("document.json", encoded)
+            assets.write("document.md", (result.markdown + "\n").encode("utf-8"))
+        return result
+    except BaseException:
+        # Remove only files created by this operation, never pre-existing files.
+        if assets is not None:
+            assets.finish(raise_errors=False)
+            for target in reversed(assets.created):
+                target.unlink(missing_ok=True)
+        if created_directory and directory is not None:
+            try:
+                directory.rmdir()
+            except OSError:
+                pass  # Something else was put there; keep it and report the original error.
+        raise
+
+
+@serialized
+def extract(source: PdfSource, output_dir: str | Path | None = None, *, dpi: int = 96,
+            password: str = "", settings: Settings | None = None,
+            render_pages: bool = True, extract_images: bool = True,
+            workers: int = 1, tables: bool = True) -> DocumentResult:
+    """Extract text and tables; with a directory, also export page PNGs, images, JSON, Markdown.
+
+    ``source`` is a local path, PDF bytes or a readable binary stream.
+    ``workers`` > 1 spreads pages over that many processes. ``tables=False`` skips
+    table detection, the fastest way to plain text.
+    """
+    from .document import Document
+
+    with Document(source, password=password, settings=settings) as document:
+        return extract_document(document, output_dir, dpi=dpi, render_pages=render_pages,
+                                extract_images=extract_images, workers=workers, tables=tables)

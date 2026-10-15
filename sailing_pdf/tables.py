@@ -1,0 +1,366 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Native table detection on PDFium vector paths and glyph geometry.
+
+Ruled tables follow the edge -> intersection -> cell -> table method documented
+by pdfplumber (MIT) and Tabula, applied to PDFium path objects so the file is
+never parsed a second time in pure Python. Borderless tables use the same word
+alignment ("text") strategy on PDFium words. Tolerances match pdfplumber's
+defaults so results stay comparable. See THIRD_PARTY_NOTICES.md.
+
+Coordinates are visible-page top-left points.
+"""
+from __future__ import annotations
+
+import ctypes
+from bisect import bisect_left, bisect_right
+from collections import defaultdict
+from typing import Callable, Sequence
+
+from pypdfium2 import raw as pdfium_raw
+
+from .paper_columnfix import (
+    Glyph, Matrix, Word, apply_rect, multiply, text_block, visible_matrix,
+)
+
+SNAP = 3.0                  # parallel rules this close share one position
+JOIN = 3.0                  # collinear rules with at most this gap become one
+INTERSECT = 3.0             # a rule may stop this short of the rule it meets
+MIN_EDGE = 3.0              # shorter rules are ignored after merging
+ALIGNED = 1.0               # endpoint drift still treated as horizontal/vertical
+MAX_PATH_SEGMENTS = 4096    # longer single paths are drawings, maps or charts
+MAX_PAGE_SEGMENTS = 250_000
+MAX_CACHED_SHAPES = 50_000
+
+Edge = tuple[float, float, float]           # (position, start, end)
+Cell = tuple[float, float, float, float]    # (x0, top, x1, bottom)
+
+
+def _add_rule(start, end, horizontal: list[Edge], vertical: list[Edge]) -> None:
+    (x0, y0), (x1, y1) = start, end
+    if abs(y0 - y1) <= ALIGNED < abs(x1 - x0):
+        horizontal.append(((y0 + y1) / 2, min(x0, x1), max(x0, x1)))
+    elif abs(x0 - x1) <= ALIGNED < abs(y1 - y0):
+        vertical.append(((x0 + x1) / 2, min(y0, y1), max(y0, y1)))
+
+
+def _path_objects(page, visible: Matrix):
+    """Yield ``(raw path handle, parent space -> visible matrix)``, Form XObjects included.
+
+    Uses raw PDFium handles: vector-heavy pages hold thousands of paths, and a
+    Python wrapper object per path costs more than reading the path itself.
+    PDFium reports a nested object's bounds and matrix in its form's space.
+    """
+    get_type = pdfium_raw.FPDFPageObj_GetType
+    path_type, form_type = pdfium_raw.FPDF_PAGEOBJ_PATH, pdfium_raw.FPDF_PAGEOBJ_FORM
+
+    def walk(handles, parent: Matrix, depth: int):
+        for handle in handles:
+            if not handle:
+                continue
+            kind = get_type(handle)
+            if kind == path_type:
+                yield handle, parent
+            elif kind == form_type and depth < 15:
+                matrix = _matrix(handle)
+                if matrix is not None:
+                    get_child = pdfium_raw.FPDFFormObj_GetObject
+                    children = [get_child(handle, k)
+                                for k in range(pdfium_raw.FPDFFormObj_CountObjects(handle))]
+                    yield from walk(children, multiply(matrix, parent), depth + 1)
+
+    page_handle = page.raw
+    get_object = pdfium_raw.FPDFPage_GetObject
+    yield from walk((get_object(page_handle, k)
+                     for k in range(pdfium_raw.FPDFPage_CountObjects(page_handle))), visible, 0)
+
+
+def _matrix(handle) -> Matrix | None:
+    raw = pdfium_raw.FS_MATRIX()
+    if not pdfium_raw.FPDFPageObj_GetMatrix(handle, raw):
+        return None
+    return (raw.a, raw.b, raw.c, raw.d, raw.e, raw.f)
+
+
+def _segments(handle, count: int, matrix: Matrix, horizontal: list[Edge],
+              vertical: list[Edge]) -> None:
+    """Exact straight segments of one path, in visible coordinates."""
+    get_segment = pdfium_raw.FPDFPath_GetPathSegment
+    get_point = pdfium_raw.FPDFPathSegment_GetPoint
+    get_type = pdfium_raw.FPDFPathSegment_GetType
+    get_close = pdfium_raw.FPDFPathSegment_GetClose
+    lineto, moveto = pdfium_raw.FPDF_SEGMENT_LINETO, pdfium_raw.FPDF_SEGMENT_MOVETO
+    a, b, c, d, e, f = matrix
+    x, y = ctypes.c_float(), ctypes.c_float()
+    x_ref, y_ref = ctypes.byref(x), ctypes.byref(y)
+    start = previous = None
+    for index in range(count):
+        segment = get_segment(handle, index)
+        if not segment or not get_point(segment, x_ref, y_ref):
+            start = previous = None
+            continue
+        px, py = x.value, y.value
+        point = (a * px + c * py + e, b * px + d * py + f)
+        kind = get_type(segment)
+        if kind == moveto:
+            start = point
+        elif kind == lineto and previous is not None:
+            _add_rule(previous, point, horizontal, vertical)
+        previous = point
+        if get_close(segment) and start is not None:
+            _add_rule(point, start, horizontal, vertical)
+            previous = start
+
+
+def ruling_edges(page, shapes: dict | None = None) -> tuple[list[Edge], list[Edge], bool]:
+    """Exact horizontal and vertical path segments; True when over the page budget.
+
+    ``shapes`` caches segments per path shape (segment count, size, transform and
+    end points) relative to the path's position. Documents repeat dotted frames
+    and rules on every page, so most paths are then read with a handful of calls
+    instead of several per segment.
+    """
+    horizontal: list[Edge] = []
+    vertical: list[Edge] = []
+    shapes = {} if shapes is None else shapes
+    count_segments = pdfium_raw.FPDFPath_CountSegments
+    get_mode = pdfium_raw.FPDFPath_GetDrawMode
+    get_bounds = pdfium_raw.FPDFPageObj_GetBounds
+    get_segment = pdfium_raw.FPDFPath_GetPathSegment
+    get_point = pdfium_raw.FPDFPathSegment_GetPoint
+    get_type = pdfium_raw.FPDFPathSegment_GetType
+    lineto = pdfium_raw.FPDF_SEGMENT_LINETO
+    fill, stroke, x, y = ctypes.c_int(), ctypes.c_int(), ctypes.c_float(), ctypes.c_float()
+    fill_ref, stroke_ref, x_ref, y_ref = (ctypes.byref(v) for v in (fill, stroke, x, y))
+    left, bottom, right, top = (ctypes.c_float() for _ in range(4))
+    bounds_refs = tuple(ctypes.byref(v) for v in (left, bottom, right, top))
+    budget = MAX_PAGE_SEGMENTS
+    for handle, parent in _path_objects(page, visible_matrix(page)):
+        count = count_segments(handle)
+        if count < 2 or count > MAX_PATH_SEGMENTS:
+            continue
+        if get_mode(handle, fill_ref, stroke_ref) and not fill.value and not stroke.value:
+            continue  # Neither filled nor stroked: invisible.
+        matrix = _matrix(handle)
+        if matrix is None:
+            continue
+        a, b, c, d, e, f = multiply(matrix, parent)
+        if count == 2:
+            # The common single line (move + line): read both points directly.
+            first, second = get_segment(handle, 0), get_segment(handle, 1)
+            if first and second and get_point(first, x_ref, y_ref):
+                px, py = x.value, y.value
+                if get_point(second, x_ref, y_ref) and get_type(second) == lineto:
+                    _add_rule((a * px + c * py + e, b * px + d * py + f),
+                              (a * x.value + c * y.value + e, b * x.value + d * y.value + f),
+                              horizontal, vertical)
+            continue
+        if not get_bounds(handle, *bounds_refs):
+            continue
+        x0, y0, _x1, _y1 = apply_rect(parent, (left.value, bottom.value, right.value, top.value))
+        ends = []
+        for index in (0, count - 1):
+            segment = get_segment(handle, index)
+            if not segment or not get_point(segment, x_ref, y_ref):
+                break
+            ends.append((round(a * x.value + c * y.value + e - x0, 2),
+                         round(b * x.value + d * y.value + f - y0, 2)))
+        key = (count, fill.value, stroke.value, round(_x1 - x0, 2), round(_y1 - y0, 2),
+               round(a, 4), round(b, 4), round(c, 4), round(d, 4), tuple(ends))
+        relative = shapes.get(key)
+        if relative is None:
+            budget -= count
+            if budget < 0:
+                return [], [], True
+            found_h: list[Edge] = []
+            found_v: list[Edge] = []
+            _segments(handle, count, (a, b, c, d, e, f), found_h, found_v)
+            relative = ([(p - y0, s - x0, t - x0) for p, s, t in found_h],
+                        [(p - x0, s - y0, t - y0) for p, s, t in found_v])
+            if len(shapes) < MAX_CACHED_SHAPES:
+                shapes[key] = relative
+        horizontal.extend((p + y0, s + x0, t + x0) for p, s, t in relative[0])
+        vertical.extend((p + x0, s + y0, t + y0) for p, s, t in relative[1])
+    return horizontal, vertical, False
+
+
+def _cluster(items: Sequence, key: Callable, tolerance: float) -> list[list]:
+    """Group items whose sorted key values chain within ``tolerance``."""
+    ordered = sorted(items, key=key)
+    groups: list[list] = []
+    last = None
+    for item in ordered:
+        value = key(item)
+        if groups and value <= last + tolerance:
+            groups[-1].append(item)
+        else:
+            groups.append([item])
+        last = value
+    return groups
+
+
+def merge_edges(edges: Sequence[Edge]) -> list[Edge]:
+    """Snap parallel rules to a shared position, join collinear ones, drop short ones."""
+    merged: list[Edge] = []
+    for group in _cluster([e for e in edges if e[2] - e[1] >= ALIGNED], lambda e: e[0], SNAP):
+        position = sum(e[0] for e in group) / len(group)
+        current = None
+        for _position, start, end in sorted(group, key=lambda e: (e[1], e[2])):
+            if current is not None and start <= current[1] + JOIN:
+                current[1] = max(current[1], end)
+            else:
+                if current is not None:
+                    merged.append((position, current[0], current[1]))
+                current = [start, end]
+        merged.append((position, current[0], current[1]))
+    return [edge for edge in merged if edge[2] - edge[1] >= MIN_EDGE]
+
+
+def _intersections(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> dict:
+    """Crossing points -> (vertical rule ids, horizontal rule ids) through them."""
+    rows = sorted(horizontal)
+    tops = [edge[0] for edge in rows]
+    points: dict[tuple[float, float], tuple[set, set]] = {}
+    for v_id, (x, top, bottom) in enumerate(vertical):
+        for h_id in range(bisect_left(tops, top - INTERSECT), bisect_right(tops, bottom + INTERSECT)):
+            y, x0, x1 = rows[h_id]
+            if x0 - INTERSECT <= x <= x1 + INTERSECT:
+                v_ids, h_ids = points.setdefault((x, y), (set(), set()))
+                v_ids.add(v_id)
+                h_ids.add(h_id)
+    return points
+
+
+def _cells(points: dict) -> list[Cell]:
+    """Smallest rectangles whose four corners are joined by rules."""
+    below: dict[float, list[float]] = defaultdict(list)
+    right: dict[float, list[float]] = defaultdict(list)
+    for x, y in points:
+        below[x].append(y)
+        right[y].append(x)
+    for values in (*below.values(), *right.values()):
+        values.sort()
+    cells: list[Cell] = []
+    for (x, y), (v_ids, h_ids) in sorted(points.items()):
+        column, row = below[x], right[y]
+        found = None
+        for bottom in column[bisect_right(column, y):]:
+            corner_v, corner_h = points[(x, bottom)]
+            if not v_ids & corner_v:
+                continue
+            for x1 in row[bisect_right(row, x):]:
+                top_v, top_h = points[(x1, y)]
+                if not h_ids & top_h:
+                    continue
+                opposite = points.get((x1, bottom))
+                if opposite and opposite[0] & top_v and opposite[1] & corner_h:
+                    found = (x, y, x1, bottom)
+                    break
+            if found:
+                break
+        if found:
+            cells.append(found)
+    return cells
+
+
+def _group_cells(cells: Sequence[Cell]) -> list[list[Cell]]:
+    """Tables are cells connected through shared corners; single cells are frames."""
+    parent = list(range(len(cells)))
+
+    def find(item: int) -> int:
+        while parent[item] != item:
+            parent[item] = parent[parent[item]]
+            item = parent[item]
+        return item
+
+    owner: dict[tuple[float, float], int] = {}
+    for index, (x0, top, x1, bottom) in enumerate(cells):
+        for corner in ((x0, top), (x0, bottom), (x1, top), (x1, bottom)):
+            if corner in owner:
+                parent[find(index)] = find(owner[corner])
+            else:
+                owner[corner] = index
+    groups: dict[int, list[Cell]] = defaultdict(list)
+    for index, cell in enumerate(cells):
+        groups[find(index)].append(cell)
+    tables = [group for group in groups.values() if len(group) > 1]
+    return sorted(tables, key=lambda group: min((cell[1], cell[0]) for cell in group))
+
+
+def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> list[list[Cell]]:
+    horizontal, vertical = merge_edges(horizontal), merge_edges(vertical)
+    if not horizontal or not vertical:
+        return []
+    return _group_cells(_cells(_intersections(horizontal, vertical)))
+
+
+def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str],
+              taken: frozenset[int] | set[int] = frozenset()
+              ) -> tuple[list[list[str | None]], set[int]]:
+    """Text grid, plus the char indices of the glyphs it used.
+
+    One row per distinct cell top, one column per distinct cell left; a position
+    covered by a merged cell is None. A glyph belongs to the first cell containing
+    its centre, so overlapping cells never repeat text, and glyphs in ``taken``
+    (used by another table) are skipped.
+    """
+    left = min(cell[0] for cell in cells)
+    top = min(cell[1] for cell in cells)
+    right = max(cell[2] for cell in cells)
+    bottom = max(cell[3] for cell in cells)
+    inside = sorted((g for g in glyphs
+                     if left <= (g.x0 + g.x1) / 2 < right and top <= g.cy < bottom),
+                    key=lambda g: g.cy)
+    centers = [g.cy for g in inside]
+    texts: dict[tuple[float, float], str] = {}
+    used: set[int] = set()
+    for x0, y0, x1, y1 in cells:
+        members = [g for g in inside[bisect_left(centers, y0):bisect_left(centers, y1)]
+                   if x0 <= (g.x0 + g.x1) / 2 < x1 and g.index not in taken
+                   and g.index not in used]
+        used.update(g.index for g in members)
+        texts[(x0, y0)] = text_block(members, raw) if members else ""
+    tops = sorted({cell[1] for cell in cells})
+    lefts = sorted({cell[0] for cell in cells})
+    return [[texts.get((x, y)) for x in lefts] for y in tops], used
+
+
+def cells_bbox(cells: Sequence[Cell]) -> tuple[float, float, float, float]:
+    return (min(c[0] for c in cells), min(c[1] for c in cells),
+            max(c[2] for c in cells), max(c[3] for c in cells))
+
+
+def _overlaps(a: Cell, b: Cell) -> bool:
+    width = min(a[2], b[2]) - max(a[0], b[0])
+    height = min(a[3], b[3]) - max(a[1], b[1])
+    return width >= 0 and height >= 0 and width + height > 0
+
+
+def text_edges(words: Sequence[Word]) -> tuple[list[Edge], list[Edge]]:
+    """Virtual rules from word alignment, for tables drawn without lines.
+
+    Every text row contributes a rule at its top and bottom; every left, right
+    or centre alignment shared by at least three words contributes a column rule.
+    """
+    if not words:
+        return [], []
+    boxes = [(w.bbox.x0, w.bbox.y0, w.bbox.x1, w.bbox.y1) for w in words]
+    rows = [cells_bbox(group) for group in _cluster(boxes, lambda b: b[1], 1.0)]
+    min_x0 = min(row[0] for row in rows)
+    max_x1 = max(row[2] for row in rows)
+    horizontal = [(row[1], min_x0, max_x1) for row in rows] + \
+                 [(row[3], min_x0, max_x1) for row in rows]
+    clusters = (_cluster(boxes, lambda b: b[0], 1.0) + _cluster(boxes, lambda b: b[2], 1.0)
+                + _cluster(boxes, lambda b: (b[0] + b[2]) / 2, 1.0))
+    columns: list[Cell] = []
+    for group in sorted((g for g in clusters if len(g) >= 3), key=len, reverse=True):
+        bbox = cells_bbox(group)
+        if not any(_overlaps(bbox, kept) for kept in columns):
+            columns.append(bbox)
+    if not columns:
+        return horizontal, []
+    columns.sort(key=lambda bbox: bbox[0])
+    top = min(column[1] for column in columns)
+    bottom = max(column[3] for column in columns)
+    vertical = [(column[0], top, bottom) for column in columns]
+    vertical.append((max(column[2] for column in columns), top, bottom))
+    return horizontal, vertical

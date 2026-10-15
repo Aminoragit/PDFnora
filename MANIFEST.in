@@ -1,0 +1,4 @@
+include README.md README.en.md README.zh-CN.md README.ja.md CHANGELOG.md
+include LICENSE NOTICE THIRD_PARTY_NOTICES.md
+include sailing_pdf/_native.c
+recursive-include tests *.py

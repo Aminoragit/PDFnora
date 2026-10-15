@@ -1,0 +1,221 @@
+# sailing_pdf
+
+[한국어（デフォルト）](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語**
+
+PDFium ベースの高速なローカル PDF 抽出ライブラリです。テキスト・表・画像を抽出し、ページをレンダリングし、2 段組の論文や回転ページの**読み順をページごとに補正**します。実行時の依存は `pypdfium2` と `Pillow` の 2 つだけで、プロジェクト独自のコードは Apache-2.0 です。
+
+- **高速**: 実文書 9 件の合計で、表を含む抽出は PyMuPDF の `get_text()` + `find_tables()` より 7.1 倍（`workers=8` で 20 倍）、ページ PNG と画像のエクスポートは 3.6 倍（13 倍）速いです。テキストのみの抽出はネイティブコアで PyMuPDF の 1.3 倍の時間、パッチ済み PDFium（[pdfium/](pdfium/README.md)）と組み合わせると PyMuPDF より高速です（0.70 倍）。[性能](#性能)
+- **座標に基づく読み順**: コンテンツストリームの順序ではなくグリフ座標で段組みを判定します。描画順をシャッフルした合成ページで 1.00（PyMuPDF 0.23、`sort=True` 0.55）。2 段だけでなく 3 段以上の本文、`/Rotate` ページ、入力済みのフォーム値もその場所で読みます。[精度](#精度)
+- **堅牢**: 678 件の pdf.js 回帰コーパスでクラッシュ・ハングは 0 件。壊れた xref も PDFium が修復した結果どおりに処理し、読み込めないページや巨大な画像 1 枚は警告付きでその項目だけを飛ばし、スレッドから呼んでもプロセスが落ちず（PDFium 呼び出しを直列化）、文書全体の上限を超えると切り捨てずに失敗し、失敗したエクスポートはその呼び出しが作成したファイルだけを削除します。
+- **寛容なライセンス**: PyMuPDF（AGPL-3.0 または商用ライセンス）と異なり Apache-2.0 で、依存も Apache/BSD/MIT-CMU 系です。法的助言ではありません。再配布時の義務は[ライセンス](#ライセンス)を参照してください。
+- **ローカルのみ**: ネットワーク・外部 API・LLM を呼び出さず、エラーメッセージに文書内容・パス・パスワードを含めません。
+
+`open()` / `get_text()` / `get_pixmap()` といった馴染みのあるインターフェースを提供しますが、**PyMuPDF の完全な代替ではありません**（編集・注釈・OCR は非対応）。[PyMuPDF からの移行](#pymupdf-からの移行)
+
+## インストール
+
+Python **3.10 以上**。PyPI には未公開のため、リポジトリを取得してルートでインストールします。
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install .
+```
+
+依存: `pypdfium2>=5.0,<6`、`Pillow>=10.0`。一般的な OS と Python の組み合わせでは pypdfium2 の wheel に PDFium バイナリが含まれます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制可能）。
+
+## クイックスタート
+
+```python
+import sailing_pdf
+
+with sailing_pdf.open("document.pdf") as doc:
+    print(doc.page_count, doc.metadata.get("title"))
+    page = doc[0]                      # 0 始まり
+    print(page.get_text())             # 読み順に並べたテキスト
+    print(page.get_text("markdown"))   # 表は Markdown の表として
+    words = page.get_text("words")     # (x0, y0, x1, y1, 単語, ブロック, 行, 単語番号)
+    for table in page.find_tables():
+        print(table.rows)
+    with page.get_pixmap(dpi=144) as pixmap:
+        pixmap.save("page.png")        # 拡張子で形式を決定、既存ファイルは上書きしない
+```
+
+文書全体をメモリ上で抽出するか、ディレクトリへ書き出します。
+
+```python
+result = sailing_pdf.extract("document.pdf")              # テキストと表、ファイルは作らない
+print(result.markdown)
+
+result = sailing_pdf.extract("document.pdf", "output", workers=8)   # 大きな文書を並列処理
+```
+
+```text
+output/
+  document.md          # 読み順のテキスト、表、相対画像リンク
+  document.json        # ページ、ブロック、座標、表のセル、診断
+  page-0001.png        # ページプレビュー（render_pages=False / --no-render で省略）
+  image-<sha256>.jpg   # 埋め込み JPEG は元のバイトのまま
+  image-<sha256>.png   # その他の埋め込み画像（extract_images=False / --no-images で省略）
+```
+
+`output` は新規または空のディレクトリである必要があり、既存ファイルは上書きしません。同じ画像は文書内で 1 回だけ保存します。パスのほか `bytes` やバイナリストリームも受け付けます: `sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
+
+## PyMuPDF からの移行
+
+| PyMuPDF | sailing_pdf | 備考 |
+| --- | --- | --- |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 読み取り専用 |
+| `len(doc)`、`doc.page_count`、`doc[i]`、`doc.load_page(i)` | 同じ | 負のインデックス対応 |
+| `doc.metadata`、`doc.get_toc()` | 同じ | 同じキー名（`format`/`encryption`/`trapped` なし）、目次は `[level, title, page]` |
+| `page.get_text()` | 同じ | **読み順に整列**、表の領域は表のテキストとして |
+| `page.get_text("blocks")`、`page.get_text("words")` | 同じタプル形式 | 座標は表示ページ左上原点の point |
+| `page.get_text("dict")` | `page.get_text("dict")` | **スキーマが異なる**（`PageResult`） |
+| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.markdown`、`Table.bbox` もあり |
+| `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 同じ | `save()` は上書きしない |
+| `page.rect`、`page.rotation` | 同じ | `rect` は `Box(x0, y0, x1, y1)` |
+| 編集、注釈、フォーム、署名、OCR、他形式 | 非対応 | |
+
+## 性能
+
+異なる実際の公共文書 9 件（非公開、9–940 ページ）で計測した秒数です。環境: Windows 11、Python 3.15、16 論理コア、pypdfium2 5.14.0（PDFium 156.0.8076.0）、PyMuPDF 1.28.2。他の作業と共有している PC のため数値にはノイズがあり、文書ごとに両エンジンを続けて計測し、import 時間は除いています。
+
+- **+表**: PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()`（0.2.0 の計測、経過時間）
+- **エクスポート**: 上記に加え 96 DPI のページ PNG と埋め込み画像をファイルに保存 / sailing_pdf `extract(output_dir)`
+- **×8**: `workers=8`
+
+| 文書 | +表 PyMuPDF | +表 sailing | +表 sailing ×8 | エクスポート PyMuPDF | エクスポート sailing | エクスポート sailing ×8 |
+|---|---:|---:|---:|---:|---:|---:|
+| 940 ページ、全ページ `/Rotate` | 39.82 | 9.12 | **2.80** | 142.22 | 59.94 | 13.06 |
+| 651 ページ、点線罫線が多い | 130.31 | 19.99 | **4.63** | 180.58 | 34.06 | 8.77 |
+| 213 ページ | 8.36 | 1.65 | **1.08** | 16.02 | 3.56 | 1.81 |
+| 87 ページ、2 段・表 | 70.12 | 4.55 | **1.47** | 46.73 | 8.63 | 2.15 |
+| 29 ページ、ベクターが多い | 22.66 | 2.56 | 2.39 | 17.09 | 3.98 | **1.32** |
+| 22 ページ、HWP | 10.65 | **1.07** | 1.20 | 14.62 | 2.08 | 1.31 |
+| 19 ページ | 0.51 | **0.31** | **0.31** | 2.01 | 1.30 | 1.12 |
+| 17 ページ、スライド | 0.62 | **0.32** | **0.32** | 1.77 | 1.84 | 1.34 |
+| 9 ページ | 0.23 | **0.14** | 0.15 | 0.94 | 0.94 | 1.00 |
+| **合計** | **283.3** | **39.7** | **14.4** | **422.0** | **116.3** | **31.9** |
+
+- 合計で、表を含む抽出は **7.1 倍**（`workers=8` で **19.7 倍**）、エクスポートは **3.6 倍**（**13.2 倍**）高速です。ベクター罫線が多いほど差が大きくなります。この表は 0.2.0 の計測値で、その後のテキスト経路の改善は含みません。
+- 120 秒の上限を超えていた 29 ページの文書は、表を含めて 2.6 秒、エクスポート 4.0 秒（`workers=8` で 1.3 秒）です（PyMuPDF は 22.7 秒 / 17.1 秒）。
+
+### テキストのみの抽出
+
+単一プロセス・単一ワーカーで PyMuPDF `get_text()` と sailing_pdf `analyze_pdf()`（読み順解析を含む）を比べた CPU 秒です。文書ごとに新しいプロセスで交互に 5 回ずつ計測し、最速値を示します。
+
+| 文書 | PyMuPDF | sailing 純 Python | sailing ネイティブコア | sailing ネイティブコア + パッチ済み PDFium |
+|---|---:|---:|---:|---:|
+| 940 ページ、全ページ `/Rotate` | 1.05 | 3.89 | 1.84 | **0.94** |
+| 651 ページ、点線罫線が多い | 2.83 | 5.23 | 3.30 | **1.73** |
+| 213 ページ | 0.27 | 0.70 | 0.41 | **0.17** |
+| 87 ページ、2 段・表 | 0.33 | 0.78 | 0.41 | **0.28** |
+| 29 ページ、ベクターが多い | 0.28 | 0.47 | 0.34 | **0.19** |
+| 22 ページ、HWP | 0.17 | 0.25 | 0.19 | **0.11** |
+| 19 ページ | 0.05 | 0.11 | 0.05 | **0.03** |
+| 17 ページ、スライド | 0.06 | 0.06 | 0.05 | **0.03** |
+| 9 ページ | **0.02** | 0.03 | **0.02** | **0.02** |
+| **合計** | **5.05** | **11.53** | **6.60** | **3.50** |
+
+- **ネイティブコア**（プラットフォーム wheel に含まれる任意の C 拡張 `sailing_pdf._native`）: 合計で PyMuPDF の **1.3 倍**の時間で、純 Python（2.3 倍）より速く、結果はバイト単位で同一です。コンパイラなしのインストールや `SAILING_PDF_PURE_PYTHON=1` では純 Python で動きます。
+- **パッチ済み PDFium**（テキスト専用パース、フォントキャッシュ、テキストランの処理の軽量化、[pdfium/](pdfium/README.md) 参照）を使うと合計 **0.69 倍**（実行ごとの中央値 0.70 倍）で、9 件すべてで **PyMuPDF と同等以上の速さ**です。940 ページの文書は 0.94 秒対 1.05 秒、651 ページの文書は 1.73 秒対 2.83 秒です。pypdfium2 標準のバイナリにはこのパッチがなく、ある場合は自動で検出してテキストのみの呼び出しにだけ使います。
+- 標準の PDFium はページの読み込みとテキストページの構築（C++）だけで PyMuPDF 全体の 1.12 倍の時間がかかり、パッチ後は 0.53 倍です（メモリ入力、中央値）。小さな文書では両者の差は 0.1 秒前後です。
+
+再現: `python benchmarks/speed.py file.pdf --workers 8`（PyMuPDF がインストールされていれば一緒に計測し、所要時間だけを出力します）。
+
+## 精度
+
+- **読み順**: `python benchmarks/reading_order.py` は正解順が分かっている合成ページ（2 段、全幅見出し、狭い段間、3 段、1 段）を 2 通りに描画して採点します（LCS 比）。段ごとに描画した場合は PyMuPDF `get_text()` 0.997、sailing_pdf 1.000、描画順をシャッフルした場合は PyMuPDF `get_text()` 0.230、`get_text(sort=True)` 0.549、sailing_pdf 1.000 です。合成ページなので、すべての実文書での精度を保証するものではありません。
+- **表**: 異なる実文書 9 件（1,987 ページ）で、pdfplumber 0.11.9 が見つけた 461 個の表のうち 459 個を同じ領域・同じ格子で見つけ、セルのテキストは 99.05% 一致します。差の大半は sailing_pdf が除外する私用領域（PUA）の記号グリフで、これを除くと約 99.9% です。
+- **グリフの保存**: 上記コーパスと公開文書 9 件（arXiv 論文、IRS のフォームと説明書、米国勢調査局の報告書、Apple の 10-K など）を合わせた 18 件で、レイアウト解析を通る 2,343 ページすべてが表を含めて「PDFium のグリフ = 本文 + 表のセル」を満たします（欠落・重複なし）。残るページは文字方向の判定により PDFium のコンテンツ順を使います。PUA のアイコングリフは意図的に除外します。`python benchmarks/conservation.py file.pdf` で手元のファイルを確認できます。
+- **堅牢性**: mozilla/pdf.js のテストコーパス（2MB 未満の 678 件: 壊れた xref、Type3 フォント、回転、アラビア語、フォーム、注釈など）でクラッシュ・ハングは 0 件、成功は 665 件で PDFium の元の経路と同じです。テキストのあるすべてのファイルで PDFium の元テキストの 90% 以上を出し、フォームや注釈のある 58 件では 3,202 文字多く読み取ります。
+
+PyMuPDF と文字数を単純比較すると誤解を招くことがあります。HWP 文書で影の効果として 19 回わずかにずらして重ね描きされた見出しを、PyMuPDF は 19 回、PDFium は見えている 1 回だけ抽出します。
+
+## CLI
+
+```bash
+sailing-pdf document.pdf                         # Markdown を stdout へ
+sailing-pdf document.pdf --format text           # プレーンテキスト
+sailing-pdf document.pdf --format json           # 構造化 JSON
+sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/画像
+sailing-pdf big.pdf -o output --workers 8        # 複数プロセスで処理
+sailing-pdf big.pdf --format text --no-tables --workers 8   # 最速のテキストのみ
+sailing-pdf protected.pdf --ask-password
+```
+
+自動化では `--password-stdin` で UTF-8 のパスワードを 1 行渡せます。パスワードはコマンドライン引数では受け取りません。終了コードは成功 `0`、抽出失敗 `1`、使い方の誤り `2` です。失敗時の stderr は `{"ok": false, "error": {"code": "..."}}` のみで、文書内容・パスワード・パスは含みません。エクスポート成功時の stdout は `{"ok": true, "pages": N}` です。
+
+## API と座標
+
+| API | 動作 |
+| --- | --- |
+| `open(source, *, password="", settings=None)` | パス・bytes・ストリームから読み取り専用 `Document` を開く、`with` 推奨 |
+| `doc.metadata`、`doc.get_toc()`、`doc.name` | 文書情報、しおり、パス（メモリ入力では空文字列） |
+| `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | 表の重複を除いた読み順のテキストと構造 |
+| `page.find_tables()` | `Table` のタプル: `rows` / `content` / `markdown` / `bbox` |
+| `page.get_pixmap(dpi=96)` | `Pixmap`: `save()` / `tobytes(output)` / `to_pil()` / `close()` |
+| `page.extract(dpi=96)` | `PageResult` |
+| `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
+| `analyze_pdf(source, settings=None, password="")` | テキストレイアウトのみ（`LayoutResult`） |
+
+`Page.number` は 0 始まり、`PageResult.number` は 1 始まりです。JSON の `schema_version` は `1` です。`blocks[].bbox` の `{x, y, w, h}` は**指定 DPI での表示ページ左上原点のピクセル**、`blocks[].rect`、`page.rect`、`Table.bbox`、`get_text("words"/"blocks")`、`LayoutResult`、`diagnostics.split_x` は**表示ページ左上原点の point** です（`pixel = point × dpi / 72`）。CropBox、`/Rotate`、Form XObject の変換を反映します。
+
+**並行性**: PDFium は文書が違ってもスレッドセーフではありません。sailing_pdf はすべての PDFium 呼び出しをプロセス全体のロックで直列化するため、スレッドプール（FastAPI など）から呼んでもクラッシュしませんが、スレッドで速くはなりません。スループットが必要なら `workers=N` を使ってください。ワーカーは multiprocessing ではなく通常の Python サブプロセスとして起動するので、`if __name__ == "__main__":` ガードは不要です。ページ数が少ない場合は起動コストを避けるため自動的に逐次処理します。同じプロセスで pypdfium2 を直接呼ぶコードはこのロックの外にあります。
+
+## 読み順と診断
+
+- グリフごとの PDFium 座標から行・行片・段落を作り、段間の両側に繰り返し現れる行から 2 段組みを判定します。全幅の見出しや行でページを区間に分け、各区間を**左段の上から下、右段の上から下、その後に全幅の行**の順に読みます。段落は縦の間隔、番号付き見出し、文字サイズの変化（見出し、キャプション、脚注）で区切ります。
+- 判定はページごとに独立しています。後ろのフォームや表のページが前の論文ページに影響しません。
+- `/Rotate` ページも、画面上で文字が左から右へ読める場合は同様に処理します。縦書き、横倒し、右から左の文字が主なページは PDFium のコンテンツ順を保ちます。
+- 横書きページ内の回転した文字（arXiv の余白スタンプ、グラフの縦軸タイトル、図の縦ラベル）は横の行に混ぜず、ページのテキストの後にまとまった段落として置きます。表のセル内にあればそのセルに入ります。1 文字ずつ回転して描かれていても基準線が水平な文字（一部ソフトの斜体など）は本文に残します。
+- 3 段以上の本文ページ（IRS の説明書、統計報告書など）は `multi_column` と判定し、全幅見出しの下の区間ごとに左の段から読みます。短いセルが並ぶ表のページは行順を保ちます。
+- 入力済みのフォーム値とテキスト注釈はその場所で読みます（例: "Applicant name: Jane Q Example"）。PDFium による注釈の平坦化は同じファイルを開いた 2 つ目のコピーで行い、元のページの文字が 1 つでも失われる場合は使いません。元のファイルは変わりません。
+- 罫線のある表は PDFium のベクターパスから、罫線のない表は短いセルが 3 行 3 列以上そろっている場合にだけ検出します。表の領域は本文から除き、表と画像は段組みの順序を崩さずに挿入します。スライドの枠や 1 セルの囲みは表とみなしません。
+
+診断 `kind`: `two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
+警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+
+## 制限事項と処理上限
+
+- PDFium が開けない破損ファイルは `pdf_open_failed` で失敗します。pdf.js 回帰コーパス 678 件中 8 件が該当し、PyMuPDF が内容を復元できるのはそのうち 1 件（Brotli 圧縮、PDF 2.0 の新フィルター）です。
+- **OCR はありません。** テキスト層のないスキャンページはレンダリングできますが、本文は空で `no_text_layer` を返します。
+- グラフのラベルが混在する多段ページ、重なったテキスト、不規則な雑誌レイアウト、段をまたぐ図表の複雑な配置では読み順を保証しません。
+- 表の 1 行目を Markdown のヘッダーにします。結合セルは空セルを含む長方形の行列で表し、rowspan/colspan は復元しません。CropBox で切れた表は除外して警告します。
+- SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。
+- 既定の上限: PDF 1 GiB、10,000 ページ、1 ページ 40 万文字、ページ PNG・デコード画像それぞれ 4,000 万ピクセル、エクスポート累計 100 億ピクセル・10 万画像、本文+Markdown 累計 6,400 万文字、JSON 256 MiB、DPI 36–300。文書全体の上限を超えると切り捨てずに失敗します。1 ページや 1 画像の問題（読み込めない、レンダリングやデコードの上限を超える、描画できる領域がない）はその項目だけを飛ばし、ページの警告で知らせます。
+
+```python
+settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
+result = sailing_pdf.extract("document.pdf", settings=settings)
+```
+
+上限は実行時間制限やパーサーのサンドボックスではありません。サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
+
+## 開発
+
+```bash
+python -m pip install -e ".[test]"
+python setup.py build_ext --inplace   # 任意: ネイティブコア
+python -m pytest
+python benchmarks/reading_order.py
+python benchmarks/conservation.py your.pdf   # no lost or repeated text
+```
+
+テストは合成 PDF だけを使います。韓国語テストは Windows では Malgun Gothic を自動で使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します（未指定ならそのテストだけスキップ）。`tests/test_native.py` はネイティブコアと純 Python の結果が同一であることを確認します。変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。
+
+## ライセンス
+
+**sailing_pdf 独自のソースコードは現在 Apache License 2.0 で配布しています。** 全文は [LICENSE](LICENSE)、出典は [NOTICE](NOTICE)、依存情報は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+
+**将来のバージョンでは独自コードのライセンスが変わる可能性があります。** 変更は該当バージョンで明示し、Apache-2.0 で配布済みのバージョンで付与した権利を遡って取り消すものではありません。変更できる範囲は、著作権者が再ライセンスする権利を持つコードに限られます。外部からの貢献とサードパーティの依存は、それぞれの権利とライセンスに従います。
+
+| コンポーネント | 役割 | ライセンス |
+| --- | --- | --- |
+| sailing_pdf（内部 paper_columnfix、tables を含む） | API、レイアウト、表検出 | Apache-2.0 |
+| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | PDFium の Python バインディング | Apache-2.0 OR BSD-3-Clause |
+| [PDFium](https://pdfium.googlesource.com/pdfium/) | ネイティブ PDF エンジン | BSD 系およびビルドに含まれるサードパーティ条項 |
+| [Pillow](https://github.com/python-pillow/Pillow) | 画像バッファとエンコード | MIT-CMU（HPND 系） |
+
+表検出は pdfplumber（MIT）が文書化した手法を PDFium 上で再実装したもので、pdfplumber は依存ではありません（告知は THIRD_PARTY_NOTICES.md）。バイナリ、wheel、実行ファイル、コンテナで再配布する場合は、使用した正確なビルドの LICENSE/NOTICE と PDFium のサードパーティ告知を保持してください。[pypdfium2 のライセンス案内](https://github.com/pypdfium2-team/pypdfium2#licensing)

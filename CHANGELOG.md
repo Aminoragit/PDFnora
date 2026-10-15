@@ -1,0 +1,142 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Optional native layout core `sailing_pdf._native` (C, built by `setup.py` when a compiler
+  is available): the per-character loop, visual rows, lines and words, column split, type
+  sizes and paragraphs. It mirrors the Python code operation by operation and gives
+  identical results (696 test files, 3,313 pages, and `tests/test_native.py`); without it,
+  or with `SAILING_PDF_PURE_PYTHON=1`, the pure-Python code runs. Glyphs from it stay out
+  of the cyclic garbage collector.
+- Support for a PDFium built with `pdfium/sailing-text-extraction.patch`: text-only
+  parsing (no path or clip objects, image data left in the file until read), glyph box,
+  width and Unicode caches for fonts, and fewer allocations and bidi passes per text run.
+  It is detected at run time and used only for page loads that serve text alone
+  (`analyze_pdf`, `Page.get_text("words")`, `extract(tables=False)` without renders or
+  images). See `pdfium/README.md` for the patch, its build and its verification.
+
+### Performance
+
+- Single-process text-only extraction on the 9 benchmark documents, as multiples of PyMuPDF
+  `get_text()`'s CPU time (median of 5 runs): 3.1x before this release, 2.3x for the pure
+  Python path, 1.3x with the native core, and 0.70x with the native core and the patched
+  PDFium (each document as fast as PyMuPDF or faster), with identical output throughout.
+  - Pages are flattened only when an annotation appearance can add text. Links,
+    highlights, popups and drawn shapes are read as they are; the safety check had loaded
+    each such page three times (about 15% of the time on a 651-page file with highlights).
+  - Per-character PDFium calls skip ctypes argument conversion, and glyph angles are
+    requested only where the answer can change the result. Square CJK glyphs had needed
+    one angle call each.
+  - Line building reuses each visual row's gaps and finished lines across layout passes;
+    rows without a wide gap become one line without a per-glyph scan.
+  - `analyze_pdf` reads local files through a copy-on-write memory map instead of a system
+    call per block.
+  - Text-only page loads call PDFium directly instead of going through pypdfium2's page and
+    text-page objects, which registered and finalized each one.
+
+### Fixed
+
+- Annotation shapes without text (highlights, reviewers' rectangles and circles) were drawn
+  into the page before table detection and could produce spurious tables or split table
+  rows. Pages whose annotations add text (filled forms, free text, stamps) are still read
+  in place.
+
+## 0.2.0 — 2026-10-14
+
+Adversarial review release: speed, robustness and accuracy fixes, and fewer dependencies.
+
+### Breaking changes
+
+- `pdfplumber` (and with it pdfminer.six, cryptography, charset-normalizer) is no longer a
+  dependency. Tables are detected natively from PDFium vector paths. On the review corpus,
+  459 of 461 tables match pdfplumber's, with 99.05% identical cells (99.9% excluding
+  private-use symbol glyphs, which are now dropped).
+- Dependencies are version ranges (`pypdfium2>=5.0,<6`, `Pillow>=10.0`) instead of exact pins.
+- `Pixmap.save()` follows the file extension (`.png`, `.jpg`, `.webp`, ...); an unknown
+  extension raises `unsupported_image_format` instead of writing PNG data under any name.
+- Default limits fit large documents: `max_pages` 10,000 (was 500), `max_pdf_bytes` 1 GiB,
+  `max_total_pixels` 10 billion, `max_images` 100,000, `max_output_chars` 64 million.
+  The JSON size limit is the new `Settings.max_json_bytes` (256 MiB).
+- Embedded JPEG images are exported unchanged as `image-<sha256>.jpg`; other images stay PNG.
+  PNG names now hash the pixels instead of the encoded file.
+
+### Fixed
+
+- Concurrent use from threads deadlocked, raised access violations or aborted the
+  interpreter (PDFium is not thread-safe). All PDFium calls are now serialized.
+- Two-column pages lost every line level with a full-width row (up to 25% of a page's text).
+- A PDF that PDFium repairs (for example a damaged xref table) failed entirely because
+  pdfminer could not parse it.
+- Images inside Form XObjects (logos, headers, imported pages) got bounding boxes in the
+  form's own coordinate space.
+- Page titles depended on the DPI (the threshold was in pixels).
+- Text-only calls on very large pages failed with `page_pixel_limit_exceeded` although
+  nothing was rendered.
+- The CLI printed pdfminer parser warnings on stderr, which is documented as JSON only.
+- A failed export could mask its own error if the output directory was no longer empty.
+- Short pages (labels, banners, tickets) lost all text: glyphs taller than a fifth of the
+  page height were discarded. Glyph sanity bounds now use the page's longer side.
+- Text between a table's frame and its cell grid was dropped, and overlapping cells repeated
+  text. Each glyph now lands in exactly one table cell or in the running text.
+- Rotated glyphs (arXiv margin stamps, vertical axis titles) were spliced into horizontal
+  lines character by character. They now follow the page's text as whole paragraphs;
+  glyphs turned one by one on a level baseline (some producers' italics) stay in place.
+- Very large glyphs on tiny pages were discarded; glyphs up to an inch tall are now kept.
+- One unloadable page, an empty CropBox, or one oversized or undecodable image failed the
+  whole document (raw `PdfiumError` in two cases). These now skip the item with a warning:
+  `page_load_failed` (kind `unreadable`), `page_not_rendered`, `image_skipped_pixel_limit`,
+  `image_extraction_failed`. An empty CropBox falls back to the MediaBox, then US Letter.
+- Content-order pages no longer emit control codes or private-use icons.
+- A worker process that died could leave its files in the output directory; files named
+  like this call's assets are now removed with the rest.
+- Headings, captions and footnotes merged into neighbouring paragraphs. A change of type
+  size between lines now starts a new paragraph (text and order are unchanged).
+
+### Added
+
+- Pages with `/Rotate` whose text reads upright on screen get full reading order and table
+  detection (previously every rotated page fell back to raw content order). Vertical,
+  sideways and right-to-left text keep PDFium's content order
+  (`unsupported_text_direction` / `unsupported_rotation`).
+- `extract(..., workers=N)` processes pages in N worker processes (no
+  `if __name__ == "__main__":` guard needed); CLI `--workers`.
+- Input from bytes or binary streams: `open(data)`, `open(stream=data, filetype="pdf")`,
+  `extract(data)`.
+- PyMuPDF-style `page.get_text("blocks")` and `page.get_text("words")`,
+  `doc.metadata`, `doc.get_toc()`, `doc.name`, `Pixmap.tobytes()`.
+- `Block.rect`: block bounds in DPI-independent points.
+- Warnings `table_detection_failed`, `vector_graphics_too_complex_for_tables`,
+  `text_direction_not_supported`, `text_direction_tables_not_extracted`.
+- Test suite (pytest) and CI on Linux, Windows and macOS for Python 3.10–3.15.
+- `benchmarks/speed.py` (timings against PyMuPDF on your own files),
+  `benchmarks/reading_order.py` (synthetic ground truth, including three columns) and
+  `benchmarks/conservation.py` (no lost or repeated text on your own files).
+- Pages with three or more prose columns get reading order (kind `multi_column`) instead
+  of falling back to row order; tables of short cells keep row order.
+- Filled form fields and text annotations are read in place. Flattening happens in a second
+  open copy and is used only when every original character survives (PDFium flattening can
+  lose font encodings). PyMuPDF appends such values at the end of the page text.
+- `extract(tables=False)` and CLI `--no-tables` skip table detection for the fastest plain
+  text; combine with `workers`.
+- Verified on the mozilla/pdf.js test corpus (678 files): no crashes or hangs, the same
+  665 successes as raw PDFium.
+
+### Performance
+
+- On 9 real documents in total: text plus tables 7.1x faster than PyMuPDF
+  `get_text()` + `find_tables()` (20x with `workers=8`), export 3.6x (13x). The 29-page
+  file that exceeded a 120 s limit takes 2.6 s (76.9 s in 0.1.0). Vector path shapes
+  repeated across pages are read once. Single-process text-only extraction stays about
+  3x slower than PyMuPDF because reading order is analysed in Python;
+  `extract(tables=False, workers=8)` narrows that to 1.3x in total.
+- Layout analysis reuses visual rows and per-fragment words across passes and builds word
+  boxes on demand. On Windows a page's character codes are read in one PDFium call, and
+  glyph angles are only requested where a turn is geometrically possible.
+- PNG export uses zlib level 3 (about 3.5x faster than level 6 for ~1% larger files) and
+  encodes and writes on background threads.
+
+## 0.1.0
+
+- Initial extraction of the PDFium/pdfplumber pipeline into a standalone package.

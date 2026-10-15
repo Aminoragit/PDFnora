@@ -1,0 +1,609 @@
+diff --git a/core/fpdfapi/font/cpdf_cidfont.cpp b/core/fpdfapi/font/cpdf_cidfont.cpp
+index 588e1e9e3..078f5b6e3 100644
+--- a/core/fpdfapi/font/cpdf_cidfont.cpp
++++ b/core/fpdfapi/font/cpdf_cidfont.cpp
+@@ -307,12 +307,19 @@ bool CPDF_CIDFont::IsVertWriting() const {
+ }
+ 
+ WideString CPDF_CIDFont::UnicodeFromCharCode(uint32_t charcode) const {
++  auto cached = unicode_cache_.find(charcode);
++  if (cached != unicode_cache_.end()) {
++    return cached->second;
++  }
+   WideString str = CPDF_Font::UnicodeFromCharCode(charcode);
+-  if (!str.IsEmpty()) {
+-    return str;
++  if (str.IsEmpty()) {
++    wchar_t ret = GetUnicodeFromCharCode(charcode);
++    if (ret) {
++      str = WideString(ret);
++    }
+   }
+-  wchar_t ret = GetUnicodeFromCharCode(charcode);
+-  return ret ? WideString(ret) : WideString();
++  unicode_cache_.emplace(charcode, str);
++  return str;
+ }
+ 
+ wchar_t CPDF_CIDFont::GetUnicodeFromCharCode(uint32_t charcode) const {
+@@ -541,8 +548,15 @@ bool CPDF_CIDFont::Load() {
+ }
+ 
+ FX_RECT CPDF_CIDFont::GetCharBBox(uint32_t charcode) {
+-  if (charcode < 256 && char_bbox_[charcode].right != -1) {
+-    return char_bbox_[charcode];
++  if (charcode < 256) {
++    if (char_bbox_[charcode].right != -1) {
++      return char_bbox_[charcode];
++    }
++  } else {
++    auto it = char_bbox_cache_.find(charcode);
++    if (it != char_bbox_cache_.end()) {
++      return it->second;
++    }
+   }
+   bool bVert = false;
+   int glyph_index = GlyphFromCharCode(charcode, &bVert);
+@@ -566,6 +580,8 @@ FX_RECT CPDF_CIDFont::GetCharBBox(uint32_t charcode) {
+   }
+   if (charcode < 256) {
+     char_bbox_[charcode] = rect;
++  } else {
++    char_bbox_cache_.emplace(charcode, rect);
+   }
+   return rect;
+ }
+@@ -574,15 +590,22 @@ int CPDF_CIDFont::GetCharWidth(uint32_t charcode) {
+   if (charcode < 0x80 && ansi_widths_fixed_) {
+     return (charcode >= 32 && charcode < 127) ? 500 : 0;
+   }
++  auto cached = char_width_cache_.find(charcode);
++  if (cached != char_width_cache_.end()) {
++    return cached->second;
++  }
+   uint16_t cid = CIDFromCharCode(charcode);
++  int width = default_width_;
+   auto lhv_span =
+       fxcrt::reinterpret_span<const LowHighVal>(pdfium::span(width_list_));
+   for (const auto& lhv : lhv_span) {
+     if (IsMetricForCID(lhv, cid)) {
+-      return lhv.val;
++      width = lhv.val;
++      break;
+     }
+   }
+-  return default_width_;
++  char_width_cache_.emplace(charcode, width);
++  return width;
+ }
+ 
+ int16_t CPDF_CIDFont::GetVertWidth(uint16_t cid) const {
+diff --git a/core/fpdfapi/font/cpdf_cidfont.h b/core/fpdfapi/font/cpdf_cidfont.h
+index beeddf493..54a0b82be 100644
+--- a/core/fpdfapi/font/cpdf_cidfont.h
++++ b/core/fpdfapi/font/cpdf_cidfont.h
+@@ -11,6 +11,7 @@
+ 
+ #include <array>
+ #include <memory>
++#include <unordered_map>
+ #include <vector>
+ 
+ #include "core/fpdfapi/font/cpdf_font.h"
+@@ -102,6 +103,14 @@ class CPDF_CIDFont final : public CPDF_Font {
+   std::vector<int> width_list_;
+   std::vector<int> vert_metrics_;
+   std::array<FX_RECT, 256> char_bbox_;
++  // Boxes of codes from 256 up and all widths: pure functions of the code for a
++  // loaded font, so text pages stop reloading CJK glyph outlines and rescanning
++  // /W arrays for every character.
++  std::unordered_map<uint32_t, FX_RECT> char_bbox_cache_;
++  std::unordered_map<uint32_t, int> char_width_cache_;
++  // Unicode of each code: text pages ask twice per character, and every
++  // WideString built from a code point allocates.
++  mutable std::unordered_map<uint32_t, WideString> unicode_cache_;
+ };
+ 
+ #endif  // CORE_FPDFAPI_FONT_CPDF_CIDFONT_H_
+diff --git a/core/fpdfapi/font/cpdf_simplefont.cpp b/core/fpdfapi/font/cpdf_simplefont.cpp
+index bb3d077c8..e302e1d15 100644
+--- a/core/fpdfapi/font/cpdf_simplefont.cpp
++++ b/core/fpdfapi/font/cpdf_simplefont.cpp
+@@ -121,15 +121,19 @@ bool CPDF_SimpleFont::IsUnicodeCompatible() const {
+ }
+ 
+ WideString CPDF_SimpleFont::UnicodeFromCharCode(uint32_t charcode) const {
+-  WideString unicode = CPDF_Font::UnicodeFromCharCode(charcode);
+-  if (!unicode.IsEmpty()) {
+-    return unicode;
++  auto cached = unicode_cache_.find(charcode);
++  if (cached != unicode_cache_.end()) {
++    return cached->second;
+   }
+-  wchar_t ret = encoding_.UnicodeFromCharCode((uint8_t)charcode);
+-  if (ret == 0) {
+-    return WideString();
++  WideString unicode = CPDF_Font::UnicodeFromCharCode(charcode);
++  if (unicode.IsEmpty()) {
++    wchar_t ret = encoding_.UnicodeFromCharCode((uint8_t)charcode);
++    if (ret != 0) {
++      unicode = WideString(ret);
++    }
+   }
+-  return WideString(ret);
++  unicode_cache_.emplace(charcode, unicode);
++  return unicode;
+ }
+ 
+ uint32_t CPDF_SimpleFont::CharCodeFromUnicode(wchar_t unicode) const {
+diff --git a/core/fpdfapi/font/cpdf_simplefont.h b/core/fpdfapi/font/cpdf_simplefont.h
+index 40df7437e..20ab7d6c5 100644
+--- a/core/fpdfapi/font/cpdf_simplefont.h
++++ b/core/fpdfapi/font/cpdf_simplefont.h
+@@ -9,6 +9,7 @@
+ 
+ #include <stdint.h>
+ 
++#include <unordered_map>
+ #include <vector>
+ 
+ #include "core/fpdfapi/font/cpdf_font.h"
+@@ -44,6 +45,9 @@ class CPDF_SimpleFont : public CPDF_Font {
+   CPDF_FontEncoding encoding_{FontEncoding::kBuiltin};
+   FontEncoding base_encoding_ = FontEncoding::kBuiltin;
+   std::vector<ByteString> char_names_;
++  // Unicode of each code: text pages ask twice per character, and every
++  // WideString built from a code point allocates.
++  mutable std::unordered_map<uint32_t, WideString> unicode_cache_;
+ };
+ 
+ #endif  // CORE_FPDFAPI_FONT_CPDF_SIMPLEFONT_H_
+diff --git a/core/fpdfapi/page/cpdf_form.cpp b/core/fpdfapi/page/cpdf_form.cpp
+index a363f9d25..89548fa21 100644
+--- a/core/fpdfapi/page/cpdf_form.cpp
++++ b/core/fpdfapi/page/cpdf_form.cpp
+@@ -12,6 +12,7 @@
+ #include "core/fpdfapi/page/cpdf_contentparser.h"
+ #include "core/fpdfapi/page/cpdf_imageobject.h"
+ #include "core/fpdfapi/page/cpdf_pageobject.h"
++#include "core/fpdfapi/page/cpdf_streamcontentparser.h"
+ #include "core/fpdfapi/page/cpdf_pageobjectholder.h"
+ #include "core/fpdfapi/parser/cpdf_dictionary.h"
+ #include "core/fpdfapi/parser/cpdf_stream.h"
+@@ -71,7 +72,12 @@ void CPDF_Form::ParseContent(const CPDF_AllStates* pGraphicStates,
+ }
+ 
+ void CPDF_Form::ParseContentForType3Char(CPDF_Type3Char* pType3Char) {
++  // Type3 glyph procedures keep their paths in text-only parsing: glyph boxes and
++  // widths come from them.
++  const bool text_only = CPDF_StreamContentParser::IsTextOnly();
++  CPDF_StreamContentParser::SetTextOnly(false);
+   ParseContentInternal(nullptr, nullptr, pType3Char, nullptr);
++  CPDF_StreamContentParser::SetTextOnly(text_only);
+ }
+ 
+ void CPDF_Form::ParseContentInternal(const CPDF_AllStates* pGraphicStates,
+diff --git a/core/fpdfapi/page/cpdf_streamcontentparser.cpp b/core/fpdfapi/page/cpdf_streamcontentparser.cpp
+index a0d239f6a..2400a5fff 100644
+--- a/core/fpdfapi/page/cpdf_streamcontentparser.cpp
++++ b/core/fpdfapi/page/cpdf_streamcontentparser.cpp
+@@ -35,6 +35,7 @@
+ #include "core/fpdfapi/parser/cpdf_number.h"
+ #include "core/fpdfapi/parser/cpdf_reference.h"
+ #include "core/fpdfapi/parser/cpdf_stream.h"
++#include "core/fpdfapi/parser/cpdf_syntax_parser.h"
+ #include "core/fpdfapi/parser/fpdf_parser_utility.h"
+ #include "core/fxcrt/autonuller.h"
+ #include "core/fxcrt/bytestring.h"
+@@ -68,6 +69,9 @@ const char kPathOperatorCubicBezier3 = 'y';
+ const char kPathOperatorClosePath = 'h';
+ const char kPathOperatorRectangle[] = "re";
+ 
++// Text-only parsing (FPDF_SetTextOnlyParsing): paths are skipped, not built.
++bool g_text_only = false;
++
+ using OpCodes = std::map<uint32_t, void (CPDF_StreamContentParser::*)()>;
+ OpCodes* g_opcodes = nullptr;
+ 
+@@ -1535,6 +1539,9 @@ void CPDF_StreamContentParser::Handle_Invalid() {}
+ 
+ void CPDF_StreamContentParser::AddPathPoint(const CFX_PointF& point,
+                                             CFX_Path::Point::Type type) {
++  if (g_text_only) {
++    return;
++  }
+   // If the path point is the same move as the previous one and neither of them
+   // closes the path, then just skip it.
+   if (type == CFX_Path::Point::Type::kMove && !path_points_.empty() &&
+@@ -1560,6 +1567,9 @@ void CPDF_StreamContentParser::AddPathPoint(const CFX_PointF& point,
+ void CPDF_StreamContentParser::AddPathPointAndClose(
+     const CFX_PointF& point,
+     CFX_Path::Point::Type type) {
++  if (g_text_only) {
++    return;
++  }
+   path_current_ = point;
+   if (path_points_.empty()) {
+     return;
+@@ -1568,6 +1578,17 @@ void CPDF_StreamContentParser::AddPathPointAndClose(
+   path_points_.emplace_back(point, type, /*close=*/true);
+ }
+ 
++// static
++void CPDF_StreamContentParser::SetTextOnly(bool text_only) {
++  g_text_only = text_only;
++  CPDF_SyntaxParser::SetLazyImageData(text_only);
++}
++
++// static
++bool CPDF_StreamContentParser::IsTextOnly() {
++  return g_text_only;
++}
++
+ void CPDF_StreamContentParser::AddPathObject(
+     CFX_FillRenderOptions::FillType fill_type,
+     RenderType render_type) {
+@@ -1576,7 +1597,7 @@ void CPDF_StreamContentParser::AddPathObject(
+   CFX_FillRenderOptions::FillType path_clip_type = path_clip_type_;
+   path_clip_type_ = CFX_FillRenderOptions::FillType::kNoFill;
+ 
+-  if (path_points.empty()) {
++  if (path_points.empty() || g_text_only) {
+     return;
+   }
+ 
+@@ -1692,6 +1713,10 @@ uint32_t CPDF_StreamContentParser::Parse(
+ }
+ 
+ void CPDF_StreamContentParser::ParsePathObject() {
++  if (g_text_only) {
++    SkipPathObject();
++    return;
++  }
+   std::array<float, 6> params = {};
+   int nParams = 0;
+   int last_pos = syntax_->GetPos();
+@@ -1785,6 +1810,42 @@ void CPDF_StreamContentParser::ParsePathObject() {
+   }
+ }
+ 
++void CPDF_StreamContentParser::SkipPathObject() {
++  // Consumes what ParsePathObject() would: numbers and path construction
++  // operators, then rewinds to just after the last such operator.
++  int last_pos = syntax_->GetPos();
++  while (true) {
++    switch (syntax_->ParseNextElement()) {
++      case CPDF_StreamParser::ElementType::kEndOfData:
++        return;
++      case CPDF_StreamParser::ElementType::kNumber:
++        continue;
++      case CPDF_StreamParser::ElementType::kKeyword: {
++        ByteStringView word = syntax_->GetWord();
++        const size_t len = word.GetLength();
++        const bool path_operator =
++            (len == 1 && (word[0] == kPathOperatorSubpath ||
++                          word[0] == kPathOperatorLine ||
++                          word[0] == kPathOperatorCubicBezier1 ||
++                          word[0] == kPathOperatorCubicBezier2 ||
++                          word[0] == kPathOperatorCubicBezier3 ||
++                          word[0] == kPathOperatorClosePath)) ||
++            (len == 2 && word[0] == kPathOperatorRectangle[0] &&
++             word[1] == kPathOperatorRectangle[1]);
++        if (path_operator) {
++          last_pos = syntax_->GetPos();
++          continue;
++        }
++        break;
++      }
++      default:
++        break;
++    }
++    syntax_->SetPos(last_pos);
++    return;
++  }
++}
++
+ // static
+ ByteStringView CPDF_StreamContentParser::FindKeyAbbreviationForTesting(
+     ByteStringView abbr) {
+diff --git a/core/fpdfapi/page/cpdf_streamcontentparser.h b/core/fpdfapi/page/cpdf_streamcontentparser.h
+index 8aa0be595..894b8d7ba 100644
+--- a/core/fpdfapi/page/cpdf_streamcontentparser.h
++++ b/core/fpdfapi/page/cpdf_streamcontentparser.h
+@@ -46,6 +46,11 @@ class CPDF_StreamContentParser {
+   static void InitializeGlobals();
+   static void DestroyGlobals();
+ 
++  // Text-only parsing: path painting and clipping create no objects. Text,
++  // images, forms and the graphics state are parsed as usual.
++  static void SetTextOnly(bool text_only);
++  static bool IsTextOnly();
++
+   CPDF_StreamContentParser(CPDF_Document* doc,
+                            RetainPtr<CPDF_Dictionary> pPageResources,
+                            RetainPtr<CPDF_Dictionary> pParentResources,
+@@ -104,6 +109,7 @@ class CPDF_StreamContentParser {
+ 
+   void OnChangeTextMatrix();
+   void ParsePathObject();
++  void SkipPathObject();
+   void AddPathPoint(const CFX_PointF& point, CFX_Path::Point::Type type);
+   void AddPathPointAndClose(const CFX_PointF& point,
+                             CFX_Path::Point::Type type);
+diff --git a/core/fpdfapi/page/cpdf_streamparser.cpp b/core/fpdfapi/page/cpdf_streamparser.cpp
+index fa0df2396..cc2369d7d 100644
+--- a/core/fpdfapi/page/cpdf_streamparser.cpp
++++ b/core/fpdfapi/page/cpdf_streamparser.cpp
+@@ -411,12 +411,14 @@ RetainPtr<CPDF_Object> CPDF_StreamParser::ReadLeafObject() {
+   }
+ 
+   if (first_char == '(') {
+-    return pdfium::MakeRetain<CPDF_String>(pool_, ReadString());
++    // Content strings are glyph data compared by value; interning them only
++    // grows the document's pool with every text run.
++    return pdfium::MakeRetain<CPDF_String>(nullptr, ReadString());
+   }
+ 
+   if (first_char == '<') {
+     CHECK_EQ(word_size_, 1);  // Caller handled all other cases.
+-    return pdfium::MakeRetain<CPDF_String>(pool_, ReadHexString(),
++    return pdfium::MakeRetain<CPDF_String>(nullptr, ReadHexString(),
+                                            CPDF_String::DataType::kIsHex);
+   }
+ 
+@@ -624,6 +626,12 @@ DataVector<uint8_t> CPDF_StreamParser::ReadHexString() {
+ 
+   // TODO(thestig): Deduplicate CPDF_SyntaxParser::ReadHexString()?
+   DataVector<uint8_t> buf;
++  // Size the result before decoding: one allocation instead of one per doubling.
++  size_t digits = 0;
++  for (size_t i = pos_; i < buf_.size() && buf_[i] != '>'; ++i) {
++    digits += FXSYS_IsHexDigit(buf_[i]);
++  }
++  buf.reserve(std::min<size_t>((digits + 1) / 2, kMaxStringLength));
+   bool bFirst = true;
+   uint8_t code = 0;
+   while (PositionIsInBounds()) {
+diff --git a/core/fpdfapi/parser/cpdf_syntax_parser.cpp b/core/fpdfapi/parser/cpdf_syntax_parser.cpp
+index ee91e039b..3649ce661 100644
+--- a/core/fpdfapi/parser/cpdf_syntax_parser.cpp
++++ b/core/fpdfapi/parser/cpdf_syntax_parser.cpp
+@@ -32,6 +32,8 @@
+ 
+ namespace {
+ 
++bool g_lazy_image_data = false;
++
+ enum class ReadStatus {
+   kNormal,
+   kBackslash,
+@@ -78,6 +80,11 @@ class ReadableSubStream final : public IFX_SeekableReadStream {
+ // static
+ uint32_t CPDF_SyntaxParser::s_CurrentRecursionDepth = 0;
+ 
++// static
++void CPDF_SyntaxParser::SetLazyImageData(bool lazy) {
++  g_lazy_image_data = lazy;
++}
++
+ // static
+ std::unique_ptr<CPDF_SyntaxParser> CPDF_SyntaxParser::CreateForTesting(
+     RetainPtr<IFX_SeekableReadStream> pFileAccess,
+@@ -852,7 +859,10 @@ RetainPtr<CPDF_Stream> CPDF_SyntaxParser::ReadStream(
+   }
+ 
+   RetainPtr<CPDF_Stream> stream;
+-  if (substream) {
++  if (substream && g_lazy_image_data && dict->GetNameFor("Subtype") == "Image") {
++    stream = pdfium::MakeRetain<CPDF_Stream>(std::move(substream),
++                                             std::move(dict));
++  } else if (substream) {
+     // It is unclear from CPDF_SyntaxParser's perspective what object
+     // `substream` is ultimately holding references to. To avoid unexpectedly
+     // changing object lifetimes by handing `substream` to `stream`, make a
+diff --git a/core/fpdfapi/parser/cpdf_syntax_parser.h b/core/fpdfapi/parser/cpdf_syntax_parser.h
+index 183aee554..9a96cbc09 100644
+--- a/core/fpdfapi/parser/cpdf_syntax_parser.h
++++ b/core/fpdfapi/parser/cpdf_syntax_parser.h
+@@ -40,6 +40,11 @@ class CPDF_SyntaxParser {
+ 
+   static constexpr uint32_t kParserMaxRecursionDepth = 64;
+ 
++  // While set, image streams read their data from the file when it is first
++  // used instead of copying it at parse time. Text-only page loads
++  // (FPDF_SetTextOnlyParsing) never use it.
++  static void SetLazyImageData(bool lazy);
++
+   static std::unique_ptr<CPDF_SyntaxParser> CreateForTesting(
+       RetainPtr<IFX_SeekableReadStream> pFileAccess,
+       FX_FILESIZE HeaderOffset);
+diff --git a/core/fpdftext/cpdf_textpage.cpp b/core/fpdftext/cpdf_textpage.cpp
+index 8b02e87ca..add858a22 100644
+--- a/core/fpdftext/cpdf_textpage.cpp
++++ b/core/fpdftext/cpdf_textpage.cpp
+@@ -163,10 +163,14 @@ bool IsRectIntersect(const CFX_FloatRect& rect1, const CFX_FloatRect& rect2) {
+ }
+ 
+ bool IsRightToLeft(const CPDF_TextObject& text_obj) {
++  // CFX_BidiString(str, auto_order).OverallDirection() is right-to-left when
++  // the string has more right-to-left runs than left-to-right ones; count the
++  // runs directly instead of building the string and its segments.
+   RetainPtr<const CPDF_Font> font = text_obj.GetFont();
+   const size_t nItems = text_obj.CountItems();
+-  WideString str;
+-  str.Reserve(nItems);
++  size_t right_runs = 0;
++  size_t left_runs = 0;
++  CFX_BidiChar::Direction previous = CFX_BidiChar::Direction::kNeutral;
+   for (size_t i = 0; i < nItems; ++i) {
+     CPDF_TextObject::Item item = text_obj.GetItemInfo(i);
+     WideString unicode = font->UnicodeFromCharCode(item.char_code_);
+@@ -174,12 +178,20 @@ bool IsRightToLeft(const CPDF_TextObject& text_obj) {
+     if (wc == 0) {
+       wc = item.char_code_;
+     }
+-    if (wc) {
+-      str += wc;
++    if (!wc) {
++      continue;
++    }
++    CFX_BidiChar::Direction direction = CFX_BidiChar::DirectionOf(wc);
++    if (direction != previous) {
++      if (direction == CFX_BidiChar::Direction::kRight) {
++        ++right_runs;
++      } else if (direction == CFX_BidiChar::Direction::kLeft) {
++        ++left_runs;
++      }
++      previous = direction;
+     }
+   }
+-  return CFX_BidiString(str, /*auto_order=*/true).OverallDirection() ==
+-         CFX_BidiChar::Direction::kRight;
++  return right_runs > left_runs;
+ }
+ 
+ int GetCharWidth(uint32_t charCode, CPDF_Font* font) {
+@@ -833,6 +845,20 @@ void CPDF_TextPage::CloseTempLine() {
+     }
+     prev_char_is_space = true;
+   }
++  bool has_right_to_left = rtl_;
++  for (size_t i = 0; i < str.GetLength() && !has_right_to_left; ++i) {
++    has_right_to_left =
++        CFX_BidiChar::DirectionOf(str[i]) == CFX_BidiChar::Direction::kRight;
++  }
++  if (!has_right_to_left) {
++    // Without right-to-left characters every bidi segment is added in order.
++    for (size_t i = 0; i < str.GetLength(); ++i) {
++      AddCharInfo(str[i], temp_char_list_[i], /*is_rtl=*/false);
++    }
++    temp_char_list_.clear();
++    temp_text_buf_.Delete(0, temp_text_buf_.GetLength());
++    return;
++  }
+   CFX_BidiString bidi(str, /*auto_order=*/true);
+   if (rtl_) {
+     bidi.SetOverallDirectionRight();
+@@ -1383,6 +1409,11 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
+   float spacing = 0;
+   const size_t nItems = text_object->CountItems();
+   const std::vector<float>& kernings = text_object->GetCharKernings();
++  // Every character of the object shares its matrix and font size, so the
++  // duplicate-glyph distance is the same for all of them.
++  static constexpr float kTextCharRatioGapDelta = 0.07f;
++  const float duplicate_threshold =
++      matrix.TransformXDistance(kTextCharRatioGapDelta * text_object->GetFontSize());
+   for (size_t i = 0; i < nItems; ++i) {
+     CPDF_TextObject::Item item = text_object->GetItemInfo(i);
+     if (i > 0 && kernings[i - 1] != 0) {
+@@ -1445,9 +1476,7 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
+ 
+     bool add_unicode = true;
+     const int count = std::min(fxcrt::CollectionSize<int>(temp_char_list_), 7);
+-    static constexpr float kTextCharRatioGapDelta = 0.07f;
+-    float threshold = charinfo.matrix().TransformXDistance(
+-        kTextCharRatioGapDelta * text_object->GetFontSize());
++    const float threshold = duplicate_threshold;
+     for (int n = fxcrt::CollectionSize<int>(temp_char_list_);
+          n > fxcrt::CollectionSize<int>(temp_char_list_) - count; --n) {
+       const CharInfo& candidate_charinfo = temp_char_list_[n - 1];
+diff --git a/core/fxcrt/fx_bidi.cpp b/core/fxcrt/fx_bidi.cpp
+index 17e43c7f1..86acf46c0 100644
+--- a/core/fxcrt/fx_bidi.cpp
++++ b/core/fxcrt/fx_bidi.cpp
+@@ -15,12 +15,11 @@ CFX_BidiChar::CFX_BidiChar()
+     : current_segment_({0, 0, Direction::kNeutral}),
+       last_segment_({0, 0, Direction::kNeutral}) {}
+ 
+-bool CFX_BidiChar::AppendChar(wchar_t wch) {
+-  Direction direction;
++// static
++CFX_BidiChar::Direction CFX_BidiChar::DirectionOf(wchar_t wch) {
+   switch (pdfium::unicode::GetBidiClass(wch)) {
+     case BidiClass::kL:
+-      direction = Direction::kLeft;
+-      break;
++      return Direction::kLeft;
+     case BidiClass::kAN:
+     case BidiClass::kEN:
+     case BidiClass::kNSM:
+@@ -28,16 +27,17 @@ bool CFX_BidiChar::AppendChar(wchar_t wch) {
+     case BidiClass::kES:
+     case BidiClass::kET:
+     case BidiClass::kBN:
+-      direction = Direction::kLeftWeak;
+-      break;
++      return Direction::kLeftWeak;
+     case BidiClass::kR:
+     case BidiClass::kAL:
+-      direction = Direction::kRight;
+-      break;
++      return Direction::kRight;
+     default:
+-      direction = Direction::kNeutral;
+-      break;
++      return Direction::kNeutral;
+   }
++}
++
++bool CFX_BidiChar::AppendChar(wchar_t wch) {
++  Direction direction = DirectionOf(wch);
+ 
+   bool bChangeDirection = (direction != current_segment_.direction);
+   if (bChangeDirection) {
+diff --git a/core/fxcrt/fx_bidi.h b/core/fxcrt/fx_bidi.h
+index 031017877..cdb57e5e0 100644
+--- a/core/fxcrt/fx_bidi.h
++++ b/core/fxcrt/fx_bidi.h
+@@ -25,6 +25,10 @@ class CFX_BidiChar {
+ 
+   CFX_BidiChar();
+ 
++  // The direction AppendChar() gives a character: left, left-weak, right, or
++  // neutral.
++  static Direction DirectionOf(wchar_t wch);
++
+   // Append a character and classify it as left, left-weak, right, or neutral.
+   // Returns true if the character has a different direction than the
+   // existing direction to indicate there is a segment to process.
+diff --git a/fpdfsdk/fpdf_view.cpp b/fpdfsdk/fpdf_view.cpp
+index 793ea938f..d3fc1ac73 100644
+--- a/fpdfsdk/fpdf_view.cpp
++++ b/fpdfsdk/fpdf_view.cpp
+@@ -16,6 +16,7 @@
+ #include "core/fpdfapi/page/cpdf_docpagedata.h"
+ #include "core/fpdfapi/page/cpdf_occontext.h"
+ #include "core/fpdfapi/page/cpdf_page.h"
++#include "core/fpdfapi/page/cpdf_streamcontentparser.h"
+ #include "core/fpdfapi/page/cpdf_pageimagecache.h"
+ #include "core/fpdfapi/page/cpdf_pagemodule.h"
+ #include "core/fpdfapi/parser/cpdf_array.h"
+@@ -193,6 +194,10 @@ FPDF_DOCUMENT LoadDocumentImpl(RetainPtr<IFX_SeekableReadStream> pFileAccess,
+ 
+ }  // namespace
+ 
++FPDF_EXPORT void FPDF_CALLCONV FPDF_SetTextOnlyParsing(FPDF_BOOL enable) {
++  CPDF_StreamContentParser::SetTextOnly(!!enable);
++}
++
+ FPDF_EXPORT void FPDF_CALLCONV FPDF_InitLibrary() {
+   FPDF_InitLibraryWithConfig(nullptr);
+ }
+diff --git a/public/fpdfview.h b/public/fpdfview.h
+index 7636c29..1266a51 100644
+--- a/public/fpdfview.h
++++ b/public/fpdfview.h
+@@ -335,6 +335,13 @@ FPDF_InitLibraryWithConfig(const FPDF_LIBRARY_CONFIG* config);
+ //          be deprecated in the future.
+ FPDF_EXPORT void FPDF_CALLCONV FPDF_InitLibrary();
+ 
++// Experimental (sailing_pdf). Function: FPDF_SetTextOnlyParsing
++//          Pages loaded while enabled skip path painting and clipping objects,
++//          which text extraction does not use. Do not render such pages.
++// Parameters:
++//          enable - nonzero to enable, 0 to restore full parsing.
++FPDF_EXPORT void FPDF_CALLCONV FPDF_SetTextOnlyParsing(FPDF_BOOL enable);
++
+ // Function: FPDF_DestroyLibrary
+ //          Release global resources allocated to the PDFium library by
+ //          FPDF_InitLibrary() or FPDF_InitLibraryWithConfig().

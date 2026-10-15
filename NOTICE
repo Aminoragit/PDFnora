@@ -1,0 +1,35 @@
+sailing_pdf
+Copyright 2026 sailing_pdf contributors.
+
+The project's own source code is currently distributed under the Apache
+License, Version 2.0. See LICENSE.
+
+The page-local reading-order and extraction logic was adapted, at the
+project owner's request, from their innermate PDFium branch:
+  branch: add/idp/202610/001-pdfium
+  reviewed revision: 93b085e96233064a392ca3aae3a18ddba9991b62
+  reference files:
+    packages/idp/python/paper_columnfix/core.py
+    packages/idp/python/pdf_pdfium.py
+
+Only PDF-processing logic is used. No innermate application, database,
+deployment, credentials, documents, or Node.js components are distributed.
+The internal paper_columnfix module is a project-owned adaptation, not a
+claim about a separately licensed external PyPI package. No PyMuPDF or
+PyMuPDF4LLM source code or dependency is included. This provenance notice
+does not certify a formal clean-room development process.
+
+Native table detection (sailing_pdf/tables.py) re-implements, on PDFium
+vector paths, the edge/intersection/cell method and default tolerances
+documented by pdfplumber (MIT License, Copyright (c) 2015, Jeremy
+Singer-Vine). pdfplumber is not a dependency; see THIRD_PARTY_NOTICES.md.
+
+pypdfium2, PDFium, Pillow and their dependencies retain their original
+licenses and copyright notices. They are external dependencies and are not
+bundled in this source repository. See THIRD_PARTY_NOTICES.md and the license
+files in the exact distributed builds.
+
+The license of future releases of project-owned code may change where
+the copyright holders have the required relicensing rights. This notice
+does not retroactively revoke permissions granted for existing Apache-2.0
+releases or alter any third-party license.

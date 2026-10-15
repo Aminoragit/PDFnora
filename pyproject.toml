@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sailing-pdf"
+dynamic = ["version"]
+description = "Fast, permissively licensed PDF text, table and image extraction on PDFium, with two-column reading order"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+keywords = [
+    "pdf", "pdfium", "pdf-extraction", "text-extraction", "table-extraction",
+    "reading-order", "pymupdf-alternative", "rag", "document-parsing",
+]
+# Lower bounds are the oldest versions the test suite has passed with.
+dependencies = [
+    "pypdfium2>=5.0,<6",
+    "Pillow>=10.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Text Processing",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "reportlab>=4", "pypdf>=5"]
+
+# Fill in once the GitHub repository exists:
+# [project.urls]
+# Repository = "https://github.com/<owner>/sailing_pdf"
+# Issues = "https://github.com/<owner>/sailing_pdf/issues"
+# Changelog = "https://github.com/<owner>/sailing_pdf/blob/main/CHANGELOG.md"
+
+[project.scripts]
+sailing-pdf = "sailing_pdf.__main__:main"
+
+[tool.setuptools]
+packages = ["sailing_pdf"]
+
+[tool.setuptools.dynamic]
+version = { attr = "sailing_pdf.__version__" }
+
+[tool.setuptools.package-data]
+sailing_pdf = ["py.typed"]
+
+[tool.setuptools.exclude-package-data]
+sailing_pdf = ["*.c"]  # compiled into _native; the source ships in the sdist
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,111 @@
+# Patched PDFium for faster text extraction
+
+sailing_pdf runs on the PDFium binary that pypdfium2 ships. A PDFium built with
+[`sailing-text-extraction.patch`](sailing-text-extraction.patch) makes single-process
+text extraction faster than PyMuPDF's `get_text()`. sailing_pdf detects such a build at
+run time and changes nothing when it is absent.
+
+## What the patch changes
+
+1. **Text-only parsing**, a new export `FPDF_SetTextOnlyParsing(FPDF_BOOL enable)`.
+   Pages loaded while it is on create no path objects and no clip paths, and path
+   operators are skipped without converting their numbers. Image XObjects are parsed for
+   their dictionaries only: their data stays in the file and is read if something asks
+   for it later, so a page of photos costs no more to load than a page of text. Text,
+   image objects, Form XObjects, marked content and the graphics state are parsed as
+   usual. Type3 glyph procedures are always parsed in full, because glyph boxes and
+   widths come from their paths.
+   sailing_pdf turns it on only around page loads for text-only work: `analyze_pdf`,
+   `Page.get_text("words")`, and `extract(tables=False)` without renders or images.
+   Pages loaded this way must not be rendered or searched for table rules.
+2. **Font caches**, active everywhere. CID fonts now cache glyph boxes for codes from 256
+   up, and widths; CID and simple fonts cache code-to-Unicode lookups. Each is a pure
+   function of the code for a loaded font. Before, every CJK character reloaded its glyph
+   outline through FreeType, rescanned the font's `/W` array and allocated a string twice.
+3. **Less work per text run**, active everywhere:
+   - strings in content streams are no longer interned in the document's string pool,
+     which grew with every text run; hex strings are decoded into a buffer sized once;
+   - text pages count bidirectional runs directly instead of building a bidi string per
+     text object, append lines without right-to-left characters in order without bidi
+     segmentation, and compute the duplicate-glyph distance once per text object.
+
+The patch touches 15 files (+219 and −38 lines) and applies to a clean `chromium/8076`
+checkout after pdfium-binaries' patches.
+
+## Effect
+
+CPU seconds on 9 real documents (9–940 pages), one process, median of 5 runs, as
+multiples of PyMuPDF `get_text()`'s time:
+
+| Measured | Stock PDFium | Patched, text-only off | Patched, text-only on |
+|---|---:|---:|---:|
+| PDFium page load + text page only (document in memory) | 1.12x | 0.87x | 0.53x |
+| sailing_pdf `analyze_pdf` (native core) | 1.28x | | 0.70x (fastest runs: 0.69x) |
+
+With the patch every one of the 9 documents is extracted at least as fast as by PyMuPDF.
+On the 651-page document with 7.5 million path segments, page loading and text pages
+drop from 2.98 s to 1.41 s; on the 940-page document, whose pages carry 81 MB of
+images, from 1.47 s to 0.61 s.
+
+## Verification
+
+- 696 PDFs (9 private, 9 public, 678 from the pdf.js test corpus), 3,313 pages: identical
+  `analyze_pdf` output (text, boxes, paragraphs, diagnostics) and identical `extract`
+  output (text blocks and tables, and text blocks alone) with the stock and the patched
+  library.
+- Image data after text-only loads: on 684 of those files, raw and decoded image bytes
+  read through a document whose pages were first loaded text-only equal those of a fresh
+  document. (Page renders differ on 2 pdf.js files whenever a page is loaded twice,
+  with or without text-only parsing; the stock library behaves the same.)
+- Text conservation (`benchmarks/conservation.py`) on 19 documents: nothing lost or
+  repeated. The test suite passes with the patched library.
+
+## Building
+
+Validated on Windows x64 for `chromium/8076`, the PDFium build (156.0.8076.0) bundled with
+pypdfium2 5.14. The patched library must be the same PDFium build as the pypdfium2 it
+serves, because pypdfium2's bindings are generated for that API.
+
+The steps follow [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries), which
+builds pypdfium2's binaries:
+
+1. Clone `depot_tools` and pdfium-binaries; put depot_tools on `PATH`; on Windows set
+   `DEPOT_TOOLS_WIN_TOOLCHAIN=0`.
+2. `gclient config --unmanaged https://pdfium.googlesource.com/pdfium.git --custom-var checkout_configuration=minimal`,
+   add `target_os = [ 'win' ]` (or your OS) to `.gclient`, then
+   `gclient sync -r origin/chromium/8076 --no-history --shallow`.
+3. In `pdfium/`, apply pdfium-binaries' `shared_library.patch` and `public_headers.patch`,
+   and in `pdfium/build/` its `clang_rt.patch` (plus `win/build.patch` on Windows).
+4. Apply this patch: `git apply sailing-text-extraction.patch`.
+5. `gn gen out` with pdfium-binaries' arguments (`is_debug=false`, `pdf_is_standalone=true`,
+   `pdf_use_partition_alloc=false`, `pdf_enable_v8=false`, `pdf_enable_xfa=false`,
+   `is_component_build=false`, `target_cpu`, `target_os`), then `ninja -C out pdfium`.
+
+Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
+
+- Use a short checkout path and enable long paths for git in the build shell only
+  (`GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths`, `GIT_CONFIG_VALUE_0=true`).
+- Point the build at Build Tools under `Program Files (x86)` with `vs2026_install`.
+- Without SDK 10.0.28000, set `SDK_VERSION = '10.0.26100.0'` in `build/vs_toolchain.py`
+  and `build/toolchain/win/setup_toolchain.py`, use `NTDDI_VERSION=NTDDI_WIN11_GE` in
+  `build/config/win/BUILD.gn`, and mark `dbghelp.dll` optional in `vs_toolchain.py`
+  (it is only copied for test executables).
+- pdfium-binaries' `resources.rc` (version info) needs Chromium's `rc.exe`; leaving it
+  out of `BUILD.gn` only drops the DLL's version resource.
+- Run ninja with standard input redirected (`< NUL`) when it has no console.
+
+## Using it
+
+Replace the library inside the installed pypdfium2 (`pypdfium2_raw/pdfium.dll`,
+`libpdfium.so` or `libpdfium.dylib`), keeping a backup, in an environment you control.
+Check that sailing_pdf found the switch:
+
+```bash
+python -c "import sailing_pdf.paper_columnfix as p; print(p._text_only_switch() is not None)"
+```
+
+## License
+
+PDFium is licensed under BSD-3-Clause and Apache-2.0. This patch is offered under
+PDFium's BSD-3-Clause license so that it can be proposed upstream; the font caches are
+general performance fixes.

@@ -4,7 +4,7 @@
 
 A fast, local PDF extraction library built on PDFium. It extracts text, tables and images, renders pages, and **fixes reading order page by page** on two-column papers and rotated pages. The only runtime dependencies are `pypdfium2` and `Pillow`; the project's own code is Apache-2.0.
 
-- **Fast**: on 9 real documents in total, text-plus-table extraction is 7.1x faster than PyMuPDF's `get_text()` + `find_tables()` (20x with `workers=8`), and exporting page PNGs and images 3.6x (13x). Text-only extraction runs at 1.3x PyMuPDF's time with the native core, and beats PyMuPDF (0.70x) with the patched PDFium in [pdfium/](pdfium/README.md). [Performance](#performance)
+- **Fast**: on 9 real documents in total, text-plus-table extraction is 7.1x faster than PyMuPDF's `get_text()` + `find_tables()` (20x with `workers=8`), and exporting page PNGs and images 3.6x (13x). Text-only extraction runs at 1.3x PyMuPDF's time with the native core, and beats PyMuPDF (0.56x) with the patched PDFium in [pdfium/](pdfium/README.md). [Performance](#performance)
 - **Reading order from geometry**: columns are detected from glyph positions, not content-stream order. On synthetic pages drawn in shuffled order it scores 1.00 (PyMuPDF 0.23, `sort=True` 0.55). Two columns, three or more prose columns, `/Rotate` pages and filled form values all read in place. [Accuracy](#accuracy)
 - **Robust**: no crashes or hangs on the 678-file pdf.js regression corpus. Damaged xref tables are handled the way PDFium repairs them; an unloadable page or one huge image is skipped with a warning; calls from threads cannot crash the process (PDFium calls are serialized); document-wide limits fail instead of truncating; a failed export removes only the files it created.
 - **Permissive license**: Apache-2.0, unlike PyMuPDF (AGPL-3.0 or a commercial license), with Apache/BSD/MIT-CMU dependencies. This is not legal advice; see [License](#license) for redistribution duties.
@@ -107,20 +107,20 @@ CPU seconds for PyMuPDF `get_text()` and sailing_pdf `analyze_pdf()` (reading-or
 
 | Document | PyMuPDF | sailing pure Python | sailing native core | sailing native core + patched PDFium |
 |---|---:|---:|---:|---:|
-| 940 pp., all `/Rotate` | 1.05 | 3.89 | 1.84 | **0.94** |
-| 651 pp., dotted rules | 2.83 | 5.23 | 3.30 | **1.73** |
-| 213 pp. | 0.27 | 0.70 | 0.41 | **0.17** |
-| 87 pp., two columns, tables | 0.33 | 0.78 | 0.41 | **0.28** |
-| 29 pp., vector-heavy | 0.28 | 0.47 | 0.34 | **0.19** |
-| 22 pp., HWP | 0.17 | 0.25 | 0.19 | **0.11** |
-| 19 pp. | 0.05 | 0.11 | 0.05 | **0.03** |
-| 17 pp., slides | 0.06 | 0.06 | 0.05 | **0.03** |
+| 940 pp., all `/Rotate` | 1.03 | 4.34 | 1.78 | **0.86** |
+| 651 pp., dotted rules | 2.83 | 6.34 | 3.50 | **1.30** |
+| 213 pp. | 0.27 | 0.69 | 0.39 | **0.14** |
+| 87 pp., two columns, tables | 0.33 | 0.78 | 0.42 | **0.23** |
+| 29 pp., vector-heavy | 0.30 | 0.47 | 0.33 | **0.12** |
+| 22 pp., HWP | 0.17 | 0.23 | 0.19 | **0.08** |
+| 19 pp. | 0.06 | 0.09 | 0.06 | **0.03** |
+| 17 pp., slides | 0.06 | 0.08 | 0.05 | **0.02** |
 | 9 pp. | **0.02** | 0.03 | **0.02** | **0.02** |
-| **Total** | **5.05** | **11.53** | **6.60** | **3.50** |
+| **Total** | **5.06** | **13.06** | **6.73** | **2.80** |
 
-- **Native core** (the optional C extension `sailing_pdf._native`, included in platform wheels): **1.3x** PyMuPDF's time in total, against 2.3x for pure Python, with byte-identical results. Installs without a compiler, or `SAILING_PDF_PURE_PYTHON=1`, run the pure-Python code.
-- With **patched PDFium** (text-only parsing, font caches and leaner text-run handling, see [pdfium/](pdfium/README.md)) the total is **0.69x** (median over runs 0.70x), and each of the 9 documents is **as fast as PyMuPDF or faster**. The 940-page document takes 0.94 s against 1.05 s, the 651-page one 1.73 s against 2.83 s. pypdfium2's stock binary does not carry the patch; when present it is detected and used for text-only calls only.
-- Stock PDFium spends 1.12x PyMuPDF's whole time just loading pages and building text pages (C++); the patched build 0.53x (in-memory input, medians). On small documents the engines are within about 0.1 s.
+- **Native core** (the optional C extension `sailing_pdf._native`, included in platform wheels): **1.3x** PyMuPDF's time in total, against 2.6x for pure Python, with byte-identical results. Installs without a compiler, or `SAILING_PDF_PURE_PYTHON=1`, run the pure-Python code.
+- With **patched PDFium** (text-only parsing, font caches and leaner text-run handling, see [pdfium/](pdfium/README.md)) the total is **0.55x** (median over runs 0.56x), and each of the 9 documents is **as fast as PyMuPDF or faster**. The 940-page document takes 0.86 s against 1.03 s, the 651-page one 1.30 s against 2.83 s. pypdfium2's stock binary does not carry the patch; when present it is detected and used for text-only calls only.
+- Stock PDFium spends 1.14x PyMuPDF's whole time just loading pages and building text pages (C++); the patched build 0.40x (in-memory input, medians). On small documents the engines are within about 0.1 s.
 
 Reproduce with `python benchmarks/speed.py file.pdf --workers 8` (measures PyMuPDF too when installed; prints timings only).
 

@@ -8,28 +8,39 @@ run time and changes nothing when it is absent.
 ## What the patch changes
 
 1. **Text-only parsing**, a new export `FPDF_SetTextOnlyParsing(FPDF_BOOL enable)`.
-   Pages loaded while it is on create no path objects and no clip paths, and path
-   operators are skipped without converting their numbers. Image XObjects are parsed for
-   their dictionaries only: their data stays in the file and is read if something asks
-   for it later, so a page of photos costs no more to load than a page of text. Text,
-   image objects, Form XObjects, marked content and the graphics state are parsed as
-   usual. Type3 glyph procedures are always parsed in full, because glyph boxes and
-   widths come from their paths.
-   sailing_pdf turns it on only around page loads for text-only work: `analyze_pdf`,
-   `Page.get_text("words")`, and `extract(tables=False)` without renders or images.
-   Pages loaded this way must not be rendered or searched for table rules.
+   Pages loaded while it is on keep only what text extraction reads:
+   - no path objects and no clip paths; path construction after `m` or `re` is
+     skipped by a byte scanner, without tokens or number conversion;
+   - operators that only set colors, paint shadings or set line parameters
+     (`CS cs SC sc SCN scn G g RG rg K k sh w J j M d i ri`) are skipped;
+   - image XObjects are parsed for their dictionaries only: their data stays in the
+     file and is read if something asks for it later.
+
+   Text, image objects, Form XObjects, marked content and the graphics state otherwise
+   are parsed as usual. Type3 glyph procedures are always parsed in full, because glyph
+   boxes and widths come from their paths. sailing_pdf turns the switch on only around
+   page loads for text-only work: `analyze_pdf`, `Page.get_text("words")`, and
+   `extract(tables=False)` without renders or images. Pages loaded this way must not
+   be rendered or searched for table rules.
 2. **Font caches**, active everywhere. CID fonts now cache glyph boxes for codes from 256
-   up, and widths; CID and simple fonts cache code-to-Unicode lookups. Each is a pure
-   function of the code for a loaded font. Before, every CJK character reloaded its glyph
-   outline through FreeType, rescanned the font's `/W` array and allocated a string twice.
-3. **Less work per text run**, active everywhere:
+   up, and widths; CID and simple fonts cache code-to-Unicode lookups and the code of
+   the space character. Each is a pure function of the code for a loaded font. Before,
+   every CJK character reloaded its glyph outline through FreeType, rescanned the
+   font's `/W` array and allocated a string twice.
+3. **Less work per operator and text run**, active everywhere:
+   - number operands are kept as written and converted only when an operator reads
+     them;
+   - `TJ` arrays of strings and numbers are read into a plain list instead of an
+     array object per operand and an object per element (other operators still get
+     the identical array object);
    - strings in content streams are no longer interned in the document's string pool,
      which grew with every text run; hex strings are decoded into a buffer sized once;
-   - text pages count bidirectional runs directly instead of building a bidi string per
-     text object, append lines without right-to-left characters in order without bidi
-     segmentation, and compute the duplicate-glyph distance once per text object.
+   - text pages size their character list once, count bidirectional runs directly
+     instead of building a bidi string per text object, append lines without
+     right-to-left characters in order without bidi segmentation, and compute the
+     duplicate-glyph distance once per text object.
 
-The patch touches 15 files (+219 and −38 lines) and applies to a clean `chromium/8076`
+The patch touches 18 files (+491 and −44 lines) and applies to a clean `chromium/8076`
 checkout after pdfium-binaries' patches.
 
 ## Effect
@@ -39,13 +50,13 @@ multiples of PyMuPDF `get_text()`'s time:
 
 | Measured | Stock PDFium | Patched, text-only off | Patched, text-only on |
 |---|---:|---:|---:|
-| PDFium page load + text page only (document in memory) | 1.12x | 0.87x | 0.53x |
-| sailing_pdf `analyze_pdf` (native core) | 1.28x | | 0.70x (fastest runs: 0.69x) |
+| PDFium page load + text page only (document in memory) | 1.14x | 0.87x | 0.40x |
+| sailing_pdf `analyze_pdf` (native core) | 1.33x | | 0.56x (fastest runs: 0.55x) |
 
 With the patch every one of the 9 documents is extracted at least as fast as by PyMuPDF.
 On the 651-page document with 7.5 million path segments, page loading and text pages
-drop from 2.98 s to 1.41 s; on the 940-page document, whose pages carry 81 MB of
-images, from 1.47 s to 0.61 s.
+drop from 3.02 s to 1.02 s; on the 940-page document, whose pages carry 81 MB of
+images, from 1.44 s to 0.55 s.
 
 ## Verification
 
@@ -53,6 +64,9 @@ images, from 1.47 s to 0.61 s.
   `analyze_pdf` output (text, boxes, paragraphs, diagnostics) and identical `extract`
   output (text blocks and tables, and text blocks alone) with the stock and the patched
   library.
+- Page renders with text-only parsing off (684 files, up to 6 pages each, 909 pages):
+  identical with pypdfium2's stock library and with the patched one, so the changes
+  that are active everywhere do not alter what a full page load produces.
 - Image data after text-only loads: on 684 of those files, raw and decoded image bytes
   read through a document whose pages were first loaded text-only equal those of a fresh
   document. (Page renders differ on 2 pdf.js files whenever a page is loaded twice,

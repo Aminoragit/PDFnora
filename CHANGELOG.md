@@ -11,8 +11,9 @@
   or with `SAILING_PDF_PURE_PYTHON=1`, the pure-Python code runs. Glyphs from it stay out
   of the cyclic garbage collector.
 - Support for a PDFium built with `pdfium/sailing-text-extraction.patch`: text-only
-  parsing (no path or clip objects, image data left in the file until read), glyph box,
-  width and Unicode caches for fonts, and fewer allocations and bidi passes per text run.
+  parsing (no path, clip, color or line-style work, image data left in the file until
+  read), glyph box, width and Unicode caches for fonts, number operands converted only
+  when read, `TJ` arrays without per-element objects, and fewer bidi passes per text run.
   It is detected at run time and used only for page loads that serve text alone
   (`analyze_pdf`, `Page.get_text("words")`, `extract(tables=False)` without renders or
   images). See `pdfium/README.md` for the patch, its build and its verification.
@@ -20,9 +21,10 @@
 ### Performance
 
 - Single-process text-only extraction on the 9 benchmark documents, as multiples of PyMuPDF
-  `get_text()`'s CPU time (median of 5 runs): 3.1x before this release, 2.3x for the pure
-  Python path, 1.3x with the native core, and 0.70x with the native core and the patched
-  PDFium (each document as fast as PyMuPDF or faster), with identical output throughout.
+  `get_text()`'s CPU time (median of 5 runs): 3.1x before this release, 2.6x for the
+  pure Python path, 1.3x with the native core, and 0.56x with the native core and the
+  patched PDFium (each document as fast as PyMuPDF or faster), with identical output
+  throughout.
   - Pages are flattened only when an annotation appearance can add text. Links,
     highlights, popups and drawn shapes are read as they are; the safety check had loaded
     each such page three times (about 15% of the time on a 651-page file with highlights).
@@ -35,6 +37,9 @@
     call per block.
   - Text-only page loads call PDFium directly instead of going through pypdfium2's page and
     text-page objects, which registered and finalized each one.
+  - Lines from the native core keep their words as runs of one glyph array instead of a
+    tuple per word. The collector no longer scans hundreds of thousands of word tuples:
+    about 3% faster, and a third of the collections on a 940-page file.
 
 ### Fixed
 

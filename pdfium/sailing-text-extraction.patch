@@ -105,6 +105,46 @@ index beeddf493..54a0b82be 100644
  };
  
  #endif  // CORE_FPDFAPI_FONT_CPDF_CIDFONT_H_
+diff --git a/core/fpdfapi/font/cpdf_font.cpp b/core/fpdfapi/font/cpdf_font.cpp
+index 232b056af..a58ba9250 100644
+--- a/core/fpdfapi/font/cpdf_font.cpp
++++ b/core/fpdfapi/font/cpdf_font.cpp
+@@ -115,6 +115,13 @@ uint32_t CPDF_Font::CharCodeFromUnicode(wchar_t unicode) const {
+   return to_unicode_map_ ? to_unicode_map_->ReverseLookup(unicode) : 0;
+ }
+ 
++uint32_t CPDF_Font::SpaceCharCode() const {
++  if (!space_char_code_.has_value()) {
++    space_char_code_ = CharCodeFromUnicode(' ');
++  }
++  return space_char_code_.value();
++}
++
+ bool CPDF_Font::HasFontWidths() const {
+   return true;
+ }
+diff --git a/core/fpdfapi/font/cpdf_font.h b/core/fpdfapi/font/cpdf_font.h
+index b5dff8642..1e38edf93 100644
+--- a/core/fpdfapi/font/cpdf_font.h
++++ b/core/fpdfapi/font/cpdf_font.h
+@@ -109,6 +109,9 @@ class CPDF_Font : public Retainable, public Observable {
+   virtual uint32_t CharCodeFromUnicode(wchar_t Unicode) const;
+   virtual bool HasFontWidths() const;
+ 
++  // CharCodeFromUnicode(' '), which text pages ask for at every spaced glyph.
++  uint32_t SpaceCharCode() const;
++
+   bool ShouldUseFont(uint32_t glyph_id, bool has_to_unicode) const;
+   std::vector<TextCharPos> GetCharPosList(
+       pdfium::span<const uint32_t> char_codes,
+@@ -187,6 +190,7 @@ class CPDF_Font : public Retainable, public Observable {
+   ByteString base_font_name_;
+   mutable std::unique_ptr<CPDF_ToUnicodeMap> to_unicode_map_;
+   mutable bool to_unicode_loaded_ = false;
++  mutable std::optional<uint32_t> space_char_code_;
+   bool will_be_destroyed_ = false;
+   int flags_ = 0;
+   int stem_v_ = 0;
 diff --git a/core/fpdfapi/font/cpdf_simplefont.cpp b/core/fpdfapi/font/cpdf_simplefont.cpp
 index bb3d077c8..e302e1d15 100644
 --- a/core/fpdfapi/font/cpdf_simplefont.cpp
@@ -184,28 +224,244 @@ index a363f9d25..89548fa21 100644
  
  void CPDF_Form::ParseContentInternal(const CPDF_AllStates* pGraphicStates,
 diff --git a/core/fpdfapi/page/cpdf_streamcontentparser.cpp b/core/fpdfapi/page/cpdf_streamcontentparser.cpp
-index a0d239f6a..2400a5fff 100644
+index a0d239f6a..0434d7a6e 100644
 --- a/core/fpdfapi/page/cpdf_streamcontentparser.cpp
 +++ b/core/fpdfapi/page/cpdf_streamcontentparser.cpp
-@@ -35,6 +35,7 @@
+@@ -35,6 +35,8 @@
  #include "core/fpdfapi/parser/cpdf_number.h"
  #include "core/fpdfapi/parser/cpdf_reference.h"
  #include "core/fpdfapi/parser/cpdf_stream.h"
++#include "core/fpdfapi/parser/cpdf_string.h"
 +#include "core/fpdfapi/parser/cpdf_syntax_parser.h"
  #include "core/fpdfapi/parser/fpdf_parser_utility.h"
  #include "core/fxcrt/autonuller.h"
  #include "core/fxcrt/bytestring.h"
-@@ -68,6 +69,9 @@ const char kPathOperatorCubicBezier3 = 'y';
+@@ -46,6 +48,7 @@
+ #include "core/fxcrt/numerics/safe_conversions.h"
+ #include "core/fxcrt/scoped_set_insertion.h"
+ #include "core/fxcrt/span.h"
++#include "core/fxcrt/span_util.h"
+ #include "core/fxcrt/stl_util.h"
+ #include "core/fxge/cfx_graphstate.h"
+ #include "core/fxge/cfx_graphstatedata.h"
+@@ -68,6 +71,40 @@ const char kPathOperatorCubicBezier3 = 'y';
  const char kPathOperatorClosePath = 'h';
  const char kPathOperatorRectangle[] = "re";
  
 +// Text-only parsing (FPDF_SetTextOnlyParsing): paths are skipped, not built.
 +bool g_text_only = false;
 +
++// Operators that set colors, paint shadings or set line drawing parameters.
++// Text extraction reads none of these, so text-only parsing skips them, with
++// their color space and pattern lookups.
++bool IsIgnoredInTextOnly(uint32_t id) {
++  switch (id) {
++    case FXBSTR_ID('w', 0, 0, 0):
++    case FXBSTR_ID('J', 0, 0, 0):
++    case FXBSTR_ID('j', 0, 0, 0):
++    case FXBSTR_ID('M', 0, 0, 0):
++    case FXBSTR_ID('d', 0, 0, 0):
++    case FXBSTR_ID('i', 0, 0, 0):
++    case FXBSTR_ID('r', 'i', 0, 0):
++    case FXBSTR_ID('C', 'S', 0, 0):
++    case FXBSTR_ID('c', 's', 0, 0):
++    case FXBSTR_ID('S', 'C', 0, 0):
++    case FXBSTR_ID('s', 'c', 0, 0):
++    case FXBSTR_ID('S', 'C', 'N', 0):
++    case FXBSTR_ID('s', 'c', 'n', 0):
++    case FXBSTR_ID('G', 0, 0, 0):
++    case FXBSTR_ID('g', 0, 0, 0):
++    case FXBSTR_ID('R', 'G', 0, 0):
++    case FXBSTR_ID('r', 'g', 0, 0):
++    case FXBSTR_ID('K', 0, 0, 0):
++    case FXBSTR_ID('k', 0, 0, 0):
++    case FXBSTR_ID('s', 'h', 0, 0):
++      return true;
++    default:
++      return false;
++  }
++}
++
  using OpCodes = std::map<uint32_t, void (CPDF_StreamContentParser::*)()>;
  OpCodes* g_opcodes = nullptr;
  
-@@ -1535,6 +1539,9 @@ void CPDF_StreamContentParser::Handle_Invalid() {}
+@@ -456,14 +493,42 @@ void CPDF_StreamContentParser::AddNameParam(ByteStringView bsName) {
+   param_buf_[GetNextParamPos()] = PDF_NameDecode(bsName);
+ }
+ 
++FX_Number CPDF_StreamContentParser::NumberText::Parse() const {
++  return FX_Number(ByteStringView(pdfium::span(chars).first(length)));
++}
++
+ void CPDF_StreamContentParser::AddNumberParam(ByteStringView str) {
+-  param_buf_[GetNextParamPos()] = FX_Number(str);
++  if (str.GetLength() > std::tuple_size_v<decltype(NumberText::chars)>) {
++    param_buf_[GetNextParamPos()] = FX_Number(str);
++    return;
++  }
++  NumberText text;
++  text.length = static_cast<uint8_t>(str.GetLength());
++  fxcrt::spancpy(pdfium::span(text.chars), str.span());
++  param_buf_[GetNextParamPos()] = text;
+ }
+ 
+ void CPDF_StreamContentParser::AddObjectParam(RetainPtr<CPDF_Object> pObj) {
+   param_buf_[GetNextParamPos()] = std::move(pObj);
+ }
+ 
++void CPDF_StreamContentParser::AddTextArrayParam(
++    std::vector<CPDF_StreamParser::TextArrayItem> items) {
++  param_buf_[GetNextParamPos()] = TextArray{std::move(items)};
++}
++
++const CPDF_StreamContentParser::TextArray*
++CPDF_StreamContentParser::GetTextArray(uint32_t index) const {
++  if (index >= param_count_) {
++    return nullptr;
++  }
++  int real_index = param_start_pos_ + param_count_ - index - 1;
++  if (real_index >= kParamBufSize) {
++    real_index -= kParamBufSize;
++  }
++  return std::get_if<TextArray>(&param_buf_[real_index]);
++}
++
+ void CPDF_StreamContentParser::ClearAllParams() {
+   uint32_t index = param_start_pos_;
+   for (uint32_t i = 0; i < param_count_; i++) {
+@@ -488,6 +553,30 @@ RetainPtr<CPDF_Object> CPDF_StreamContentParser::GetObject(uint32_t index) {
+     real_index -= kParamBufSize;
+   }
+   ContentParam& param = param_buf_[real_index];
++  if (const auto* text = std::get_if<NumberText>(&param)) {
++    param = text->Parse();
++  }
++  if (const auto* text_array = std::get_if<TextArray>(&param)) {
++    // The objects ReadNextObject() would have made.
++    auto array = pdfium::MakeRetain<CPDF_Array>();
++    for (const auto& item : text_array->items) {
++      switch (item.type) {
++        case CPDF_StreamParser::TextArrayItem::Type::kNumber:
++          array->AppendNew<CPDF_Number>(
++              ByteStringView(pdfium::span(item.digits).first(item.length)));
++          break;
++        case CPDF_StreamParser::TextArrayItem::Type::kString:
++          array->Append(pdfium::MakeRetain<CPDF_String>(nullptr, item.string));
++          break;
++        case CPDF_StreamParser::TextArrayItem::Type::kHexString:
++          array->Append(pdfium::MakeRetain<CPDF_String>(
++              nullptr, item.string.unsigned_span(),
++              CPDF_String::DataType::kIsHex));
++          break;
++      }
++    }
++    param = std::move(array);
++  }
+   if (std::holds_alternative<FX_Number>(param)) {
+     const auto& number = std::get<FX_Number>(param);
+     param = number.IsInteger()
+@@ -540,6 +629,9 @@ float CPDF_StreamContentParser::GetNumber(uint32_t index) const {
+   }
+ 
+   const ContentParam& param = param_buf_[real_index];
++  if (const auto* text = std::get_if<NumberText>(&param)) {
++    return text->Parse().GetFloat();
++  }
+   if (std::holds_alternative<FX_Number>(param)) {
+     return std::get<FX_Number>(param).GetFloat();
+   }
+@@ -598,7 +690,11 @@ void CPDF_StreamContentParser::SetGraphicStates(CPDF_PageObject* pObj,
+ }
+ 
+ void CPDF_StreamContentParser::OnOperator(ByteStringView op) {
+-  auto it = g_opcodes->find(op.GetID());
++  const uint32_t id = op.GetID();
++  if (g_text_only && IsIgnoredInTextOnly(id)) {
++    return;
++  }
++  auto it = g_opcodes->find(id);
+   if (it != g_opcodes->end()) {
+     (this->*it->second)();
+   }
+@@ -1025,6 +1121,10 @@ void CPDF_StreamContentParser::Handle_LineTo() {
+ }
+ 
+ void CPDF_StreamContentParser::Handle_MoveTo() {
++  if (g_text_only) {
++    SkipPathObject();  // No path is built, so its points need not be read.
++    return;
++  }
+   if (param_count_ != 2) {
+     return;
+   }
+@@ -1059,6 +1159,10 @@ void CPDF_StreamContentParser::Handle_RestoreGraphState() {
+ }
+ 
+ void CPDF_StreamContentParser::Handle_Rectangle() {
++  if (g_text_only) {
++    SkipPathObject();  // As for m: rectangles often come in runs.
++    return;
++  }
+   float x = GetNumber(3);
+   float y = GetNumber(2);
+   float w = GetNumber(1);
+@@ -1393,7 +1497,55 @@ void CPDF_StreamContentParser::Handle_ShowText() {
+   }
+ }
+ 
++void CPDF_StreamContentParser::ShowTextArray(const TextArray& array) {
++  // As below, for the array object this stands for.
++  using Type = CPDF_StreamParser::TextArrayItem::Type;
++  auto number = [](const CPDF_StreamParser::TextArrayItem& item) {
++    return FX_Number(
++               ByteStringView(pdfium::span(item.digits).first(item.length)))
++        .GetFloat();
++  };
++  size_t nsegs = 0;
++  for (const auto& item : array.items) {
++    nsegs += item.type != Type::kNumber;
++  }
++  if (nsegs == 0) {
++    for (const auto& item : array.items) {
++      float fKerning = number(item);
++      if (fKerning != 0) {
++        cur_states_->IncrementTextPositionX(-GetHorizontalTextSize(fKerning));
++      }
++    }
++    return;
++  }
++  std::vector<ByteString> strs(nsegs);
++  std::vector<float> kernings(nsegs);
++  size_t iSegment = 0;
++  float fInitKerning = 0;
++  for (const auto& item : array.items) {
++    if (item.type != Type::kNumber) {
++      if (item.string.IsEmpty()) {
++        continue;
++      }
++      strs[iSegment] = item.string;
++      kernings[iSegment++] = 0;
++    } else {
++      float num = number(item);
++      if (iSegment == 0) {
++        fInitKerning += num;
++      } else {
++        kernings[iSegment - 1] += num;
++      }
++    }
++  }
++  AddTextObject(pdfium::span(strs).first(iSegment), kernings, fInitKerning);
++}
++
+ void CPDF_StreamContentParser::Handle_ShowText_Positioning() {
++  if (const TextArray* text_array = GetTextArray(0)) {
++    ShowTextArray(*text_array);
++    return;
++  }
+   RetainPtr<CPDF_Array> pArray = ToArray(GetObject(0));
+   if (!pArray) {
+     return;
+@@ -1535,6 +1687,9 @@ void CPDF_StreamContentParser::Handle_Invalid() {}
  
  void CPDF_StreamContentParser::AddPathPoint(const CFX_PointF& point,
                                              CFX_Path::Point::Type type) {
@@ -215,7 +471,7 @@ index a0d239f6a..2400a5fff 100644
    // If the path point is the same move as the previous one and neither of them
    // closes the path, then just skip it.
    if (type == CFX_Path::Point::Type::kMove && !path_points_.empty() &&
-@@ -1560,6 +1567,9 @@ void CPDF_StreamContentParser::AddPathPoint(const CFX_PointF& point,
+@@ -1560,6 +1715,9 @@ void CPDF_StreamContentParser::AddPathPoint(const CFX_PointF& point,
  void CPDF_StreamContentParser::AddPathPointAndClose(
      const CFX_PointF& point,
      CFX_Path::Point::Type type) {
@@ -225,7 +481,7 @@ index a0d239f6a..2400a5fff 100644
    path_current_ = point;
    if (path_points_.empty()) {
      return;
-@@ -1568,6 +1578,17 @@ void CPDF_StreamContentParser::AddPathPointAndClose(
+@@ -1568,6 +1726,17 @@ void CPDF_StreamContentParser::AddPathPointAndClose(
    path_points_.emplace_back(point, type, /*close=*/true);
  }
  
@@ -243,7 +499,7 @@ index a0d239f6a..2400a5fff 100644
  void CPDF_StreamContentParser::AddPathObject(
      CFX_FillRenderOptions::FillType fill_type,
      RenderType render_type) {
-@@ -1576,7 +1597,7 @@ void CPDF_StreamContentParser::AddPathObject(
+@@ -1576,7 +1745,7 @@ void CPDF_StreamContentParser::AddPathObject(
    CFX_FillRenderOptions::FillType path_clip_type = path_clip_type_;
    path_clip_type_ = CFX_FillRenderOptions::FillType::kNoFill;
  
@@ -252,7 +508,26 @@ index a0d239f6a..2400a5fff 100644
      return;
    }
  
-@@ -1692,6 +1713,10 @@ uint32_t CPDF_StreamContentParser::Parse(
+@@ -1663,6 +1832,7 @@ uint32_t CPDF_StreamContentParser::Parse(
+   AutoNuller<std::unique_ptr<CPDF_StreamParser>> auto_clearer(&syntax_);
+   syntax_ = std::make_unique<CPDF_StreamParser>(pDataStart,
+                                                 document_->GetByteStringPool());
++  syntax_->set_read_text_arrays(true);
+ 
+   while (true) {
+     uint32_t cost = object_holder_->GetPageObjectCount() - init_obj_count;
+@@ -1684,6 +1854,10 @@ uint32_t CPDF_StreamContentParser::Parse(
+         AddNameParam(word.Substr(1));
+         break;
+       }
++      case CPDF_StreamParser::ElementType::kTextArray:
++        AddTextArrayParam(std::move(syntax_->text_array()));
++        syntax_->text_array().clear();
++        break;
+       default:
+         AddObjectParam(syntax_->GetObject());
+     }
+@@ -1692,6 +1866,10 @@ uint32_t CPDF_StreamContentParser::Parse(
  }
  
  void CPDF_StreamContentParser::ParsePathObject() {
@@ -263,54 +538,32 @@ index a0d239f6a..2400a5fff 100644
    std::array<float, 6> params = {};
    int nParams = 0;
    int last_pos = syntax_->GetPos();
-@@ -1785,6 +1810,42 @@ void CPDF_StreamContentParser::ParsePathObject() {
+@@ -1785,6 +1963,12 @@ void CPDF_StreamContentParser::ParsePathObject() {
    }
  }
  
 +void CPDF_StreamContentParser::SkipPathObject() {
-+  // Consumes what ParsePathObject() would: numbers and path construction
-+  // operators, then rewinds to just after the last such operator.
-+  int last_pos = syntax_->GetPos();
-+  while (true) {
-+    switch (syntax_->ParseNextElement()) {
-+      case CPDF_StreamParser::ElementType::kEndOfData:
-+        return;
-+      case CPDF_StreamParser::ElementType::kNumber:
-+        continue;
-+      case CPDF_StreamParser::ElementType::kKeyword: {
-+        ByteStringView word = syntax_->GetWord();
-+        const size_t len = word.GetLength();
-+        const bool path_operator =
-+            (len == 1 && (word[0] == kPathOperatorSubpath ||
-+                          word[0] == kPathOperatorLine ||
-+                          word[0] == kPathOperatorCubicBezier1 ||
-+                          word[0] == kPathOperatorCubicBezier2 ||
-+                          word[0] == kPathOperatorCubicBezier3 ||
-+                          word[0] == kPathOperatorClosePath)) ||
-+            (len == 2 && word[0] == kPathOperatorRectangle[0] &&
-+             word[1] == kPathOperatorRectangle[1]);
-+        if (path_operator) {
-+          last_pos = syntax_->GetPos();
-+          continue;
-+        }
-+        break;
-+      }
-+      default:
-+        break;
-+    }
-+    syntax_->SetPos(last_pos);
-+    return;
-+  }
++  // Text-only parsing creates no paths, so stopping early (at a comment, say)
++  // only leaves the rest of the path to be read as operators that add nothing.
++  syntax_->SkipPathConstruction();
 +}
 +
  // static
  ByteStringView CPDF_StreamContentParser::FindKeyAbbreviationForTesting(
      ByteStringView abbr) {
 diff --git a/core/fpdfapi/page/cpdf_streamcontentparser.h b/core/fpdfapi/page/cpdf_streamcontentparser.h
-index 8aa0be595..894b8d7ba 100644
+index 8aa0be595..1ef8548c5 100644
 --- a/core/fpdfapi/page/cpdf_streamcontentparser.h
 +++ b/core/fpdfapi/page/cpdf_streamcontentparser.h
-@@ -46,6 +46,11 @@ class CPDF_StreamContentParser {
+@@ -17,6 +17,7 @@
+ #include "core/fpdfapi/page/cpdf_contentmarks.h"
+ #include "core/fpdfapi/page/cpdf_form.h"
+ #include "core/fpdfapi/page/cpdf_pageobjectholder.h"
++#include "core/fpdfapi/page/cpdf_streamparser.h"
+ #include "core/fxcrt/bytestring.h"
+ #include "core/fxcrt/fx_coordinates.h"
+ #include "core/fxcrt/fx_number.h"
+@@ -46,6 +47,11 @@ class CPDF_StreamContentParser {
    static void InitializeGlobals();
    static void DestroyGlobals();
  
@@ -322,7 +575,45 @@ index 8aa0be595..894b8d7ba 100644
    CPDF_StreamContentParser(CPDF_Document* doc,
                             RetainPtr<CPDF_Dictionary> pPageResources,
                             RetainPtr<CPDF_Dictionary> pParentResources,
-@@ -104,6 +109,7 @@ class CPDF_StreamContentParser {
+@@ -74,14 +80,35 @@ class CPDF_StreamContentParser {
+  private:
+   enum class RenderType : bool { kFill = false, kStroke = true };
+ 
+-  using ContentParam =
+-      std::variant<RetainPtr<CPDF_Object>, FX_Number, ByteString>;
++  // A number operand as written, converted only when an operator reads it:
++  // many operands (colors, and in text-only parsing paths) never are.
++  struct NumberText {
++    FX_Number Parse() const;
++
++    uint8_t length = 0;
++    std::array<char, 31> chars;
++  };
++
++  // The items of a text array (see CPDF_StreamParser::TextArrayItem), made into
++  // an object only for an operator other than TJ.
++  struct TextArray {
++    std::vector<CPDF_StreamParser::TextArrayItem> items;
++  };
++
++  using ContentParam = std::variant<RetainPtr<CPDF_Object>,
++                                    FX_Number,
++                                    ByteString,
++                                    NumberText,
++                                    TextArray>;
+ 
+   static constexpr int kParamBufSize = 16;
+ 
+   void AddNameParam(ByteStringView bsName);
+   void AddNumberParam(ByteStringView str);
+   void AddObjectParam(RetainPtr<CPDF_Object> pObj);
++  void AddTextArrayParam(std::vector<CPDF_StreamParser::TextArrayItem> items);
++  const TextArray* GetTextArray(uint32_t index) const;
++  void ShowTextArray(const TextArray& array);
+   int GetNextParamPos();
+   void ClearAllParams();
+   RetainPtr<CPDF_Object> GetObject(uint32_t index);
+@@ -104,6 +131,7 @@ class CPDF_StreamContentParser {
  
    void OnChangeTextMatrix();
    void ParsePathObject();
@@ -331,10 +622,20 @@ index 8aa0be595..894b8d7ba 100644
    void AddPathPointAndClose(const CFX_PointF& point,
                              CFX_Path::Point::Type type);
 diff --git a/core/fpdfapi/page/cpdf_streamparser.cpp b/core/fpdfapi/page/cpdf_streamparser.cpp
-index fa0df2396..cc2369d7d 100644
+index fa0df2396..f5ef246c0 100644
 --- a/core/fpdfapi/page/cpdf_streamparser.cpp
 +++ b/core/fpdfapi/page/cpdf_streamparser.cpp
-@@ -411,12 +411,14 @@ RetainPtr<CPDF_Object> CPDF_StreamParser::ReadLeafObject() {
+@@ -285,6 +285,9 @@ CPDF_StreamParser::ElementType CPDF_StreamParser::ParseNextElement() {
+   }
+ 
+   if (PDFCharIsDelimiter(ch) && ch != '/') {
++    if (ch == '[' && read_text_arrays_ && ReadTextArray()) {
++      return ElementType::kTextArray;
++    }
+     pos_--;
+     last_obj_ = ReadNextObject(false, false, 0);
+     return ElementType::kOther;
+@@ -411,12 +414,14 @@ RetainPtr<CPDF_Object> CPDF_StreamParser::ReadLeafObject() {
    }
  
    if (first_char == '(') {
@@ -351,7 +652,7 @@ index fa0df2396..cc2369d7d 100644
                                             CPDF_String::DataType::kIsHex);
    }
  
-@@ -624,6 +626,12 @@ DataVector<uint8_t> CPDF_StreamParser::ReadHexString() {
+@@ -624,6 +629,12 @@ DataVector<uint8_t> CPDF_StreamParser::ReadHexString() {
  
    // TODO(thestig): Deduplicate CPDF_SyntaxParser::ReadHexString()?
    DataVector<uint8_t> buf;
@@ -364,6 +665,147 @@ index fa0df2396..cc2369d7d 100644
    bool bFirst = true;
    uint8_t code = 0;
    while (PositionIsInBounds()) {
+@@ -655,6 +666,76 @@ DataVector<uint8_t> CPDF_StreamParser::ReadHexString() {
+   return buf;
+ }
+ 
++// Reads the array after '[' as ReadNextObject() would, keeping its items in
++// `text_array_`. Returns false, with the position unchanged, for an array that
++// holds anything but strings and numbers.
++bool CPDF_StreamParser::ReadTextArray() {
++  const uint32_t start = pos_;
++  text_array_.clear();
++  while (true) {
++    const bool is_number = GetNextWord();
++    if (!word_size_) {
++      return true;  // End of data ends the array, as in ReadNextObject().
++    }
++    TextArrayItem item;
++    if (is_number) {
++      if (word_size_ > item.digits.size()) {
++        break;
++      }
++      item.length = static_cast<uint8_t>(word_size_);
++      fxcrt::spancpy(pdfium::span(item.digits), GetWord().span());
++    } else if (word_size_ == 1 && word_buffer_[0] == ']') {
++      return true;
++    } else if (word_size_ == 1 && word_buffer_[0] == '(') {
++      item.type = TextArrayItem::Type::kString;
++      item.string = ReadString();
++    } else if (word_size_ == 1 && word_buffer_[0] == '<') {
++      item.type = TextArrayItem::Type::kHexString;
++      item.string = ByteString(ByteStringView(ReadHexString()));
++    } else {
++      break;
++    }
++    text_array_.push_back(std::move(item));
++  }
++  pos_ = start;
++  return false;
++}
++
++void CPDF_StreamParser::SkipPathConstruction() {
++  const size_t size = buf_.size();
++  size_t pos = pos_;
++  size_t end_of_path = pos_;
++  while (true) {
++    while (pos < size && PDFCharIsWhitespace(buf_[pos])) {
++      ++pos;
++    }
++    const size_t start = pos;
++    bool is_number = true;
++    while (pos < size && !PDFCharIsWhitespace(buf_[pos]) &&
++           !PDFCharIsDelimiter(buf_[pos])) {
++      is_number = is_number && PDFCharIsNumeric(buf_[pos]);
++      ++pos;
++    }
++    const size_t length = pos - start;
++    if (length == 0) {
++      break;  // End of data, or a delimiter: a comment, name, string, array...
++    }
++    if (is_number) {
++      continue;
++    }
++    const uint8_t first = buf_[start];
++    const bool path_operator =
++        (length == 1 && (first == 'm' || first == 'l' || first == 'c' ||
++                         first == 'v' || first == 'y' || first == 'h')) ||
++        (length == 2 && first == 'r' && buf_[start + 1] == 'e');
++    if (!path_operator) {
++      break;
++    }
++    end_of_path = pos;
++  }
++  pos_ = static_cast<uint32_t>(end_of_path);
++}
++
+ bool CPDF_StreamParser::PositionIsInBounds() const {
+   return pos_ < buf_.size();
+ }
+diff --git a/core/fpdfapi/page/cpdf_streamparser.h b/core/fpdfapi/page/cpdf_streamparser.h
+index 95b399210..3eb784807 100644
+--- a/core/fpdfapi/page/cpdf_streamparser.h
++++ b/core/fpdfapi/page/cpdf_streamparser.h
+@@ -10,7 +10,9 @@
+ #include <stdint.h>
+ 
+ #include <array>
++#include <vector>
+ 
++#include "core/fxcrt/bytestring.h"
+ #include "core/fxcrt/bytestring_pool.h"
+ #include "core/fxcrt/data_vector.h"
+ #include "core/fxcrt/raw_span.h"
+@@ -25,7 +27,18 @@ class CPDF_Stream;
+ 
+ class CPDF_StreamParser {
+  public:
+-  enum ElementType { kEndOfData, kNumber, kKeyword, kName, kOther };
++  enum ElementType { kEndOfData, kNumber, kKeyword, kName, kOther, kTextArray };
++
++  // An item of an array that holds only strings and numbers, as the operand
++  // of TJ does: such arrays can be read without building objects.
++  struct TextArrayItem {
++    enum class Type : uint8_t { kString, kHexString, kNumber };
++
++    Type type = Type::kNumber;
++    uint8_t length = 0;           // of `digits`
++    std::array<char, 30> digits;  // a number as written
++    ByteString string;            // a string's bytes
++  };
+ 
+   explicit CPDF_StreamParser(pdfium::span<const uint8_t> span);
+   CPDF_StreamParser(pdfium::span<const uint8_t> span,
+@@ -33,6 +46,17 @@ class CPDF_StreamParser {
+   ~CPDF_StreamParser();
+ 
+   ElementType ParseNextElement();
++
++  // While set, ParseNextElement() returns an array of only strings and numbers
++  // as kTextArray, with its items in text_array(), instead of as an object.
++  void set_read_text_arrays(bool read) { read_text_arrays_ = read; }
++  std::vector<TextArrayItem>& text_array() { return text_array_; }
++
++  // Moves past path construction: numbers and the operators m, l, c, v, y, h
++  // and re, read as ParseNextElement() reads them, ending just after the last
++  // such operator. Stops at any other token or a comment (the caller parses on
++  // from there), and stays put when no path operator follows.
++  void SkipPathConstruction();
+   ByteStringView GetWord() const {
+     return ByteStringView(word_buffer_).First(word_size_);
+   }
+@@ -59,7 +83,11 @@ class CPDF_StreamParser {
+   DataVector<uint8_t> ReadHexString();
+   bool PositionIsInBounds() const;
+ 
++  bool ReadTextArray();
++
+   uint32_t pos_ = 0;        // Current byte position within |buf_|.
++  bool read_text_arrays_ = false;
++  std::vector<TextArrayItem> text_array_;
+   uint32_t word_size_ = 0;  // Current byte position within |word_buffer_|.
+   WeakPtr<ByteStringPool> pool_;
+   RetainPtr<CPDF_Object> last_obj_;
 diff --git a/core/fpdfapi/parser/cpdf_syntax_parser.cpp b/core/fpdfapi/parser/cpdf_syntax_parser.cpp
 index ee91e039b..3649ce661 100644
 --- a/core/fpdfapi/parser/cpdf_syntax_parser.cpp
@@ -418,7 +860,7 @@ index 183aee554..9a96cbc09 100644
        RetainPtr<IFX_SeekableReadStream> pFileAccess,
        FX_FILESIZE HeaderOffset);
 diff --git a/core/fpdftext/cpdf_textpage.cpp b/core/fpdftext/cpdf_textpage.cpp
-index 8b02e87ca..add858a22 100644
+index 8b02e87ca..b83c6272d 100644
 --- a/core/fpdftext/cpdf_textpage.cpp
 +++ b/core/fpdftext/cpdf_textpage.cpp
 @@ -163,10 +163,14 @@ bool IsRectIntersect(const CFX_FloatRect& rect1, const CFX_FloatRect& rect2) {
@@ -463,7 +905,32 @@ index 8b02e87ca..add858a22 100644
  }
  
  int GetCharWidth(uint32_t charCode, CPDF_Font* font) {
-@@ -833,6 +845,20 @@ void CPDF_TextPage::CloseTempLine() {
+@@ -210,7 +222,7 @@ int GetCharWidth(uint32_t charCode, CPDF_Font* font) {
+ float CalculateSpaceThreshold(CPDF_Font* font,
+                               float fontsize_h,
+                               uint32_t char_code) {
+-  const uint32_t space_charcode = font->CharCodeFromUnicode(' ');
++  const uint32_t space_charcode = font->SpaceCharCode();
+   float threshold = 0;
+   if (space_charcode != CPDF_Font::kInvalidCharCode) {
+     threshold = fontsize_h * font->GetCharWidth(space_charcode) / 1000;
+@@ -745,6 +757,15 @@ void CPDF_TextPage::ProcessObject() {
+   }
+ 
+   textline_dir_ = FindTextlineFlowOrientation();
++  // Size the character list once: an entry per character of the page's text
++  // objects, and room for generated spaces and line breaks.
++  size_t chars = 0;
++  for (const auto& page_obj : *page_) {
++    if (page_obj->IsActive() && page_obj->IsText()) {
++      chars += page_obj->AsText()->CharCount();
++    }
++  }
++  char_list_.reserve(chars + chars / 8);
+   for (auto it = page_->begin(); it != page_->end(); ++it) {
+     CPDF_PageObject* page_obj = it->get();
+     if (!page_obj->IsActive()) {
+@@ -833,6 +854,20 @@ void CPDF_TextPage::CloseTempLine() {
      }
      prev_char_is_space = true;
    }
@@ -484,7 +951,7 @@ index 8b02e87ca..add858a22 100644
    CFX_BidiString bidi(str, /*auto_order=*/true);
    if (rtl_) {
      bidi.SetOverallDirectionRight();
-@@ -1383,6 +1409,11 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
+@@ -1383,6 +1418,11 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
    float spacing = 0;
    const size_t nItems = text_object->CountItems();
    const std::vector<float>& kernings = text_object->GetCharKernings();
@@ -496,7 +963,7 @@ index 8b02e87ca..add858a22 100644
    for (size_t i = 0; i < nItems; ++i) {
      CPDF_TextObject::Item item = text_object->GetItemInfo(i);
      if (i > 0 && kernings[i - 1] != 0) {
-@@ -1445,9 +1476,7 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
+@@ -1445,9 +1485,7 @@ bool CPDF_TextPage::ProcessTextObjectItems(CPDF_TextObject* text_object,
  
      bool add_unicode = true;
      const int count = std::min(fxcrt::CollectionSize<int>(temp_char_list_), 7);

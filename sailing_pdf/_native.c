@@ -173,6 +173,103 @@ static int check_glyphs(PyObject *list) {
     return 0;
 }
 
+/* ------------------------------------------------------------- WordRuns */
+
+/* TextLine._groups as the native core builds it: the line's words as runs of one
+ * glyph array. It behaves as the tuple of glyph tuples it stands for (len, indexing,
+ * iteration; pickles and copies as that tuple) without a tuple per word. It holds
+ * only native glyphs, which the cyclic GC does not track, so it stays out of the GC
+ * too: lines are the bulk of what a document's results keep alive. */
+typedef struct {
+    PyObject_VAR_HEAD /* ob_size: glyph count */
+    Py_ssize_t words;
+    Py_ssize_t *starts; /* words + 1 offsets into glyphs */
+    PyObject *glyphs[1];
+} WordRunsObject;
+
+static PyTypeObject WordRunsType;
+
+static void word_runs_dealloc(WordRunsObject *self) {
+    for (Py_ssize_t i = 0; i < Py_SIZE(self); i++)
+        Py_XDECREF(self->glyphs[i]);
+    PyMem_Free(self->starts);
+    Py_TYPE(self)->tp_free((PyObject *)self);
+}
+
+static Py_ssize_t word_runs_length(WordRunsObject *self) {
+    return self->words;
+}
+
+static PyObject *word_runs_item(WordRunsObject *self, Py_ssize_t w) {
+    if (w < 0 || w >= self->words) {
+        PyErr_SetString(PyExc_IndexError, "word index out of range");
+        return NULL;
+    }
+    Py_ssize_t start = self->starts[w], n = self->starts[w + 1] - start;
+    PyObject *word = PyTuple_New(n);
+    if (!word)
+        return NULL;
+    for (Py_ssize_t i = 0; i < n; i++) {
+        PyObject *g = self->glyphs[start + i];
+        Py_INCREF(g);
+        PyTuple_SET_ITEM(word, i, g);
+    }
+    return word;
+}
+
+/* tuple(tuple(word) for word in self) */
+static PyObject *word_runs_tuple(WordRunsObject *self) {
+    PyObject *groups = PyTuple_New(self->words);
+    if (!groups)
+        return NULL;
+    for (Py_ssize_t w = 0; w < self->words; w++) {
+        PyObject *word = word_runs_item(self, w);
+        if (!word) {
+            Py_DECREF(groups);
+            return NULL;
+        }
+        PyTuple_SET_ITEM(groups, w, word);
+    }
+    return groups;
+}
+
+static PyObject *word_runs_reduce(WordRunsObject *self, PyObject *unused) {
+    PyObject *groups = word_runs_tuple(self);
+    return groups ? Py_BuildValue("(O(N))", (PyObject *)&PyTuple_Type, groups) : NULL;
+}
+
+static PyObject *word_runs_repr(WordRunsObject *self) {
+    PyObject *groups = word_runs_tuple(self);
+    if (!groups)
+        return NULL;
+    PyObject *text = PyObject_Repr(groups);
+    Py_DECREF(groups);
+    return text;
+}
+
+static PySequenceMethods word_runs_as_sequence = {
+    .sq_length = (lenfunc)word_runs_length,
+    .sq_item = (ssizeargfunc)word_runs_item,
+};
+
+static PyMethodDef word_runs_methods[] = {
+    {"__reduce__", (PyCFunction)word_runs_reduce, METH_NOARGS, NULL},
+    {NULL},
+};
+
+static PyTypeObject WordRunsType = {
+    PyVarObject_HEAD_INIT(NULL, 0)
+    .tp_name = "sailing_pdf._native.WordRuns",
+    .tp_basicsize = offsetof(WordRunsObject, glyphs),
+    .tp_itemsize = sizeof(PyObject *),
+    .tp_dealloc = (destructor)word_runs_dealloc,
+    .tp_repr = (reprfunc)word_runs_repr,
+    .tp_as_sequence = &word_runs_as_sequence,
+    .tp_flags = Py_TPFLAGS_DEFAULT,
+    .tp_doc = "A line's words as runs of glyphs; behaves as a tuple of glyph tuples.",
+    .tp_methods = word_runs_methods,
+};
+
 /* ------------------------------------------------------------- helpers */
 
 static void insertion_sort_doubles(double *v, Py_ssize_t n) {
@@ -804,6 +901,32 @@ static PyObject *group_tuples(PyObject *row, const Py_ssize_t *bounds, Py_ssize_
     return groups;
 }
 
+/* TextLine._groups for row[bounds[0]:bounds[words]] cut at `bounds`: WordRuns, or
+ * glyph tuples when a glyph is a subclass instance (which the GC may track). */
+static PyObject *line_groups(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t words) {
+    Py_ssize_t start = bounds[0], n = bounds[words] - start;
+    for (Py_ssize_t i = 0; i < n; i++)
+        if (!Py_IS_TYPE(PyList_GET_ITEM(row, start + i), &GlyphType))
+            return group_tuples(row, bounds, words);
+    WordRunsObject *runs = PyObject_NewVar(WordRunsObject, &WordRunsType, n);
+    if (!runs)
+        return NULL;
+    for (Py_ssize_t i = 0; i < n; i++) {
+        PyObject *g = PyList_GET_ITEM(row, start + i);
+        Py_INCREF(g);
+        runs->glyphs[i] = g;
+    }
+    runs->words = words;
+    runs->starts = PyMem_Malloc(sizeof(Py_ssize_t) * (size_t)(words + 1));
+    if (!runs->starts) {
+        Py_DECREF(runs);
+        return PyErr_NoMemory();
+    }
+    for (Py_ssize_t w = 0; w <= words; w++)
+        runs->starts[w] = bounds[w] - start;
+    return (PyObject *)runs;
+}
+
 /* lines(rows, raw, line_gap_factor, maximum_gap, splits, gutter_gap, memo, Box, TextLine)
  * -> lines sorted by (y, x0), as _get_lines. */
 static PyObject *lines(PyObject *self, PyObject *args) {
@@ -935,7 +1058,7 @@ static PyObject *lines(PyObject *self, PyObject *args) {
             }
             Py_ssize_t words = word_bounds(row, start, end, raw, scratch, bounds);
             PyObject *text = line_text(row, bounds, words);
-            PyObject *group_tuple = text ? group_tuples(row, bounds, words) : NULL;
+            PyObject *group_tuple = text ? line_groups(row, bounds, words) : NULL;
             PyObject *box = group_tuple ? make_box(first->x0, y0, x1, y1) : NULL;
             PyObject *values[3] = {text, box, group_tuple};
             line = box ? build(line_type, names_line, values, 3) : NULL;
@@ -1231,6 +1354,23 @@ static int numbered_heading(PyObject *text) {
 }
 
 static double line_type_size(LineInfo *info) {
+    if (Py_IS_TYPE(info->groups, &WordRunsType)) {
+        WordRunsObject *runs = (WordRunsObject *)info->groups;
+        Py_ssize_t total = Py_SIZE(runs);
+        double height = 0.0 >= info->y1 - info->y0 ? 0.0 : info->y1 - info->y0;
+        if (!total)
+            return 1.0 >= height ? 1.0 : height;
+        double *heights = PyMem_Malloc(sizeof(double) * (size_t)total);
+        if (!heights) {
+            PyErr_NoMemory();
+            return -1.0;
+        }
+        for (Py_ssize_t i = 0; i < total; i++)
+            heights[i] = G(runs->glyphs[i])->y1 - G(runs->glyphs[i])->y0;
+        double value = median(heights, total);
+        PyMem_Free(heights);
+        return value;
+    }
     PyObject *seq = PySequence_Fast(info->groups, "groups must be a sequence");
     if (!seq)
         return -1.0;
@@ -1515,7 +1655,7 @@ static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, "_native",
                                      methods};
 
 PyMODINIT_FUNC PyInit__native(void) {
-    if (PyType_Ready(&GlyphType) < 0)
+    if (PyType_Ready(&GlyphType) < 0 || PyType_Ready(&WordRunsType) < 0)
         return NULL;
     const char *box_fields[4] = {"x0", "y0", "x1", "y1"};
     const char *line_fields[3] = {"text", "bbox", "_groups"};
@@ -1533,6 +1673,12 @@ PyMODINIT_FUNC PyInit__native(void) {
     Py_INCREF(&GlyphType);
     if (PyModule_AddObject(m, "Glyph", (PyObject *)&GlyphType) < 0) {
         Py_DECREF(&GlyphType);
+        Py_DECREF(m);
+        return NULL;
+    }
+    Py_INCREF(&WordRunsType);
+    if (PyModule_AddObject(m, "WordRuns", (PyObject *)&WordRunsType) < 0) {
+        Py_DECREF(&WordRunsType);
         Py_DECREF(m);
         return NULL;
     }

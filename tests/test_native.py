@@ -121,3 +121,21 @@ def test_native_glyph_behaves_like_the_python_glyph():
     glyph.upright = False
     clone = pickle.loads(pickle.dumps(glyph))
     assert type(clone) is type(glyph) and clone.upright is False and clone.cy == 3.5
+
+
+@native
+def test_native_lines_keep_words_as_glyph_runs():
+    glyphs = [paper_columnfix.Glyph(i, c, 10.0 * i, 0.0, 10.0 * i + 8, 10.0)
+              for i, c in enumerate("ab cd") if c != " "]
+    line, = paper_columnfix._get_lines(glyphs, list("ab cd"), paper_columnfix.Settings())
+    runs = line._groups
+    expected = ((glyphs[0], glyphs[1]), (glyphs[2], glyphs[3]))
+    assert type(runs).__name__ == "WordRuns"
+    assert len(runs) == 2 and tuple(runs) == expected and runs[-1] == expected[1]
+    assert repr(runs) == repr(expected)
+    with pytest.raises(IndexError):
+        runs[2]
+    assert [w.text for w in line.words] == ["ab", "cd"]
+    clone = pickle.loads(pickle.dumps(line))
+    assert clone == line and type(clone._groups) is tuple  # pickles as the tuple it stands for
+    assert [[g.index for g in word] for word in clone._groups] == [[0, 1], [3, 4]]

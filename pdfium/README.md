@@ -145,7 +145,7 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   the test suite against each installed wheel, and checks that every wheel carries the
   engine and does not require pypdfium2. Targets: Windows x64, Linux x86_64 and aarch64,
   macOS arm64 and x86_64. A `v*` tag attaches wheels, sdist and engine archives to a
-  pre-release; job results and log tails go to the `ci-status` branch.
+  pre-release. Build logs are kept as workflow artifacts.
 - At run time `sailing_pdf._engine` picks the bundled engine when its binary is present,
   else pypdfium2; `SAILING_PDF_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
 

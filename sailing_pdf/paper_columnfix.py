@@ -311,6 +311,9 @@ def _char_codes(handle, count: int) -> list[int]:
 _FIRST = itemgetter(0)
 _RECT = struct.Struct("4f")  # FS_RECTF: left, top, right, bottom
 _UNTYPED: dict[str, tuple] = {}
+# Only real ctypes functions may reach ctypes.cast: on Python 3.10 casting a Mock recurses
+# through its _as_parameter_ attributes in C until the stack overflows.
+_CFUNCTION = ctypes._CFuncPtr
 
 
 def _untyped(name: str, restype):
@@ -323,11 +326,10 @@ def _untyped(name: str, restype):
     function = getattr(pdfium_raw, name)
     cached = _UNTYPED.get(name)
     if cached is None or cached[0] is not function:
-        try:
+        untyped = None
+        if isinstance(function, _CFUNCTION):
             untyped = type(function)(ctypes.cast(function, ctypes.c_void_p).value)
             untyped.argtypes, untyped.restype = None, restype
-        except Exception:  # noqa: BLE001 - not a ctypes function
-            untyped = None
         cached = _UNTYPED[name] = (function, untyped)
     return cached[1] or cached[0], cached[1] is not None
 
@@ -348,10 +350,8 @@ def _native_addresses() -> tuple | None:
     functions = tuple(getattr(pdfium_raw, name) for name in _NATIVE_FUNCTIONS)
     cached = _NATIVE_ADDRESSES.get("functions")
     if cached is None or any(x is not y for x, y in zip(cached, functions)):
-        try:
-            addresses = tuple(ctypes.cast(f, ctypes.c_void_p).value for f in functions)
-        except Exception:  # noqa: BLE001 - not ctypes functions
-            addresses = None
+        addresses = (tuple(ctypes.cast(f, ctypes.c_void_p).value for f in functions)
+                     if all(isinstance(f, _CFUNCTION) for f in functions) else None)
         _NATIVE_ADDRESSES.update(functions=functions, addresses=addresses)
     return _NATIVE_ADDRESSES["addresses"]
 

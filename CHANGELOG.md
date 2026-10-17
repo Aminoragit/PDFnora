@@ -77,6 +77,10 @@ sailing_pdf becomes a self-contained library with its own PDF engine.
   (a heading after a centred table, a footnote) was read before the table. Such blocks now
   follow it; blocks beside a table keep their place (45 of 3,315 test pages changed, each
   with fewer out-of-order blocks).
+- Text extraction crashed the interpreter (stack overflow) on Python 3.10 when a PDFium
+  text function had been replaced by a `unittest.mock` object: the native fast paths cast
+  it with `ctypes.cast`. Only ctypes functions are cast now; anything else takes the
+  Python path.
 - `extract(output_dir)` and `sailing-pdf -o` failed with a generic error when the output
   directory's parent did not exist. Missing parents are now created, and removed again if
   the export fails; a path through a file is reported as `invalid_output_directory`.

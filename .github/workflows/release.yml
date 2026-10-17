@@ -23,6 +23,9 @@ env:
   PDFIUM_BINARIES_REPO: bblanchon/pdfium-binaries
   # The pdfium-binaries revision whose patches were validated on chromium/8076.
   PDFIUM_BINARIES_SHA: 5b4d6b2ede1c1b0e17f5dc7b996c42d68d534ca8
+  # pdfium-binaries' chromium/8076 tag: its macOS toolchain patch matches 8076's build
+  # tree (the revision above patches a newer one there; nothing else differs for macOS).
+  PDFIUM_BINARIES_8076_SHA: f2e9a1c45bb17b85b540abf1af30146ef65416ac
   PYPDFIUM2_VERSION: 5.14.0
   CIBUILDWHEEL_VERSION: 4.3.1
 
@@ -65,7 +68,7 @@ jobs:
         id: cache
         with:
           path: engine
-          key: engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}
+          key: engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}
       - name: Engine from cache
         if: steps.cache.outputs.cache-hit == 'true'
         run: ls -la engine | tee -a "$LOG"
@@ -76,6 +79,13 @@ jobs:
           ref: ${{ env.PDFIUM_BINARIES_SHA }}
           path: pb
           persist-credentials: false
+      - name: macOS toolchain patch for chromium/8076
+        if: steps.cache.outputs.cache-hit != 'true' && matrix.os == 'mac'
+        working-directory: pb
+        run: |
+          git fetch --depth 1 origin "$PDFIUM_BINARIES_8076_SHA" 2>&1 | tee -a "$LOG"
+          git checkout FETCH_HEAD -- patches/mac/build.patch
+          git diff --cached --stat | tee -a "$LOG"
       - name: Set environment variables
         if: steps.cache.outputs.cache-hit != 'true'
         working-directory: pb

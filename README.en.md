@@ -27,7 +27,7 @@ python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 
-**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.28+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
 
 ## Quick start
 

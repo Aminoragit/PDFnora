@@ -27,7 +27,7 @@ python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 
 **从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。
 
-**引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.28+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+**引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.17+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
 
 ## 快速开始
 

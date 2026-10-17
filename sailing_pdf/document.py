@@ -6,7 +6,6 @@ import io
 from pathlib import Path
 from typing import Iterator
 
-from PIL import Image
 from ._engine import PdfiumError
 
 from ._lock import serialized
@@ -25,6 +24,8 @@ _METADATA_KEYS = {"Title": "title", "Author": "author", "Subject": "subject",
 
 
 def _image_format(extension: str) -> str:
+    from PIL import Image  # Only renders need Pillow; text extraction never loads it.
+
     image_format = Image.registered_extensions().get("." + extension.lower().lstrip("."))
     if image_format is None or image_format not in Image.SAVE:
         raise ValueError("unsupported_image_format")

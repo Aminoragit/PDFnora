@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 geisserml <geisserml@gmail.com>
 # SPDX-License-Identifier: Apache-2.0 OR BSD-3-Clause
 
-import platform  #, sys
+import sys
 
 # (Free)BSD libreoffice-pdfium workaround: make implicit dependency libraries available for symbol resolution
-if platform.system().lower().endswith("bsd"):  # pragma: no cover
+if "bsd" in sys.platform:  # pragma: no cover
     from sailing_pdf._pdfium._raw.version import PDFIUM_INFO
     if PDFIUM_INFO.origin == "system-libreoffice":
         import ctypes

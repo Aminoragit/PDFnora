@@ -138,8 +138,10 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   patch after theirs with no fuzz, and packages the library under its own name
   (`.github/scripts/package-engine.sh`: `sailing_pdfium.dll`, `libsailing_pdfium.so`
   with that soname, `libsailing_pdfium.dylib` with that install name, ad hoc signed), with
-  its licenses and `args.gn`. Engines are cached by patch and build-script hash, so a tag
-  reuses what main built. The `wheels` job regenerates the bindings for each target
+  its licenses and `args.gn`. Engines are cached by patch and build-script hash
+  (recorded in the engine's `key.txt`), so a tag reuses what main built; once a cache has
+  expired, an engine attached to an earlier release with the same key is used instead of
+  a rebuild. The `wheels` job regenerates the bindings for each target
   (`.github/scripts/prepare-wheel.sh`), builds CPython 3.10–3.15 wheels with
   cibuildwheel (manylinux_2_28; the macOS deployment target follows the engine's), runs
   the test suite against each installed wheel, and checks that every wheel carries the

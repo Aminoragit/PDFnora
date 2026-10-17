@@ -19,6 +19,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to main supersedes a run in progress; tag runs always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 env:
   PDFIUM_BINARIES_REPO: bblanchon/pdfium-binaries
   # The pdfium-binaries revision whose patches were validated on chromium/8076.
@@ -59,78 +64,108 @@ jobs:
         with:
           path: sailing
           persist-credentials: false
-      - name: Log file
+      - name: Log file and engine key
+        # The engine depends only on these inputs. key.txt in the engine records them, so
+        # an engine attached to an earlier release can stand in for an expired cache.
         run: |
           mkdir -p logs
           echo "LOG=$(pwd)/logs/engine-${{ matrix.os }}-${{ matrix.cpu }}.log" >> "$GITHUB_ENV"
-      # The engine depends only on these inputs; a tag build reuses what main built.
+          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
+      # A tag build reuses what main built.
       - uses: actions/cache@v5
         id: cache
         with:
           path: engine
-          key: engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}
+          key: ${{ env.ENGINE_KEY }}
       - name: Engine from cache
         if: steps.cache.outputs.cache-hit == 'true'
-        run: ls -la engine | tee -a "$LOG"
+        run: |
+          echo "$ENGINE_KEY" > engine/key.txt
+          echo "HAVE_ENGINE=true" >> "$GITHUB_ENV"
+          ls -la engine | tee -a "$LOG"
+      # Caches expire after a week without use; an engine attached to an earlier release
+      # with the same key spares a rebuild (about an hour per engine).
+      - name: Engine from an earlier release
+        if: env.HAVE_ENGINE != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: sailing-engine-${{ matrix.os }}-${{ matrix.cpu }}.tar.gz
+        run: |
+          for tag in $(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --json tagName --jq '.[].tagName'); do
+            rm -rf released && mkdir released
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir released || continue
+            tar -xzf "released/$ASSET" -C released && rm "released/$ASSET"
+            if [ "$(cat released/key.txt 2>/dev/null)" = "$ENGINE_KEY" ]; then
+              rm -rf engine && mv released engine
+              echo "HAVE_ENGINE=true" >> "$GITHUB_ENV"
+              echo "engine from release $tag" | tee -a "$LOG"
+              ls -la engine | tee -a "$LOG"
+              break
+            fi
+          done
+          rm -rf released
       - uses: actions/checkout@v6
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         with:
           repository: ${{ env.PDFIUM_BINARIES_REPO }}
           ref: ${{ env.PDFIUM_BINARIES_SHA }}
           path: pb
           persist-credentials: false
       - name: macOS toolchain patch for chromium/8076
-        if: steps.cache.outputs.cache-hit != 'true' && matrix.os == 'mac'
+        if: env.HAVE_ENGINE != 'true' && matrix.os == 'mac'
         working-directory: pb
         run: |
           git fetch --depth 1 origin "$PDFIUM_BINARIES_8076_SHA" 2>&1 | tee -a "$LOG"
           git checkout FETCH_HEAD -- patches/mac/build.patch
           git diff --cached --stat | tee -a "$LOG"
       - name: Set environment variables
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/00-environment.sh 2>&1 | tee -a "$LOG"
       - name: Install (1/2)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/01-install.sh 2>&1 | tee -a "$LOG"
       - name: Checkout PDFium
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         timeout-minutes: 45
         run: steps/02-checkout.sh 2>&1 | tee -a "$LOG"
       - name: Apply pdfium-binaries patches
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/03-patch.sh 2>&1 | tee -a "$LOG"
       - name: Apply the sailing patch
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb/pdfium
         # Same tool as steps/03-patch.sh, but no fuzz: every hunk must match chromium/8076.
         run: patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-extraction.patch 2>&1 | tee -a "$LOG"
       - name: Install (2/2)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/04-install-extras.sh 2>&1 | tee -a "$LOG"
       - name: Configure
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/05-configure.sh 2>&1 | tee -a "$LOG"
       - name: Build
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/06-build.sh 2>&1 | tail -n 200 | tee -a "$LOG"
       - name: Stage
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/07-stage.sh 2>&1 | tee -a "$LOG"
       - name: Collect licenses
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/08-licenses.sh 2>&1 | tee -a "$LOG"
       - name: Package the engine
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: bash sailing/.github/scripts/package-engine.sh ${{ matrix.os }} ${{ matrix.cpu }} pb/staging engine 2>&1 | tee -a "$LOG"
+        if: env.HAVE_ENGINE != 'true'
+        run: |
+          bash sailing/.github/scripts/package-engine.sh ${{ matrix.os }} ${{ matrix.cpu }} pb/staging engine 2>&1 | tee -a "$LOG"
+          echo "$ENGINE_KEY" > engine/key.txt
       - uses: actions/upload-artifact@v6
         with:
           name: engine-${{ matrix.os }}-${{ matrix.cpu }}
@@ -277,9 +312,10 @@ jobs:
           pattern: engine-*
           path: engines
       - name: Engine archives
+        # tar.gz rather than zip: every runner (and Windows' own tar) unpacks it.
         run: |
           cd engines
-          for dir in engine-*; do (cd "$dir" && zip -qr "../../dist/sailing-$dir.zip" .); done
+          for dir in engine-*; do tar -czf "../dist/sailing-$dir.tar.gz" -C "$dir" .; done
           ls -la ../dist
       - uses: softprops/action-gh-release@v2
         with:

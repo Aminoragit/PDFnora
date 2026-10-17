@@ -240,19 +240,29 @@ def detect_tables(page, prepared, lines,
         return [], ["table_detection_failed"], set()
 
 
+def _detached_image(bitmap):
+    """A PIL image of ``bitmap`` that owns its pixels, so the bitmap can be closed.
+
+    PIL shares PDFium's buffer only when the pixel layouts match; when it has to reorder
+    channels (BGRA to RGBA), ``to_pil()`` already decoded into new memory.
+    """
+    view = bitmap.to_pil()
+    if view.mode != bitmap.mode:
+        return view
+    try:
+        return view.copy()
+    finally:
+        view.close()
+
+
 def render_page(page, dpi: int, settings: Settings):
     pixel_size(page.get_size(), dpi, settings)
     bitmap = page.render(scale=dpi / 72.0)
     try:
-        view = bitmap.to_pil()
-        try:
-            if view.width * view.height > settings.max_page_pixels:
-                raise ValueError("page_pixel_limit_exceeded")
-            return view.copy()
-        finally:
-            view.close()
+        if bitmap.width * bitmap.height > settings.max_page_pixels:
+            raise ValueError("page_pixel_limit_exceeded")
+        return _detached_image(bitmap)
     finally:
-        # A detached PIL copy survives release of PDFium's native buffer.
         bitmap.warn_on_close = False
         bitmap.close()
 
@@ -312,17 +322,33 @@ class _Assets:
             image.close()
         self.write(name, buffer.getvalue())
 
-    def png(self, image, name: str | None = None) -> str:
-        """Queue ``image`` (ownership passes here) as a PNG; returns its file name."""
-        if name is None:
-            digest = hashlib.sha256(f"{image.mode}{image.size}".encode())
-            digest.update(image.tobytes())
-            name = f"image-{digest.hexdigest()}.png"
+    def png(self, image, name: str) -> str:
+        """Queue ``image`` (ownership passes here) as the PNG ``name``; returns the name."""
         if name in self.saved:
             image.close()
             return name
         self.saved.add(name)
         self._submit(self._encode_png, image, name)
+        return name
+
+    def bitmap_png(self, bitmap) -> str:
+        """Queue a PDFium bitmap as a PNG named after its pixels; returns the file name.
+
+        The name is hashed from PDFium's buffer, so an image repeated on many pages (a
+        logo) is recognised before any copy or conversion is made.
+        """
+        digest = hashlib.sha256(f"{bitmap.mode}{bitmap.width}x{bitmap.height}".encode())
+        pixels = memoryview(bitmap.buffer)
+        row = bitmap.width * bitmap.n_channels
+        if bitmap.stride == row:
+            digest.update(pixels)
+        else:  # Padding at the end of each line is not image data.
+            for start in range(0, bitmap.stride * bitmap.height, bitmap.stride):
+                digest.update(pixels[start:start + row])
+        name = f"image-{digest.hexdigest()}.png"
+        if name not in self.saved:
+            self.saved.add(name)
+            self._submit(self._encode_png, _detached_image(bitmap), name)
         return name
 
     def original(self, data: bytes, extension: str) -> str:
@@ -397,19 +423,14 @@ def _image_blocks(page, number: int, dpi: int, size: tuple[int, int], assets: _A
                 warnings.append("image_extraction_failed")
                 continue
             try:
-                view = bitmap.to_pil()
-                try:
-                    if view.width * view.height > assets.settings.max_image_pixels:
-                        warnings.append("image_skipped_pixel_limit")
-                        continue
-                    assets.reserve_pixels(view.width * view.height)
-                    image = view.copy()
-                finally:
-                    view.close()
+                if bitmap.width * bitmap.height > assets.settings.max_image_pixels:
+                    warnings.append("image_skipped_pixel_limit")
+                    continue
+                assets.reserve_pixels(bitmap.width * bitmap.height)
+                name = assets.bitmap_png(bitmap)
             finally:
                 bitmap.warn_on_close = False
                 bitmap.close()
-            name = assets.png(image)
         content = f"page-{number}-image"
         blocks.append(Block("image", bbox_pixels(box, dpi, size), content,
                             f"![{content}]({name})", name, rect=box))

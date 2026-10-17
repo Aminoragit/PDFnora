@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.1 — 2026-10-17
+
+### Performance
+
+- `import sailing_pdf` takes about a third less time (191 ms to 130 ms on Windows, median
+  of 5; PyMuPDF 113-165 ms on the same machine). The engine's BSD check called
+  `platform.system()`, which queries WMI on Windows, and Pillow was imported with the
+  package although only renders and images need it. Text extraction no longer loads
+  Pillow at all.
+- Export: images are named from PDFium's pixel buffer, so an image repeated on many
+  pages is recognised before it is converted or copied, and bitmaps that Pillow already
+  converted are no longer copied a second time. 8% less time over the 9 benchmark
+  documents (9% on the 940-page one), with byte-identical files, Markdown and JSON apart
+  from the image file names.
+
+### Changed
+
+- The hash in `image-<sha256>.png` names is taken over the image's pixels as PDFium
+  delivers them (channel order included), so names differ from 0.3.0 for the same image.
+  Embedded JPEG names are unchanged.
+- Engine archives attached to releases are `.tar.gz` and carry `key.txt`, the inputs the
+  engine was built from; the release workflow reuses such an engine when its cache has
+  expired. CI runs fewer Windows and macOS jobs and skips documentation-only pushes.
+
 ## 0.3.0 — 2026-10-17
 
 sailing_pdf becomes a self-contained library with its own PDF engine.

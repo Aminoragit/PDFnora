@@ -7,7 +7,7 @@ from .paper_columnfix import (
     analyze_pdf,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 __all__ = [
     "__version__", "LAYOUT_VERSION", "Document", "Page", "Pixmap", "open", "extract",

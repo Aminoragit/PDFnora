@@ -58,3 +58,22 @@ def test_results_name_the_engine(pdf):
     result = sailing_pdf.extract(pdf, render_pages=False, extract_images=False)
     assert result.engine == "pdfium"
     assert result.engine_version == _engine.ENGINE_VERSION
+
+
+TEXT_ONLY = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import sailing_pdf
+pages = sailing_pdf.analyze_pdf(sys.argv[2])
+print(json.dumps({"pages": len(pages), "pillow": "PIL" in sys.modules}))
+"""
+
+
+def test_text_extraction_does_not_load_pillow(pdf):
+    # Pillow is needed for renders and images only; importing it cost about a quarter of
+    # sailing_pdf's import time.
+    single_column(pdf)
+    process = subprocess.run([sys.executable, "-c", TEXT_ONLY, PACKAGE_ROOT, str(pdf)],
+                             capture_output=True, text=True, timeout=60)
+    assert process.returncode == 0, process.stderr
+    assert json.loads(process.stdout) == {"pages": 1, "pillow": False}

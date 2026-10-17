@@ -120,6 +120,17 @@ def main() -> None:
         raise SystemExit("unexpected library loader in bindings.py")
     bindings.write_text(text.replace(old, f"    libpaths = ('./{{prefix}}{ENGINE_NAME}.{{suffix}}',),"),
                         encoding="utf-8", newline="\n")
+    # The BSD workaround asked platform.system(), which queries WMI on Windows: tens of
+    # milliseconds on every import. sys.platform answers the same question for free.
+    init = TARGET / "_raw" / "__init__.py"
+    text = init.read_text(encoding="utf-8")
+    checks = (("import platform  #, sys\n", "import sys\n"),
+              ('if platform.system().lower().endswith("bsd"):', 'if "bsd" in sys.platform:'))
+    for old, new in checks:
+        if text.count(old) != 1:
+            raise SystemExit("unexpected platform check in _raw/__init__.py")
+        text = text.replace(old, new)
+    init.write_text(text, encoding="utf-8", newline="\n")
     version.update(origin="sailing", flags=["sailing-text-extraction"],
                    sailing_platform=wheel_platform(site))
     (TARGET / "_raw" / "version.json").write_text(json.dumps(version, indent=2) + "\n", encoding="utf-8")

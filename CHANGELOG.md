@@ -23,6 +23,9 @@
 - Engine archives attached to releases are `.tar.gz` and carry `key.txt`, the inputs the
   engine was built from; the release workflow reuses such an engine when its cache has
   expired. CI runs fewer Windows and macOS jobs and skips documentation-only pushes.
+- A weekly workflow (`engine-update.yml`) opens an issue when pdfium-binaries publishes a
+  PDFium build newer than the engine's, saying whether the sailing patch still applies and
+  what changed in the public API. The update procedure is in `pdfium/README.md`.
 
 ## 0.3.0 — 2026-10-17
 

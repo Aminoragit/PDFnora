@@ -70,7 +70,7 @@ jobs:
         run: |
           mkdir -p logs
           echo "LOG=$(pwd)/logs/engine-${{ matrix.os }}-${{ matrix.cpu }}.log" >> "$GITHUB_ENV"
-          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
+          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-${PDFium_BRANCH#chromium/}-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
       # A tag build reuses what main built.
       - uses: actions/cache@v5
         id: cache

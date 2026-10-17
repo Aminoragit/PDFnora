@@ -1,0 +1,85 @@
+name: Engine update check
+
+# Weekly: is there a PDFium build newer than the engine's, does the sailing patch apply to
+# it, and what changed in PDFium's public API (which the bundled bindings follow)? A newer
+# build opens an issue once; updating is described in pdfium/README.md.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Newest PDFium build
+        id: versions
+        run: |
+          current=$(sed -n 's|^ *PDFium_BRANCH: chromium/\([0-9]*\).*|\1|p' .github/workflows/release.yml)
+          newest=$(git ls-remote --tags https://github.com/bblanchon/pdfium-binaries.git 'chromium/*' \
+            | sed 's|.*refs/tags/chromium/||' | grep -E '^[0-9]+$' | sort -n | tail -1)
+          test -n "$current" && test -n "$newest"
+          echo "engine chromium/$current, newest chromium/$newest"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
+          if [ "$newest" -gt "$current" ]; then echo "behind=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Patch and API check
+        if: steps.versions.outputs.behind == 'true'
+        env:
+          CURRENT: ${{ steps.versions.outputs.current }}
+          NEWEST: ${{ steps.versions.outputs.newest }}
+        run: |
+          git clone -q --depth 1 --branch "chromium/$NEWEST" https://pdfium.googlesource.com/pdfium.git pdfium-src
+          git -C pdfium-src fetch -q --depth 1 origin "chromium/$CURRENT"
+          if (cd pdfium-src && patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-extraction.patch > ../patch.log 2>&1); then
+            patch_result="applies without fuzz"
+          else
+            patch_result="does NOT apply; the patch needs rebasing"
+          fi
+          git -C pdfium-src diff FETCH_HEAD HEAD -- public/ > api.diff
+          pypdfium2=$(curl -fsSL https://pypi.org/pypi/pypdfium2/json | python3 -c "import json, sys; print(json.load(sys.stdin)['info']['version'])" || echo unknown)
+          {
+            echo "pdfium-binaries has PDFium **chromium/$NEWEST**; the sailing engine is built from **chromium/$CURRENT**."
+            echo
+            echo "- \`pdfium/sailing-text-extraction.patch\` $patch_result."
+            echo "- Newest pypdfium2 (source of the bundled bindings): $pypdfium2."
+            echo "- PDFium changes since chromium/$CURRENT: $(git -C pdfium-src diff --shortstat FETCH_HEAD HEAD)"
+            echo
+            echo "Public API (\`public/\`) changes. The bundled bindings stay valid while existing"
+            echo "signatures and structs are unchanged; new functions only need new bindings to be used."
+            echo
+            echo '```diff'
+            head -n 300 api.diff  # a file, not a pipe: head would end git with SIGPIPE
+            echo '```'
+            echo
+            echo "<details><summary>Patch dry run</summary>"
+            echo
+            echo '```'
+            tail -n 80 patch.log
+            echo '```'
+            echo "</details>"
+            echo
+            echo "Updating the engine: see \"Updating the engine\" in pdfium/README.md."
+          } > body.md
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue
+        if: steps.versions.outputs.behind == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "PDFium chromium/${{ steps.versions.outputs.newest }} is available (engine: chromium/${{ steps.versions.outputs.current }})"
+        run: |
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 100 --json title \
+            --jq "map(select(.title == env.TITLE)) | length")
+          if [ "$existing" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file body.md
+          else
+            echo "issue already exists: $TITLE"
+          fi

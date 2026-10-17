@@ -155,6 +155,26 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   python -c "import sailing_pdf._engine as e; print(e.ENGINE_VERSION)"
   ```
 
+## Updating the engine
+
+The engine parses untrusted files, so it should follow PDFium's branches.
+`.github/workflows/engine-update.yml` checks every week; when pdfium-binaries publishes a
+newer build it opens an issue that says whether this patch still applies without fuzz and
+shows what changed in PDFium's public API. To update:
+
+1. Rebase the patch: apply it to the new branch (`patch -p1 --fuzz=0`), resolve rejected
+   hunks, and regenerate `sailing-text-extraction.patch` from the result.
+2. In `.github/workflows/release.yml`, set `PDFium_BRANCH` and `PDFium_VERSION`, and
+   `PDFIUM_BINARIES_SHA` to pdfium-binaries' tag for that build, whose patches match the
+   branch (the macOS override for 8076 is then no longer needed).
+3. Bindings come from the pypdfium2 release for the engine's build (`tools/vendor_pdfium.py`,
+   `PDFIUM_BUILD`); use the matching release when there is one. Otherwise the previous
+   bindings stay usable while the public API only gains functions; changed signatures or
+   structs need bindings generated from the new headers.
+4. Verify on a local build as above (identical output and renders, conservation, tests),
+   then push main. The branch and patch are part of the engine key, so CI builds every
+   engine afresh, and a tag pushed afterwards reuses them.
+
 ## License
 
 PDFium is licensed under BSD-3-Clause and Apache-2.0. This patch is offered under

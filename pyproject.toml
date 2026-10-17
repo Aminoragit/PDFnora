@@ -5,11 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sailing-pdf"
 dynamic = ["version"]
-description = "Fast, permissively licensed PDF text, table and image extraction on PDFium, with two-column reading order"
+description = "Fast local PDF text, table and image extraction in reading order, with its own PDFium-based engine"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Aminoragit" }]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "sailing_pdf/_pdfium/licenses/*/*"]
 keywords = [
     "pdf", "pdfium", "pdf-extraction", "text-extraction", "table-extraction",
     "reading-order", "pymupdf-alternative", "rag", "document-parsing",
@@ -39,23 +40,26 @@ classifiers = [
 [project.optional-dependencies]
 test = ["pytest>=8", "reportlab>=4", "pypdf>=5"]
 
-# Fill in once the GitHub repository exists:
-# [project.urls]
-# Repository = "https://github.com/<owner>/sailing_pdf"
-# Issues = "https://github.com/<owner>/sailing_pdf/issues"
-# Changelog = "https://github.com/<owner>/sailing_pdf/blob/main/CHANGELOG.md"
+[project.urls]
+Repository = "https://github.com/Aminoragit/sailing_pdf"
+Issues = "https://github.com/Aminoragit/sailing_pdf/issues"
+Changelog = "https://github.com/Aminoragit/sailing_pdf/blob/main/CHANGELOG.md"
 
 [project.scripts]
 sailing-pdf = "sailing_pdf.__main__:main"
 
-[tool.setuptools]
-packages = ["sailing_pdf"]
+[tool.setuptools.packages.find]
+include = ["sailing_pdf*"]
 
 [tool.setuptools.dynamic]
 version = { attr = "sailing_pdf.__version__" }
 
 [tool.setuptools.package-data]
-sailing_pdf = ["py.typed"]
+sailing_pdf = [
+    "py.typed",
+    "_pdfium/*.json", "_pdfium/_raw/*.json",
+    "_pdfium/licenses/*/*",
+]
 
 [tool.setuptools.exclude-package-data]
 sailing_pdf = ["*.c"]  # compiled into _native; the source ships in the sdist

@@ -16,7 +16,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from typing import Callable, Sequence
 
-from pypdfium2 import raw as pdfium_raw
+from ._engine import pdfium_raw
 
 from .paper_columnfix import (
     Glyph, Matrix, Word, apply_rect, multiply, text_block, visible_matrix,

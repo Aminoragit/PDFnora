@@ -22,8 +22,8 @@ from operator import attrgetter, itemgetter
 from pathlib import Path
 from typing import BinaryIO, Collection, Sequence, Union
 
-import pypdfium2 as pdfium
-from pypdfium2 import raw as pdfium_raw
+from . import _engine
+from ._engine import pdfium, pdfium_raw
 
 from ._lock import serialized
 
@@ -1112,13 +1112,7 @@ def _text_only_switch():
     extraction never uses; such pages must not be rendered or searched for tables.
     """
     if not _SWITCH:
-        function = getattr(pdfium_raw, "FPDF_SetTextOnlyParsing", None)
-        if function is None:
-            try:
-                import pypdfium2_raw.bindings as bindings
-                function = bindings._libs["pdfium"].FPDF_SetTextOnlyParsing
-            except Exception:  # noqa: BLE001 - stock PDFium, or other bindings
-                function = None
+        function = getattr(_engine.LIBRARY, "FPDF_SetTextOnlyParsing", None)  # absent in stock PDFium
         if function is not None:
             function.argtypes, function.restype = [ctypes.c_int], None
         _SWITCH.append(function)

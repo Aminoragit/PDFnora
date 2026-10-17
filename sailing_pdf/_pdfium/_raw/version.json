@@ -1,0 +1,12 @@
+{
+  "major": 156,
+  "minor": 0,
+  "build": 8076,
+  "patch": 0,
+  "n_commits": 0,
+  "hash": null,
+  "origin": "sailing",
+  "flags": [
+    "sailing-text-extraction"
+  ]
+}

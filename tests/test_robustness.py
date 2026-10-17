@@ -408,12 +408,12 @@ def test_one_oversized_image_or_page_is_skipped_not_fatal(pdf, tmp_path):
 
 
 def test_unloadable_page_becomes_a_placeholder(pdf, monkeypatch):
-    import pypdfium2.raw as pdfium_raw
+    from sailing_pdf._engine import pdfium_raw
     paper(pdf, pages=3)
     original = pdfium_raw.FPDF_LoadPage
 
     def broken_second_page(document, index):
-        # PDFium returns no page; every page path (pypdfium2's or the text-only one) sees it.
+        # PDFium returns no page; every page path (the helpers' or the text-only one) sees it.
         return None if index == 1 else original(document, index)
 
     monkeypatch.setattr(pdfium_raw, "FPDF_LoadPage", broken_second_page)

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Iterator
 
 from PIL import Image
-from pypdfium2 import PdfiumError
+from ._engine import PdfiumError
 
 from ._lock import serialized
 from .extraction import (

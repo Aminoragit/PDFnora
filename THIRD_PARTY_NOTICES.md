@@ -1,13 +1,14 @@
 # Third-party notices / 제3자 라이선스 고지
 
-이 파일은 의존성의 출처와 재배포 시 확인할 항목을 안내합니다. 외부 라이브러리나 바이너리를 이 저장소에 복사하지 않았으므로 해당 라이선스 전문을 대신 제공한다고 주장하지 않습니다. sailing_pdf의 Apache-2.0은 자체 코드에 적용되며, 아래 의존성에는 원래 라이선스가 적용됩니다.
+이 파일은 sailing_pdf에 포함되거나 함께 쓰이는 제3자 구성 요소의 출처와 재배포 시 확인할 항목을 안내합니다. sailing_pdf의 Apache-2.0은 자체 코드에 적용되며, 아래 구성 요소에는 원래 라이선스가 적용됩니다. 내장 엔진의 라이선스 전문은 `sailing_pdf/_pdfium/licenses`에 있고 wheel에도 함께 들어갑니다.
 
-This source repository does not vendor third-party code or PDFium binaries. Its Apache-2.0 license applies to project-owned code. Dependencies retain their own licenses. This inventory is not a complete binary-level SBOM; check the exact distributions you ship.
+sailing_pdf's Apache-2.0 license applies to project-owned code; the components below keep their own licenses. The engine binding layer (`sailing_pdf/_pdfium`) is adapted from pypdfium2 and lives in this repository; the engine binary is not stored here but can be bundled in wheels, with the license texts of PDFium and its linked libraries in `sailing_pdf/_pdfium/licenses`. This inventory is not a complete binary-level SBOM; check the exact distributions you ship.
 
 | Component | Tested versions | License / authoritative source |
 | --- | --- | --- |
-| pypdfium2 | 5.0.0, 5.14.0 | [Apache-2.0 OR BSD-3-Clause; upstream licensing](https://github.com/pypdfium2-team/pypdfium2#licensing) |
-| PDFium | Supplied by the installed pypdfium2 build | [PDFium LICENSE](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE), plus that build's third-party licenses |
+| Engine binding layer `sailing_pdf/_pdfium` (from pypdfium2) | 5.14.0 code, package names changed | [Apache-2.0 OR BSD-3-Clause](https://github.com/pypdfium2-team/pypdfium2#licensing); texts in `sailing_pdf/_pdfium/licenses/pypdfium2` |
+| sailing engine: PDFium + `pdfium/sailing-text-extraction.patch` (bundled in Windows x64 wheels) | PDFium 156.0.8076.0 (`chromium/8076`) | [PDFium LICENSE](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE) (BSD-3-Clause) plus its linked libraries (abseil, agg23, fast_float, FreeType, ICU, lcms, libjpeg-turbo, OpenJPEG, libpng, llvm-libc, simdutf, zlib) and pdfium-binaries' build patches; texts in `sailing_pdf/_pdfium/licenses/pdfium` |
+| pypdfium2 (fallback engine where none is bundled) | 5.0.0, 5.14.0 | [Apache-2.0 OR BSD-3-Clause; upstream licensing](https://github.com/pypdfium2-team/pypdfium2#licensing), plus the PDFium build it ships |
 | Pillow | 12.3.0 | [MIT-CMU (HPND family) and bundled component notices; upstream license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
 
 ## Algorithm reference: pdfplumber

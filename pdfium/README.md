@@ -1,9 +1,13 @@
-# Patched PDFium for faster text extraction
+# The sailing engine
 
-sailing_pdf runs on the PDFium binary that pypdfium2 ships. A PDFium built with
-[`sailing-text-extraction.patch`](sailing-text-extraction.patch) makes single-process
-text extraction faster than PyMuPDF's `get_text()`. sailing_pdf detects such a build at
-run time and changes nothing when it is absent.
+sailing_pdf ships its own PDF engine: PDFium built with
+[`sailing-text-extraction.patch`](sailing-text-extraction.patch), which makes
+single-process text extraction faster than PyMuPDF's `get_text()` while producing the
+same results as stock PDFium. Its Python binding layer is `sailing_pdf/_pdfium`
+(pypdfium2's bindings and helpers under a private package name, see below), and the
+binary sits next to it as `sailing_pdf/_pdfium/_raw/sailing_pdfium.dll`. Where a package
+carries no engine binary, sailing_pdf runs on an installed pypdfium2 instead, and it also
+detects this patch in a pypdfium2 whose library was replaced by such a build.
 
 ## What the patch changes
 
@@ -108,15 +112,31 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   out of `BUILD.gn` only drops the DLL's version resource.
 - Run ninja with standard input redirected (`< NUL`) when it has no console.
 
-## Using it
+## Shipping it in sailing_pdf
 
-Replace the library inside the installed pypdfium2 (`pypdfium2_raw/pdfium.dll`,
-`libpdfium.so` or `libpdfium.dylib`), keeping a backup, in an environment you control.
-Check that sailing_pdf found the switch:
+- `tools/vendor_pdfium.py` regenerates `sailing_pdf/_pdfium` from pypdfium2 5.14.0 (the
+  release whose bindings match PDFium 156.0.8076.0): package names change to
+  `sailing_pdf._pdfium`, the library loads as `sailing_pdfium`, and the license texts of
+  pypdfium2, PDFium and the libraries linked into it are copied to
+  `sailing_pdf/_pdfium/licenses`. The engine never collides with a pypdfium2 that the
+  application loads itself.
+- The binary is not kept in the repository. `setup.py` puts it into wheels from
+  `SAILING_PDF_ENGINE_BINARY` (or a local build under `build/pdfium/`), and next to the
+  bindings for in-place use of a checkout:
 
-```bash
-python -c "import sailing_pdf.paper_columnfix as p; print(p._text_only_switch() is not None)"
-```
+  ```bash
+  SAILING_PDF_ENGINE_BINARY=path/to/pdfium.dll python -m build
+  ```
+
+  A wheel with the engine is platform-specific. The bundled bindings are generated for
+  Windows x64, so only that engine can be bundled for now; other platforms need their
+  own build and bindings.
+- At run time `sailing_pdf._engine` picks the bundled engine when its binary is present,
+  else pypdfium2; `SAILING_PDF_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
+
+  ```bash
+  python -c "import sailing_pdf._engine as e; print(e.ENGINE_VERSION)"
+  ```
 
 ## License
 

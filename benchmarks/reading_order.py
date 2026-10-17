@@ -122,15 +122,12 @@ def score(pages_text: list[str], truths: list[list[str]]) -> float:
 
 def engines() -> dict:
     found = {"sailing_pdf": lambda data: [p.text for p in sailing_pdf.extract(data).pages]}
-    try:
-        import pypdfium2 as pdfium
+    from sailing_pdf._engine import pdfium
 
-        def content_order(data):
-            pdf = pdfium.PdfDocument(data)
-            return [pdf[i].get_textpage().get_text_bounded() for i in range(len(pdf))]
-        found["pypdfium2 (content order)"] = content_order
-    except ImportError:
-        pass
+    def content_order(data):
+        pdf = pdfium.PdfDocument(data)
+        return [pdf[i].get_textpage().get_text_bounded() for i in range(len(pdf))]
+    found["PDFium (content order)"] = content_order
     try:
         import pymupdf
         found["PyMuPDF get_text()"] = lambda data: [p.get_text() for p in pymupdf.open(stream=data)]

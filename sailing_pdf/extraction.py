@@ -13,11 +13,11 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
-from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from pypdfium2 import PdfiumError, raw
+from ._engine import ENGINE_VERSION, PdfiumError
+from ._engine import pdfium_raw as raw
 
 from ._lock import serialized
 from .paper_columnfix import (
@@ -635,7 +635,7 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
             if characters > document.settings.max_output_chars:
                 raise ValueError("output_limit_exceeded")
             pages.append(page)
-        result = DocumentResult(dpi, tuple(pages), version("pypdfium2"))
+        result = DocumentResult(dpi, tuple(pages), ENGINE_VERSION)
         if assets is not None:
             assets.finish()
             encoded = result.to_json(max_bytes=document.settings.max_json_bytes).encode("utf-8")

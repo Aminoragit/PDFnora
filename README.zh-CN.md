@@ -2,12 +2,12 @@
 
 [한국어（默认）](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md)
 
-基于 PDFium 的快速本地 PDF 提取库。提取文本、表格和图片，渲染页面，并**逐页修正双栏论文和旋转页面的阅读顺序**。运行时依赖只有 `pypdfium2` 和 `Pillow`，项目自有代码采用 Apache-2.0。
+sailing_pdf 是一个快速的本地库，**按阅读顺序**从 PDF 中提取文本、表格和图片。它逐页修正双栏论文和旋转页面的阅读顺序，按单元格还原带线表格，并渲染页面。它自带**自有 PDF 引擎**（sailing 引擎：为文本提取优化的 PDFium 构建）和 C 版面核心，代码采用 Apache-2.0。
 
-- **快**：9 份真实文档合计，含表格的提取比 PyMuPDF 的 `get_text()` + `find_tables()` 快 7.1 倍（`workers=8` 时 20 倍），导出页面 PNG 和图片快 3.6 倍（13 倍）。纯文本提取使用原生核心时为 PyMuPDF 用时的 1.3 倍，配合打补丁的 PDFium（[pdfium/](pdfium/README.md)）则比 PyMuPDF 更快（0.56 倍）。见[性能](#性能)。
+- **快**：9 份真实文档合计，纯文本提取用时为 PyMuPDF `get_text()` 的 **0.56 倍**（约快 1.8 倍），含表格的提取比 PyMuPDF 的 `get_text()` + `find_tables()` 快 **10.7 倍**（`workers=8` 时 23 倍），导出页面 PNG 和图片快 **3.7 倍**（10.5 倍）。见[性能](#性能)。
 - **基于几何的阅读顺序**：按字形坐标而非内容流顺序判断分栏。在绘制顺序被打乱的合成页面上得分 1.00（PyMuPDF 0.23，`sort=True` 0.55）。双栏、三栏及以上正文、`/Rotate` 页面和已填写的表单值都在原位置读出。见[准确性](#准确性)。
 - **稳健**：在 678 个文件的 pdf.js 回归语料上无崩溃、无挂起。损坏的 xref 按 PDFium 修复后的结果处理；无法加载的页面或单张超大图片只跳过该项并给出警告；多线程调用不会使进程崩溃（PDFium 调用被串行化）；超出文档级限制时失败而不截断；导出失败只删除本次调用创建的文件。
-- **宽松许可**：与 PyMuPDF（AGPL-3.0 或商业许可）不同，本项目为 Apache-2.0，依赖为 Apache/BSD/MIT-CMU 系。这不是法律意见，再分发义务见[许可](#许可)。
+- **宽松许可**：Apache-2.0。内置引擎（PDFium）及其绑定为 BSD-3-Clause 与 Apache-2.0 系，并随附各自的声明。与 PyMuPDF（AGPL-3.0 或商业许可）不同，可直接用于商业产品。这不是法律意见，再分发义务见[许可](#许可)。
 - **仅本地**：不访问网络、外部 API 或 LLM；错误信息不包含文档内容、路径或密码。
 
 提供熟悉的 `open()` / `get_text()` / `get_pixmap()` 接口，但**不是 PyMuPDF 的完整替代**（不支持编辑、注释、OCR）。见[从 PyMuPDF 迁移](#从-pymupdf-迁移)。
@@ -23,7 +23,7 @@ python -m venv .venv
 python -m pip install .
 ```
 
-依赖：`pypdfium2>=5.0,<6`、`Pillow>=10.0`。常见操作系统和 Python 组合的 pypdfium2 wheel 自带 PDFium 二进制文件。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+**引擎**：Windows x64 wheel 内置 sailing 引擎。没有内置引擎的安装（其他系统、未带引擎的源码构建）会使用作为依赖安装的 `pypdfium2`（>=5.0,<6）中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。其他依赖为 `Pillow>=10.0`。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
 
 ## 快速开始
 
@@ -79,33 +79,33 @@ output/
 
 ## 性能
 
-在 9 份不同的真实公共文档（非公开，9–940 页）上测得的秒数。环境：Windows 11、Python 3.15、16 逻辑核心、pypdfium2 5.14.0（PDFium 156.0.8076.0）、PyMuPDF 1.28.2。这台电脑同时运行其他任务，数据有噪声；每份文档两种引擎连续测量，不含 import 时间。
+在 9 份不同的真实公共文档（非公开，9–940 页）上测得的秒数。环境：Windows 11、Python 3.15、16 逻辑核心、sailing 引擎（基于 PDFium 156.0.8076.0）、PyMuPDF 1.28.2。这台电脑同时运行其他任务，数据有噪声；每份文档两种引擎连续测量，不含 import 时间。
 
-- **+表格**：PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()`（0.2.0 测量，实际耗时）
+- **+表格**：PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()`（实际耗时）
 - **导出**：在上面基础上写出 96 DPI 页面 PNG 和内嵌图片 / sailing_pdf `extract(output_dir)`
 - **×8**：`workers=8`
 
 | 文档 | +表格 PyMuPDF | +表格 sailing | +表格 sailing ×8 | 导出 PyMuPDF | 导出 sailing | 导出 sailing ×8 |
 |---|---:|---:|---:|---:|---:|---:|
-| 940 页，全部 `/Rotate` | 39.82 | 9.12 | **2.80** | 142.22 | 59.94 | 13.06 |
-| 651 页，大量点线 | 130.31 | 19.99 | **4.63** | 180.58 | 34.06 | 8.77 |
-| 213 页 | 8.36 | 1.65 | **1.08** | 16.02 | 3.56 | 1.81 |
-| 87 页，双栏、表格 | 70.12 | 4.55 | **1.47** | 46.73 | 8.63 | 2.15 |
-| 29 页，大量矢量 | 22.66 | 2.56 | 2.39 | 17.09 | 3.98 | **1.32** |
-| 22 页，HWP | 10.65 | **1.07** | 1.20 | 14.62 | 2.08 | 1.31 |
-| 19 页 | 0.51 | **0.31** | **0.31** | 2.01 | 1.30 | 1.12 |
-| 17 页，幻灯片 | 0.62 | **0.32** | **0.32** | 1.77 | 1.84 | 1.34 |
-| 9 页 | 0.23 | **0.14** | 0.15 | 0.94 | 0.94 | 1.00 |
-| **合计** | **283.3** | **39.7** | **14.4** | **422.0** | **116.3** | **31.9** |
+| 940 页，全部 `/Rotate` | 34.98 | 3.00 | **1.08** | 92.79 | 47.07 | **14.36** |
+| 651 页，大量点线 | 100.13 | 7.96 | **2.40** | 122.42 | 16.57 | **5.08** |
+| 213 页 | 4.23 | **0.59** | 0.60 | 8.15 | 1.66 | **1.06** |
+| 87 页，双栏、表格 | 40.87 | 3.56 | **1.30** | 42.91 | 5.65 | **1.68** |
+| 29 页，大量矢量 | 9.83 | 1.89 | **1.82** | 11.48 | 3.14 | **1.31** |
+| 22 页，HWP | 6.34 | 0.97 | **0.94** | 7.11 | 1.65 | **0.88** |
+| 19 页 | 0.40 | 0.15 | **0.13** | 1.62 | **1.00** | 1.33 |
+| 17 页，幻灯片 | 0.51 | **0.20** | 0.22 | 1.54 | 1.52 | **1.03** |
+| 9 页 | 0.18 | 0.10 | **0.05** | 0.80 | **0.77** | 0.78 |
+| **合计** | **197.5** | **18.4** | **8.5** | **288.8** | **79.0** | **27.5** |
 
-- 合计来看，含表格的提取快 **7.1 倍**（`workers=8` 时 **19.7 倍**），导出快 **3.6 倍**（**13.2 倍**）。矢量线越多差距越大。此表为 0.2.0 的测量值，未包含之后的文本路径优化。
-- 曾超过 120 秒限制的 29 页文档，含表格提取 2.6 秒，导出 4.0 秒（`workers=8` 为 1.3 秒），PyMuPDF 为 22.7 秒 / 17.1 秒。
+- 合计来看，含表格的提取快 **10.7 倍**（`workers=8` 时 **23.1 倍**），导出快 **3.7 倍**（**10.5 倍**）。矢量线越多差距越大，导出时间主要花在 PNG 编码上。
+- 曾超过 120 秒限制的 29 页文档，含表格提取 1.9 秒，导出 3.1 秒（`workers=8` 为 1.3 秒），PyMuPDF 为 9.8 秒 / 11.5 秒。
 
 ### 纯文本提取
 
 单进程、单 worker 下 PyMuPDF `get_text()` 与 sailing_pdf `analyze_pdf()`（含阅读顺序分析）的 CPU 秒数；每份文档在新进程中交替运行 5 次，取最快的一次。
 
-| 文档 | PyMuPDF | sailing 纯 Python | sailing 原生核心 | sailing 原生核心 + 打补丁的 PDFium |
+| 文档 | PyMuPDF | 纯 Python（pypdfium2 引擎） | 原生核心（pypdfium2 引擎） | **sailing_pdf（内置引擎）** |
 |---|---:|---:|---:|---:|
 | 940 页，全部 `/Rotate` | 1.03 | 4.34 | 1.78 | **0.86** |
 | 651 页，大量点线 | 2.83 | 6.34 | 3.50 | **1.30** |
@@ -118,16 +118,16 @@ output/
 | 9 页 | **0.02** | 0.03 | **0.02** | **0.02** |
 | **合计** | **5.06** | **13.06** | **6.73** | **2.80** |
 
-- **原生核心**（平台 wheel 自带的可选 C 扩展 `sailing_pdf._native`）：合计为 PyMuPDF 用时的 **1.3 倍**，纯 Python 为 2.6 倍，结果逐字节一致。没有编译器的安装或设置 `SAILING_PDF_PURE_PYTHON=1` 时使用纯 Python。
-- 使用**打补丁的 PDFium**（文本专用解析、字体缓存和更精简的文本串处理，见 [pdfium/](pdfium/README.md)）时合计 **0.55 倍**（各次运行中位数 0.56 倍），9 份文档**均不慢于 PyMuPDF**。940 页文档 0.86 秒对 1.03 秒，651 页文档 1.30 秒对 2.83 秒。pypdfium2 自带的二进制不含此补丁；存在时会被自动检测，并只用于纯文本调用。
-- 原版 PDFium 仅加载页面和构建文本页（C++）就需要 PyMuPDF 全部用时的 1.14 倍，补丁后为 0.40 倍（内存输入，中位数）。小文档上两者相差约 0.1 秒以内。
+- **sailing_pdf（内置引擎）**：合计 **0.55 倍**（各次运行中位数 0.56 倍），9 份文档**均不慢于 PyMuPDF**。940 页文档 0.86 秒对 1.03 秒，651 页文档 1.30 秒对 2.83 秒。只需要文本的调用中，内置引擎使用跳过路径、颜色和图片数据的文本专用解析（见 [pdfium/](pdfium/README.md)）。
+- **pypdfium2 引擎**（没有内置引擎的安装）：使用原生核心时为 PyMuPDF 用时的 1.3 倍，纯 Python（`SAILING_PDF_PURE_PYTHON=1` 或无编译器）为 2.6 倍，结果与内置引擎逐字节一致。
+- 只比较引擎（加载页面和构建文本页，C++）时，原版 PDFium 需要 PyMuPDF 全部用时的 1.14 倍，内置引擎为 0.40 倍（内存输入，中位数）。小文档上相差约 0.1 秒以内。
 
 复现：`python benchmarks/speed.py file.pdf --workers 8`（如已安装 PyMuPDF 会一并测量，只输出耗时）。
 
 ## 准确性
 
 - **阅读顺序**：`python benchmarks/reading_order.py` 生成已知正确顺序的合成页面（双栏、通栏标题、窄栏距、三栏、单栏），并用两种方式绘制。按栏顺序绘制时 PyMuPDF `get_text()` 得分 0.997，sailing_pdf 1.000；打乱绘制顺序时 PyMuPDF `get_text()` 0.230、`get_text(sort=True)` 0.549，sailing_pdf 1.000（LCS 比例）。合成页面不能保证所有真实文档的准确性。
-- **表格**：在 9 份不同的真实文档（1,987 页）上，pdfplumber 0.11.9 找到的 461 个表格中有 459 个被 sailing_pdf 以相同区域和网格找到，单元格文本 99.05% 相同。差异主要是 sailing_pdf 丢弃的私用区（PUA）符号字形，排除后约 99.9%。
+- **表格**：在 9 份不同的真实文档（1,987 页）中，pdfplumber 0.11.9 找到的 461 个表格里，sailing_pdf 在相同区域（IoU 不低于 0.9）找到 458 个，其中 456 个行列结构相同，单元格文本 98.9% 一致。按同一标准，PyMuPDF `find_tables()` 为 383 个、335 个、93.4%，并多报 553 个 pdfplumber 没有的表格（sailing_pdf 为 2 个）。剩余差异主要来自重叠单元格（pdfplumber 在多个单元格中重复同样的文字，sailing_pdf 只放入一个）和 sailing_pdf 有意丢弃的私用区（PUA）符号字形。
 - **字形守恒**：上述语料加上 9 份公开文档（arXiv 论文、IRS 表单与说明、美国人口普查局报告、Apple 10-K 等）共 18 份中，经过布局分析的全部 2,343 页在包含表格时都满足“PDFium 字形 = 正文 + 表格单元格”（无丢失、无重复）。其余页面因文字方向保留 PDFium 内容顺序。PUA 图标字形被有意丢弃。可用 `python benchmarks/conservation.py file.pdf` 自行检查。
 - **稳健性**：在 mozilla/pdf.js 测试语料（2MB 以下 678 个文件：损坏 xref、Type3 字体、旋转、阿拉伯文、表单、注释等）上无崩溃、无挂起，成功 665 个，与 PDFium 原始路径相同。所有含文本的文件都输出 PDFium 原始文本的 90% 以上，含表单或注释的 58 个文件多读出 3,202 个字符。
 
@@ -197,25 +197,28 @@ result = sailing_pdf.extract("document.pdf", settings=settings)
 
 ```bash
 python -m pip install -e ".[test]"
-python setup.py build_ext --inplace   # 可选：原生核心
+python setup.py build_ext --inplace   # 可选：原生核心（有引擎二进制时一并放置）
 python -m pytest
+SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 备用引擎路径
 python benchmarks/reading_order.py
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
+python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.14.0）
 ```
 
-测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。`tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。`tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。变更记录见 [CHANGELOG.md](CHANGELOG.md)。 引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](pdfium/README.md)。
 
 ## 许可
 
-**sailing_pdf 自有源代码目前以 Apache License 2.0 发布。** 全文见 [LICENSE](LICENSE)，来源见 [NOTICE](NOTICE)，依赖信息见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+**sailing_pdf 自有源代码以 Apache License 2.0 发布**（Copyright 2026 Aminoragit）。全文见 [LICENSE](LICENSE)，来源见 [NOTICE](NOTICE)，第三方组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 **未来版本中自有代码的许可可能变更。** 变更会在相应版本中注明，不会追溯撤销已以 Apache-2.0 发布版本所授予的权利，且仅限于版权持有人有权重新许可的代码。外部贡献和第三方依赖保留各自的权利与许可。
 
 | 组件 | 作用 | 许可 |
 | --- | --- | --- |
 | sailing_pdf（含内部 paper_columnfix、tables） | API、布局、表格检测 | Apache-2.0 |
-| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | PDFium Python 绑定 | Apache-2.0 OR BSD-3-Clause |
-| [PDFium](https://pdfium.googlesource.com/pdfium/) | 原生 PDF 引擎 | BSD 风格及构建内第三方条款 |
+| sailing 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](pdfium/README.md) | 内置 PDF 引擎（`sailing_pdf/_pdfium`，Windows x64 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`sailing_pdf/_pdfium/licenses/pdfium`） |
+| 引擎绑定与辅助代码（取自 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)，仅更改包名） | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause（`sailing_pdf/_pdfium/licenses/pypdfium2`） |
+| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 没有内置引擎时的备用引擎 | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 图像缓冲与编码 | MIT-CMU（HPND 系） |
 
-表格检测在 PDFium 上重新实现了 pdfplumber（MIT）记载的方法，pdfplumber 不是依赖（声明见 THIRD_PARTY_NOTICES.md）。以二进制、wheel、可执行文件或容器再分发时，请保留所用确切构建的 LICENSE/NOTICE 及 PDFium 的第三方声明。[pypdfium2 许可说明](https://github.com/pypdfium2-team/pypdfium2#licensing)
+表格检测在 PDFium 上重新实现了 pdfplumber（MIT）记载的方法，pdfplumber 不是依赖（声明见 THIRD_PARTY_NOTICES.md）。以二进制、wheel、可执行文件或容器再分发时，请保留 LICENSE/NOTICE 以及 `sailing_pdf/_pdfium/licenses` 中的引擎声明。[pypdfium2 许可说明](https://github.com/pypdfium2-team/pypdfium2#licensing)

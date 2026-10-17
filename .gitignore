@@ -12,3 +12,5 @@ dist/
 *.pyd
 *.so
 *.pdb
+*.dll
+*.dylib

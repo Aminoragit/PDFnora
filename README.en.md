@@ -2,12 +2,12 @@
 
 [한국어 (default)](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-A fast, local PDF extraction library built on PDFium. It extracts text, tables and images, renders pages, and **fixes reading order page by page** on two-column papers and rotated pages. The only runtime dependencies are `pypdfium2` and `Pillow`; the project's own code is Apache-2.0.
+sailing_pdf is a fast, local library that extracts text, tables and images from PDFs **in reading order**. It fixes reading order page by page on two-column papers and rotated pages, rebuilds ruled tables cell by cell, and renders pages. It ships with **its own PDF engine** (the sailing engine, a PDFium build tuned for text extraction) and a C layout core; its code is Apache-2.0.
 
-- **Fast**: on 9 real documents in total, text-plus-table extraction is 7.1x faster than PyMuPDF's `get_text()` + `find_tables()` (20x with `workers=8`), and exporting page PNGs and images 3.6x (13x). Text-only extraction runs at 1.3x PyMuPDF's time with the native core, and beats PyMuPDF (0.56x) with the patched PDFium in [pdfium/](pdfium/README.md). [Performance](#performance)
+- **Fast**: on 9 real documents in total, text-only extraction takes **0.56x** PyMuPDF `get_text()`'s time (about 1.8x faster), extraction with tables is **10.7x** faster than PyMuPDF's `get_text()` + `find_tables()` (23x with `workers=8`), and exporting page PNGs and images **3.7x** (10.5x). [Performance](#performance)
 - **Reading order from geometry**: columns are detected from glyph positions, not content-stream order. On synthetic pages drawn in shuffled order it scores 1.00 (PyMuPDF 0.23, `sort=True` 0.55). Two columns, three or more prose columns, `/Rotate` pages and filled form values all read in place. [Accuracy](#accuracy)
 - **Robust**: no crashes or hangs on the 678-file pdf.js regression corpus. Damaged xref tables are handled the way PDFium repairs them; an unloadable page or one huge image is skipped with a warning; calls from threads cannot crash the process (PDFium calls are serialized); document-wide limits fail instead of truncating; a failed export removes only the files it created.
-- **Permissive license**: Apache-2.0, unlike PyMuPDF (AGPL-3.0 or a commercial license), with Apache/BSD/MIT-CMU dependencies. This is not legal advice; see [License](#license) for redistribution duties.
+- **Permissive license**: Apache-2.0. The bundled engine (PDFium) and its bindings are BSD-3-Clause and Apache-2.0 licensed and ship with their notices. Unlike PyMuPDF (AGPL-3.0 or a commercial license) it can go into commercial products as is. This is not legal advice; see [License](#license) for redistribution duties.
 - **Local only**: no network, external API or LLM calls; error messages never contain document text, paths or passwords.
 
 Familiar `open()` / `get_text()` / `get_pixmap()` calls are provided, but this is **not a complete PyMuPDF replacement** (no editing, annotations or OCR). See [Migrating from PyMuPDF](#migrating-from-pymupdf).
@@ -23,7 +23,7 @@ python -m venv .venv
 python -m pip install .
 ```
 
-Dependencies: `pypdfium2>=5.0,<6` and `Pillow>=10.0`. pypdfium2 wheels ship the PDFium binary for common OS/Python combinations. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+**Engine**: the Windows x64 wheel contains the sailing engine. Installations without it (other systems, source builds without the engine) use the PDFium of `pypdfium2` (>=5.0,<6), installed as a dependency, as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. The other dependency is `Pillow>=10.0`. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
 
 ## Quick start
 
@@ -79,33 +79,33 @@ output/
 
 ## Performance
 
-Seconds on 9 distinct real public-sector documents (private, 9–940 pages). Windows 11, Python 3.15, 16 logical cores, pypdfium2 5.14.0 (PDFium 156.0.8076.0), PyMuPDF 1.28.2. The PC was shared with other work, so numbers are noisy; both engines ran back to back per document, imports excluded.
+Seconds on 9 distinct real public-sector documents (private, 9–940 pages). Windows 11, Python 3.15, 16 logical cores, sailing engine (based on PDFium 156.0.8076.0), PyMuPDF 1.28.2. The PC was shared with other work, so numbers are noisy; both engines ran back to back per document, imports excluded.
 
-- **+Tables**: PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()` (0.2.0 measurement, wall time)
+- **+Tables**: PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()` (wall time)
 - **Export**: the above plus 96 DPI page PNGs and embedded images written to disk / sailing_pdf `extract(output_dir)`
 - **×8**: `workers=8`
 
 | Document | +Tables PyMuPDF | +Tables sailing | +Tables sailing ×8 | Export PyMuPDF | Export sailing | Export sailing ×8 |
 |---|---:|---:|---:|---:|---:|---:|
-| 940 pp., all `/Rotate` | 39.82 | 9.12 | **2.80** | 142.22 | 59.94 | 13.06 |
-| 651 pp., dotted rules | 130.31 | 19.99 | **4.63** | 180.58 | 34.06 | 8.77 |
-| 213 pp. | 8.36 | 1.65 | **1.08** | 16.02 | 3.56 | 1.81 |
-| 87 pp., two columns, tables | 70.12 | 4.55 | **1.47** | 46.73 | 8.63 | 2.15 |
-| 29 pp., vector-heavy | 22.66 | 2.56 | 2.39 | 17.09 | 3.98 | **1.32** |
-| 22 pp., HWP | 10.65 | **1.07** | 1.20 | 14.62 | 2.08 | 1.31 |
-| 19 pp. | 0.51 | **0.31** | **0.31** | 2.01 | 1.30 | 1.12 |
-| 17 pp., slides | 0.62 | **0.32** | **0.32** | 1.77 | 1.84 | 1.34 |
-| 9 pp. | 0.23 | **0.14** | 0.15 | 0.94 | 0.94 | 1.00 |
-| **Total** | **283.3** | **39.7** | **14.4** | **422.0** | **116.3** | **31.9** |
+| 940 pp., all `/Rotate` | 34.98 | 3.00 | **1.08** | 92.79 | 47.07 | **14.36** |
+| 651 pp., dotted rules | 100.13 | 7.96 | **2.40** | 122.42 | 16.57 | **5.08** |
+| 213 pp. | 4.23 | **0.59** | 0.60 | 8.15 | 1.66 | **1.06** |
+| 87 pp., two columns, tables | 40.87 | 3.56 | **1.30** | 42.91 | 5.65 | **1.68** |
+| 29 pp., vector-heavy | 9.83 | 1.89 | **1.82** | 11.48 | 3.14 | **1.31** |
+| 22 pp., HWP | 6.34 | 0.97 | **0.94** | 7.11 | 1.65 | **0.88** |
+| 19 pp. | 0.40 | 0.15 | **0.13** | 1.62 | **1.00** | 1.33 |
+| 17 pp., slides | 0.51 | **0.20** | 0.22 | 1.54 | 1.52 | **1.03** |
+| 9 pp. | 0.18 | 0.10 | **0.05** | 0.80 | **0.77** | 0.78 |
+| **Total** | **197.5** | **18.4** | **8.5** | **288.8** | **79.0** | **27.5** |
 
-- In total, extraction with tables is **7.1x** faster (**19.7x** with `workers=8`) and export **3.6x** (**13.2x**). The more vector rules, the larger the gap. This table is the 0.2.0 measurement and does not include the later text-path work.
-- The 29-page document that exceeded a 120 s limit now takes 2.6 s with tables and 4.0 s to export (1.3 s with `workers=8`), against 22.7 s / 17.1 s for PyMuPDF.
+- In total, extraction with tables is **10.7x** faster (**23.1x** with `workers=8`) and export **3.7x** (**10.5x**). The more vector rules, the larger the gap; most export time is PNG encoding.
+- The 29-page document that exceeded a 120 s limit now takes 1.9 s with tables and 3.1 s to export (1.3 s with `workers=8`), against 9.8 s / 11.5 s for PyMuPDF.
 
 ### Text only
 
 CPU seconds for PyMuPDF `get_text()` and sailing_pdf `analyze_pdf()` (reading-order analysis included) in one process with one worker; each document ran 5 times in fresh processes, alternating engines, and the fastest run is shown.
 
-| Document | PyMuPDF | sailing pure Python | sailing native core | sailing native core + patched PDFium |
+| Document | PyMuPDF | pure Python (pypdfium2 engine) | native core (pypdfium2 engine) | **sailing_pdf (bundled engine)** |
 |---|---:|---:|---:|---:|
 | 940 pp., all `/Rotate` | 1.03 | 4.34 | 1.78 | **0.86** |
 | 651 pp., dotted rules | 2.83 | 6.34 | 3.50 | **1.30** |
@@ -118,16 +118,16 @@ CPU seconds for PyMuPDF `get_text()` and sailing_pdf `analyze_pdf()` (reading-or
 | 9 pp. | **0.02** | 0.03 | **0.02** | **0.02** |
 | **Total** | **5.06** | **13.06** | **6.73** | **2.80** |
 
-- **Native core** (the optional C extension `sailing_pdf._native`, included in platform wheels): **1.3x** PyMuPDF's time in total, against 2.6x for pure Python, with byte-identical results. Installs without a compiler, or `SAILING_PDF_PURE_PYTHON=1`, run the pure-Python code.
-- With **patched PDFium** (text-only parsing, font caches and leaner text-run handling, see [pdfium/](pdfium/README.md)) the total is **0.55x** (median over runs 0.56x), and each of the 9 documents is **as fast as PyMuPDF or faster**. The 940-page document takes 0.86 s against 1.03 s, the 651-page one 1.30 s against 2.83 s. pypdfium2's stock binary does not carry the patch; when present it is detected and used for text-only calls only.
-- Stock PDFium spends 1.14x PyMuPDF's whole time just loading pages and building text pages (C++); the patched build 0.40x (in-memory input, medians). On small documents the engines are within about 0.1 s.
+- **sailing_pdf (bundled engine)**: **0.55x** in total (median over runs 0.56x), and each of the 9 documents is **as fast as PyMuPDF or faster**. The 940-page document takes 0.86 s against 1.03 s, the 651-page one 1.30 s against 2.83 s. For calls that need text alone, the bundled engine parses text only and skips paths, colors and image data ([pdfium/](pdfium/README.md)).
+- **pypdfium2 engine** (installations without the bundled engine): 1.3x PyMuPDF's time with the native core and 2.6x with pure Python (`SAILING_PDF_PURE_PYTHON=1` or no compiler), with results byte-identical to the bundled engine's.
+- Comparing the engines alone (loading pages and building text pages, C++), stock PDFium takes 1.14x PyMuPDF's whole time and the bundled engine 0.40x (in-memory input, medians). On small documents the difference is about 0.1 s.
 
 Reproduce with `python benchmarks/speed.py file.pdf --workers 8` (measures PyMuPDF too when installed; prints timings only).
 
 ## Accuracy
 
 - **Reading order**: `python benchmarks/reading_order.py` builds synthetic pages with known order (two columns, full-width headings, narrow gutters, three columns, one column) and draws them twice. Drawn column by column, PyMuPDF `get_text()` scores 0.997 and sailing_pdf 1.000; drawn in shuffled order, PyMuPDF `get_text()` scores 0.230, `get_text(sort=True)` 0.549 and sailing_pdf 1.000 (LCS ratio). Synthetic pages do not guarantee accuracy on every real document.
-- **Tables**: on 9 distinct real documents (1,987 pages), sailing_pdf finds 459 of the 461 tables pdfplumber 0.11.9 finds, with the same area and grid, and 99.05% identical cell text. Most differences are private-use-area symbol glyphs that sailing_pdf drops; excluding them, about 99.9%.
+- **Tables**: on 9 distinct real documents (1,987 pages), sailing_pdf finds 458 of the 461 tables pdfplumber 0.11.9 finds in the same area (IoU 0.9 or more), 456 of them with the same grid, and 98.9% identical cell text. By the same measure PyMuPDF `find_tables()` reaches 383, 335 and 93.4%, and reports 553 tables pdfplumber does not (sailing_pdf: 2). Most remaining differences are overlapping cells, where pdfplumber repeats the same characters in several cells and sailing_pdf puts them in one, and private-use-area symbol glyphs that sailing_pdf drops.
 - **Glyph conservation**: across 18 documents (the corpus above plus 9 public ones: arXiv papers, IRS form and instructions, a US Census report, Apple's 10-K and more), all 2,343 pages that go through layout analysis satisfy "PDFium glyphs = text + table cells" with tables included: no losses, no duplicates. The other pages keep PDFium's content order because of their text direction. Private-use icon glyphs are dropped on purpose. Check your own files with `python benchmarks/conservation.py file.pdf`.
 - **Robustness**: on the mozilla/pdf.js test corpus (678 files under 2 MB: damaged xref tables, Type3 fonts, rotation, Arabic, forms, annotations...) there are no crashes or hangs, and 665 files succeed, the same as raw PDFium. Every file with text yields at least 90% of PDFium's raw text, and the 58 files with forms or annotations read 3,202 more characters.
 
@@ -197,25 +197,28 @@ Limits are not a time limit or a parser sandbox. Servers processing untrusted PD
 
 ```bash
 python -m pip install -e ".[test]"
-python setup.py build_ext --inplace   # optional: native core
+python setup.py build_ext --inplace   # optional: native core (and the engine binary, when present)
 python -m pytest
+SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # the fallback engine
 python benchmarks/reading_order.py
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
+python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2 5.14.0)
 ```
 
-Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise). `tests/test_native.py` checks that the native core and pure Python give identical results. See [CHANGELOG.md](CHANGELOG.md).
+Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise). `tests/test_native.py` checks that the native core and pure Python give identical results. See [CHANGELOG.md](CHANGELOG.md). Building the engine, its patch and wheels that bundle it: [pdfium/README.md](pdfium/README.md).
 
 ## License
 
-**Project-owned code is currently released under the Apache License 2.0.** See [LICENSE](LICENSE), provenance in [NOTICE](NOTICE) and dependencies in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**sailing_pdf's own code is released under the Apache License 2.0** (Copyright 2026 Aminoragit). See [LICENSE](LICENSE), provenance in [NOTICE](NOTICE) and third-party components in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 **The license of project-owned code may change in future releases.** Any change will be stated for that release and does not retroactively revoke rights granted for versions already released under Apache-2.0. It is limited to code the copyright holders have the right to relicense. Contributions and third-party dependencies keep their own rights and licenses.
 
 | Component | Role | License |
 | --- | --- | --- |
 | sailing_pdf (including internal paper_columnfix and tables) | API, layout, table detection | Apache-2.0 |
-| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | PDFium Python binding | Apache-2.0 OR BSD-3-Clause |
-| [PDFium](https://pdfium.googlesource.com/pdfium/) | native PDF engine | BSD-style plus build-specific third-party terms |
+| sailing engine: [PDFium](https://pdfium.googlesource.com/pdfium/) + [text-extraction patch](pdfium/README.md) | bundled PDF engine (`sailing_pdf/_pdfium`, Windows x64 wheel) | BSD-3-Clause plus the third-party terms of its build (`sailing_pdf/_pdfium/licenses/pdfium`) |
+| engine bindings and helpers (taken from [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), package names changed) | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause (`sailing_pdf/_pdfium/licenses/pypdfium2`) |
+| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | fallback engine where none is bundled | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | image buffers and encoding | MIT-CMU (HPND family) |
 
-Table detection re-implements the method documented by pdfplumber (MIT) on PDFium; pdfplumber is not a dependency (notice in THIRD_PARTY_NOTICES.md). When redistributing binaries, wheels, executables or containers, keep the exact builds' LICENSE/NOTICE files and PDFium's third-party notices. [pypdfium2 licensing](https://github.com/pypdfium2-team/pypdfium2#licensing)
+Table detection re-implements the method documented by pdfplumber (MIT) on PDFium; pdfplumber is not a dependency (notice in THIRD_PARTY_NOTICES.md). When redistributing binaries, wheels, executables or containers, keep LICENSE/NOTICE and the engine notices in `sailing_pdf/_pdfium/licenses`. [pypdfium2 licensing](https://github.com/pypdfium2-team/pypdfium2#licensing)

@@ -8,5 +8,6 @@
   "origin": "sailing",
   "flags": [
     "sailing-text-extraction"
-  ]
+  ],
+  "sailing_platform": "windows_x64"
 }

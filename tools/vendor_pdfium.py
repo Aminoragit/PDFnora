@@ -53,6 +53,23 @@ def rewrite(text: str) -> str:
     return "".join(out)
 
 
+def wheel_platform(site: Path) -> str:
+    """The platform of the pypdfium2 wheel the bindings come from, e.g. linux_x64.
+
+    Bindings are generated per platform, so a wheel may bundle the engine only for the
+    platform recorded here (setup.py checks it).
+    """
+    dist = next(site.glob("pypdfium2-*.dist-info"))
+    tags = [line.split(":", 1)[1].strip() for line in (dist / "WHEEL").read_text().splitlines()
+            if line.startswith("Tag:")]
+    tag = tags[0].rsplit("-", 1)[-1]
+    system = ("windows" if tag.startswith("win") else "darwin" if tag.startswith("macosx")
+              else "linux" if "linux" in tag else tag)
+    cpu = next((cpu for suffix, cpu in (("x86_64", "x64"), ("amd64", "x64"), ("aarch64", "arm64"),
+                                        ("arm64", "arm64")) if tag.endswith(suffix)), tag)
+    return f"{system}_{cpu}"
+
+
 def copy_tree(source: Path, target: Path, skip: tuple[str, ...] = ()) -> None:
     for path in sorted(source.rglob("*")):
         if "__pycache__" in path.parts or path.name in skip:
@@ -103,7 +120,8 @@ def main() -> None:
         raise SystemExit("unexpected library loader in bindings.py")
     bindings.write_text(text.replace(old, f"    libpaths = ('./{{prefix}}{ENGINE_NAME}.{{suffix}}',),"),
                         encoding="utf-8", newline="\n")
-    version.update(origin="sailing", flags=["sailing-text-extraction"])
+    version.update(origin="sailing", flags=["sailing-text-extraction"],
+                   sailing_platform=wheel_platform(site))
     (TARGET / "_raw" / "version.json").write_text(json.dumps(version, indent=2) + "\n", encoding="utf-8")
 
     licenses = TARGET / "licenses"

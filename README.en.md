@@ -14,16 +14,20 @@ Familiar `open()` / `get_text()` / `get_pixmap()` calls are provided, but this i
 
 ## Installation
 
-Python **3.10+**. Not yet on PyPI: download the repository and install from its root.
+Python **3.10+**. Not yet on PyPI.
+
+**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) and install it. Pick it by file name: Python 3.12 on Windows x64 is the one with `cp312-cp312-win_amd64`, Linux x86_64 has `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install .
+python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 ```
 
-**Engine**: the Windows x64 wheel contains the sailing engine. Installations without it (other systems, source builds without the engine) use the PDFium of `pypdfium2` (>=5.0,<6), installed as a dependency, as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. The other dependency is `Pillow>=10.0`. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+**From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
+
+**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.28+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
 
 ## Quick start
 
@@ -205,7 +209,7 @@ python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2 5.14.0)
 ```
 
-Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise). `tests/test_native.py` checks that the native core and pure Python give identical results. See [CHANGELOG.md](CHANGELOG.md). Building the engine, its patch and wheels that bundle it: [pdfium/README.md](pdfium/README.md).
+Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise). `tests/test_native.py` checks that the native core and pure Python give identical results. See [CHANGELOG.md](CHANGELOG.md). Building the engine, its patch and wheels that bundle it: [pdfium/README.md](pdfium/README.md). `.github/workflows/release.yml` builds and tests the engine and wheels for every platform, and attaches them to a release when a `v*` tag is pushed.
 
 ## License
 
@@ -216,7 +220,7 @@ Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windo
 | Component | Role | License |
 | --- | --- | --- |
 | sailing_pdf (including internal paper_columnfix and tables) | API, layout, table detection | Apache-2.0 |
-| sailing engine: [PDFium](https://pdfium.googlesource.com/pdfium/) + [text-extraction patch](pdfium/README.md) | bundled PDF engine (`sailing_pdf/_pdfium`, Windows x64 wheel) | BSD-3-Clause plus the third-party terms of its build (`sailing_pdf/_pdfium/licenses/pdfium`) |
+| sailing engine: [PDFium](https://pdfium.googlesource.com/pdfium/) + [text-extraction patch](pdfium/README.md) | bundled PDF engine (`sailing_pdf/_pdfium`, release wheels) | BSD-3-Clause plus the third-party terms of its build (`sailing_pdf/_pdfium/licenses/pdfium`) |
 | engine bindings and helpers (taken from [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), package names changed) | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause (`sailing_pdf/_pdfium/licenses/pypdfium2`) |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | fallback engine where none is bundled | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | image buffers and encoding | MIT-CMU (HPND family) |

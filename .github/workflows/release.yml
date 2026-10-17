@@ -1,0 +1,318 @@
+name: Engine and wheels
+
+# Builds the sailing engine (PDFium chromium/8076 + pdfium/sailing-text-extraction.patch)
+# for each platform with pdfium-binaries' build steps, then wheels that bundle it for
+# CPython 3.10-3.15. A push to main that touches the build validates everything; a version
+# tag also attaches the wheels, the sdist and the engines to a pre-release.
+on:
+  push:
+    branches: [main]
+    paths:
+      - pdfium/**
+      - .github/**
+      - setup.py
+      - pyproject.toml
+      - tools/vendor_pdfium.py
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PDFIUM_BINARIES_REPO: bblanchon/pdfium-binaries
+  # The pdfium-binaries revision whose patches were validated on chromium/8076.
+  PDFIUM_BINARIES_SHA: 5b4d6b2ede1c1b0e17f5dc7b996c42d68d534ca8
+  PYPDFIUM2_VERSION: 5.14.0
+  CIBUILDWHEEL_VERSION: 4.3.1
+
+jobs:
+  engine:
+    name: engine ${{ matrix.os }}-${{ matrix.cpu }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: linux, cpu: x64, runner: ubuntu-24.04 }
+          - { os: linux, cpu: arm64, runner: ubuntu-24.04 }
+          - { os: mac, cpu: arm64, runner: macos-15 }
+          - { os: mac, cpu: x64, runner: macos-15 }
+          - { os: win, cpu: x64, runner: windows-2022 }
+    env:
+      PDFium_BRANCH: chromium/8076
+      PDFium_VERSION: 156.0.8076.0
+      PDFium_TARGET_OS: ${{ matrix.os }}
+      PDFium_TARGET_CPU: ${{ matrix.cpu }}
+      PDFium_BUILD_TYPE: shared
+      PDFium_IS_DEBUG: "false"
+      PDFium_ENABLE_V8: "false"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: sailing
+          persist-credentials: false
+      - name: Log file
+        run: |
+          mkdir -p logs
+          echo "LOG=$(pwd)/logs/engine-${{ matrix.os }}-${{ matrix.cpu }}.log" >> "$GITHUB_ENV"
+      # The engine depends only on these inputs; a tag build reuses what main built.
+      - uses: actions/cache@v5
+        id: cache
+        with:
+          path: engine
+          key: engine-${{ matrix.os }}-${{ matrix.cpu }}-8076-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}
+      - name: Engine from cache
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: ls -la engine | tee -a "$LOG"
+      - uses: actions/checkout@v6
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          repository: ${{ env.PDFIUM_BINARIES_REPO }}
+          ref: ${{ env.PDFIUM_BINARIES_SHA }}
+          path: pb
+          persist-credentials: false
+      - name: Set environment variables
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/00-environment.sh 2>&1 | tee -a "$LOG"
+      - name: Install (1/2)
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/01-install.sh 2>&1 | tee -a "$LOG"
+      - name: Checkout PDFium
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        timeout-minutes: 45
+        run: steps/02-checkout.sh 2>&1 | tee -a "$LOG"
+      - name: Apply pdfium-binaries patches
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/03-patch.sh 2>&1 | tee -a "$LOG"
+      - name: Apply the sailing patch
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb/pdfium
+        # Same tool as steps/03-patch.sh, but no fuzz: every hunk must match chromium/8076.
+        run: patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-extraction.patch 2>&1 | tee -a "$LOG"
+      - name: Install (2/2)
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/04-install-extras.sh 2>&1 | tee -a "$LOG"
+      - name: Configure
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/05-configure.sh 2>&1 | tee -a "$LOG"
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/06-build.sh 2>&1 | tail -n 200 | tee -a "$LOG"
+      - name: Stage
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/07-stage.sh 2>&1 | tee -a "$LOG"
+      - name: Collect licenses
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: pb
+        run: steps/08-licenses.sh 2>&1 | tee -a "$LOG"
+      - name: Package the engine
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash sailing/.github/scripts/package-engine.sh ${{ matrix.os }} ${{ matrix.cpu }} pb/staging engine 2>&1 | tee -a "$LOG"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: engine-${{ matrix.os }}-${{ matrix.cpu }}
+          path: engine/
+      - name: Close the log
+        if: always()
+        run: echo "RESULT ${{ job.status }}" >> "$LOG"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: logs-engine-${{ matrix.os }}-${{ matrix.cpu }}
+          path: logs/
+
+  wheels:
+    name: wheels ${{ matrix.target }}
+    needs: engine
+    if: ${{ !cancelled() }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux_x64, engine: engine-linux-x64, runner: ubuntu-24.04, archs: x86_64,
+              pypdfium2: manylinux_2_17_x86_64, binary: libsailing_pdfium.so }
+          - { target: linux_arm64, engine: engine-linux-arm64, runner: ubuntu-24.04, archs: aarch64,
+              pypdfium2: manylinux_2_17_aarch64, binary: libsailing_pdfium.so }
+          - { target: darwin_arm64, engine: engine-mac-arm64, runner: macos-15, archs: arm64,
+              pypdfium2: macosx_13_0_arm64, binary: libsailing_pdfium.dylib }
+          - { target: darwin_x64, engine: engine-mac-x64, runner: macos-15, archs: x86_64,
+              pypdfium2: macosx_13_0_x86_64, binary: libsailing_pdfium.dylib }
+          - { target: windows_x64, engine: engine-win-x64, runner: windows-2022, archs: AMD64,
+              pypdfium2: win_amd64, binary: sailing_pdfium.dll }
+    defaults:
+      run:
+        shell: bash
+    env:
+      SAILING_PDF_ENGINE_BINARY: ${{ github.workspace }}/engine/${{ matrix.binary }}
+      CIBW_BUILD: "cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
+      CIBW_SKIP: "*-musllinux_*"
+      CIBW_ARCHS: ${{ matrix.archs }}
+      CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
+      CIBW_MANYLINUX_AARCH64_IMAGE: manylinux_2_28
+      CIBW_ENVIRONMENT_LINUX: SAILING_PDF_ENGINE_BINARY=/project/engine/${{ matrix.binary }}
+      CIBW_TEST_REQUIRES: pytest reportlab pypdf
+      CIBW_TEST_COMMAND: python -m pytest {project}/tests -q -p no:cacheprovider
+      # Emulated aarch64 is slow: test one Python version there.
+      CIBW_TEST_SKIP: "cp310-manylinux_aarch64 cp311-manylinux_aarch64 cp313-manylinux_aarch64 cp314-manylinux_aarch64 cp315-manylinux_aarch64"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Log file
+        run: |
+          mkdir -p logs
+          echo "LOG=$(pwd)/logs/wheels-${{ matrix.target }}.log" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v7
+        with:
+          name: ${{ matrix.engine }}
+          path: engine
+      - name: Engine bindings and licenses for ${{ matrix.target }}
+        run: bash .github/scripts/prepare-wheel.sh ${{ matrix.pypdfium2 }} engine ${{ matrix.binary }} 2>&1 | tee -a "$LOG"
+      - name: macOS deployment target of the engine
+        if: runner.os == 'macOS'
+        run: echo "MACOSX_DEPLOYMENT_TARGET=$(cat engine/minos.txt)" | tee -a "$GITHUB_ENV" "$LOG"
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.archs == 'aarch64'
+        with:
+          platforms: arm64
+      - name: Build and test wheels
+        run: |
+          python -m pip install "cibuildwheel==$CIBUILDWHEEL_VERSION" 2>&1 | tail -n 1 | tee -a "$LOG"
+          python -m cibuildwheel --output-dir wheelhouse 2>&1 | tee -a "$LOG"
+      - name: Every wheel carries the engine and needs no pypdfium2
+        run: |
+          python - "${{ matrix.binary }}" wheelhouse/*.whl <<'EOF' 2>&1 | tee -a "$LOG"
+          import email, sys, zipfile
+          binary, wheels = sys.argv[1], sys.argv[2:]
+          assert len(wheels) == 6, wheels
+          for path in wheels:
+              wheel = zipfile.ZipFile(path)
+              names = wheel.namelist()
+              meta = email.message_from_bytes(wheel.read(
+                  next(n for n in names if n.endswith(".dist-info/METADATA"))))
+              requires = meta.get_all("Requires-Dist") or []
+              assert any(n.endswith("/_pdfium/_raw/" + binary) for n in names), path
+              assert not any(r.startswith("pypdfium2") for r in requires), (path, requires)
+              # the engine's license texts inside the package, not only in dist-info
+              assert any(n.startswith("sailing_pdf/_pdfium/licenses/pdfium/") for n in names), path
+              assert any(n.startswith("sailing_pdf/_pdfium/licenses/pypdfium2/") for n in names), path
+              print("ok", path.split("/")[-1])
+          EOF
+      - uses: actions/upload-artifact@v6
+        with:
+          name: wheels-${{ matrix.target }}
+          path: wheelhouse/*.whl
+      - name: Close the log
+        if: always()
+        run: echo "RESULT ${{ job.status }}" >> "$LOG"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: logs-wheels-${{ matrix.target }}
+          path: logs/
+
+  sdist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build --sdist
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  release:
+    needs: [engine, wheels, sdist]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: sdist
+          path: dist
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: engine-*
+          path: engines
+      - name: Engine archives
+        run: |
+          cd engines
+          for dir in engine-*; do (cd "$dir" && zip -qr "../../dist/sailing-$dir.zip" .); done
+          ls -la ../dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: dist/*
+
+  status:
+    # Writes job results and log tails to the ci-status branch, so they can be read with
+    # git alone (the repository is private).
+    needs: [engine, wheels, sdist, release]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          pattern: logs-*
+          path: logs
+          merge-multiple: true
+      - name: Publish the status
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p logs out
+          {
+            echo "run ${{ github.run_id }} ref ${{ github.ref_name }} sha ${{ github.sha }}"
+            echo "engine ${{ needs.engine.result }}"
+            echo "wheels ${{ needs.wheels.result }}"
+            echo "sdist ${{ needs.sdist.result }}"
+            echo "release ${{ needs.release.result }}"
+          } > out/STATUS.txt
+          for log in logs/*.log; do
+            [ -e "$log" ] || continue
+            echo "$(basename "$log" .log) $(grep -h '^RESULT' "$log" | tail -1)" >> out/STATUS.txt
+            tail -n 400 "$log" > "out/$(basename "$log")"
+          done
+          cat out/STATUS.txt
+          cd out
+          git init -q -b ci-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI status: ${{ github.ref_name }} (run ${{ github.run_id }})"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci-status

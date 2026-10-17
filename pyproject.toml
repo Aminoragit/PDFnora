@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sailing-pdf"
-dynamic = ["version"]
+dynamic = ["version", "dependencies"]  # dependencies: setup.py (engine or not)
 description = "Fast local PDF text, table and image extraction in reading order, with its own PDFium-based engine"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,11 +15,9 @@ keywords = [
     "pdf", "pdfium", "pdf-extraction", "text-extraction", "table-extraction",
     "reading-order", "pymupdf-alternative", "rag", "document-parsing",
 ]
-# Lower bounds are the oldest versions the test suite has passed with.
-dependencies = [
-    "pypdfium2>=5.0,<6",
-    "Pillow>=10.0",
-]
+# Dependencies (setup.py): Pillow>=10.0, plus pypdfium2>=5.0,<6 as the PDF engine for any
+# build that does not bundle the sailing engine. Lower bounds are the oldest versions the
+# test suite has passed with.
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

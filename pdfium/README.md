@@ -128,9 +128,24 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   SAILING_PDF_ENGINE_BINARY=path/to/pdfium.dll python -m build
   ```
 
-  A wheel with the engine is platform-specific. The bundled bindings are generated for
-  Windows x64, so only that engine can be bundled for now; other platforms need their
-  own build and bindings.
+  A wheel with the engine is platform-specific, and the bindings must be generated for
+  the same platform: `tools/vendor_pdfium.py --from SITE` takes them from that platform's
+  pypdfium2 wheel and records the platform in `_raw/version.json`, and `setup.py` refuses
+  an engine whose bindings are for another platform. The repository keeps the Windows x64
+  bindings. Without a matching engine a build depends on pypdfium2 instead.
+- `.github/workflows/release.yml` does this for every platform. The `engine` job builds
+  PDFium chromium/8076 with pdfium-binaries' steps (revision `5b4d6b2e`), applies this
+  patch after theirs with no fuzz, and packages the library under its own name
+  (`.github/scripts/package-engine.sh`: `sailing_pdfium.dll`, `libsailing_pdfium.so`
+  with that soname, `libsailing_pdfium.dylib` with that install name, ad hoc signed), with
+  its licenses and `args.gn`. Engines are cached by patch and build-script hash, so a tag
+  reuses what main built. The `wheels` job regenerates the bindings for each target
+  (`.github/scripts/prepare-wheel.sh`), builds CPython 3.10–3.15 wheels with
+  cibuildwheel (manylinux_2_28; the macOS deployment target follows the engine's), runs
+  the test suite against each installed wheel, and checks that every wheel carries the
+  engine and does not require pypdfium2. Targets: Windows x64, Linux x86_64 and aarch64,
+  macOS arm64 and x86_64. A `v*` tag attaches wheels, sdist and engine archives to a
+  pre-release; job results and log tails go to the `ci-status` branch.
 - At run time `sailing_pdf._engine` picks the bundled engine when its binary is present,
   else pypdfium2; `SAILING_PDF_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
 

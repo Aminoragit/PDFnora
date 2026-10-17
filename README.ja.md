@@ -14,16 +14,20 @@ sailing_pdf は、PDF からテキスト・表・画像を**読み順どおり�
 
 ## インストール
 
-Python **3.10 以上**。PyPI には未公開のため、リポジトリを取得してルートでインストールします。
+Python **3.10 以上**。PyPI には未公開です。
+
+**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)から Python のバージョンとプラットフォームに合う wheel を取得してインストールします。ファイル名で選びます。たとえば Windows x64 の Python 3.12 は `cp312-cp312-win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルです。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install .
+python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 ```
 
-**エンジン**: Windows x64 の wheel には sailing エンジンが入っています。エンジンが入っていないインストール（他の OS、エンジンなしのソースビルド）は、依存として入る `pypdfium2`（>=5.0,<6）の PDFium を代替エンジンとして使い、結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf._engine.ENGINE_VERSION` と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。その他の依存は `Pillow>=10.0` です。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
+**ソースから**: リポジトリを取得し、ルートで `python -m pip install .` を実行します（下のエンジンの説明を参照）。
+
+**エンジン**: リリース wheel（Windows x64、Linux x86_64・aarch64（glibc 2.28 以上）、macOS arm64・x86_64／CPython 3.10–3.15）には sailing エンジンとネイティブコアが入っており、依存は `Pillow>=10.0` だけです。エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf._engine.ENGINE_VERSION` と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
 
 ## クイックスタート
 
@@ -205,7 +209,7 @@ python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # エンジンのバインディングを再生成（pypdfium2 5.14.0 ベース）
 ```
 
-テストは合成 PDF だけを使います。韓国語テストは Windows では Malgun Gothic を自動で使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します（未指定ならそのテストだけスキップ）。`tests/test_native.py` はネイティブコアと純 Python の結果が同一であることを確認します。変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。 エンジンのビルド、パッチ、エンジンを同梱する wheel は [pdfium/README.md](pdfium/README.md) を参照してください。
+テストは合成 PDF だけを使います。韓国語テストは Windows では Malgun Gothic を自動で使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します（未指定ならそのテストだけスキップ）。`tests/test_native.py` はネイティブコアと純 Python の結果が同一であることを確認します。変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。 エンジンのビルド、パッチ、エンジンを同梱する wheel は [pdfium/README.md](pdfium/README.md) を参照してください。`.github/workflows/release.yml` が各プラットフォームのエンジンと wheel をビルド・テストし、`v*` タグを push するとリリースに添付します。
 
 ## ライセンス
 
@@ -216,7 +220,7 @@ python tools/vendor_pdfium.py   # エンジンのバインディングを再生�
 | コンポーネント | 役割 | ライセンス |
 | --- | --- | --- |
 | sailing_pdf（内部 paper_columnfix、tables を含む） | API、レイアウト、表検出 | Apache-2.0 |
-| sailing エンジン: [PDFium](https://pdfium.googlesource.com/pdfium/) + [テキスト抽出パッチ](pdfium/README.md) | 同梱 PDF エンジン（`sailing_pdf/_pdfium`、Windows x64 wheel） | BSD-3-Clause およびビルドに含まれるサードパーティ条項（`sailing_pdf/_pdfium/licenses/pdfium`） |
+| sailing エンジン: [PDFium](https://pdfium.googlesource.com/pdfium/) + [テキスト抽出パッチ](pdfium/README.md) | 同梱 PDF エンジン（`sailing_pdf/_pdfium`、リリース wheel） | BSD-3-Clause およびビルドに含まれるサードパーティ条項（`sailing_pdf/_pdfium/licenses/pdfium`） |
 | エンジンのバインディングとヘルパー（[pypdfium2](https://github.com/pypdfium2-team/pypdfium2) から取り込み、パッケージ名のみ変更） | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause（`sailing_pdf/_pdfium/licenses/pypdfium2`） |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 同梱エンジンがないインストールの代替エンジン | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 画像バッファとエンコード | MIT-CMU（HPND 系） |

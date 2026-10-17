@@ -14,16 +14,20 @@ sailing_pdf 是一个快速的本地库，**按阅读顺序**从 PDF 中提取�
 
 ## 安装
 
-需要 Python **3.10+**。尚未发布到 PyPI，请下载仓库并在根目录安装。
+需要 Python **3.10+**。尚未发布到 PyPI。
+
+**发布版 wheel（推荐）**：从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与 Python 版本和平台对应的 wheel 并安装。按文件名选择：例如 Windows x64 上的 Python 3.12 选含 `cp312-cp312-win_amd64` 的文件，Linux x86_64 选 `manylinux_…_x86_64`，Apple 芯片 Mac 选 `macosx_…_arm64`。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install .
+python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 ```
 
-**引擎**：Windows x64 wheel 内置 sailing 引擎。没有内置引擎的安装（其他系统、未带引擎的源码构建）会使用作为依赖安装的 `pypdfium2`（>=5.0,<6）中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。其他依赖为 `Pillow>=10.0`。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+**从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。
+
+**引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.28+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
 
 ## 快速开始
 
@@ -205,7 +209,7 @@ python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.14.0）
 ```
 
-测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。`tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。变更记录见 [CHANGELOG.md](CHANGELOG.md)。 引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](pdfium/README.md)。
+测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。`tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。变更记录见 [CHANGELOG.md](CHANGELOG.md)。 引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](pdfium/README.md)。`.github/workflows/release.yml` 为各平台构建并测试引擎和 wheel，推送 `v*` 标签时附加到发布版。
 
 ## 许可
 
@@ -216,7 +220,7 @@ python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.
 | 组件 | 作用 | 许可 |
 | --- | --- | --- |
 | sailing_pdf（含内部 paper_columnfix、tables） | API、布局、表格检测 | Apache-2.0 |
-| sailing 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](pdfium/README.md) | 内置 PDF 引擎（`sailing_pdf/_pdfium`，Windows x64 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`sailing_pdf/_pdfium/licenses/pdfium`） |
+| sailing 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](pdfium/README.md) | 内置 PDF 引擎（`sailing_pdf/_pdfium`，发布版 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`sailing_pdf/_pdfium/licenses/pdfium`） |
 | 引擎绑定与辅助代码（取自 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)，仅更改包名） | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause（`sailing_pdf/_pdfium/licenses/pypdfium2`） |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 没有内置引擎时的备用引擎 | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 图像缓冲与编码 | MIT-CMU（HPND 系） |

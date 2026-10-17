@@ -14,16 +14,20 @@ PyMuPDF와 익숙한 `open()` / `get_text()` / `get_pixmap()` 인터페이스를
 
 ## 설치
 
-Python **3.10 이상**. 아직 PyPI에 공개되지 않았으므로 저장소를 내려받아 루트에서 설치합니다.
+Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
+
+**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다. 파일 이름으로 고릅니다. 예를 들어 Windows x64의 Python 3.12는 `cp312-cp312-win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일입니다.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install .
+python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
 ```
 
-**엔진**: Windows x64 wheel에는 sailing 엔진이 들어 있습니다. 엔진이 들어 있지 않은 설치(다른 OS, 엔진 없이 소스에서 빌드)는 의존성으로 함께 설치되는 `pypdfium2`(>=5.0,<6)의 PDFium을 대체 엔진으로 써서 같은 결과를 내며, 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf._engine.ENGINE_VERSION`과 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. 그 밖의 의존성은 `Pillow>=10.0`입니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
+**소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).
+
+**엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.28 이상), macOS arm64·x86_64 / CPython 3.10–3.15)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf._engine.ENGINE_VERSION`과 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
 
 ## 빠른 시작
 
@@ -205,7 +209,7 @@ python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 기준)
 ```
 
-테스트는 합성 PDF만 사용합니다. 한글 테스트용 폰트는 Windows의 맑은 고딕을 자동으로 찾고, 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다(없으면 해당 테스트만 건너뜀). `tests/test_native.py`는 네이티브 코어와 순수 파이썬의 결과가 같은지 비교합니다. 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다. 엔진 빌드·패치·wheel 포함 방법은 [pdfium/README.md](pdfium/README.md)에 있습니다.
+테스트는 합성 PDF만 사용합니다. 한글 테스트용 폰트는 Windows의 맑은 고딕을 자동으로 찾고, 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다(없으면 해당 테스트만 건너뜀). `tests/test_native.py`는 네이티브 코어와 순수 파이썬의 결과가 같은지 비교합니다. 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다. 엔진 빌드·패치·wheel 포함 방법은 [pdfium/README.md](pdfium/README.md)에 있습니다. 플랫폼별 엔진과 wheel은 `.github/workflows/release.yml`이 빌드하고 테스트하며, `v*` 태그를 올리면 릴리스에 첨부합니다.
 
 ## 라이선스
 
@@ -216,7 +220,7 @@ python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 �
 | 구성 요소 | 역할 | 원래 라이선스 |
 | --- | --- | --- |
 | sailing_pdf (내부 paper_columnfix, tables 포함) | API·레이아웃·표 탐지 | Apache-2.0 |
-| sailing 엔진: [PDFium](https://pdfium.googlesource.com/pdfium/) + [텍스트 추출 패치](pdfium/README.md) | 내장 PDF 엔진 (`sailing_pdf/_pdfium`, Windows x64 wheel) | BSD-3-Clause 및 빌드에 포함된 제3자 라이선스 (`sailing_pdf/_pdfium/licenses/pdfium`) |
+| sailing 엔진: [PDFium](https://pdfium.googlesource.com/pdfium/) + [텍스트 추출 패치](pdfium/README.md) | 내장 PDF 엔진 (`sailing_pdf/_pdfium`, 릴리스 wheel) | BSD-3-Clause 및 빌드에 포함된 제3자 라이선스 (`sailing_pdf/_pdfium/licenses/pdfium`) |
 | 엔진 바인딩·헬퍼 ([pypdfium2](https://github.com/pypdfium2-team/pypdfium2)에서 가져와 패키지 이름만 바꿈) | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause (`sailing_pdf/_pdfium/licenses/pypdfium2`) |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 내장 엔진이 없는 설치의 대체 엔진 | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 이미지 버퍼·인코딩 | MIT-CMU (HPND 계열) |

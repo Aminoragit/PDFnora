@@ -43,6 +43,7 @@ def test_bundled_engine_is_used_when_its_binary_is_present():
 
 
 def test_engine_can_be_chosen_explicitly():
+    pytest.importorskip("pypdfium2")  # wheels with the bundled engine do not install it
     fallback = probe("pypdfium2")
     assert fallback.returncode == 0, fallback.stderr
     assert json.loads(fallback.stdout) == {"bundled": False,

@@ -9,9 +9,12 @@ from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+import sailing_pdf
+
 WIDTH, HEIGHT = A4
-# Child processes import the package from here when it is not installed.
-REPO_ROOT = Path(__file__).resolve().parents[1]
+# Child processes run from the directory the package was imported from (the checkout, or
+# site-packages for an installed wheel), so they import that same package.
+REPO_ROOT = Path(sailing_pdf.__file__).resolve().parents[1]
 
 
 def article_ids(text: str) -> list[int]:

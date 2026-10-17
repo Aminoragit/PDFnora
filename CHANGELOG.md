@@ -47,6 +47,13 @@
   into the page before table detection and could produce spurious tables or split table
   rows. Pages whose annotations add text (filled forms, free text, stamps) are still read
   in place.
+- On one-column pages a short block below a table that did not overlap it horizontally
+  (a heading after a centred table, a footnote) was read before the table. Such blocks now
+  follow it; blocks beside a table keep their place (45 of 3,315 test pages changed, each
+  with fewer out-of-order blocks).
+- `extract(output_dir)` and `sailing-pdf -o` failed with a generic error when the output
+  directory's parent did not exist. Missing parents are now created, and removed again if
+  the export fails; a path through a file is reported as `invalid_output_directory`.
 
 ## 0.2.0 — 2026-10-14
 

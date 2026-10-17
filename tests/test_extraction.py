@@ -42,6 +42,32 @@ def test_ruled_table_excluded_from_text(pdf):
     assert not any("Cell-0-0" in block.content for block in blocks if block.type == "text")
 
 
+def test_heading_below_a_centred_table_follows_it(pdf):
+    # A short heading under a centred table does not overlap it horizontally; on a
+    # one-column page it must still be read after the table, not before it.
+    document = canvas.Canvas(str(pdf), pagesize=A4)
+    document.setFont("Helvetica", 14)
+    document.drawString(60, HEIGHT - 60, "Invoice heading above the table")
+    document.setFont("Helvetica", 10)
+    for x in (180, 280, 380):
+        document.line(x, HEIGHT - 200, x, HEIGHT - 100)
+    for y in (100, 125, 150, 175, 200):
+        document.line(180, HEIGHT - y, 380, HEIGHT - y)
+    for row in range(4):
+        for column in range(2):
+            document.drawString(190 + column * 100, HEIGHT - 117 - row * 25, f"Cell-{row}-{column}")
+    document.setFont("Helvetica", 12)
+    document.drawString(60, HEIGHT - 240, "Notes")
+    document.setFont("Helvetica", 10)
+    for row in range(3):
+        document.drawString(60, HEIGHT - 290 - row * 14,
+                            f"Note line {row} runs across the page under the table and the heading.")
+    document.save()
+    blocks = sailing_pdf.extract(pdf, render_pages=False, extract_images=False).pages[0].blocks
+    order = ["table" if b.type == "table" else b.content.split()[0] for b in blocks]
+    assert order.index("Invoice") < order.index("table") < order.index("Notes") < order.index("Note")
+
+
 def test_slide_frame_keeps_paragraphs_as_text(pdf):
     document = canvas.Canvas(str(pdf), pagesize=A4)
     document.rect(30, 30, WIDTH - 60, HEIGHT - 60)
@@ -143,6 +169,16 @@ def test_failed_export_removes_only_its_own_files(pdf, tmp_path):
     with pytest.raises(ValueError, match="image_limit_exceeded"):
         sailing_pdf.extract(pdf, existing, settings=Settings(max_images=1))
     assert existing.is_dir() and not any(existing.iterdir())
+    nested = tmp_path / "new" / "parents" / "out"
+    with pytest.raises(ValueError, match="image_limit_exceeded"):
+        sailing_pdf.extract(pdf, nested, settings=Settings(max_images=1))
+    assert not (tmp_path / "new").exists()  # parents this call created are removed too
+    sailing_pdf.extract(pdf, nested)
+    assert (nested / "document.json").is_file()
+    blocker = tmp_path / "file"
+    blocker.write_text("not a directory")
+    with pytest.raises(ValueError, match="invalid_output_directory"):
+        sailing_pdf.extract(pdf, blocker / "out")
 
 
 def test_output_directory_must_be_new_or_empty(pdf, tmp_path):

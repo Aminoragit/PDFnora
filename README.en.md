@@ -60,7 +60,7 @@ output/
   image-<sha256>.png   # other embedded images (extract_images=False / --no-images to skip)
 ```
 
-`output` must be new or empty; existing files are never overwritten. Each image is stored once per document. Besides paths, `bytes` and binary streams are accepted: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
+`output` must be new or empty (missing parent directories are created); existing files are never overwritten. Each image is stored once per document. Besides paths, `bytes` and binary streams are accepted: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
 
 ## Migrating from PyMuPDF
 

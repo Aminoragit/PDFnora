@@ -416,14 +416,22 @@ def _image_blocks(page, number: int, dpi: int, size: tuple[int, int], assets: _A
     return blocks
 
 
-def _insert_visuals(blocks: list[Block], visuals: list[Block]) -> list[Block]:
+def _insert_visuals(blocks: list[Block], visuals: list[Block], columns: bool = True) -> list[Block]:
     # Preserve ColumnFix's left-before-right text order; do not globally y-sort.
     for block in sorted(visuals, key=lambda b: (b.bbox.y, b.bbox.x)):
-        same_column = [i for i, text in enumerate(blocks)
-                       if text.bbox.x <= block.bbox.x + block.bbox.w
-                       and text.bbox.x + text.bbox.w >= block.bbox.x]
+        def beside(text: Block) -> bool:
+            return (text.bbox.x > block.bbox.x + block.bbox.w
+                    or text.bbox.x + text.bbox.w < block.bbox.x)
+        same_column = [i for i, text in enumerate(blocks) if not beside(text)]
         position = next((i for i in same_column if blocks[i].bbox.y > block.bbox.y),
                         same_column[-1] + 1 if same_column else len(blocks))
+        if not columns:
+            # On a page read as one column, a block that starts below the visual follows
+            # it even when it does not overlap it: a short heading after a centred table.
+            # Blocks beside the visual (instructions next to a tall table) keep their place.
+            while (position > 0 and beside(blocks[position - 1])
+                   and blocks[position - 1].bbox.y >= block.bbox.y + block.bbox.h):
+                position -= 1
         blocks.insert(position, block)
     return blocks
 
@@ -473,7 +481,7 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                          rows=t.rows, rect=t.bbox) for t in tables]
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, dpi, size, assets, warnings))
-        blocks = _insert_visuals(blocks, visuals)
+        blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
         if sum(len(b.content) + len(b.markdown) for b in blocks) > document.settings.max_output_chars:
             raise ValueError("output_limit_exceeded")
         image_path = None
@@ -588,7 +596,7 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
     pixel_size((1.0, 1.0), dpi, document.settings)
     directory = None
     assets = None
-    created_directory = False
+    created_directories: list[Path] = []  # deepest first
     if output_dir is not None:
         directory = Path(output_dir).absolute()
         if directory.is_symlink():
@@ -599,8 +607,15 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
             if any(directory.iterdir()):
                 raise ValueError("output_directory_not_empty")
         else:
-            directory.mkdir()
-            created_directory = True
+            # Missing parents are created as well, and removed again if the export fails.
+            missing = directory
+            while not missing.exists() and missing != missing.parent:
+                created_directories.append(missing)
+                missing = missing.parent
+            try:
+                directory.mkdir(parents=True)
+            except OSError:
+                raise ValueError("invalid_output_directory") from None
         assets = _Assets(directory, document.settings)
     try:
         # A worker costs about half a second to start: give each enough pages to pay off.
@@ -633,11 +648,11 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
             assets.finish(raise_errors=False)
             for target in reversed(assets.created):
                 target.unlink(missing_ok=True)
-        if created_directory and directory is not None:
+        for created in created_directories:
             try:
-                directory.rmdir()
+                created.rmdir()
             except OSError:
-                pass  # Something else was put there; keep it and report the original error.
+                break  # Something else was put there; keep it and report the original error.
         raise
 
 

@@ -60,7 +60,7 @@ output/
   image-<sha256>.png   # 그 밖의 임베디드 이미지 (extract_images=False / --no-images로 제외)
 ```
 
-`output`은 새 디렉터리이거나 비어 있어야 하고, 기존 파일을 덮어쓰지 않습니다. 같은 이미지는 문서 내에서 한 번만 저장합니다. 경로 대신 `bytes`나 바이너리 스트림도 받습니다: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
+`output`은 새 디렉터리이거나 비어 있어야 하고(없는 상위 디렉터리는 만듭니다), 기존 파일을 덮어쓰지 않습니다. 같은 이미지는 문서 내에서 한 번만 저장합니다. 경로 대신 `bytes`나 바이너리 스트림도 받습니다: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
 
 ## PyMuPDF에서 옮기기
 

@@ -60,7 +60,7 @@ output/
   image-<sha256>.png   # その他の埋め込み画像（extract_images=False / --no-images で省略）
 ```
 
-`output` は新規または空のディレクトリである必要があり、既存ファイルは上書きしません。同じ画像は文書内で 1 回だけ保存します。パスのほか `bytes` やバイナリストリームも受け付けます: `sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
+`output` は新規または空のディレクトリである必要があり（存在しない親ディレクトリは作成します）、既存ファイルは上書きしません。同じ画像は文書内で 1 回だけ保存します。パスのほか `bytes` やバイナリストリームも受け付けます: `sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
 
 ## PyMuPDF からの移行
 

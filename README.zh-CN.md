@@ -60,7 +60,7 @@ output/
   image-<sha256>.png   # 其他内嵌图片（extract_images=False / --no-images 跳过）
 ```
 
-`output` 必须是新目录或空目录，从不覆盖已有文件。相同图片在文档内只保存一次。除路径外也接受 `bytes` 和二进制流：`sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
+`output` 必须是新目录或空目录（不存在的上级目录会自动创建），从不覆盖已有文件。相同图片在文档内只保存一次。除路径外也接受 `bytes` 和二进制流：`sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
 
 ## 从 PyMuPDF 迁移
 

@@ -25,6 +25,23 @@ python -m venv .venv
 python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
+**필요한 wheel만 받기**: `tools/install_wheel.py`가 실행한 Python의 버전·OS·CPU(Linux는 glibc, macOS는 OS 버전까지)를 읽어 맞는 wheel **하나만** 받아 설치합니다. 표준 라이브러리만 쓰므로 아무것도 설치하지 않은 Python에서 바로 실행되고, 받은 파일은 GitHub가 알려 주는 SHA-256과 대조합니다. 저장소가 private이므로 읽기 권한이 있는 토큰을 환경 변수 `GH_TOKEN`에 넣습니다(토큰은 출력하지 않고, 다운로드가 넘어가는 저장소 서버로는 보내지 않습니다). 설치할 Python(가상환경의 python 등)으로 실행합니다.
+
+```bash
+python tools/install_wheel.py                          # 최신 릴리스에서 맞는 wheel 하나만 받아 설치
+python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels/0.3.1   # 네트워크 없이 폴더에서 맞는 것 하나만 골라 설치
+python tools/install_wheel.py --show                   # 이 Python이 받을 wheel의 기준(버전·OS·CPU)만 출력
+```
+
+저장소를 받을 때 `wheels/`(약 112MB)를 빼려면 부분 clone을 씁니다:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
+cd sailing_pdf
+git sparse-checkout set --no-cone '/*' '!/wheels/'
+```
+
 **소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).
 
 **엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.17 이상), macOS arm64·x86_64 / CPython 3.10–3.15)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf._engine.ENGINE_VERSION`과 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).

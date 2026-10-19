@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `tools/install_wheel.py`: downloads and installs only the wheel that fits the running Python,
+  operating system and CPU (with the glibc or macOS version), from the GitHub release or from a
+  local folder of wheels. Standard library only; the download is checked against the SHA-256
+  that GitHub reports, and the token (`GH_TOKEN`) is not sent on to the storage host that
+  downloads redirect to.
+- The repository keeps the 0.3.1 release wheels in `wheels/0.3.1/` with `SHA256SUMS.txt`
+  (excluded from the sdist). The READMEs show a partial clone that leaves them out.
+
 ## 0.3.1 — 2026-10-17
 
 ### Performance

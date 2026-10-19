@@ -25,6 +25,23 @@ python -m venv .venv
 python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
+**只下载需要的 wheel**：`tools/install_wheel.py` 读取所运行 Python 的版本、操作系统和 CPU（Linux 还有 glibc，macOS 还有系统版本），**只下载并安装匹配的那一个** wheel。它只用标准库，在什么都没装的 Python 上也能直接运行，并用 GitHub 给出的 SHA-256 校验下载文件。仓库是私有的，请把有读取权限的令牌放进环境变量 `GH_TOKEN`（令牌不会被打印，也不会转发给下载重定向到的存储服务器）。请用要安装 sailing_pdf 的 Python（例如虚拟环境中的 python）运行。
+
+```bash
+python tools/install_wheel.py                          # 从最新发布版只下载并安装匹配的 wheel
+python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels/0.3.1   # 离线：从文件夹中只挑选匹配的一个
+python tools/install_wheel.py --show                   # 只打印此 Python 需要的条件（版本、系统、CPU）
+```
+
+克隆仓库时如要跳过 `wheels/`（约 112MB），使用部分克隆：
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
+cd sailing_pdf
+git sparse-checkout set --no-cone '/*' '!/wheels/'
+```
+
 **从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。
 
 **引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.17+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。

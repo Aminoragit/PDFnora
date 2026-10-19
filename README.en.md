@@ -25,6 +25,23 @@ python -m venv .venv
 python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
+**Only the wheel you need**: `tools/install_wheel.py` reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get sailing_pdf (a venv's python, for example).
+
+```bash
+python tools/install_wheel.py                          # newest release: download and install the one matching wheel
+python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels/0.3.1   # offline: pick the matching wheel from a folder
+python tools/install_wheel.py --show                   # print what this Python needs (version, OS, CPU)
+```
+
+To clone the repository without `wheels/` (about 112 MB), use a partial clone:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
+cd sailing_pdf
+git sparse-checkout set --no-cone '/*' '!/wheels/'
+```
+
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 
 **Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).

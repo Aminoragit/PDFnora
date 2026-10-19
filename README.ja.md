@@ -16,13 +16,13 @@ sailing_pdf は、PDF からテキスト・表・画像を**読み順どおり�
 
 Python **3.10 以上**。PyPI には未公開です。
 
-**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)から Python のバージョンとプラットフォームに合う wheel を取得してインストールします。ファイル名で選びます。たとえば Windows x64 の Python 3.12 は `cp312-cp312-win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルです。
+**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)またはリポジトリの [`wheels/0.3.1/`](wheels/0.3.1)（同じ wheel 30 個、SHA-256 は `SHA256SUMS.txt`）から Python のバージョンとプラットフォームに合う wheel を取得してインストールします。ファイル名で選びます。たとえば Windows x64 の Python 3.12 は `cp312-cp312-win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルです。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
+python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
 **ソースから**: リポジトリを取得し、ルートで `python -m pip install .` を実行します（下のエンジンの説明を参照）。

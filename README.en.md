@@ -16,13 +16,13 @@ Familiar `open()` / `get_text()` / `get_pixmap()` calls are provided, but this i
 
 Python **3.10+**. Not yet on PyPI.
 
-**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) and install it. Pick it by file name: Python 3.12 on Windows x64 is the one with `cp312-cp312-win_amd64`, Linux x86_64 has `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`.
+**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) or the repository's [`wheels/0.3.1/`](wheels/0.3.1) (the same 30 wheels; SHA-256 in `SHA256SUMS.txt`) and install it. Pick it by file name: Python 3.12 on Windows x64 is the one with `cp312-cp312-win_amd64`, Linux x86_64 has `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
+python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).

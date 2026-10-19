@@ -16,13 +16,13 @@ PyMuPDF와 익숙한 `open()` / `get_text()` / `get_pixmap()` 인터페이스를
 
 Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 
-**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다. 파일 이름으로 고릅니다. 예를 들어 Windows x64의 Python 3.12는 `cp312-cp312-win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일입니다.
+**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases) 또는 저장소의 [`wheels/0.3.1/`](wheels/0.3.1)(같은 wheel 30개, SHA-256은 `SHA256SUMS.txt`)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다. 파일 이름으로 고릅니다. 예를 들어 Windows x64의 Python 3.12는 `cp312-cp312-win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일입니다.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
+python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
 **소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).

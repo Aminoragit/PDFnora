@@ -16,13 +16,13 @@ sailing_pdf 是一个快速的本地库，**按阅读顺序**从 PDF 中提取�
 
 需要 Python **3.10+**。尚未发布到 PyPI。
 
-**发布版 wheel（推荐）**：从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与 Python 版本和平台对应的 wheel 并安装。按文件名选择：例如 Windows x64 上的 Python 3.12 选含 `cp312-cp312-win_amd64` 的文件，Linux x86_64 选 `manylinux_…_x86_64`，Apple 芯片 Mac 选 `macosx_…_arm64`。
+**发布版 wheel（推荐）**：从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 或仓库中的 [`wheels/0.3.1/`](wheels/0.3.1)（同样的 30 个 wheel，SHA-256 见 `SHA256SUMS.txt`）下载与 Python 版本和平台对应的 wheel 并安装。按文件名选择：例如 Windows x64 上的 Python 3.12 选含 `cp312-cp312-win_amd64` 的文件，Linux x86_64 选 `manylinux_…_x86_64`，Apple 芯片 Mac 选 `macosx_…_arm64`。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install ./sailing_pdf-0.3.0-cp312-cp312-win_amd64.whl
+python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
 ```
 
 **从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。

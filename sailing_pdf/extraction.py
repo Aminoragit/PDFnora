@@ -24,7 +24,8 @@ from .paper_columnfix import (
     DEFAULT_PAGE_BOX, LAYOUT_VERSION, Box, PdfSource, Settings, _characters, _get_lines,
     _reads_left_to_right, _split_upright, analyze_page, apply_rect, page_objects, page_size, visible_matrix,
 )
-from .tables import cell_rows, cells_bbox, find_cell_groups, ruling_edges, text_edges
+from . import tables as _tables
+from .tables import TooComplex, cell_rows, cells_bbox, find_cell_groups, ruling_edges, text_edges
 
 if TYPE_CHECKING:
     from .document import Document
@@ -168,19 +169,23 @@ def _short_cell(text: str) -> bool:
             and not (len(text) >= 14 and text.endswith((".", "!", "?", "。", "！", "？"))))
 
 
-def find_tables(page, prepared, lines,
-                shapes: dict | None = None) -> tuple[list[Table], list[str], set[int]]:
+def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
     """Ruled tables from vector rules; borderless ones only from aligned short cells.
 
     Also returns the char indices of the glyphs placed in table cells. Each glyph
     lands in at most one cell of one accepted table, and exactly those glyphs leave
     the running text, so nothing is lost between a table's frame and its grid.
+    Rules over a work limit (see tables.MAX_TABLE_STEPS) give a warning instead of
+    ruled tables; cells over it give no tables at all, so the text stays running text.
     """
     glyphs, raw = prepared
     width, height = page_size(page)
-    horizontal, vertical, too_complex = ruling_edges(page, shapes)
+    horizontal, vertical, too_complex = ruling_edges(page)
+    try:
+        groups = [] if too_complex else find_cell_groups(horizontal, vertical)
+    except TooComplex:
+        groups, too_complex = [], True
     warnings = ["vector_graphics_too_complex_for_tables"] if too_complex else []
-    groups = find_cell_groups(horizontal, vertical)
     borderless = False
     short_lines = [line for line in lines if _short_cell(line.text)
                    and line.bbox.width <= width * 0.35]
@@ -192,12 +197,22 @@ def find_tables(page, prepared, lines,
             aligned_rows.append([line])
     if not groups and sum(len(row) >= 3 for row in aligned_rows) >= 3:
         words = [word for line in lines for word in line.words]
-        groups = find_cell_groups(*text_edges(words))
+        try:
+            groups = find_cell_groups(*text_edges(words))
+        except TooComplex:
+            groups = []
+            warnings.append("text_too_complex_for_tables")
         borderless = True
     result: list[Table] = []
     taken: set[int] = set()
+    budget = [_tables.MAX_TABLE_STEPS]  # glyph assignment steps shared by the page's tables
     for cells in groups:
-        extracted, used = cell_rows(cells, glyphs, raw, taken)
+        try:
+            extracted, used = cell_rows(cells, glyphs, raw, taken, budget)
+        except TooComplex:  # Tables are all or nothing, so no glyph is placed twice or lost.
+            warnings.append("text_too_complex_for_tables" if borderless
+                            else "vector_graphics_too_complex_for_tables")
+            return [], list(dict.fromkeys(warnings)), set()
         if borderless:
             filled = [row for row in extracted if any((cell or "").strip() for cell in row)]
             # Long or sentence-like cells mean multi-column prose, not a table.
@@ -223,8 +238,7 @@ def find_tables(page, prepared, lines,
     return result, list(dict.fromkeys(warnings)), taken
 
 
-def detect_tables(page, prepared, lines,
-                  shapes: dict | None = None) -> tuple[list[Table], list[str], set[int]]:
+def detect_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
     """Table detection never fails text extraction; problems become page warnings.
 
     ``prepared`` is None when the page's text does not read left to right.
@@ -233,7 +247,7 @@ def detect_tables(page, prepared, lines,
         return [], ["rotated_tables_not_extracted" if page.get_rotation()
                     else "text_direction_tables_not_extracted"], set()
     try:
-        return find_tables(page, prepared, lines, shapes)
+        return find_tables(page, prepared, lines)
     except MemoryError:
         raise
     except Exception:
@@ -491,7 +505,7 @@ def extract_page(document: Document, index: int, dpi: int = 96,
             upright = _split_upright(prepared[0])[0]
             lines = _get_lines(upright, prepared[1], document.settings) if horizontal_text else []
             tables, warnings, in_tables = detect_tables(
-                page, prepared if horizontal_text else None, lines, document._shapes)
+                page, prepared if horizontal_text else None, lines)
         else:
             tables, warnings, in_tables = [], [], set()
         layout = analyze_page(page, index + 1, document.settings, prepared=prepared,
@@ -536,6 +550,38 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         page.close()
 
 
+# A worker result is plain data plus these classes. It is read with nothing else
+# importable, so a worker whose parser was subverted cannot run code in this process.
+_RESULT_CLASSES = {(cls.__module__, cls.__qualname__): cls
+                   for cls in (PageResult, Block, PixelBox, Diagnostics, Box)}
+_WORKER_ERRORS = {cls.__name__: cls for cls in (MemoryError, KeyboardInterrupt, ValueError,
+                                                 TypeError, OSError, RuntimeError)}
+
+
+class _ResultUnpickler(pickle.Unpickler):
+    def find_class(self, module: str, name: str):
+        cls = _RESULT_CLASSES.get((module, name))
+        if cls is None:
+            raise pickle.UnpicklingError("worker_result_invalid")
+        return cls
+
+
+def _worker_result(output: bytes):
+    """``("ok", value)``, or ``("error", exception)`` rebuilt from the worker's plain report."""
+    status, value = _ResultUnpickler(io.BytesIO(output)).load()
+    if status == "ok":
+        pages, created, pixels, images = value
+        if not (all(isinstance(page, PageResult) for page in pages)
+                and all(isinstance(name, str) and _ASSET_NAME.fullmatch(name) for name in created)
+                and type(pixels) is int and type(images) is int):
+            raise ValueError("worker_result_invalid")
+        return status, value
+    kind, message = value
+    if not (isinstance(kind, str) and isinstance(message, str)):
+        raise ValueError("worker_result_invalid")
+    return status, _WORKER_ERRORS.get(kind, RuntimeError)(message)
+
+
 def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | None,
                  render_pages: bool, extract_images: bool, tables: bool) -> list[PageResult]:
     """Extract pages in ``workers`` processes, each with its own PDFium instance.
@@ -561,9 +607,12 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
                                   stderr=subprocess.DEVNULL)
                  for _ in jobs]
     pool = ThreadPoolExecutor(max_workers=workers)
+    timeout = document.settings.worker_timeout  # all workers start together: one deadline
     try:
-        outputs = list(pool.map(lambda pair: pair[0].communicate(pair[1])[0],
+        outputs = list(pool.map(lambda pair: pair[0].communicate(pair[1], timeout)[0],
                                 zip(processes, jobs)))
+    except subprocess.TimeoutExpired:
+        raise TimeoutError("worker_timeout") from None
     finally:
         # On an interrupt, stop the workers first so the pipe readers can finish.
         for process in processes:
@@ -578,7 +627,7 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
     pixels = images = 0
     for process, output in zip(processes, outputs):
         try:
-            status, value = pickle.loads(output)
+            status, value = _worker_result(output)
         except Exception:
             status, value = "error", RuntimeError("worker_process_failed")
             crashed = True

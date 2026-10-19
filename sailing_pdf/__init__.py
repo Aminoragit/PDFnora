@@ -9,8 +9,23 @@ from .paper_columnfix import (
 
 __version__ = "0.3.1"
 
+
+def engine_info() -> dict:
+    """What this installation runs on, for deployment checks and support requests.
+
+    ``bundled_engine`` is False when an installed pypdfium2 serves as the engine,
+    ``native_core`` is False when the C layout core is missing (same results, slower),
+    and ``text_only_parsing`` tells whether the engine has sailing's text-only parser.
+    """
+    from . import _engine, paper_columnfix
+
+    return {"version": __version__, "engine": _engine.ENGINE_VERSION,
+            "bundled_engine": _engine.BUNDLED, "native_core": paper_columnfix._native is not None,
+            "text_only_parsing": paper_columnfix._text_only_switch() is not None}
+
+
 __all__ = [
-    "__version__", "LAYOUT_VERSION", "Document", "Page", "Pixmap", "open", "extract",
+    "__version__", "engine_info", "LAYOUT_VERSION", "Document", "Page", "Pixmap", "open", "extract",
     "Box", "PixelBox", "Block", "Table", "Diagnostics", "Settings", "LayoutResult",
     "Paragraph", "TextLine", "Word", "PageResult", "DocumentResult", "analyze_page",
     "analyze_pdf",

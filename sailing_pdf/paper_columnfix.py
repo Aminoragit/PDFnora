@@ -150,6 +150,7 @@ class Settings:
     max_images: int = 100_000
     max_output_chars: int = 64_000_000
     max_json_bytes: int = 256 * 1024 * 1024
+    worker_timeout: float | None = None  # seconds for extract(workers=N > 1); None waits
 
     def __post_init__(self) -> None:
         integer_fields = (
@@ -171,6 +172,10 @@ class Settings:
                 raise ValueError("invalid_settings")
             if name in ("minimum_line_width_ratio", "pair_fraction", "minimum_confidence") and value > 1:
                 raise ValueError("invalid_settings")
+        timeout = self.worker_timeout
+        if timeout is not None and (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
+                                    or not math.isfinite(timeout) or timeout <= 0):
+            raise ValueError("invalid_settings")
 
 
 def median(values: Sequence[float]) -> float:
@@ -336,24 +341,24 @@ def _untyped(name: str, restype):
 
 _NATIVE_FUNCTIONS = ("FPDFText_GetText", "FPDFText_GetUnicode", "FPDFText_GetLooseCharBox",
                      "FPDFText_GetCharAngle")
-_NATIVE_ADDRESSES: dict[str, tuple] = {}
+_NATIVE_ADDRESSES: dict[tuple[str, ...], tuple] = {}
 
 
-def _native_addresses() -> tuple | None:
-    """Addresses of the PDFium functions the native loop calls; None for test doubles.
+def _native_addresses(names: tuple[str, ...] = _NATIVE_FUNCTIONS) -> tuple | None:
+    """Addresses of the PDFium functions a native loop calls; None for test doubles.
 
     32-bit Windows is left to the Python loop: PDFium's calling convention there
     is not the C default the native loop assumes.
     """
     if os.name == "nt" and ctypes.sizeof(ctypes.c_void_p) == 4:
         return None
-    functions = tuple(getattr(pdfium_raw, name) for name in _NATIVE_FUNCTIONS)
-    cached = _NATIVE_ADDRESSES.get("functions")
-    if cached is None or any(x is not y for x, y in zip(cached, functions)):
+    functions = tuple(getattr(pdfium_raw, name) for name in names)
+    cached = _NATIVE_ADDRESSES.get(names)
+    if cached is None or any(x is not y for x, y in zip(cached[0], functions)):
         addresses = (tuple(ctypes.cast(f, ctypes.c_void_p).value for f in functions)
                      if all(isinstance(f, _CFUNCTION) for f in functions) else None)
-        _NATIVE_ADDRESSES.update(functions=functions, addresses=addresses)
-    return _NATIVE_ADDRESSES["addresses"]
+        cached = _NATIVE_ADDRESSES[names] = (functions, addresses)
+    return cached[1]
 
 
 def _characters(page, settings: Settings) -> tuple[list[Glyph], list[str]]:

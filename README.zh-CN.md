@@ -44,7 +44,7 @@ git sparse-checkout set --no-cone '/*' '!/wheels/'
 
 **从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。
 
-**引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.17+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf._engine.ENGINE_VERSION` 和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+**引擎**：发布版 wheel（Windows x64、Linux x86_64 与 aarch64（glibc 2.17+）、macOS arm64 与 x86_64；CPython 3.10–3.15）内置 sailing 引擎和原生核心，唯一依赖是 `Pillow>=10.0`。没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎：结果相同，只有纯文本提取更慢。当前引擎见 `sailing_pdf.engine_info()`（版本、引擎，以及是否使用内置引擎、原生核心和纯文本解析器）和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
 
 ## 快速开始
 
@@ -196,7 +196,7 @@ sailing-pdf protected.pdf --ask-password
 - 有线表格来自 PDFium 矢量路径；无线表格仅在短单元格至少对齐 3 行 3 列时识别。表格区域从正文中移除，表格和图片在不破坏分栏顺序的前提下插入。幻灯片边框和单格文本框不视为表格。
 
 诊断 `kind`：`two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
-警告：`no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+警告：`no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
 
 ## 局限与处理限制
 
@@ -206,13 +206,16 @@ sailing-pdf protected.pdf --ask-password
 - 表格第一行作为 Markdown 表头。合并单元格以含空单元格的矩形矩阵表示，不重建 rowspan/colspan。被 CropBox 截断的表格会跳过并给出警告。
 - 带 SMask 的 JPEG 原样导出，不含透明度（与 PyMuPDF 的 `extract_image()` 相同）。
 - 默认限制：PDF 1 GiB、10,000 页、每页 40 万字符、页面 PNG 或解码图片各 4000 万像素、导出累计 100 亿像素和 10 万张图片、正文+Markdown 累计 6400 万字符、JSON 256 MiB、DPI 36–300。超出文档级限制时失败而不截断。单个页面或单张图片的问题（无法加载、超出渲染或解码预算、没有可渲染区域）只跳过该项，并给出页面警告。
+- 表格检测每页限制为 25 万条路径线段、10 万个框线交点、每个阶段（交点检查、单元格搜索、字符分配）400 万步。超出时该页不再查找框线表格，给出 `vector_graphics_too_complex_for_tables`（无框线表格为 `text_too_complex_for_tables`）警告，文字保留在正文中。这样几 KB 的密集网格不会耗费数十秒和数 GB 内存；这些限制至少是实际文档所需的 8 倍。
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-这些限制不是执行时间限制或解析器沙箱。服务器处理不可信 PDF 时请另加进程隔离和超时。
+`workers` 为 2 及以上时，可用 `Settings(worker_timeout=秒)` 限制 worker 进程的总时间：超时后停止 worker，删除本次调用创建的文件，并抛出 `TimeoutError("worker_timeout")`。worker 的结果只还原为 sailing_pdf 的结果类型，因此即使 worker 中的解析器被攻破，也不能在调用进程中执行代码。
+
+这些限制不是单个进程内的执行时间限制或解析器沙箱。服务器处理不可信 PDF 时请另加进程隔离和超时。
 
 ## 开发
 

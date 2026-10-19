@@ -227,10 +227,55 @@ def test_worker_processes_match_single_process(pdf, tmp_path, worker_calls):
         sailing_pdf.extract(pdf, workers=0)
 
 
+class _CallsPrint:
+    def __reduce__(self):
+        return print, ("a worker result ran code in the parent",)
+
+
+@pytest.mark.parametrize("payload", [
+    ("ok", _CallsPrint()),
+    ("ok", ([], ["../outside.txt"], 0, 0)),
+    ("ok", (["not a page"], [], 0, 0)),
+    ("error", ValueError("an exception object")),
+])
+def test_worker_output_is_data_not_code(payload, capsys):
+    import pickle
+    from sailing_pdf.extraction import _worker_result
+    with pytest.raises((pickle.UnpicklingError, ValueError, TypeError)):
+        _worker_result(pickle.dumps(payload))
+    assert capsys.readouterr().out == ""
+
+
+def test_worker_errors_keep_their_kind_and_code():
+    import pickle
+    from sailing_pdf._worker import report
+    from sailing_pdf.extraction import _worker_result
+    for error, expected in ((ValueError("image_limit_exceeded"), ValueError),
+                            (FileNotFoundError("missing"), OSError),
+                            (sailing_pdf._engine.PdfiumError("pdfium"), RuntimeError),
+                            (LookupError("other"), RuntimeError)):
+        status, rebuilt = _worker_result(pickle.dumps(("error", report(error))))
+        assert status == "error" and type(rebuilt) is expected and str(rebuilt) == str(error)
+
+
 def test_few_pages_skip_worker_start_up(pdf, worker_calls):
     paper(pdf, pages=5)
     assert article_ids(sailing_pdf.extract(pdf, workers=8).text) == list(range(1, 101))
     assert worker_calls == []
+
+
+def test_workers_past_their_timeout_are_stopped(pdf, tmp_path, worker_calls):
+    paper(pdf, pages=40)
+    output = tmp_path / "out"
+    with pytest.raises(TimeoutError, match="worker_timeout"):
+        sailing_pdf.extract(pdf, output, workers=2, render_pages=False,
+                            settings=Settings(worker_timeout=0.01))
+    assert worker_calls == [2]
+    assert not output.exists()
+    assert sailing_pdf.extract(pdf, workers=2, settings=Settings(worker_timeout=600)).text
+    for value in (0, -1, True, float("inf"), "5"):
+        with pytest.raises(ValueError, match="invalid_settings"):
+            Settings(worker_timeout=value)
 
 
 def test_worker_failure_cleans_up_written_files(pdf, tmp_path, worker_calls):
@@ -428,15 +473,15 @@ def test_unloadable_page_becomes_a_placeholder(pdf, monkeypatch):
 def test_files_of_a_worker_that_died_are_cleaned_up(pdf, tmp_path, monkeypatch):
     import sailing_pdf.extraction as extraction
     paper(pdf, pages=12)
-    real_loads, calls = extraction.pickle.loads, []
+    real_result, calls = extraction._worker_result, []
 
     def first_worker_lost(data):
         calls.append(1)
         if len(calls) == 1:
             raise EOFError("no result from a crashed worker")
-        return real_loads(data)
+        return real_result(data)
 
-    monkeypatch.setattr(extraction.pickle, "loads", first_worker_lost)
+    monkeypatch.setattr(extraction, "_worker_result", first_worker_lost)
     output = tmp_path / "out"
     with pytest.raises(RuntimeError, match="worker_process_failed"):
         sailing_pdf.extract(pdf, output, workers=2)

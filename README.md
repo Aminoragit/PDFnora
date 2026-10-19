@@ -44,7 +44,7 @@ git sparse-checkout set --no-cone '/*' '!/wheels/'
 
 **소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).
 
-**엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.17 이상), macOS arm64·x86_64 / CPython 3.10–3.15)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf._engine.ENGINE_VERSION`과 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
+**엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.17 이상), macOS arm64·x86_64 / CPython 3.10–3.15)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
 
 ## 빠른 시작
 
@@ -196,7 +196,7 @@ sailing-pdf protected.pdf --ask-password
 - 괘선 표는 PDFium 벡터 경로에서, 무괘선 표는 짧은 셀이 3행·3열 이상 정렬된 경우에만 찾습니다. 표 영역은 본문에서 빼고, 표·이미지는 단 순서를 유지하며 삽입합니다. 슬라이드 테두리·한 칸짜리 상자는 표로 보지 않습니다.
 
 진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
-주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
+주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
 
 ## 한계와 처리 제한
 
@@ -206,13 +206,16 @@ sailing-pdf protected.pdf --ask-password
 - 표의 첫 행을 Markdown 헤더로 씁니다. 병합 셀은 빈 셀을 포함한 직사각형 행렬로 표현하며 rowspan/colspan을 복원하지 않습니다. CropBox에 걸친 표는 제외하고 경고합니다.
 - SMask가 있는 JPEG는 원본 바이트를 그대로 내보내므로 투명도가 빠집니다(PyMuPDF `extract_image()`와 같은 동작).
 - 기본 제한: PDF 1 GiB, 10,000쪽, 페이지당 40만 글자, 페이지 PNG·디코딩 이미지 각 4천만 픽셀, 내보내기 누적 100억 픽셀·10만 이미지, 본문+Markdown 누적 6,400만 글자, JSON 256 MiB, DPI 36–300. 문서 단위 한도를 넘으면 잘라내지 않고 실패합니다. 쪽 하나·이미지 하나의 문제(로드 실패, 렌더·디코딩 한도 초과, 렌더할 영역이 없는 쪽)는 그 항목만 건너뛰고 해당 쪽 경고로 알립니다.
+- 표 탐지는 쪽마다 선분 25만 개, 괘선 교점 10만 개, 단계별(교점 검사·셀 탐색·글자 배정) 작업 400만 회로 제한합니다. 넘으면 그 쪽의 괘선 표를 찾지 않고 `vector_graphics_too_complex_for_tables`(무괘선 표는 `text_too_complex_for_tables`) 경고를 내며, 글자는 본문에 그대로 남습니다. 몇 KB짜리 촘촘한 격자 한 쪽이 수십 초·수 GB를 쓰지 않도록 하는 장치이며, 실제 문서의 최대치보다 8배 이상 큽니다.
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-크기 제한은 실행 시간 제한이나 네이티브 파서 샌드박스가 아닙니다. 서버에서 신뢰할 수 없는 PDF를 처리한다면 프로세스 격리와 타임아웃을 함께 적용하세요.
+`workers`가 2 이상이면 `Settings(worker_timeout=초)`로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다. 넘으면 worker를 종료하고 이 호출이 만든 파일을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. worker의 결과는 sailing_pdf 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
+
+크기 제한은 한 프로세스 안의 실행 시간 제한이나 네이티브 파서 샌드박스가 아닙니다. 서버에서 신뢰할 수 없는 PDF를 처리한다면 프로세스 격리와 타임아웃을 함께 적용하세요.
 
 ## 개발
 

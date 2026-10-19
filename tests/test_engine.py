@@ -77,3 +77,12 @@ def test_text_extraction_does_not_load_pillow(pdf):
                              capture_output=True, text=True, timeout=60)
     assert process.returncode == 0, process.stderr
     assert json.loads(process.stdout) == {"pages": 1, "pillow": False}
+
+
+def test_engine_info_reports_the_running_setup():
+    info = sailing_pdf.engine_info()
+    assert info == {"version": sailing_pdf.__version__, "engine": _engine.ENGINE_VERSION,
+                    "bundled_engine": _engine.BUNDLED,
+                    "native_core": sailing_pdf.paper_columnfix._native is not None,
+                    "text_only_parsing": _text_only_switch() is not None}
+    json.dumps(info)  # plain data, ready for a log line or a health check

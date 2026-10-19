@@ -44,7 +44,7 @@ git sparse-checkout set --no-cone '/*' '!/wheels/'
 
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 
-**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf._engine.ENGINE_VERSION` and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
 
 ## Quick start
 
@@ -196,7 +196,7 @@ For automation, `--password-stdin` reads one UTF-8 password line; passwords are 
 - Ruled tables come from PDFium vector paths; borderless tables only from short cells aligned in at least three rows and three columns. Table areas are removed from prose; tables and images are inserted without breaking column order. Slide frames and one-cell boxes are not tables.
 
 Diagnostic `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
-Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
+Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
 
 ## Limitations and limits
 
@@ -206,13 +206,16 @@ Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `ro
 - The first table row becomes the Markdown header. Merged cells become a rectangular grid with empty cells; rowspan/colspan are not reconstructed. Tables cut by the CropBox are skipped with a warning.
 - JPEGs with an SMask are exported byte for byte, without transparency (as PyMuPDF's `extract_image()` does).
 - Defaults: 1 GiB PDF, 10,000 pages, 400,000 characters per page, 40 million pixels per page PNG or decoded image, 10 billion exported pixels and 100,000 images in total, 64 million text+Markdown characters, 256 MiB JSON, DPI 36–300. Exceeding a document-wide limit fails instead of truncating. A problem with one page or one image (it cannot be loaded, exceeds the render or decode budget, or has no renderable area) skips only that item, with a page warning.
+- Table detection is limited per page to 250,000 path segments, 100,000 rule crossings and 4 million steps per stage (crossing tests, cell search, glyph assignment). Past a limit the page gets no ruled tables and the warning `vector_graphics_too_complex_for_tables` (`text_too_complex_for_tables` for borderless tables); its text stays in the running text. This keeps a dense grid of a few kilobytes from taking tens of seconds and gigabytes; the limits are at least 8 times what real documents need.
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-Limits are not a time limit or a parser sandbox. Servers processing untrusted PDFs should add process isolation and timeouts.
+With `workers` of 2 or more, `Settings(worker_timeout=seconds)` bounds the worker processes: past it they are stopped, the files of the call are removed and `TimeoutError("worker_timeout")` is raised. Worker results are read back as sailing_pdf result types only, so a subverted parser in a worker cannot run code in the calling process.
+
+Limits are not a time limit within one process or a parser sandbox. Servers processing untrusted PDFs should add process isolation and timeouts.
 
 ## Development
 

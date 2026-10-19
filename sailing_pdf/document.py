@@ -160,8 +160,7 @@ class Page:
                 return ()
             upright = _split_upright(prepared[0])[0]
             tables, _warnings, _used = detect_tables(page, prepared,
-                                                     _get_lines(upright, prepared[1], settings),
-                                                     self._document._shapes)
+                                                     _get_lines(upright, prepared[1], settings))
             return tuple(tables)
         finally:
             page.close()
@@ -194,7 +193,6 @@ class Document:
         self._pdf = open_pdf(source, self.settings, password)
         # Kept for worker processes, which open their own copy (extract(workers=...)).
         self._source, self._password = source, password
-        self._shapes: dict = {}  # Vector path shapes already read; see tables.ruling_edges.
         self._loader = PageLoader(self._pdf, source, password, self.settings)
         self._closed = False
 

@@ -19,7 +19,7 @@ from typing import Callable, Sequence
 from ._engine import pdfium_raw
 
 from .paper_columnfix import (
-    Glyph, Matrix, Word, apply_rect, multiply, text_block, visible_matrix,
+    Glyph, Matrix, Word, _native, _native_addresses, multiply, text_block, visible_matrix,
 )
 
 SNAP = 3.0                  # parallel rules this close share one position
@@ -29,10 +29,17 @@ MIN_EDGE = 3.0              # shorter rules are ignored after merging
 ALIGNED = 1.0               # endpoint drift still treated as horizontal/vertical
 MAX_PATH_SEGMENTS = 4096    # longer single paths are drawings, maps or charts
 MAX_PAGE_SEGMENTS = 250_000
-MAX_CACHED_SHAPES = 50_000
+# Work limits per page, each far above real documents: a few kilobytes of drawn grid
+# can otherwise cost minutes and gigabytes. Exceeding one gives up on the page's tables.
+MAX_RULE_CROSSINGS = 100_000
+MAX_TABLE_STEPS = 4_000_000  # per stage: crossing tests, cell search, glyph assignment
 
 Edge = tuple[float, float, float]           # (position, start, end)
 Cell = tuple[float, float, float, float]    # (x0, top, x1, bottom)
+
+
+class TooComplex(Exception):
+    """The page's rules or cells exceed a table detection work limit."""
 
 
 def _add_rule(start, end, horizontal: list[Edge], vertical: list[Edge]) -> None:
@@ -111,30 +118,44 @@ def _segments(handle, count: int, matrix: Matrix, horizontal: list[Edge],
             previous = start
 
 
-def ruling_edges(page, shapes: dict | None = None) -> tuple[list[Edge], list[Edge], bool]:
+PATH_FUNCTIONS = ("FPDFPage_CountObjects", "FPDFPage_GetObject", "FPDFPageObj_GetType",
+                  "FPDFFormObj_CountObjects", "FPDFFormObj_GetObject", "FPDFPageObj_GetMatrix",
+                  "FPDFPath_CountSegments", "FPDFPath_GetDrawMode", "FPDFPath_GetPathSegment",
+                  "FPDFPathSegment_GetPoint", "FPDFPathSegment_GetType",
+                  "FPDFPathSegment_GetClose")
+
+
+def ruling_edges(page) -> tuple[list[Edge], list[Edge], bool]:
     """Exact horizontal and vertical path segments; True when over the page budget.
 
-    ``shapes`` caches segments per path shape (segment count, size, transform and
-    end points) relative to the path's position. Documents repeat dotted frames
-    and rules on every page, so most paths are then read with a handful of calls
-    instead of several per segment.
+    Every visible path is read in full, and every segment counts against the page
+    budget. Paths are not cached by shape: two paths with the same size and end
+    points can still differ inside, and reading them is the only way to tell.
+    The native core reads them without a Python call per segment.
     """
+    visible = visible_matrix(page)
+    addresses = _native_addresses(PATH_FUNCTIONS) if _native is not None else None
+    if addresses is not None:
+        kinds = (pdfium_raw.FPDF_PAGEOBJ_PATH, pdfium_raw.FPDF_PAGEOBJ_FORM,
+                 pdfium_raw.FPDF_SEGMENT_LINETO, pdfium_raw.FPDF_SEGMENT_MOVETO)
+        return _native.path_rules(ctypes.cast(page.raw, ctypes.c_void_p).value, visible,
+                                  addresses, kinds, MAX_PATH_SEGMENTS, MAX_PAGE_SEGMENTS, ALIGNED)
+    return _python_ruling_edges(page, visible)
+
+
+def _python_ruling_edges(page, visible: Matrix) -> tuple[list[Edge], list[Edge], bool]:
     horizontal: list[Edge] = []
     vertical: list[Edge] = []
-    shapes = {} if shapes is None else shapes
     count_segments = pdfium_raw.FPDFPath_CountSegments
     get_mode = pdfium_raw.FPDFPath_GetDrawMode
-    get_bounds = pdfium_raw.FPDFPageObj_GetBounds
     get_segment = pdfium_raw.FPDFPath_GetPathSegment
     get_point = pdfium_raw.FPDFPathSegment_GetPoint
     get_type = pdfium_raw.FPDFPathSegment_GetType
     lineto = pdfium_raw.FPDF_SEGMENT_LINETO
     fill, stroke, x, y = ctypes.c_int(), ctypes.c_int(), ctypes.c_float(), ctypes.c_float()
     fill_ref, stroke_ref, x_ref, y_ref = (ctypes.byref(v) for v in (fill, stroke, x, y))
-    left, bottom, right, top = (ctypes.c_float() for _ in range(4))
-    bounds_refs = tuple(ctypes.byref(v) for v in (left, bottom, right, top))
     budget = MAX_PAGE_SEGMENTS
-    for handle, parent in _path_objects(page, visible_matrix(page)):
+    for handle, parent in _path_objects(page, visible):
         count = count_segments(handle)
         if count < 2 or count > MAX_PATH_SEGMENTS:
             continue
@@ -143,6 +164,9 @@ def ruling_edges(page, shapes: dict | None = None) -> tuple[list[Edge], list[Edg
         matrix = _matrix(handle)
         if matrix is None:
             continue
+        budget -= count
+        if budget < 0:
+            return [], [], True
         a, b, c, d, e, f = multiply(matrix, parent)
         if count == 2:
             # The common single line (move + line): read both points directly.
@@ -154,32 +178,7 @@ def ruling_edges(page, shapes: dict | None = None) -> tuple[list[Edge], list[Edg
                               (a * x.value + c * y.value + e, b * x.value + d * y.value + f),
                               horizontal, vertical)
             continue
-        if not get_bounds(handle, *bounds_refs):
-            continue
-        x0, y0, _x1, _y1 = apply_rect(parent, (left.value, bottom.value, right.value, top.value))
-        ends = []
-        for index in (0, count - 1):
-            segment = get_segment(handle, index)
-            if not segment or not get_point(segment, x_ref, y_ref):
-                break
-            ends.append((round(a * x.value + c * y.value + e - x0, 2),
-                         round(b * x.value + d * y.value + f - y0, 2)))
-        key = (count, fill.value, stroke.value, round(_x1 - x0, 2), round(_y1 - y0, 2),
-               round(a, 4), round(b, 4), round(c, 4), round(d, 4), tuple(ends))
-        relative = shapes.get(key)
-        if relative is None:
-            budget -= count
-            if budget < 0:
-                return [], [], True
-            found_h: list[Edge] = []
-            found_v: list[Edge] = []
-            _segments(handle, count, (a, b, c, d, e, f), found_h, found_v)
-            relative = ([(p - y0, s - x0, t - x0) for p, s, t in found_h],
-                        [(p - x0, s - y0, t - y0) for p, s, t in found_v])
-            if len(shapes) < MAX_CACHED_SHAPES:
-                shapes[key] = relative
-        horizontal.extend((p + y0, s + x0, t + x0) for p, s, t in relative[0])
-        vertical.extend((p + x0, s + y0, t + y0) for p, s, t in relative[1])
+        _segments(handle, count, (a, b, c, d, e, f), horizontal, vertical)
     return horizontal, vertical, False
 
 
@@ -220,13 +219,20 @@ def _intersections(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> dict
     rows = sorted(horizontal)
     tops = [edge[0] for edge in rows]
     points: dict[tuple[float, float], tuple[set, set]] = {}
+    steps = MAX_TABLE_STEPS
     for v_id, (x, top, bottom) in enumerate(vertical):
-        for h_id in range(bisect_left(tops, top - INTERSECT), bisect_right(tops, bottom + INTERSECT)):
+        first, last = bisect_left(tops, top - INTERSECT), bisect_right(tops, bottom + INTERSECT)
+        steps -= last - first
+        if steps < 0:
+            raise TooComplex
+        for h_id in range(first, last):
             y, x0, x1 = rows[h_id]
             if x0 - INTERSECT <= x <= x1 + INTERSECT:
                 v_ids, h_ids = points.setdefault((x, y), (set(), set()))
                 v_ids.add(v_id)
                 h_ids.add(h_id)
+        if len(points) > MAX_RULE_CROSSINGS:
+            raise TooComplex
     return points
 
 
@@ -240,14 +246,19 @@ def _cells(points: dict) -> list[Cell]:
     for values in (*below.values(), *right.values()):
         values.sort()
     cells: list[Cell] = []
+    steps = MAX_TABLE_STEPS
     for (x, y), (v_ids, h_ids) in sorted(points.items()):
         column, row = below[x], right[y]
         found = None
         for bottom in column[bisect_right(column, y):]:
+            steps -= 1
             corner_v, corner_h = points[(x, bottom)]
             if not v_ids & corner_v:
                 continue
             for x1 in row[bisect_right(row, x):]:
+                steps -= 1
+                if steps < 0:
+                    raise TooComplex
                 top_v, top_h = points[(x1, y)]
                 if not h_ids & top_h:
                     continue
@@ -259,6 +270,8 @@ def _cells(points: dict) -> list[Cell]:
                 break
         if found:
             cells.append(found)
+        if steps < 0:
+            raise TooComplex
     return cells
 
 
@@ -287,6 +300,7 @@ def _group_cells(cells: Sequence[Cell]) -> list[list[Cell]]:
 
 
 def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> list[list[Cell]]:
+    """Cell groups of the tables these rules draw; raises TooComplex past the work limits."""
     horizontal, vertical = merge_edges(horizontal), merge_edges(vertical)
     if not horizontal or not vertical:
         return []
@@ -294,14 +308,15 @@ def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> li
 
 
 def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str],
-              taken: frozenset[int] | set[int] = frozenset()
+              taken: frozenset[int] | set[int] = frozenset(), budget: list[int] | None = None
               ) -> tuple[list[list[str | None]], set[int]]:
     """Text grid, plus the char indices of the glyphs it used.
 
     One row per distinct cell top, one column per distinct cell left; a position
     covered by a merged cell is None. A glyph belongs to the first cell containing
     its centre, so overlapping cells never repeat text, and glyphs in ``taken``
-    (used by another table) are skipped.
+    (used by another table) are skipped. ``budget`` holds the steps left for the
+    page's tables (MAX_TABLE_STEPS when None); TooComplex is raised when it runs out.
     """
     left = min(cell[0] for cell in cells)
     top = min(cell[1] for cell in cells)
@@ -313,8 +328,13 @@ def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str]
     centers = [g.cy for g in inside]
     texts: dict[tuple[float, float], str] = {}
     used: set[int] = set()
+    budget = [MAX_TABLE_STEPS] if budget is None else budget
     for x0, y0, x1, y1 in cells:
-        members = [g for g in inside[bisect_left(centers, y0):bisect_left(centers, y1)]
+        first, last = bisect_left(centers, y0), bisect_left(centers, y1)
+        budget[0] -= last - first
+        if budget[0] < 0:
+            raise TooComplex
+        members = [g for g in inside[first:last]
                    if x0 <= (g.x0 + g.x1) / 2 < x1 and g.index not in taken
                    and g.index not in used]
         used.update(g.index for g in members)

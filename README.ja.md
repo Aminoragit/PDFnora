@@ -44,7 +44,7 @@ git sparse-checkout set --no-cone '/*' '!/wheels/'
 
 **ソースから**: リポジトリを取得し、ルートで `python -m pip install .` を実行します（下のエンジンの説明を参照）。
 
-**エンジン**: リリース wheel（Windows x64、Linux x86_64・aarch64（glibc 2.17 以上）、macOS arm64・x86_64／CPython 3.10–3.15）には sailing エンジンとネイティブコアが入っており、依存は `Pillow>=10.0` だけです。エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf._engine.ENGINE_VERSION` と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
+**エンジン**: リリース wheel（Windows x64、Linux x86_64・aarch64（glibc 2.17 以上）、macOS arm64・x86_64／CPython 3.10–3.15）には sailing エンジンとネイティブコアが入っており、依存は `Pillow>=10.0` だけです。エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf.engine_info()`（バージョン、エンジン、内蔵エンジン・ネイティブコア・テキスト専用パーサーの有無）と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
 
 ## クイックスタート
 
@@ -196,7 +196,7 @@ sailing-pdf protected.pdf --ask-password
 - 罫線のある表は PDFium のベクターパスから、罫線のない表は短いセルが 3 行 3 列以上そろっている場合にだけ検出します。表の領域は本文から除き、表と画像は段組みの順序を崩さずに挿入します。スライドの枠や 1 セルの囲みは表とみなしません。
 
 診断 `kind`: `two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
-警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
 
 ## 制限事項と処理上限
 
@@ -206,13 +206,16 @@ sailing-pdf protected.pdf --ask-password
 - 表の 1 行目を Markdown のヘッダーにします。結合セルは空セルを含む長方形の行列で表し、rowspan/colspan は復元しません。CropBox で切れた表は除外して警告します。
 - SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。
 - 既定の上限: PDF 1 GiB、10,000 ページ、1 ページ 40 万文字、ページ PNG・デコード画像それぞれ 4,000 万ピクセル、エクスポート累計 100 億ピクセル・10 万画像、本文+Markdown 累計 6,400 万文字、JSON 256 MiB、DPI 36–300。文書全体の上限を超えると切り捨てずに失敗します。1 ページや 1 画像の問題（読み込めない、レンダリングやデコードの上限を超える、描画できる領域がない）はその項目だけを飛ばし、ページの警告で知らせます。
+- 表の検出はページごとにパスの線分 25 万本、罫線の交点 10 万個、段階ごと（交点の検査・セルの探索・文字の割り当て）400 万ステップまでです。超えるとそのページの罫線表は探さず、`vector_graphics_too_complex_for_tables`（罫線のない表は `text_too_complex_for_tables`）を警告し、文字は本文に残ります。数 KB の細かい格子 1 ページが数十秒・数 GB を使わないための上限で、実際の文書が必要とする量の 8 倍以上あります。
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-上限は実行時間制限やパーサーのサンドボックスではありません。サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
+`workers` が 2 以上のときは `Settings(worker_timeout=秒)` で worker プロセス全体の制限時間を設けられます。超えると worker を止め、この呼び出しが作ったファイルを削除して `TimeoutError("worker_timeout")` を送出します。worker の結果は sailing_pdf の結果型だけに復元するため、worker 側のパーサーが乗っ取られても呼び出し側のプロセスでコードは実行されません。
+
+上限は 1 プロセス内の実行時間制限やパーサーのサンドボックスではありません。サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
 
 ## 開発
 

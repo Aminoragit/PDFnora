@@ -4,7 +4,9 @@
 Started as ``python -m sailing_pdf._worker`` rather than through
 multiprocessing, so callers need no ``if __name__ == "__main__":`` guard. The
 job (including any password) arrives on stdin and the pickled result leaves on
-stdout; both pipes belong to the parent process only.
+stdout; both pipes belong to the parent process only. The parent rebuilds only
+sailing_pdf's result classes from it, and errors travel as plain (kind, message)
+strings rather than exception objects.
 """
 from __future__ import annotations
 
@@ -39,15 +41,26 @@ def run(job: dict) -> tuple:
     return pages, [path.name for path in assets.created], assets.pixels, assets.images
 
 
+ERROR_KINDS = ("MemoryError", "KeyboardInterrupt", "ValueError", "TypeError", "OSError",
+               "RuntimeError")
+
+
+def report(error: BaseException) -> tuple[str, str]:
+    """The nearest error kind the parent re-raises, and the message (an error code)."""
+    kind = next((cls.__name__ for cls in type(error).__mro__ if cls.__name__ in ERROR_KINDS),
+                "RuntimeError")
+    return kind, str(error)
+
+
 def main() -> None:
     try:
         payload = ("ok", run(pickle.load(sys.stdin.buffer)))
     except BaseException as error:  # Reported to the parent, which re-raises it.
-        payload = ("error", error)
+        payload = ("error", report(error))
     try:
         data = pickle.dumps(payload)
     except Exception:
-        data = pickle.dumps(("error", RuntimeError("worker_result_unpicklable")))
+        data = pickle.dumps(("error", ("RuntimeError", "worker_result_unpicklable")))
     sys.stdout.buffer.write(data)
     sys.stdout.buffer.flush()
 

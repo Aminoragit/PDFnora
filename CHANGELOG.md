@@ -2,7 +2,38 @@
 
 ## Unreleased
 
+### Fixed
+
+- Tables no longer depend on which pages were read before. Vector paths were cached by
+  shape (segment count, size, transform and end points), so a path with the same frame
+  but different inner rules took the cached rules of another path, in the same document
+  or on the same page: `doc[1].find_tables()` could return page 0's columns. Every path
+  is now read in full, and the native core reads paths without a Python call per
+  segment. On the 9 benchmark documents (2,006 pages) results equal reading every path
+  without the cache; compared with 0.3.1, no table text changed there and table boxes
+  moved by at most 0.001 pt on 307 pages.
+- Table detection has work limits besides the segment budget: 100,000 rule crossings and
+  4 million steps per stage (crossing tests, cell search, glyph assignment) per page.
+  A 13 KB PDF drawing a 1000 x 1000 grid on one page took 40 s and 780 MB; it now gives
+  up after about 1 s with `vector_graphics_too_complex_for_tables`. Segments of single lines now
+  count against the segment budget too. The real documents stay 8 to 22 times below
+  every limit. Borderless detection over the limits warns `text_too_complex_for_tables`.
+- `extract(workers=N)` reads worker results with only sailing_pdf's result classes
+  available, and workers report errors as plain (kind, message) strings, so a worker whose
+  PDF parser was subverted can no longer run code in the calling process through pickle.
+
+### Performance
+
+- `extract()` with tables takes 45% less CPU time over the 9 benchmark documents (46.4 s
+  to 25.4 s, median of 3; every document faster, 0.27x-0.82x), from reading vector paths
+  in the native core and no longer keeping the path cache alive.
+
 ### Added
+
+- `sailing_pdf.engine_info()`: version, engine, and whether the bundled engine, the native
+  core and the text-only parser are in use, as plain data for health checks.
+- `Settings(worker_timeout=seconds)`: a deadline for `extract(workers=N)`. Past it the
+  workers are stopped, the call's files removed and `TimeoutError("worker_timeout")` raised.
 
 - `tools/install_wheel.py`: downloads and installs only the wheel that fits the running Python,
   operating system and CPU (with the glibc or macOS version), from the GitHub release or from a

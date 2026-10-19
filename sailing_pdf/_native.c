@@ -1633,6 +1633,219 @@ static PyObject *configure(PyObject *self, PyObject *args) {
     Py_RETURN_NONE;
 }
 
+/* ---------------------------------------------------------- path rules */
+
+typedef struct {
+    float a, b, c, d, e, f;
+} RawMatrix; /* FS_MATRIX */
+
+typedef int (*count_fn)(void *);
+typedef void *(*object_at_fn)(void *, int);
+typedef void *(*form_object_at_fn)(void *, unsigned long);
+typedef int (*object_type_fn)(void *);
+typedef int (*matrix_fn)(void *, RawMatrix *);
+typedef int (*draw_mode_fn)(void *, int *, int *);
+typedef int (*point_fn)(void *, float *, float *);
+
+typedef struct {
+    count_fn count_objects;
+    object_at_fn get_object;
+    object_type_fn object_type;
+    count_fn form_count;
+    form_object_at_fn form_object;
+    matrix_fn get_matrix;
+    count_fn count_segments;
+    draw_mode_fn draw_mode;
+    object_at_fn get_segment;
+    point_fn get_point;
+    object_type_fn segment_type;
+    object_type_fn segment_close;
+    int path_type, form_type, lineto, moveto;
+    int max_path_segments;
+    long long budget;
+    double aligned;
+    PyObject *horizontal, *vertical;
+} PathScan;
+
+typedef struct {
+    double a, b, c, d, e, f;
+} Affine;
+
+/* paper_columnfix.multiply: apply first, then second. */
+static Affine affine_multiply(Affine m1, Affine m2) {
+    Affine r = {m1.a * m2.a + m1.b * m2.c, m1.a * m2.b + m1.b * m2.d,
+                m1.c * m2.a + m1.d * m2.c, m1.c * m2.b + m1.d * m2.d,
+                m1.e * m2.a + m1.f * m2.c + m2.e, m1.e * m2.b + m1.f * m2.d + m2.f};
+    return r;
+}
+
+static int append_edge(PyObject *list, double position, double start, double end) {
+    PyObject *edge = Py_BuildValue("(ddd)", position, start, end);
+    if (!edge)
+        return -1;
+    int status = PyList_Append(list, edge);
+    Py_DECREF(edge);
+    return status;
+}
+
+/* tables._add_rule */
+static int add_rule(PathScan *scan, double x0, double y0, double x1, double y1) {
+    if (fabs(y0 - y1) <= scan->aligned && scan->aligned < fabs(x1 - x0))
+        return append_edge(scan->horizontal, (y0 + y1) / 2, x1 < x0 ? x1 : x0, x1 > x0 ? x1 : x0);
+    if (fabs(x0 - x1) <= scan->aligned && scan->aligned < fabs(y1 - y0))
+        return append_edge(scan->vertical, (x0 + x1) / 2, y1 < y0 ? y1 : y0, y1 > y0 ? y1 : y0);
+    return 0;
+}
+
+/* tables._matrix */
+static int object_matrix(PathScan *scan, void *handle, Affine *out) {
+    RawMatrix raw = {0};
+    if (!scan->get_matrix(handle, &raw))
+        return 0;
+    Affine m = {raw.a, raw.b, raw.c, raw.d, raw.e, raw.f};
+    *out = m;
+    return 1;
+}
+
+/* tables._segments */
+static int path_segments(PathScan *scan, void *handle, int count, Affine m) {
+    int have_start = 0, have_previous = 0;
+    double start_x = 0, start_y = 0, previous_x = 0, previous_y = 0;
+    for (int index = 0; index < count; index++) {
+        void *segment = scan->get_segment(handle, index);
+        float x = 0, y = 0;
+        if (!segment || !scan->get_point(segment, &x, &y)) {
+            have_start = have_previous = 0;
+            continue;
+        }
+        double px = x, py = y;
+        double point_x = m.a * px + m.c * py + m.e, point_y = m.b * px + m.d * py + m.f;
+        int kind = scan->segment_type(segment);
+        if (kind == scan->moveto) {
+            start_x = point_x, start_y = point_y, have_start = 1;
+        } else if (kind == scan->lineto && have_previous) {
+            if (add_rule(scan, previous_x, previous_y, point_x, point_y) < 0)
+                return -1;
+        }
+        previous_x = point_x, previous_y = point_y, have_previous = 1;
+        if (scan->segment_close(segment) && have_start) {
+            if (add_rule(scan, point_x, point_y, start_x, start_y) < 0)
+                return -1;
+            previous_x = start_x, previous_y = start_y;
+        }
+    }
+    return 0;
+}
+
+/* One path object of tables._python_ruling_edges: 0 done, 1 over budget, -1 error. */
+static int path_rules_of(PathScan *scan, void *handle, Affine parent) {
+    int count = scan->count_segments(handle);
+    if (count < 2 || count > scan->max_path_segments)
+        return 0;
+    int fill = 0, stroke = 0;
+    if (scan->draw_mode(handle, &fill, &stroke) && !fill && !stroke)
+        return 0; /* Neither filled nor stroked: invisible. */
+    Affine own;
+    if (!object_matrix(scan, handle, &own))
+        return 0;
+    scan->budget -= count;
+    if (scan->budget < 0)
+        return 1;
+    Affine m = affine_multiply(own, parent);
+    if (count == 2) {
+        void *first = scan->get_segment(handle, 0), *second = scan->get_segment(handle, 1);
+        float x = 0, y = 0;
+        if (first && second && scan->get_point(first, &x, &y)) {
+            double px = x, py = y;
+            if (scan->get_point(second, &x, &y) && scan->segment_type(second) == scan->lineto) {
+                double qx = x, qy = y;
+                return add_rule(scan, m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f,
+                                m.a * qx + m.c * qy + m.e, m.b * qx + m.d * qy + m.f);
+            }
+        }
+        return 0;
+    }
+    return path_segments(scan, handle, count, m);
+}
+
+/* tables._path_objects, walking Form XObjects up to depth 15. */
+static int walk_objects(PathScan *scan, void *container, int is_form, Affine parent, int depth) {
+    int total = is_form ? scan->form_count(container) : scan->count_objects(container);
+    for (int k = 0; k < total; k++) {
+        void *handle = is_form ? scan->form_object(container, (unsigned long)k)
+                               : scan->get_object(container, k);
+        if (!handle)
+            continue;
+        int kind = scan->object_type(handle);
+        int status = 0;
+        if (kind == scan->path_type) {
+            status = path_rules_of(scan, handle, parent);
+        } else if (kind == scan->form_type && depth < 15) {
+            Affine own;
+            if (object_matrix(scan, handle, &own))
+                status = walk_objects(scan, handle, 1, affine_multiply(own, parent), depth + 1);
+        }
+        if (status)
+            return status;
+    }
+    return 0;
+}
+
+/* path_rules(page, visible, functions, kinds, max_path_segments, page_budget, aligned)
+ *   -> (horizontal, vertical, over_budget)
+ * As tables._python_ruling_edges. ``functions`` are the addresses of tables.PATH_FUNCTIONS,
+ * ``kinds`` the PDFium constants (path object, form object, line-to, move-to). */
+static PyObject *path_rules(PyObject *self, PyObject *args) {
+    PyObject *page_obj, *functions;
+    Affine visible;
+    PathScan scan = {0};
+    if (!PyArg_ParseTuple(args, "O(dddddd)O(iiii)iLd", &page_obj, &visible.a, &visible.b,
+                          &visible.c, &visible.d, &visible.e, &visible.f, &functions,
+                          &scan.path_type, &scan.form_type, &scan.lineto, &scan.moveto,
+                          &scan.max_path_segments, &scan.budget, &scan.aligned))
+        return NULL;
+    void *slots[12];
+    if (!PyTuple_Check(functions) || PyTuple_GET_SIZE(functions) != 12) {
+        PyErr_SetString(PyExc_TypeError, "path_rules needs 12 function addresses");
+        return NULL;
+    }
+    for (int i = 0; i < 12; i++)
+        slots[i] = PyLong_AsVoidPtr(PyTuple_GET_ITEM(functions, i));
+    void *page = PyLong_AsVoidPtr(page_obj);
+    if (PyErr_Occurred())
+        return NULL;
+    scan.count_objects = (count_fn)slots[0];
+    scan.get_object = (object_at_fn)slots[1];
+    scan.object_type = (object_type_fn)slots[2];
+    scan.form_count = (count_fn)slots[3];
+    scan.form_object = (form_object_at_fn)slots[4];
+    scan.get_matrix = (matrix_fn)slots[5];
+    scan.count_segments = (count_fn)slots[6];
+    scan.draw_mode = (draw_mode_fn)slots[7];
+    scan.get_segment = (object_at_fn)slots[8];
+    scan.get_point = (point_fn)slots[9];
+    scan.segment_type = (object_type_fn)slots[10];
+    scan.segment_close = (object_type_fn)slots[11];
+    scan.horizontal = PyList_New(0);
+    scan.vertical = PyList_New(0);
+    if (!scan.horizontal || !scan.vertical)
+        goto error;
+    int status = walk_objects(&scan, page, 0, visible, 0);
+    if (status < 0)
+        goto error;
+    if (status > 0) {
+        Py_SETREF(scan.horizontal, PyList_New(0));
+        Py_SETREF(scan.vertical, PyList_New(0));
+        if (!scan.horizontal || !scan.vertical)
+            goto error;
+    }
+    return Py_BuildValue("(NNO)", scan.horizontal, scan.vertical, status > 0 ? Py_True : Py_False);
+error:
+    Py_XDECREF(scan.horizontal);
+    Py_XDECREF(scan.vertical);
+    return NULL;
+}
+
 /* -------------------------------------------------------------- module */
 
 static PyMethodDef methods[] = {
@@ -1647,6 +1860,7 @@ static PyMethodDef methods[] = {
     {"configure", configure, METH_VARARGS, "Register the Box and Paragraph classes."},
     {"split_upright", split_upright, METH_O, "Upright and turned glyphs, in order."},
     {"wide_rows", wide_rows, METH_VARARGS, "Rows of 3+ long lines, as _upright_layout counts them."},
+    {"path_rules", path_rules, METH_VARARGS, "As tables._python_ruling_edges on a loaded page."},
     {NULL, NULL, 0, NULL},
 };
 

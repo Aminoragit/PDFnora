@@ -16,31 +16,25 @@ PyMuPDF와 익숙한 `open()` / `get_text()` / `get_pixmap()` 인터페이스를
 
 Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 
-**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases) 또는 저장소의 [`wheels/0.3.1/`](wheels/0.3.1)(같은 wheel 30개, SHA-256은 `SHA256SUMS.txt`)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다. 파일 이름으로 고릅니다. 예를 들어 Windows x64의 Python 3.12는 `cp312-cp312-win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일입니다.
+**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). 파일 이름으로 고릅니다. 예를 들어 Windows x64는 `win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일이고, `cp312-cp312`처럼 Python 버전이 붙은 wheel은 그 버전 전용입니다. wheel은 저장소에 두지 않습니다.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
 ```
 
 **필요한 wheel만 받기**: `tools/install_wheel.py`가 실행한 Python의 버전·OS·CPU(Linux는 glibc, macOS는 OS 버전까지)를 읽어 맞는 wheel **하나만** 받아 설치합니다. 표준 라이브러리만 쓰므로 아무것도 설치하지 않은 Python에서 바로 실행되고, 받은 파일은 GitHub가 알려 주는 SHA-256과 대조합니다. 저장소가 private이므로 읽기 권한이 있는 토큰을 환경 변수 `GH_TOKEN`에 넣습니다(토큰은 출력하지 않고, 다운로드가 넘어가는 저장소 서버로는 보내지 않습니다). 설치할 Python(가상환경의 python 등)으로 실행합니다.
 
 ```bash
 python tools/install_wheel.py                          # 최신 릴리스에서 맞는 wheel 하나만 받아 설치
-python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
-python tools/install_wheel.py --source wheels/0.3.1   # 네트워크 없이 폴더에서 맞는 것 하나만 골라 설치
+python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels-cache    # 네트워크 없이 폴더에서 맞는 것 하나만 골라 설치
 python tools/install_wheel.py --show                   # 이 Python이 받을 wheel의 기준(버전·OS·CPU)만 출력
 ```
 
-저장소를 받을 때 `wheels/`(약 112MB)를 빼려면 부분 clone을 씁니다:
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
-cd sailing_pdf
-git sparse-checkout set --no-cone '/*' '!/wheels/'
-```
+예전 커밋에는 0.3.1 wheel(약 112MB)이 들어 있습니다. 기록의 파일을 받지 않고 가볍게 clone하려면 `git clone --filter=blob:none https://github.com/Aminoragit/sailing_pdf.git`을 씁니다.
 
 **소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).
 

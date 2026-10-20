@@ -18,10 +18,9 @@
    Windows x64 wheel, set `SAILING_PDF_ENGINE_BINARY` to the engine (see
    `pdfium/README.md`) and check that `sailing_pdf/_pdfium/_raw/sailing_pdfium.dll` and
    `sailing_pdf/_pdfium/licenses/` are in it.
-   The repository also keeps each release's wheels in `wheels/X.Y.Z/` with
-   `SHA256SUMS.txt`: take them from the release (or the tag run's `wheels-*` artifacts),
-   check every hash against the release page, and commit them. `MANIFEST.in` prunes
-   `wheels/`, so the sdist never contains them.
+   Wheels live on the release page only. Do not commit them: every release would add
+   its wheels to the history for good (`wheels/` is ignored, and `MANIFEST.in` prunes it
+   from the sdist). Machines that need one take it with `tools/install_wheel.py`.
 6. Provenance is recorded in `NOTICE`. No formal clean-room process is claimed.
    Confirm that the copyright holders of the adapted code agree to the stated license
    before the first public release.

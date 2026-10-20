@@ -16,31 +16,25 @@ sailing_pdf は、PDF からテキスト・表・画像を**読み順どおり�
 
 Python **3.10 以上**。PyPI には未公開です。
 
-**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)またはリポジトリの [`wheels/0.3.1/`](wheels/0.3.1)（同じ wheel 30 個、SHA-256 は `SHA256SUMS.txt`）から Python のバージョンとプラットフォームに合う wheel を取得してインストールします。ファイル名で選びます。たとえば Windows x64 の Python 3.12 は `cp312-cp312-win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルです。
+**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)から Python のバージョンとプラットフォームに合う wheel を取得してインストールします（SHA-256 はリリースページにあります）。ファイル名で選びます。たとえば Windows x64 は `win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルで、`cp312-cp312` のように Python のバージョンが付いた wheel はそのバージョン専用です。wheel はリポジトリに置きません。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
 ```
 
 **必要な wheel だけ取得**: `tools/install_wheel.py` は実行した Python のバージョン・OS・CPU（Linux は glibc、macOS は OS バージョンも）を読み取り、合う wheel を**1つだけ**取得してインストールします。標準ライブラリだけを使うので何も入っていない Python でもそのまま動き、取得したファイルは GitHub が示す SHA-256 と照合します。リポジトリは private なので、読み取り権限のあるトークンを環境変数 `GH_TOKEN` に入れます（トークンは表示せず、ダウンロードのリダイレクト先のストレージには送りません）。インストール先の Python（仮想環境の python など）で実行します。
 
 ```bash
 python tools/install_wheel.py                          # 最新リリースから合う wheel を1つだけ取得してインストール
-python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
-python tools/install_wheel.py --source wheels/0.3.1   # オフライン: フォルダから合うものを1つ選んでインストール
+python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels-cache    # オフライン: フォルダから合うものを1つ選んでインストール
 python tools/install_wheel.py --show                   # この Python が必要とする条件（バージョン・OS・CPU）を表示
 ```
 
-リポジトリを取得するときに `wheels/`（約 112MB）を除くには部分 clone を使います:
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
-cd sailing_pdf
-git sparse-checkout set --no-cone '/*' '!/wheels/'
-```
+以前のコミットには 0.3.1 の wheel（約 112MB）が含まれています。履歴のファイルを取得せずに軽く clone するには `git clone --filter=blob:none https://github.com/Aminoragit/sailing_pdf.git` を使います。
 
 **ソースから**: リポジトリを取得し、ルートで `python -m pip install .` を実行します（下のエンジンの説明を参照）。
 

@@ -14,3 +14,5 @@ dist/
 *.pdb
 *.dll
 *.dylib
+# Release wheels belong on the release page, not in the history.
+wheels/

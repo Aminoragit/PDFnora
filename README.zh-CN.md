@@ -16,31 +16,25 @@ sailing_pdf 是一个快速的本地库，**按阅读顺序**从 PDF 中提取�
 
 需要 Python **3.10+**。尚未发布到 PyPI。
 
-**发布版 wheel（推荐）**：从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 或仓库中的 [`wheels/0.3.1/`](wheels/0.3.1)（同样的 30 个 wheel，SHA-256 见 `SHA256SUMS.txt`）下载与 Python 版本和平台对应的 wheel 并安装。按文件名选择：例如 Windows x64 上的 Python 3.12 选含 `cp312-cp312-win_amd64` 的文件，Linux x86_64 选 `manylinux_…_x86_64`，Apple 芯片 Mac 选 `macosx_…_arm64`。
+**发布版 wheel（推荐）**：从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与 Python 版本和平台对应的 wheel 并安装（SHA-256 见发布页）。按文件名选择：例如 Windows x64 选含 `win_amd64` 的文件，Linux x86_64 选 `manylinux_…_x86_64`，Apple 芯片 Mac 选 `macosx_…_arm64`；带有 `cp312-cp312` 这类 Python 版本标记的 wheel 只适用于该版本。wheel 不放在仓库中。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
 ```
 
 **只下载需要的 wheel**：`tools/install_wheel.py` 读取所运行 Python 的版本、操作系统和 CPU（Linux 还有 glibc，macOS 还有系统版本），**只下载并安装匹配的那一个** wheel。它只用标准库，在什么都没装的 Python 上也能直接运行，并用 GitHub 给出的 SHA-256 校验下载文件。仓库是私有的，请把有读取权限的令牌放进环境变量 `GH_TOKEN`（令牌不会被打印，也不会转发给下载重定向到的存储服务器）。请用要安装 sailing_pdf 的 Python（例如虚拟环境中的 python）运行。
 
 ```bash
 python tools/install_wheel.py                          # 从最新发布版只下载并安装匹配的 wheel
-python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
-python tools/install_wheel.py --source wheels/0.3.1   # 离线：从文件夹中只挑选匹配的一个
+python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels-cache    # 离线：从文件夹中只挑选匹配的一个
 python tools/install_wheel.py --show                   # 只打印此 Python 需要的条件（版本、系统、CPU）
 ```
 
-克隆仓库时如要跳过 `wheels/`（约 112MB），使用部分克隆：
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
-cd sailing_pdf
-git sparse-checkout set --no-cone '/*' '!/wheels/'
-```
+较早的提交中含有 0.3.1 的 wheel（约 112MB）。如不想下载历史中的文件，可用 `git clone --filter=blob:none https://github.com/Aminoragit/sailing_pdf.git` 轻量克隆。
 
 **从源码安装**：下载仓库，在根目录运行 `python -m pip install .`（见下方引擎说明）。
 

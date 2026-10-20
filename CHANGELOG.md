@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Wheels are no longer committed to the repository; they are on the release pages only
+  (`tools/install_wheel.py` takes the one a machine needs). `wheels/0.3.1/` is removed
+  from the tree; it stays in older commits, so `git clone --filter=blob:none` skips it.
+
 ## 0.3.2 — 2026-10-20
 
 ### Fixed

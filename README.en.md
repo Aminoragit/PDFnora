@@ -16,31 +16,25 @@ Familiar `open()` / `get_text()` / `get_pixmap()` calls are provided, but this i
 
 Python **3.10+**. Not yet on PyPI.
 
-**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) or the repository's [`wheels/0.3.1/`](wheels/0.3.1) (the same 30 wheels; SHA-256 in `SHA256SUMS.txt`) and install it. Pick it by file name: Python 3.12 on Windows x64 is the one with `cp312-cp312-win_amd64`, Linux x86_64 has `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`.
+**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) (SHA-256 on the release page) and install it. Pick it by file name: Windows x64 is `win_amd64`, Linux x86_64 `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`; a wheel tagged with a Python version such as `cp312-cp312` is for that version only. Wheels are not kept in the repository.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install wheels/0.3.1/sailing_pdf-0.3.1-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
 ```
 
 **Only the wheel you need**: `tools/install_wheel.py` reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get sailing_pdf (a venv's python, for example).
 
 ```bash
 python tools/install_wheel.py                          # newest release: download and install the one matching wheel
-python tools/install_wheel.py --version 0.3.1 --download-only --dest wheels-cache
-python tools/install_wheel.py --source wheels/0.3.1   # offline: pick the matching wheel from a folder
+python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels-cache    # offline: pick the matching wheel from a folder
 python tools/install_wheel.py --show                   # print what this Python needs (version, OS, CPU)
 ```
 
-To clone the repository without `wheels/` (about 112 MB), use a partial clone:
-
-```bash
-git clone --filter=blob:none --sparse https://github.com/Aminoragit/sailing_pdf.git
-cd sailing_pdf
-git sparse-checkout set --no-cone '/*' '!/wheels/'
-```
+Older commits contain the 0.3.1 wheels (about 112 MB). To clone without downloading files from history, use `git clone --filter=blob:none https://github.com/Aminoragit/sailing_pdf.git`.
 
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 

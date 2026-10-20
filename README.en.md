@@ -80,6 +80,8 @@ output/
 
 `output` must be new or empty (missing parent directories are created); existing files are never overwritten. Each image is stored once per document. Besides paths, `bytes` and binary streams are accepted: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
 
+`document_files=False` leaves out `document.json` and `document.md`, for callers that use the returned result and need only the image files (a service, say). The order of blocks does not depend on `dpi`; `dpi` changes only pixel boxes and page image sizes.
+
 ## Migrating from PyMuPDF
 
 | PyMuPDF | sailing_pdf | Notes |

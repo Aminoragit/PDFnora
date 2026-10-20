@@ -80,6 +80,8 @@ output/
 
 `output` 必须是新目录或空目录（不存在的上级目录会自动创建），从不覆盖已有文件。相同图片在文档内只保存一次。除路径外也接受 `bytes` 和二进制流：`sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
 
+传入 `document_files=False` 时不写 `document.json` 和 `document.md`，适用于直接使用返回结果、只需要图片文件的调用方（例如服务）。块的顺序与 `dpi` 无关，`dpi` 只改变像素坐标和页面图像尺寸。
+
 ## 从 PyMuPDF 迁移
 
 | PyMuPDF | sailing_pdf | 说明 |

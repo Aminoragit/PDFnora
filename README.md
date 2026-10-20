@@ -80,6 +80,8 @@ output/
 
 `output`은 새 디렉터리이거나 비어 있어야 하고(없는 상위 디렉터리는 만듭니다), 기존 파일을 덮어쓰지 않습니다. 같은 이미지는 문서 내에서 한 번만 저장합니다. 경로 대신 `bytes`나 바이너리 스트림도 받습니다: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
 
+`document_files=False`를 주면 `document.json`·`document.md`를 쓰지 않습니다. 반환된 결과를 직접 쓰고 이미지 파일만 필요할 때(서비스에 붙일 때) 씁니다. 블록 순서는 `dpi`와 관계없이 같고, `dpi`는 픽셀 좌표와 페이지 이미지 크기만 바꿉니다.
+
 ## PyMuPDF에서 옮기기
 
 | PyMuPDF | sailing_pdf | 비고 |

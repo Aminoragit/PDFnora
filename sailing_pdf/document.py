@@ -302,9 +302,12 @@ class Document:
 
     def extract(self, output_dir: str | Path | None = None, *, dpi: int = 96,
                 render_pages: bool = True, extract_images: bool = True,
-                workers: int = 1, tables: bool = True) -> DocumentResult:
+                workers: int = 1, tables: bool = True,
+                document_files: bool = True) -> DocumentResult:
+        """``sailing_pdf.extract`` on this open document."""
         return extract_document(self, output_dir, dpi=dpi, render_pages=render_pages,
-                                extract_images=extract_images, workers=workers, tables=tables)
+                                extract_images=extract_images, workers=workers, tables=tables,
+                                document_files=document_files)
 
     @serialized
     def close(self) -> None:

@@ -14,7 +14,7 @@ Sources:
   checked against the digest GitHub reports. The repository is private, so the token is
   read from GH_TOKEN (or GITHUB_TOKEN); it is never printed, and it is not sent on to the
   storage host a download redirects to;
-- a local folder (--source wheels/0.3.1, or any folder of sailing_pdf wheels): the
+- a local folder (--source DIR, any folder of sailing_pdf wheels): the
   matching wheel is picked from it, without network access.
 
 The wheel is installed with this interpreter's pip unless --download-only is given.
@@ -241,7 +241,7 @@ def install(wheel: Path, pip_args: list[str]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--version", help="sailing_pdf version, e.g. 0.3.1 (default: newest release)")
+    parser.add_argument("--version", help="sailing_pdf version, e.g. 0.3.4 (default: newest release)")
     parser.add_argument("--source", type=Path, help="pick from this folder of wheels instead of GitHub")
     parser.add_argument("--repository", default=REPOSITORY, help=f"GitHub repository (default {REPOSITORY})")
     parser.add_argument("--api-url", default=API_URL, help=argparse.SUPPRESS)

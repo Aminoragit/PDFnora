@@ -1306,12 +1306,24 @@ def open_pdf(source: PdfSource, settings: Settings, password: str = ""):
     if not isinstance(password, str):
         raise ValueError("invalid_password")
     source = read_source(source, settings)
-    try:
-        pdf = pdfium.PdfDocument(source, password=password or None)
-    except pdfium.PdfiumError as error:
-        if getattr(error, "err_code", None) == pdfium_raw.FPDF_ERR_PASSWORD:
-            raise ValueError("pdf_password_invalid" if password else "pdf_password_required") from None
-        raise ValueError("pdf_open_failed") from None
+    # Loaded here rather than by PdfDocument(source), which leaves a document PDFium
+    # parses but finds no pages in open, with its file (locked on Windows) and memory.
+    secret = (password + "\x00").encode("utf-8") if password else None
+    if isinstance(source, Path):
+        name = (str(source) + "\x00").encode("utf-8", "strict" if os.name == "nt" else "surrogateescape")
+        handle = pdfium_raw.FPDF_LoadDocument(name, secret)
+    else:
+        handle = pdfium_raw.FPDF_LoadMemDocument64(source, len(source), secret)
+    if pdfium_raw.FPDF_GetPageCount(handle) < 1:
+        error = pdfium_raw.FPDF_GetLastError()
+        if handle:
+            pdfium_raw.FPDF_CloseDocument(handle)
+        if error == pdfium_raw.FPDF_ERR_PASSWORD:
+            raise ValueError("pdf_password_invalid" if password else "pdf_password_required")
+        raise ValueError("pdf_open_failed")
+    pdf = pdfium.PdfDocument(handle)
+    if not isinstance(source, Path):
+        pdf._data_holder.append(source)  # PDFium reads in-memory input in place until closed
     if len(pdf) > settings.max_pages:
         pdf.close()
         raise ValueError("page_limit_exceeded")

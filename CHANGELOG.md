@@ -12,6 +12,15 @@
 - Borderless tables no longer hold an empty row between every two text rows: a gap between
   two text rows now gets one rule in its middle instead of one at each side. Words, their
   order and the table boxes do not change.
+- A file PDFium parses but finds no pages in (an empty page tree, or the Brotli-compressed
+  PDF 2.0 file of the pdf.js corpus) stayed open after `pdf_open_failed`: its memory and
+  its file handle were not released, and on Windows the file could not be deleted until
+  the process ended. The document is now closed again, with either engine.
+- The order of blocks depended on `dpi`. Tables and images were placed among the
+  paragraphs by their rounded pixel positions at the DPI asked for, so two images whose
+  tops are a fraction of a point apart could change places between 96 and 150 DPI. They
+  are now placed by their positions at 96 DPI whatever the DPI; `dpi` changes only pixel
+  boxes and image sizes, and results at the default 96 DPI are unchanged.
 
 ### Added
 
@@ -34,6 +43,13 @@
   and cell scores kept apart and missed tables counted, never left out. A built-in synthetic
   set (0.3.4: 1.0 on all 8 tables; 0.3.3: recall 0.875, structure 0.5, cells 0.72) and a
   folder format for labelled documents, scored per document family and split.
+- `extract(output_dir, document_files=False)` (also `Document.extract`) writes the page and
+  image files without `document.json` and `document.md`, for callers that use the returned
+  result. A service can then export images through the public API alone: an IDP helper
+  that used the package internals for this gives byte-identical results and files on 18
+  real documents and 675 of the 678 pdf.js files this way (the other 3: an error code, and
+  2 files whose missing font PDFium substitutes with different widths in the first
+  document of a process than in later ones, whichever helper runs first).
 
 ### Changed
 

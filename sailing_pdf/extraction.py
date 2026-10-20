@@ -12,7 +12,7 @@ import subprocess
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, wait
-from dataclasses import asdict, dataclass, fields, is_dataclass
+from dataclasses import asdict, dataclass, fields, is_dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Iterable, Iterator, Sequence
 
@@ -39,6 +39,9 @@ PNG_COMPRESS_LEVEL = 3
 _ASSET_NAME = re.compile(r"page-\d{4,}\.png|image-[0-9a-f]{64}\.(?:png|jpg)")
 # A first short block above this line is the page title (150 px at the default 96 DPI).
 TITLE_MAX_TOP_POINTS = 112.5
+# Tables and images are placed among the paragraphs by their pixel boxes at this DPI,
+# whatever the DPI asked for, so the order of blocks never depends on ``dpi``.
+ORDER_DPI = 96
 
 
 @dataclass(frozen=True)
@@ -704,13 +707,16 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         # Without table text the layout sees the very glyphs the table search lined up.
         layout = _analyze(page, index + 1, settings, prepared=prepared, excluded_glyphs=in_tables,
                           shared=None if in_tables else memo.get("lines"))
-        blocks = [Block("text", bbox_pixels(p.bbox, dpi, size), p.text, p.text, rect=p.bbox)
-                  for p in layout.paragraphs]
-        visuals = [Block("table", bbox_pixels(t.bbox, dpi, size), t.content, t.markdown,
-                         rows=t.rows, rect=t.bbox, cells=t.cells) for t in found]
+        order_size = pixel_size((width, height), ORDER_DPI, settings, enforce_limit=False)
+        blocks = [Block("text", bbox_pixels(p.bbox, ORDER_DPI, order_size), p.text, p.text,
+                        rect=p.bbox) for p in layout.paragraphs]
+        visuals = [Block("table", bbox_pixels(t.bbox, ORDER_DPI, order_size), t.content,
+                         t.markdown, rows=t.rows, rect=t.bbox, cells=t.cells) for t in found]
         if assets is not None and extract_images:
-            visuals.extend(_image_blocks(page, index + 1, dpi, size, assets, warnings))
+            visuals.extend(_image_blocks(page, index + 1, ORDER_DPI, order_size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
+        if dpi != ORDER_DPI:
+            blocks = [replace(b, bbox=bbox_pixels(b.rect, dpi, size)) for b in blocks]
         if sum(len(b.content) + len(b.markdown) for b in blocks) > document.settings.max_output_chars:
             raise ValueError("output_limit_exceeded")
         image_path = None
@@ -910,7 +916,8 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
 @serialized
 def extract_document(document: Document, output_dir: str | Path | None = None, *, dpi: int = 96,
                      render_pages: bool = True, extract_images: bool = True,
-                     workers: int = 1, tables: bool = True) -> DocumentResult:
+                     workers: int = 1, tables: bool = True,
+                     document_files: bool = True) -> DocumentResult:
     document._ensure_open()
     if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
         raise ValueError("invalid_workers")
@@ -960,9 +967,10 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
         result = DocumentResult(dpi, tuple(pages), ENGINE_VERSION)
         if assets is not None:
             assets.finish()
-            assets.write_text("document.json",
-                              _json_pieces(result, 2, document.settings.max_json_bytes))
-            assets.write("document.md", (result.markdown + "\n").encode("utf-8"))
+            if document_files:
+                assets.write_text("document.json",
+                                  _json_pieces(result, 2, document.settings.max_json_bytes))
+                assets.write("document.md", (result.markdown + "\n").encode("utf-8"))
         return result
     except BaseException:
         # Remove only files created by this operation, never pre-existing files.
@@ -982,15 +990,19 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
 def extract(source: PdfSource, output_dir: str | Path | None = None, *, dpi: int = 96,
             password: str = "", settings: Settings | None = None,
             render_pages: bool = True, extract_images: bool = True,
-            workers: int = 1, tables: bool = True) -> DocumentResult:
+            workers: int = 1, tables: bool = True,
+            document_files: bool = True) -> DocumentResult:
     """Extract text and tables; with a directory, also export page PNGs, images, JSON, Markdown.
 
     ``source`` is a local path, PDF bytes or a readable binary stream.
     ``workers`` > 1 spreads pages over that many processes. ``tables=False`` skips
-    table detection, the fastest way to plain text.
+    table detection, the fastest way to plain text. ``document_files=False`` leaves
+    ``document.json`` and ``document.md`` out of the directory, for callers that keep
+    the returned result and need only the image files.
     """
     from .document import Document
 
     with Document(source, password=password, settings=settings) as document:
         return extract_document(document, output_dir, dpi=dpi, render_pages=render_pages,
-                                extract_images=extract_images, workers=workers, tables=tables)
+                                extract_images=extract_images, workers=workers, tables=tables,
+                                document_files=document_files)

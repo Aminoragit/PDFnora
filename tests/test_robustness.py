@@ -67,6 +67,25 @@ def test_damaged_xref_keeps_text_and_tables(pdf):
     assert article_ids(sailing_pdf.extract(paper_damaged).text) == list(range(1, 21))
 
 
+def test_document_without_pages_is_closed_again(pdf, monkeypatch):
+    # PDFium parses this file but finds no pages. The document used to stay open, and
+    # with it the file: on Windows it could not be deleted until the process ended.
+    from pypdf import PdfWriter
+    from sailing_pdf import paper_columnfix
+
+    with pdf.open("wb") as stream:
+        PdfWriter().write(stream)
+    closed = []
+    close = paper_columnfix.pdfium_raw.FPDF_CloseDocument
+    monkeypatch.setattr(paper_columnfix.pdfium_raw, "FPDF_CloseDocument",
+                        lambda handle: (closed.append(handle), close(handle))[1])
+    for source in (pdf, pdf.read_bytes()):
+        with pytest.raises(ValueError, match="pdf_open_failed"):
+            sailing_pdf.open(source)
+    assert len(closed) == 2
+    pdf.unlink()
+
+
 def test_table_detection_error_is_a_page_warning(pdf, monkeypatch):
     ruled_table(pdf)
 

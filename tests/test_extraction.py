@@ -32,6 +32,33 @@ def test_two_column_contract_and_render(pdf, tmp_path):
     assert json.loads((tmp_path / "out" / "document.json").read_text("utf-8"))["schema_version"] == 1
 
 
+def test_block_order_does_not_depend_on_dpi(pdf, tmp_path):
+    # Image tops 0.5 pt apart: the same pixel row at 96 DPI, different rows at 150 DPI.
+    document = canvas.Canvas(str(pdf), pagesize=A4)
+    for color, x, top in (("red", 300, 99.5), ("blue", 100, 100.0)):
+        document.drawImage(ImageReader(Image.new("RGB", (8, 8), color)),
+                           x, HEIGHT - top - 10, width=10, height=10)
+    document.save()
+    orders = {}
+    for dpi in (72, 96, 150, 300):
+        result = sailing_pdf.extract(pdf, tmp_path / f"out{dpi}", dpi=dpi, render_pages=False)
+        orders[dpi] = [b.image_path for b in result.pages[0].blocks]
+        assert [b.bbox for b in result.pages[0].blocks] == [
+            sailing_pdf.extraction.bbox_pixels(b.rect, dpi, (result.pages[0].width_px,
+                                                             result.pages[0].height_px))
+            for b in result.pages[0].blocks]
+    assert len(orders[96]) == 2 and all(order == orders[96] for order in orders.values())
+
+
+def test_export_without_document_files(pdf, tmp_path):
+    paper(pdf)
+    with sailing_pdf.open(pdf) as document:
+        result = document.extract(tmp_path / "out", dpi=150, document_files=False)
+    assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["page-0001.png"]
+    assert result.pages[0].image_path == "page-0001.png"
+    assert result.text == sailing_pdf.extract(pdf).text
+
+
 def test_ruled_table_excluded_from_text(pdf):
     ruled_table(pdf)
     blocks = sailing_pdf.extract(pdf).pages[0].blocks

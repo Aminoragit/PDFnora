@@ -80,6 +80,8 @@ output/
 
 `output` は新規または空のディレクトリである必要があり（存在しない親ディレクトリは作成します）、既存ファイルは上書きしません。同じ画像は文書内で 1 回だけ保存します。パスのほか `bytes` やバイナリストリームも受け付けます: `sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
 
+`document_files=False` を渡すと `document.json`・`document.md` を書きません。返された結果を直接使い、画像ファイルだけが必要な場合（サービスへの組み込みなど）に使います。ブロックの順序は `dpi` に依存せず、`dpi` が変えるのはピクセル座標とページ画像のサイズだけです。
+
 ## PyMuPDF からの移行
 
 | PyMuPDF | sailing_pdf | 備考 |

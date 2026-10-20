@@ -222,3 +222,28 @@ def test_cli_markdown_output(pdf):
                              capture_output=True, cwd=REPO_ROOT, timeout=60)
     assert process.returncode == 0, process.stderr
     assert article_ids(process.stdout.decode("utf-8")) == list(range(1, 21))
+
+
+def test_json_is_built_within_its_byte_limit(pdf, tmp_path):
+    from dataclasses import asdict
+    from sailing_pdf import Block, Box, Diagnostics, DocumentResult, PageResult, PixelBox
+    text = "한글 표 ✓ — ascii"
+    page = PageResult(1, 100.0, 100.0, 134, 134, 0, text, (
+        Block("text", PixelBox(0, 0, 10, 10), text, text, rect=Box(0, 0, 7.5, 7.5)),),
+        Diagnostics("single_column", 1.0, None, ("note",)))
+    result = DocumentResult(96, (page,), "engine")
+    for indent in (2, None):
+        expected = json.dumps(asdict(result), ensure_ascii=False, indent=indent)
+        size = len(expected.encode("utf-8"))
+        assert result.to_json(indent=indent, max_bytes=size) == expected
+        with pytest.raises(ValueError, match="output_limit_exceeded"):
+            result.to_json(indent=indent, max_bytes=size - 1)
+    ruled_table(pdf)
+    extracted = sailing_pdf.extract(pdf, tmp_path / "out")
+    written = (tmp_path / "out" / "document.json").read_text("utf-8")
+    assert written == extracted.to_json() == json.dumps(extracted.to_dict(), ensure_ascii=False, indent=2)
+    size = len(written.encode("utf-8"))
+    sailing_pdf.extract(pdf, tmp_path / "fits", settings=Settings(max_json_bytes=size))
+    with pytest.raises(ValueError, match="output_limit_exceeded"):
+        sailing_pdf.extract(pdf, tmp_path / "over", settings=Settings(max_json_bytes=size - 1))
+    assert not (tmp_path / "over").exists()  # no partial document.json, no page images

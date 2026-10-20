@@ -22,14 +22,14 @@ Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
+python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 **필요한 wheel만 받기**: `tools/install_wheel.py`가 실행한 Python의 버전·OS·CPU(Linux는 glibc, macOS는 OS 버전까지)를 읽어 맞는 wheel **하나만** 받아 설치합니다. 표준 라이브러리만 쓰므로 아무것도 설치하지 않은 Python에서 바로 실행되고, 받은 파일은 GitHub가 알려 주는 SHA-256과 대조합니다. 저장소가 private이므로 읽기 권한이 있는 토큰을 환경 변수 `GH_TOKEN`에 넣습니다(토큰은 출력하지 않고, 다운로드가 넘어가는 저장소 서버로는 보내지 않습니다). 설치할 Python(가상환경의 python 등)으로 실행합니다.
 
 ```bash
 python tools/install_wheel.py                          # 최신 릴리스에서 맞는 wheel 하나만 받아 설치
-python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --version 0.3.4 --download-only --dest wheels-cache
 python tools/install_wheel.py --source wheels-cache    # 네트워크 없이 폴더에서 맞는 것 하나만 골라 설치
 python tools/install_wheel.py --show                   # 이 Python이 받을 wheel의 기준(버전·OS·CPU)만 출력
 ```
@@ -51,8 +51,11 @@ with sailing_pdf.open("document.pdf") as doc:
     print(page.get_text())             # 읽기 순서로 정렬된 텍스트
     print(page.get_text("markdown"))   # 표는 Markdown 표로
     words = page.get_text("words")     # (x0, y0, x1, y1, 단어, 블록, 줄, 단어 번호)
-    for table in page.find_tables():
-        print(table.rows)
+    tables = page.find_tables()        # 일부를 찾지 못한 쪽은 tables.warnings에 이유
+    for table in tables:
+        print(table.rows)              # 병합 셀의 글자는 첫 칸에, 덮인 칸은 ""
+        for cell in table.cells:       # 병합 셀은 row_span·column_span으로
+            print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
     with page.get_pixmap(dpi=144) as pixmap:
         pixmap.save("page.png")        # 확장자로 형식 결정, 기존 파일은 덮어쓰지 않음
 ```
@@ -87,7 +90,7 @@ output/
 | `page.get_text()` | 동일 | **읽기 순서로 정렬**, 표 영역은 표 텍스트로 |
 | `page.get_text("blocks")`, `page.get_text("words")` | 동일한 튜플 형식 | 좌표는 표시 페이지 왼쪽 위 기준 point |
 | `page.get_text("dict")` | `page.get_text("dict")` | **다른 스키마**(`PageResult`) |
-| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.markdown`, `Table.bbox` 제공 |
+| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`(병합 셀), `Table.markdown`, `Table.bbox` 제공 |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | 동일 | `save()`는 기존 파일을 덮어쓰지 않음 |
 | `page.rect`, `page.rotation` | 동일 | `rect`는 `Box(x0, y0, x1, y1)` |
 | 편집, 주석, 폼, 서명, OCR, 다른 형식 | 미지원 | |
@@ -143,6 +146,7 @@ PyMuPDF `get_text()`와 sailing_pdf `analyze_pdf()`(읽기 순서 분석 포함)
 
 - **읽기 순서**: `python benchmarks/reading_order.py`는 정답 순서를 아는 합성 문서(2단·전폭 제목·좁은 단 간격·3단·1단)를 두 방식으로 그려 점수(LCS 비율)를 냅니다. 열 단위로 자연스럽게 그린 경우 PyMuPDF `get_text()` 0.997, sailing_pdf 1.000이고, 그리기 순서가 뒤섞인 경우 PyMuPDF `get_text()` 0.230 / `get_text(sort=True)` 0.549, sailing_pdf 1.000입니다. 합성 문서이므로 실제 문서 전반의 정확도를 보장하지는 않습니다.
 - **표**: 서로 다른 실문서 9건(1,987쪽)에서 pdfplumber 0.11.9가 찾은 461개 표 중 458개를 같은 영역(IoU 0.9 이상)으로 찾고 그중 456개가 같은 행렬 구조이며, 셀 텍스트 98.9%가 같습니다. 같은 기준에서 PyMuPDF `find_tables()`는 383개·335개·93.4%이고, pdfplumber에 없는 표를 553개 더 냅니다(sailing_pdf 2개). 남은 차이는 대부분 겹치는 셀에서 pdfplumber가 같은 글자를 여러 셀에 반복하는 경우(sailing_pdf는 한 셀에만 넣음)와 sailing_pdf가 버리는 PUA 기호 글리프입니다.
+- **표 구조**: `python benchmarks/tables.py`는 정답을 아는 합성 표(괘선 격자, 병합 셀·빈 셀, 2단 머리글, 무괘선 표, 한 쪽의 괘선+무괘선 표)와 표가 아닌 쪽(2단 본문, 괘선 표 옆의 도식·흩어진 라벨)으로 탐지(정밀도·재현율), 구조(병합까지 같은 격자), 셀(위치·병합·글자)을 따로 채점합니다. 0.3.4는 8개 표 모두 1.0이고, 같은 기준에서 0.3.3은 재현율 0.875, 구조 0.5, 셀 0.72입니다. 놓친 표는 평균에서 빼지 않고 실패로 셉니다. 직접 라벨한 문서는 `--labels 폴더`로 문서 계열·분할(개발/시험)별로 채점합니다(형식은 스크립트 설명 참고). 합성 문서이므로 실제 문서 전반의 정확도를 보장하지는 않습니다.
 - **글자 보존**: 위 코퍼스와 공개 실문서 9건(arXiv 논문, IRS 양식·안내서, 미국 인구조사국 보고서, Apple 10-K 등)을 합친 18건에서, 레이아웃 분석을 거친 2,343쪽 전부 표를 포함해 "PDFium 글리프 = 본문 + 표 셀"이 성립합니다(손실·중복 0). 나머지 쪽은 글자 방향 판정에 따라 PDFium 콘텐츠 순서를 그대로 씁니다. PUA 아이콘 글리프는 의도적으로 제외합니다. `python benchmarks/conservation.py 파일.pdf`로 직접 확인할 수 있습니다.
 - **견고성**: mozilla/pdf.js 테스트 코퍼스(손상 xref, Type3, 회전, 아랍어, 양식, 주석 등 2MB 미만 678개)에서 크래시·무한대기 0건, 정상 처리 665건으로 PDFium 원본 경로와 같습니다. 텍스트가 있는 모든 파일에서 PDFium 원본 텍스트의 90% 이상을 내며, 양식·주석이 있는 58개 파일은 3,202자를 더 읽습니다.
 
@@ -169,13 +173,15 @@ sailing-pdf protected.pdf --ask-password
 | `open(source, *, password="", settings=None)` | 경로·bytes·스트림을 여는 읽기 전용 `Document`, `with` 권장 |
 | `doc.metadata`, `doc.get_toc()`, `doc.name` | 문서 정보, 책갈피, 경로(메모리 입력이면 빈 문자열) |
 | `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | 표 중복을 제거한 읽기 순서 텍스트와 구조 |
-| `page.find_tables()` | `Table` 튜플: `rows` / `content` / `markdown` / `bbox` |
+| `page.find_tables(strict=False)` | `TableList`(`Table` 튜플 + `warnings`): `rows` / `cells` / `content` / `markdown` / `bbox`. 경고가 없고 비어 있으면 표가 없는 쪽이고, `strict=True`면 일부를 찾지 못한 쪽에서 첫 경고로 `ValueError`를 냅니다 |
 | `page.get_pixmap(dpi=96)` | `Pixmap`: `save()` / `tobytes(output)` / `to_pil()` / `close()` |
 | `page.extract(dpi=96)` | `PageResult` |
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | 텍스트 레이아웃만 분석(`LayoutResult`) |
 
-`Page.number`는 0부터, `PageResult.number`는 1부터 시작합니다. JSON의 `schema_version`은 `1`입니다. `blocks[].bbox`의 `{x, y, w, h}`는 **해당 DPI의 왼쪽 위 원점 픽셀**이고, `blocks[].rect`와 `page.rect`, `Table.bbox`, `get_text("words"/"blocks")`, `LayoutResult`, `diagnostics.split_x`는 **표시 페이지 왼쪽 위 원점 point**입니다(`pixel = point × dpi / 72`). CropBox, `/Rotate`, Form XObject 변환을 좌표에 반영합니다.
+같은 `Page` 객체에서 부르는 메서드는 글자·줄·표 계산을 공유합니다. 호출 순서와 관계없이 결과가 같고, 쪽마다 `words`·`text`·`find_tables()`·`markdown`을 차례로 부르면 9개 문서에서 0.3.3의 0.38배 시간입니다.
+
+`Page.number`는 0부터, `PageResult.number`는 1부터 시작합니다. JSON의 `schema_version`은 `1`입니다(0.3.4에서 표 블록의 `cells`가 추가됨). `blocks[].bbox`의 `{x, y, w, h}`는 **해당 DPI의 왼쪽 위 원점 픽셀**이고, `blocks[].rect`와 `page.rect`, `Table.bbox`, `TableCell.bbox`, `get_text("words"/"blocks")`, `LayoutResult`, `diagnostics.split_x`는 **표시 페이지 왼쪽 위 원점 point**입니다(`pixel = point × dpi / 72`). CropBox, `/Rotate`, Form XObject 변환을 좌표에 반영합니다.
 
 **동시성**: PDFium은 문서가 달라도 스레드에 안전하지 않습니다. sailing_pdf는 모든 PDFium 호출을 프로세스 전역 락으로 직렬화하므로 스레드풀(FastAPI 등)에서 호출해도 크래시하지 않지만 병렬로 빨라지지는 않습니다. 처리량이 필요하면 `workers=N`을 쓰세요. 작업 프로세스는 multiprocessing이 아닌 별도 파이썬 하위 프로세스로 시작하므로 `if __name__ == "__main__":` 가드가 필요 없습니다. 쪽 수가 적으면 시작 비용을 피하려고 자동으로 순차 처리합니다. 같은 프로세스에서 pypdfium2를 직접 호출하는 코드는 이 락 밖에 있습니다.
 
@@ -187,7 +193,7 @@ sailing-pdf protected.pdf --ask-password
 - 가로 쪽 안의 회전된 글자(arXiv 여백 스탬프, 그래프의 세로 축 제목, 도식의 세로 라벨)는 가로 줄에 섞지 않고 쪽 끝에 온전한 문단으로 둡니다. 표 셀 안에 있으면 그 셀에 들어갑니다. 글자마다 돌려 그린 기울임체처럼 기준선이 수평인 글자는 그대로 본문에 남깁니다.
 - 3단 이상 산문 쪽(IRS 안내서, 통계 보고서 등)은 `multi_column`으로 판정해 전폭 제목 아래 영역마다 왼쪽 단부터 읽습니다. 짧은 셀이 줄지어 있는 표 쪽은 행 순서를 유지합니다.
 - 채워진 양식 값과 텍스트 주석은 제자리에서 읽습니다(예: "Applicant name: Jane Q Example"). PDFium의 주석 평탄화를 같은 파일의 두 번째 사본에서 수행하고, 원래 쪽의 글자가 하나라도 사라지면 평탄화 결과를 쓰지 않습니다. 원본 파일은 바뀌지 않습니다.
-- 괘선 표는 PDFium 벡터 경로에서, 무괘선 표는 짧은 셀이 3행·3열 이상 정렬된 경우에만 찾습니다. 표 영역은 본문에서 빼고, 표·이미지는 단 순서를 유지하며 삽입합니다. 슬라이드 테두리·한 칸짜리 상자는 표로 보지 않습니다.
+- 괘선 표는 PDFium 벡터 경로에서, 무괘선 표는 짧은 셀이 3행·3열 이상 정렬된 경우에만 찾습니다. 괘선 셀이 있는 쪽에서는 괘선 셀 위·아래·사이의 띠에서 무괘선 표를 찾되, 안으로 세로 괘선이 지나가거나(도식의 상자) 격자의 40% 미만만 채워진(흩어진 라벨, 짧게 끊긴 문장) 후보는 표로 보지 않습니다. 표 영역은 본문에서 빼고, 표·이미지는 단 순서를 유지하며 삽입합니다. 슬라이드 테두리·한 칸짜리 상자는 표로 보지 않습니다.
 
 진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
 주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
@@ -197,7 +203,7 @@ sailing-pdf protected.pdf --ask-password
 - PDFium이 열지 못하는 손상 파일은 `pdf_open_failed`로 실패합니다. pdf.js 회귀 코퍼스 678개 중 8개가 해당하며, PyMuPDF가 내용을 복구하는 것은 그중 Brotli 압축(PDF 2.0 신규 필터) 파일 1개입니다.
 - **OCR은 없습니다.** 텍스트 층이 없는 스캔 페이지는 렌더링할 수 있지만 본문이 비고 `no_text_layer`를 반환합니다.
 - 그래프 라벨이 섞인 다단 쪽, 겹친 텍스트, 불규칙한 잡지 레이아웃, 여러 단에 걸친 그림·표의 복잡한 배치는 읽기 순서를 보장하지 않습니다.
-- 표의 첫 행을 Markdown 헤더로 씁니다. 병합 셀은 빈 셀을 포함한 직사각형 행렬로 표현하며 rowspan/colspan을 복원하지 않습니다. CropBox에 걸친 표는 제외하고 경고합니다.
+- 표의 첫 행을 Markdown 헤더로 씁니다. `rows`와 Markdown은 병합 셀을 빈 칸이 있는 직사각형 행렬로 보이고, 병합 범위는 `Table.cells`와 JSON `blocks[].cells`(`row_span`·`column_span`)에 있습니다. 실제로 빈 셀은 글자가 ""인 셀이고, 어느 셀도 덮지 않는 위치(ㄱ자 표의 빈 모서리 등)에는 셀이 없습니다. 그려진 괘선이 겹치면 셀도 겹칠 수 있습니다. CropBox에 걸친 표는 제외하고 경고합니다.
 - SMask가 있는 JPEG는 원본 바이트를 그대로 내보내므로 투명도가 빠집니다(PyMuPDF `extract_image()`와 같은 동작).
 - 기본 제한: PDF 1 GiB, 10,000쪽, 페이지당 40만 글자, 페이지 PNG·디코딩 이미지 각 4천만 픽셀, 내보내기 누적 100억 픽셀·10만 이미지, 본문+Markdown 누적 6,400만 글자, JSON 256 MiB, DPI 36–300. 문서 단위 한도를 넘으면 잘라내지 않고 실패합니다. 쪽 하나·이미지 하나의 문제(로드 실패, 렌더·디코딩 한도 초과, 렌더할 영역이 없는 쪽)는 그 항목만 건너뛰고 해당 쪽 경고로 알립니다.
 - 표 탐지는 쪽마다 선분 25만 개, 괘선 교점 10만 개, 단계별(교점 검사·셀 탐색·글자 배정) 작업 400만 회로 제한합니다. 넘으면 그 쪽의 괘선 표를 찾지 않고 `vector_graphics_too_complex_for_tables`(무괘선 표는 `text_too_complex_for_tables`) 경고를 내며, 글자는 본문에 그대로 남습니다. 몇 KB짜리 촘촘한 격자 한 쪽이 수십 초·수 GB를 쓰지 않도록 하는 장치이며, 실제 문서의 최대치보다 8배 이상 큽니다.
@@ -207,7 +213,9 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-`workers`가 2 이상이면 `Settings(worker_timeout=초)`로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다. 넘으면 worker를 종료하고 이 호출이 만든 파일을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. worker의 결과는 sailing_pdf 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
+`workers`가 2 이상이면 `Settings(worker_timeout=초)`로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다(기본값은 제한 없음). 넘으면 worker를 종료하고 이 호출이 만든 파일(worker가 이미 쓴 파일 포함)을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. 실행 중 중단(Ctrl+C)도 같은 방식으로 정리합니다. worker가 보내는 결과는 합쳐서 `max_json_bytes`를 넘을 수 없고, 넘으면 worker를 멈추고 `output_limit_exceeded`를 냅니다. 결과는 JSON의 절반 정도 크기로 전달되므로 JSON 한도 안의 결과는 모두 통과합니다. worker의 결과는 sailing_pdf 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
+
+`document.json`은 쪽 단위로 이어 쓰므로 JSON 전체를 메모리에 만들지 않습니다(940쪽 문서에서 JSON 쓰기의 최대 메모리 69 MiB → 1 MiB, 출력은 바이트 단위로 같음). 한도를 넘으면 즉시 멈추고 쓰던 파일을 지웁니다. 문자열을 돌려주는 `to_json()`은 전체 문자열이 필요하므로 그만큼 메모리를 씁니다.
 
 크기 제한은 한 프로세스 안의 실행 시간 제한이나 네이티브 파서 샌드박스가 아닙니다. 서버에서 신뢰할 수 없는 PDF를 처리한다면 프로세스 격리와 타임아웃을 함께 적용하세요.
 
@@ -219,6 +227,7 @@ python setup.py build_ext --inplace   # 선택: 네이티브 코어 (엔진 바�
 python -m pytest
 SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 대체 엔진 경로
 python benchmarks/reading_order.py
+python benchmarks/tables.py                  # 표 탐지·구조·셀 채점 (--labels 폴더: 직접 라벨한 문서)
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 기준)
 ```

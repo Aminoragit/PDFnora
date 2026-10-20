@@ -834,21 +834,31 @@ def analyze_page(page, number: int, settings: Settings | None = None,
     ``excluded_glyphs`` (preferred: exactly the glyphs placed in table cells),
     is left out of the running text.
     """
-    settings = settings or Settings()
+    return _analyze(page, number, settings or Settings(), excluded_boxes, prepared,
+                    excluded_glyphs)
+
+
+def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box] = (),
+             prepared=None, excluded_glyphs: Collection[int] | None = None,
+             shared: tuple | None = None) -> LayoutResult:
+    """analyze_page; ``shared`` is ``(rows, line memo, lines)`` already built over the
+    page's upright glyphs, used only when no glyph is left out."""
     glyphs, chars = prepared if prepared is not None else _characters(page, settings)
     if not _reads_left_to_right(glyphs):
         return _content_order(page, number, settings)
     had_glyphs = bool(glyphs)
     if excluded_glyphs:
         glyphs = [g for g in glyphs if g.index not in excluded_glyphs]
+        shared = None
     if excluded_boxes:
         glyphs = [g for g in glyphs if not any(
             b.x0 - 1 <= (g.x0 + g.x1) / 2 <= b.x1 + 1
             and b.y0 - 1 <= g.cy <= b.y1 + 1 for b in excluded_boxes)]
+        shared = None
     upright, turned = _split_upright(glyphs)
     side = _side_paragraphs(turned, chars) if turned else ()
     kind, split, confidence, lines, warnings, blocks = _upright_layout(
-        upright, chars, settings, page_size(page)[0])
+        upright, chars, settings, page_size(page)[0], *(shared[:2] if shared else ()))
     if kind == "blank" and side:
         kind, warnings = "single_column", ()
     elif kind == "blank" and had_glyphs and (excluded_boxes or excluded_glyphs):
@@ -991,13 +1001,15 @@ def _wide_rows(lines: Sequence[TextLine], minimum_characters: int) -> int:
 
 
 def _upright_layout(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Settings,
-                    page_width: float) -> tuple:
+                    page_width: float, rows: Sequence | None = None,
+                    memo: dict | None = None) -> tuple:
     """Column detection and paragraphs for horizontal glyphs.
 
+    ``rows`` and ``memo`` may come from earlier ``_get_lines`` work over these glyphs.
     Returns ``(kind, split_x, confidence, lines, warnings, paragraphs)``.
     """
-    text_rows = _text_rows(glyphs) if glyphs else []
-    memo: dict = {}
+    text_rows = (rows if rows is not None else _text_rows(glyphs)) if glyphs else []
+    memo = {} if memo is None else memo
     lines = _get_lines(glyphs, chars, settings, rows=text_rows, memo=memo)
     if not lines:
         return "blank", None, 0.0, (), ("no_text_layer",), ()

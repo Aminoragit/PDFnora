@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.3.4 — 2026-10-20
+
+### Fixed
+
+- `Settings(worker_timeout=)` removes what the workers had already written. Page images
+  and embedded images written before the deadline stayed in the output directory, because
+  only workers that crashed had their files collected; the test passed only because its
+  0.01 s deadline came before any file was written. An interrupt (Ctrl+C) during
+  `extract(workers=N)` now cleans up the same way.
+- Borderless tables no longer hold an empty row between every two text rows: a gap between
+  two text rows now gets one rule in its middle instead of one at each side. Words, their
+  order and the table boxes do not change.
+
+### Added
+
+- Merged cells: `Table.cells`, `Block.cells` and JSON `blocks[].cells` list each cell
+  (`TableCell`) with `row`, `column`, `row_span`, `column_span`, `text` and `bbox`. `rows`
+  stays the rectangular view. Empty cells, positions a merged cell covers and positions no
+  cell covers are now told apart. On the 9 benchmark documents, 977 of 1,656 tables have
+  merged cells (10,500 in all). `schema_version` stays 1: the field is new, nothing changed.
+- `Page.find_tables()` returns a `TableList`: still a tuple of tables, plus `warnings` that
+  tell "no tables" from "tables not extracted" (work limits, clipped tables, rotated or
+  vertical text, a failure). `find_tables(strict=True)` raises `ValueError` with the first
+  warning instead.
+- Ruled and borderless tables on one page. Borderless tables are looked for in the bands
+  above, below and between ruled cells; before, any ruled cell on a page turned borderless
+  detection off. Beside ruled cells a candidate must not be crossed by a vertical rule and
+  must fill at least 40% of its grid: on the 2,392 pages of the 18 real documents and the
+  pdf.js corpus every candidate seen there was a diagram or prose set in short runs, and no
+  table result changed.
+- `benchmarks/tables.py`: table accuracy against known answers, with detection, structure
+  and cell scores kept apart and missed tables counted, never left out. A built-in synthetic
+  set (0.3.4: 1.0 on all 8 tables; 0.3.3: recall 0.875, structure 0.5, cells 0.72) and a
+  folder format for labelled documents, scored per document family and split.
+
+### Changed
+
+- Calls on one `Page` object share their work: glyphs, lines, table detection and results
+  are computed once, whatever the order of the calls. `words`, `text`, `find_tables()` and
+  `markdown` on every page of the 9 benchmark documents: 89.9 s to 34.3 s of CPU.
+  `extract()` takes the same time as before.
+- `document.json` is written page by page with a running byte count, so the whole JSON is
+  never built in memory: writing the 940-page document's JSON peaks at 1 MiB instead of
+  69 MiB, at the same speed and with the same bytes. Past `max_json_bytes` it stops at once.
+- Worker results count against `max_json_bytes` while they are read; past it the workers
+  are stopped and `output_limit_exceeded` is raised, instead of buffering any amount.
+  Results travel at 33-50% of their JSON size, so results within the JSON limit pass.
+- CLI: a leftover pdfminer logger setting is gone.
+
 ## 0.3.3 — 2026-10-20
 
 ### Changed

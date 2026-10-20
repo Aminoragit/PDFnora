@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import io
 from pathlib import Path
-from typing import Iterator
+from typing import Iterable, Iterator
 
 from ._engine import PdfiumError
 
 from ._lock import serialized
 from .extraction import (
-    PNG_COMPRESS_LEVEL, DocumentResult, PageResult, Table, detect_tables, extract_document,
-    extract_page, render_page,
+    PNG_COMPRESS_LEVEL, DocumentResult, PageResult, Table, extract_document, extract_page,
+    page_glyphs, page_tables, render_page, upright_lines,
 )
 from .paper_columnfix import (
-    Box, PdfSource, Settings, _characters, _get_lines, _reads_left_to_right, _split_upright,
-    PageLoader, analyze_page, open_pdf, page_size, read_source,
+    Box, PdfSource, Settings, _analyze, _get_lines, _reads_left_to_right, PageLoader, open_pdf,
+    page_size, read_source,
 )
 
 _METADATA_KEYS = {"Title": "title", "Author": "author", "Subject": "subject",
@@ -77,36 +77,68 @@ class Pixmap:
         self.close()
 
 
+class TableList(tuple):
+    """What ``Page.find_tables()`` returns: the tables, as a tuple, and ``warnings``.
+
+    No tables and no warnings: the page has no tables. A warning means some or all
+    of them were not extracted: ``vector_graphics_too_complex_for_tables``,
+    ``text_too_complex_for_tables``, ``partially_clipped_table_not_extracted``,
+    ``rotated_tables_not_extracted``, ``text_direction_tables_not_extracted`` or
+    ``table_detection_failed``.
+    """
+
+    warnings: tuple[str, ...]
+
+    def __new__(cls, tables: Iterable[Table] = (), warnings: Iterable[str] = ()):
+        result = super().__new__(cls, tables)
+        result.warnings = tuple(warnings)
+        return result
+
+    def __repr__(self) -> str:
+        return f"TableList({list(self)!r}, warnings={self.warnings!r})"
+
+
 class Page:
-    """Lightweight zero-based page reference; it does not hold a native page handle."""
+    """Lightweight zero-based page reference; it does not hold a native page handle.
+
+    Calls on one Page object share their work: glyphs are read once, and the text,
+    words and tables of the page are found once, whatever the order of the calls.
+    """
 
     def __init__(self, document: Document, number: int):
         self._document = document
         self.number = number
+        self._memo: dict = {}  # see extraction.extract_page; a document never changes
+
+    def _size_and_rotation(self) -> tuple[Box, int]:
+        self._document._ensure_open()
+        known = self._memo.get("geometry")
+        if known is None:
+            page = self._document._load(self.number, text_only=True)
+            try:
+                width, height = page_size(page)
+                known = self._memo["geometry"] = (Box(0, 0, width, height), page.get_rotation())
+            finally:
+                page.close()
+        return known
 
     @property
     @serialized
     def rect(self) -> Box:
-        page = self._document._load(self.number, text_only=True)
-        try:
-            width, height = page_size(page)
-            return Box(0, 0, width, height)
-        finally:
-            page.close()
+        return self._size_and_rotation()[0]
 
     @property
     @serialized
     def rotation(self) -> int:
-        page = self._document._load(self.number, text_only=True)
-        try:
-            return page.get_rotation()
-        finally:
-            page.close()
+        return self._size_and_rotation()[1]
 
     @serialized
     def extract(self, *, dpi: int = 96) -> PageResult:
         self._document._ensure_open()
-        return extract_page(self._document, self.number, dpi)
+        results = self._memo.setdefault("results", {})
+        if dpi not in results:
+            results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
+        return results[dpi]
 
     def get_text(self, option: str = "text") -> str | dict | list[tuple]:
         """Text in reading order.
@@ -132,38 +164,47 @@ class Page:
     def _words(self) -> list[tuple]:
         # Every visible glyph, table cells included, in the page's reading order.
         self._document._ensure_open()
-        settings = self._document.settings
-        page = self._document._load(self.number, text_only=True)
-        try:
-            prepared = _characters(page, settings)
-            if _reads_left_to_right(prepared[0]):
-                layout = analyze_page(page, self.number + 1, settings, (), prepared)
-                blocks = [paragraph.lines for paragraph in layout.paragraphs]
-            else:
-                blocks = [(line,) for line in _get_lines(*prepared, settings)]
-        finally:
-            page.close()
-        return [(word.bbox.x0, word.bbox.y0, word.bbox.x1, word.bbox.y1, word.text,
+        words = self._memo.get("words")
+        if words is None:
+            settings = self._document.settings
+            page = self._document._load(self.number, text_only=True)
+            try:
+                prepared = page_glyphs(page, settings, self._memo)
+                if _reads_left_to_right(prepared[0]):
+                    layout = _analyze(page, self.number + 1, settings, (), prepared,
+                                      shared=upright_lines(prepared, settings, self._memo))
+                    blocks = [paragraph.lines for paragraph in layout.paragraphs]
+                else:
+                    blocks = [(line,) for line in _get_lines(*prepared, settings)]
+            finally:
+                page.close()
+            words = self._memo["words"] = tuple(
+                (word.bbox.x0, word.bbox.y0, word.bbox.x1, word.bbox.y1, word.text,
                  block_no, line_no, word_no)
                 for block_no, lines in enumerate(blocks)
                 for line_no, line in enumerate(lines)
-                for word_no, word in enumerate(line.words)]
+                for word_no, word in enumerate(line.words))
+        return list(words)
 
     @serialized
-    def find_tables(self) -> tuple[Table, ...]:
+    def find_tables(self, *, strict: bool = False) -> TableList:
+        """The page's tables; ``warnings`` on the result tell when some were not extracted.
+
+        With ``strict=True`` such a page raises ``ValueError`` with the first warning
+        instead, so "no tables" always means none were found.
+        """
         self._document._ensure_open()
-        settings = self._document.settings
-        page = self._document._load(self.number)
-        try:
-            prepared = _characters(page, settings)
-            if not _reads_left_to_right(prepared[0]):
-                return ()
-            upright = _split_upright(prepared[0])[0]
-            tables, _warnings, _used = detect_tables(page, prepared,
-                                                     _get_lines(upright, prepared[1], settings))
-            return tuple(tables)
-        finally:
-            page.close()
+        detected = self._memo.get("tables")
+        if detected is None:
+            page = self._document._load(self.number)
+            try:
+                detected = page_tables(page, self._document.settings, self._memo)
+            finally:
+                page.close()
+        tables, warnings, _used = detected
+        if strict and warnings:
+            raise ValueError(warnings[0])
+        return TableList(tables, warnings)
 
     @serialized
     def get_pixmap(self, *, dpi: int = 96) -> Pixmap:

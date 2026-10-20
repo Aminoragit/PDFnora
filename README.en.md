@@ -22,14 +22,14 @@ Python **3.10+**. Not yet on PyPI.
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
+python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 **Only the wheel you need**: `tools/install_wheel.py` reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get sailing_pdf (a venv's python, for example).
 
 ```bash
 python tools/install_wheel.py                          # newest release: download and install the one matching wheel
-python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --version 0.3.4 --download-only --dest wheels-cache
 python tools/install_wheel.py --source wheels-cache    # offline: pick the matching wheel from a folder
 python tools/install_wheel.py --show                   # print what this Python needs (version, OS, CPU)
 ```
@@ -51,8 +51,11 @@ with sailing_pdf.open("document.pdf") as doc:
     print(page.get_text())             # text in reading order
     print(page.get_text("markdown"))   # tables as Markdown tables
     words = page.get_text("words")     # (x0, y0, x1, y1, word, block, line, word_no)
-    for table in page.find_tables():
-        print(table.rows)
+    tables = page.find_tables()        # tables.warnings says why some were not extracted
+    for table in tables:
+        print(table.rows)              # a merged cell's text in its first position, "" where it spans
+        for cell in table.cells:       # merged cells carry row_span and column_span
+            print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
     with page.get_pixmap(dpi=144) as pixmap:
         pixmap.save("page.png")        # format from the extension; never overwrites
 ```
@@ -87,7 +90,7 @@ output/
 | `page.get_text()` | same | **sorted into reading order**; table areas as table text |
 | `page.get_text("blocks")`, `page.get_text("words")` | same tuple layout | points from the visible page's top-left |
 | `page.get_text("dict")` | `page.get_text("dict")` | **different schema** (`PageResult`) |
-| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | plus `Table.markdown`, `Table.bbox` |
+| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | plus `Table.cells` (merged cells), `Table.markdown`, `Table.bbox` |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | same | `save()` never overwrites |
 | `page.rect`, `page.rotation` | same | `rect` is `Box(x0, y0, x1, y1)` |
 | editing, annotations, forms, signatures, OCR, other formats | not supported | |
@@ -143,6 +146,7 @@ Reproduce with `python benchmarks/speed.py file.pdf --workers 8` (measures PyMuP
 
 - **Reading order**: `python benchmarks/reading_order.py` builds synthetic pages with known order (two columns, full-width headings, narrow gutters, three columns, one column) and draws them twice. Drawn column by column, PyMuPDF `get_text()` scores 0.997 and sailing_pdf 1.000; drawn in shuffled order, PyMuPDF `get_text()` scores 0.230, `get_text(sort=True)` 0.549 and sailing_pdf 1.000 (LCS ratio). Synthetic pages do not guarantee accuracy on every real document.
 - **Tables**: on 9 distinct real documents (1,987 pages), sailing_pdf finds 458 of the 461 tables pdfplumber 0.11.9 finds in the same area (IoU 0.9 or more), 456 of them with the same grid, and 98.9% identical cell text. By the same measure PyMuPDF `find_tables()` reaches 383, 335 and 93.4%, and reports 553 tables pdfplumber does not (sailing_pdf: 2). Most remaining differences are overlapping cells, where pdfplumber repeats the same characters in several cells and sailing_pdf puts them in one, and private-use-area symbol glyphs that sailing_pdf drops.
+- **Table structure**: `python benchmarks/tables.py` scores detection (precision and recall), structure (the exact grid, merged cells included) and cells (position, span and text) separately, on synthetic tables with known answers (a ruled grid, merged and empty cells, a two-level header, a borderless table, ruled and borderless tables on one page) and on pages that hold none (two-column prose, a diagram or scattered labels beside a ruled table). 0.3.4 scores 1.0 on all 8 tables; by the same measure 0.3.3 reaches recall 0.875, structure 0.5 and cells 0.72. A missed table counts as a failure, never left out of an average. Labelled documents of your own are scored per document family and split (development/test) with `--labels folder` (format in the script). Synthetic pages do not guarantee accuracy on real documents.
 - **Glyph conservation**: across 18 documents (the corpus above plus 9 public ones: arXiv papers, IRS form and instructions, a US Census report, Apple's 10-K and more), all 2,343 pages that go through layout analysis satisfy "PDFium glyphs = text + table cells" with tables included: no losses, no duplicates. The other pages keep PDFium's content order because of their text direction. Private-use icon glyphs are dropped on purpose. Check your own files with `python benchmarks/conservation.py file.pdf`.
 - **Robustness**: on the mozilla/pdf.js test corpus (678 files under 2 MB: damaged xref tables, Type3 fonts, rotation, Arabic, forms, annotations...) there are no crashes or hangs, and 665 files succeed, the same as raw PDFium. Every file with text yields at least 90% of PDFium's raw text, and the 58 files with forms or annotations read 3,202 more characters.
 
@@ -169,13 +173,15 @@ For automation, `--password-stdin` reads one UTF-8 password line; passwords are 
 | `open(source, *, password="", settings=None)` | read-only `Document` from a path, bytes or stream; use `with` |
 | `doc.metadata`, `doc.get_toc()`, `doc.name` | document info, bookmarks, path (empty for in-memory input) |
 | `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | reading-order text and structure, without table duplicates |
-| `page.find_tables()` | tuple of `Table`: `rows` / `content` / `markdown` / `bbox` |
+| `page.find_tables(strict=False)` | `TableList` (a tuple of `Table` plus `warnings`): `rows` / `cells` / `content` / `markdown` / `bbox`. Empty without warnings means the page has no tables; with `strict=True` a page where some were not extracted raises `ValueError` with the first warning |
 | `page.get_pixmap(dpi=96)` | `Pixmap`: `save()` / `tobytes(output)` / `to_pil()` / `close()` |
 | `page.extract(dpi=96)` | `PageResult` |
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | text layout only (`LayoutResult`) |
 
-`Page.number` is zero-based; `PageResult.number` is one-based. JSON `schema_version` is `1`. `blocks[].bbox` `{x, y, w, h}` are **pixels at the chosen DPI from the visible page's top-left**; `blocks[].rect`, `page.rect`, `Table.bbox`, `get_text("words"/"blocks")`, `LayoutResult` and `diagnostics.split_x` are **points from the visible page's top-left** (`pixel = point × dpi / 72`). CropBox, `/Rotate` and Form XObject transforms are applied.
+Methods called on one `Page` object share their glyph, line and table work. Results do not depend on the order of the calls, and calling `words`, `text`, `find_tables()` and `markdown` on every page takes 0.38x the time of 0.3.3 on the 9 documents.
+
+`Page.number` is zero-based; `PageResult.number` is one-based. JSON `schema_version` is `1` (0.3.4 adds `cells` to table blocks). `blocks[].bbox` `{x, y, w, h}` are **pixels at the chosen DPI from the visible page's top-left**; `blocks[].rect`, `page.rect`, `Table.bbox`, `TableCell.bbox`, `get_text("words"/"blocks")`, `LayoutResult` and `diagnostics.split_x` are **points from the visible page's top-left** (`pixel = point × dpi / 72`). CropBox, `/Rotate` and Form XObject transforms are applied.
 
 **Concurrency**: PDFium is not thread-safe, even across documents. sailing_pdf serializes every PDFium call with a process-wide lock, so thread pools (FastAPI and similar) cannot crash it, but threads do not add speed. For throughput use `workers=N`. Workers start as plain Python subprocesses, not multiprocessing, so no `if __name__ == "__main__":` guard is needed; small documents run sequentially to avoid the start-up cost. Direct pypdfium2 calls in the same process are outside this lock.
 
@@ -187,7 +193,7 @@ For automation, `--password-stdin` reads one UTF-8 password line; passwords are 
 - Rotated glyphs on a horizontal page (arXiv margin stamps, vertical axis titles, vertical diagram labels) stay out of horizontal lines and follow the page's text as whole paragraphs; inside a table cell they belong to that cell. Glyphs turned one by one on a level baseline, such as some producers' italics, stay in the text.
 - Pages with three or more prose columns (IRS instructions, statistical reports) are `multi_column`: each band under a full-width heading is read column by column, left to right. Pages of short aligned cells (tables) keep row order.
 - Filled form fields and text annotations read in place ("Applicant name: Jane Q Example"). PDFium flattens annotations in a second open copy of the file, and the flattened page is used only if every character of the original survives. The file never changes.
-- Ruled tables come from PDFium vector paths; borderless tables only from short cells aligned in at least three rows and three columns. Table areas are removed from prose; tables and images are inserted without breaking column order. Slide frames and one-cell boxes are not tables.
+- Ruled tables come from PDFium vector paths; borderless tables only from short cells aligned in at least three rows and three columns. On pages with ruled cells, borderless tables are looked for in the bands above, below and between them, and a candidate that a vertical rule runs through (the boxes of a diagram) or whose grid is less than 40% filled (scattered labels, prose broken into short runs) is not a table. Table areas are removed from prose; tables and images are inserted without breaking column order. Slide frames and one-cell boxes are not tables.
 
 Diagnostic `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
 Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
@@ -197,7 +203,7 @@ Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `ro
 - Damaged files PDFium cannot open fail with `pdf_open_failed`: 8 of the 678 files in the pdf.js regression corpus. PyMuPDF recovers content from one of them (Brotli-compressed streams, a new PDF 2.0 filter).
 - **No OCR.** Scanned pages without a text layer render, but return no text and `no_text_layer`.
 - Multi-column pages mixed with chart labels, overlapping text, irregular magazine layouts and complex figures or tables across columns have no guaranteed reading order.
-- The first table row becomes the Markdown header. Merged cells become a rectangular grid with empty cells; rowspan/colspan are not reconstructed. Tables cut by the CropBox are skipped with a warning.
+- The first table row becomes the Markdown header. `rows` and Markdown show merged cells as a rectangular grid with empty positions; the spans are in `Table.cells` and JSON `blocks[].cells` (`row_span`, `column_span`). A really empty cell is a cell with text ""; a position no cell covers (the free corner of an L-shaped table) has no cell. Cells overlap where the drawn rules do. Tables cut by the CropBox are skipped with a warning.
 - JPEGs with an SMask are exported byte for byte, without transparency (as PyMuPDF's `extract_image()` does).
 - Defaults: 1 GiB PDF, 10,000 pages, 400,000 characters per page, 40 million pixels per page PNG or decoded image, 10 billion exported pixels and 100,000 images in total, 64 million text+Markdown characters, 256 MiB JSON, DPI 36–300. Exceeding a document-wide limit fails instead of truncating. A problem with one page or one image (it cannot be loaded, exceeds the render or decode budget, or has no renderable area) skips only that item, with a page warning.
 - Table detection is limited per page to 250,000 path segments, 100,000 rule crossings and 4 million steps per stage (crossing tests, cell search, glyph assignment). Past a limit the page gets no ruled tables and the warning `vector_graphics_too_complex_for_tables` (`text_too_complex_for_tables` for borderless tables); its text stays in the running text. This keeps a dense grid of a few kilobytes from taking tens of seconds and gigabytes; the limits are at least 8 times what real documents need.
@@ -207,7 +213,9 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-With `workers` of 2 or more, `Settings(worker_timeout=seconds)` bounds the worker processes: past it they are stopped, the files of the call are removed and `TimeoutError("worker_timeout")` is raised. Worker results are read back as sailing_pdf result types only, so a subverted parser in a worker cannot run code in the calling process.
+With `workers` of 2 or more, `Settings(worker_timeout=seconds)` bounds the worker processes (no limit by default): past it they are stopped, the files of the call are removed, including those the workers already wrote, and `TimeoutError("worker_timeout")` is raised. An interrupt (Ctrl+C) cleans up the same way. The workers' results together may not exceed `max_json_bytes`; past it the workers are stopped and `output_limit_exceeded` is raised. Results travel at about half their JSON size, so any result within the JSON limit passes. Worker results are read back as sailing_pdf result types only, so a subverted parser in a worker cannot run code in the calling process.
+
+`document.json` is written page by page, so the whole JSON is never built in memory (peak memory of writing it for a 940-page document: 69 MiB to 1 MiB, byte for byte the same output). Past its limit the write stops at once and the partial file is removed. `to_json()` returns one string and needs memory for all of it.
 
 Limits are not a time limit within one process or a parser sandbox. Servers processing untrusted PDFs should add process isolation and timeouts.
 
@@ -219,6 +227,7 @@ python setup.py build_ext --inplace   # optional: native core (and the engine bi
 python -m pytest
 SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # the fallback engine
 python benchmarks/reading_order.py
+python benchmarks/tables.py                  # table detection, structure and cells (--labels folder: your own)
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2 5.14.0)
 ```

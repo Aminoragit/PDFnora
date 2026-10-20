@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import getpass
 import json
-import logging
 import sys
 from pathlib import Path
 
@@ -42,8 +41,6 @@ def main(argv: list[str] | None = None) -> int:
     passwords.add_argument("--password-stdin", action="store_true", help="Read one UTF-8 line from stdin")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
-    # stderr carries only the JSON error; pdfminer's parser warnings would leak there.
-    logging.getLogger("pdfminer").setLevel(logging.ERROR)
     try:
         password = ""
         if args.ask_password:

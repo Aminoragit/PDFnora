@@ -344,6 +344,21 @@ def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str]
     return [[texts.get((x, y)) for x in lefts] for y in tops], used
 
 
+def cell_spans(cells: Sequence[Cell]) -> list[tuple[int, int, int, int]]:
+    """``(row, column, row_span, column_span)`` of each cell in the grid of cell_rows.
+
+    Row and column lines are the distinct cell tops and lefts, so a cell spans the
+    grid lines that start inside it.
+    """
+    tops = sorted({cell[1] for cell in cells})
+    lefts = sorted({cell[0] for cell in cells})
+    spans = []
+    for x0, y0, x1, y1 in cells:
+        row, column = bisect_left(tops, y0), bisect_left(lefts, x0)
+        spans.append((row, column, bisect_left(tops, y1) - row, bisect_left(lefts, x1) - column))
+    return spans
+
+
 def cells_bbox(cells: Sequence[Cell]) -> tuple[float, float, float, float]:
     return (min(c[0] for c in cells), min(c[1] for c in cells),
             max(c[2] for c in cells), max(c[3] for c in cells))
@@ -358,8 +373,10 @@ def _overlaps(a: Cell, b: Cell) -> bool:
 def text_edges(words: Sequence[Word]) -> tuple[list[Edge], list[Edge]]:
     """Virtual rules from word alignment, for tables drawn without lines.
 
-    Every text row contributes a rule at its top and bottom; every left, right
-    or centre alignment shared by at least three words contributes a column rule.
+    Text rows are bounded by rules at their tops and bottoms, with one rule in the
+    middle of each gap between two rows, so the grid has one row per text row and
+    no empty rows between them. Every left, right or centre alignment shared by at
+    least three words contributes a column rule.
     """
     if not words:
         return [], []
@@ -367,8 +384,14 @@ def text_edges(words: Sequence[Word]) -> tuple[list[Edge], list[Edge]]:
     rows = [cells_bbox(group) for group in _cluster(boxes, lambda b: b[1], 1.0)]
     min_x0 = min(row[0] for row in rows)
     max_x1 = max(row[2] for row in rows)
-    horizontal = [(row[1], min_x0, max_x1) for row in rows] + \
-                 [(row[3], min_x0, max_x1) for row in rows]
+    positions = [rows[0][1]]
+    for upper, lower in zip(rows, rows[1:]):
+        if upper[3] <= lower[1]:
+            positions.append((upper[3] + lower[1]) / 2)
+        else:  # Rows that overlap keep both rules.
+            positions += [upper[3], lower[1]]
+    positions.append(rows[-1][3])
+    horizontal = [(y, min_x0, max_x1) for y in positions]
     clusters = (_cluster(boxes, lambda b: b[0], 1.0) + _cluster(boxes, lambda b: b[2], 1.0)
                 + _cluster(boxes, lambda b: (b[0] + b[2]) / 2, 1.0))
     columns: list[Cell] = []

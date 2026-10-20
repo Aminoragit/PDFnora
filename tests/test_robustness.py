@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import pickle
 import subprocess
 import sys
 import textwrap
@@ -264,18 +265,66 @@ def test_few_pages_skip_worker_start_up(pdf, worker_calls):
     assert worker_calls == []
 
 
-def test_workers_past_their_timeout_are_stopped(pdf, tmp_path, worker_calls):
+@pytest.fixture
+def files_written_by_workers(monkeypatch):
+    """Workers that wrote a page and part of an image before they were stopped."""
+    from sailing_pdf import extraction
+    real = extraction._WorkerOutputs.exchange
+    names = ("page-0001.png", f"image-{'0' * 64}.png")
+
+    def exchange(self, process, job):
+        directory = pickle.loads(job)["directory"]
+        for name in names if directory else ():
+            (directory / name).write_bytes(b"partial")
+        return real(self, process, job)
+
+    monkeypatch.setattr(extraction._WorkerOutputs, "exchange", exchange)
+    return names
+
+
+def test_workers_past_their_timeout_are_stopped(pdf, tmp_path, worker_calls,
+                                                files_written_by_workers):
     paper(pdf, pages=40)
     output = tmp_path / "out"
     with pytest.raises(TimeoutError, match="worker_timeout"):
         sailing_pdf.extract(pdf, output, workers=2, render_pages=False,
                             settings=Settings(worker_timeout=0.01))
     assert worker_calls == [2]
-    assert not output.exists()
+    assert not output.exists()  # with the files the workers had written
     assert sailing_pdf.extract(pdf, workers=2, settings=Settings(worker_timeout=600)).text
     for value in (0, -1, True, float("inf"), "5"):
         with pytest.raises(ValueError, match="invalid_settings"):
             Settings(worker_timeout=value)
+
+
+def test_interrupted_workers_leave_no_files(pdf, tmp_path, monkeypatch, files_written_by_workers):
+    from sailing_pdf import extraction
+
+    def interrupted(futures, timeout=None):
+        raise KeyboardInterrupt
+
+    paper(pdf, pages=40)
+    monkeypatch.setattr(extraction, "wait", interrupted)
+    existing = tmp_path / "existing"
+    existing.mkdir()
+    with pytest.raises(KeyboardInterrupt):
+        sailing_pdf.extract(pdf, existing, workers=2, render_pages=False)
+    assert existing.is_dir() and not any(existing.iterdir())
+
+
+def test_worker_results_count_against_the_json_limit(pdf, tmp_path, worker_calls):
+    paper(pdf, pages=40)
+    limited = Settings(max_json_bytes=20_000)
+    with pytest.raises(ValueError, match="output_limit_exceeded"):
+        sailing_pdf.extract(pdf, workers=2, settings=limited)
+    output = tmp_path / "out"
+    with pytest.raises(ValueError, match="output_limit_exceeded"):
+        sailing_pdf.extract(pdf, output, workers=2, render_pages=False, settings=limited)
+    assert worker_calls == [2, 2] and not output.exists()
+    # A result that fits its JSON limit travels at about half that size.
+    result = sailing_pdf.extract(pdf, workers=1)
+    fitting = Settings(max_json_bytes=len(result.to_json().encode("utf-8")))
+    assert sailing_pdf.extract(pdf, workers=2, settings=fitting).to_dict() == result.to_dict()
 
 
 def test_worker_failure_cleans_up_written_files(pdf, tmp_path, worker_calls):

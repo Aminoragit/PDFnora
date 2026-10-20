@@ -3,5 +3,6 @@ include LICENSE NOTICE THIRD_PARTY_NOTICES.md
 include sailing_pdf/_native.c
 recursive-include tests *.py
 recursive-include tools *.py
+recursive-include benchmarks *.py
 global-exclude *.dll *.so *.dylib *.pyd *.pdb
 prune wheels

@@ -22,14 +22,14 @@ Python **3.10 以上**。PyPI には未公開です。
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
+python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 **必要な wheel だけ取得**: `tools/install_wheel.py` は実行した Python のバージョン・OS・CPU（Linux は glibc、macOS は OS バージョンも）を読み取り、合う wheel を**1つだけ**取得してインストールします。標準ライブラリだけを使うので何も入っていない Python でもそのまま動き、取得したファイルは GitHub が示す SHA-256 と照合します。リポジトリは private なので、読み取り権限のあるトークンを環境変数 `GH_TOKEN` に入れます（トークンは表示せず、ダウンロードのリダイレクト先のストレージには送りません）。インストール先の Python（仮想環境の python など）で実行します。
 
 ```bash
 python tools/install_wheel.py                          # 最新リリースから合う wheel を1つだけ取得してインストール
-python tools/install_wheel.py --version 0.3.2 --download-only --dest wheels-cache
+python tools/install_wheel.py --version 0.3.4 --download-only --dest wheels-cache
 python tools/install_wheel.py --source wheels-cache    # オフライン: フォルダから合うものを1つ選んでインストール
 python tools/install_wheel.py --show                   # この Python が必要とする条件（バージョン・OS・CPU）を表示
 ```
@@ -51,8 +51,11 @@ with sailing_pdf.open("document.pdf") as doc:
     print(page.get_text())             # 読み順に並べたテキスト
     print(page.get_text("markdown"))   # 表は Markdown の表として
     words = page.get_text("words")     # (x0, y0, x1, y1, 単語, ブロック, 行, 単語番号)
-    for table in page.find_tables():
-        print(table.rows)
+    tables = page.find_tables()        # 一部を抽出できなかったページは tables.warnings に理由
+    for table in tables:
+        print(table.rows)              # 結合セルの文字は先頭の位置に、覆われた位置は ""
+        for cell in table.cells:       # 結合セルは row_span・column_span で
+            print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
     with page.get_pixmap(dpi=144) as pixmap:
         pixmap.save("page.png")        # 拡張子で形式を決定、既存ファイルは上書きしない
 ```
@@ -87,7 +90,7 @@ output/
 | `page.get_text()` | 同じ | **読み順に整列**、表の領域は表のテキストとして |
 | `page.get_text("blocks")`、`page.get_text("words")` | 同じタプル形式 | 座標は表示ページ左上原点の point |
 | `page.get_text("dict")` | `page.get_text("dict")` | **スキーマが異なる**（`PageResult`） |
-| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.markdown`、`Table.bbox` もあり |
+| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`（結合セル）、`Table.markdown`、`Table.bbox` もあり |
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 同じ | `save()` は上書きしない |
 | `page.rect`、`page.rotation` | 同じ | `rect` は `Box(x0, y0, x1, y1)` |
 | 編集、注釈、フォーム、署名、OCR、他形式 | 非対応 | |
@@ -143,6 +146,7 @@ output/
 
 - **読み順**: `python benchmarks/reading_order.py` は正解順が分かっている合成ページ（2 段、全幅見出し、狭い段間、3 段、1 段）を 2 通りに描画して採点します（LCS 比）。段ごとに描画した場合は PyMuPDF `get_text()` 0.997、sailing_pdf 1.000、描画順をシャッフルした場合は PyMuPDF `get_text()` 0.230、`get_text(sort=True)` 0.549、sailing_pdf 1.000 です。合成ページなので、すべての実文書での精度を保証するものではありません。
 - **表**: 異なる実文書 9 件（1,987 ページ）で、pdfplumber 0.11.9 が見つけた 461 個の表のうち 458 個を同じ領域（IoU 0.9 以上）で見つけ、そのうち 456 個が同じ行列構造で、セルのテキストは 98.9% が一致します。同じ基準で PyMuPDF `find_tables()` は 383 個・335 個・93.4% で、pdfplumber にない表を 553 個多く出します（sailing_pdf は 2 個）。残る差の大半は、重なったセルで pdfplumber が同じ文字を複数のセルに繰り返す場合（sailing_pdf は 1 つのセルにだけ入れる）と、sailing_pdf が意図的に捨てる私用領域（PUA）の記号グリフです。
+- **表の構造**: `python benchmarks/tables.py` は、正解が分かっている合成の表（罫線の格子、結合セル・空セル、2 段の見出し、罫線のない表、1 ページ内の罫線あり・なしの表）と表のないページ（2 段の本文、罫線の表の横の図・散らばったラベル）で、検出（適合率・再現率）、構造（結合まで同じ格子）、セル（位置・結合・文字）を別々に採点します。0.3.4 は 8 個の表すべてで 1.0、同じ基準で 0.3.3 は再現率 0.875、構造 0.5、セル 0.72 です。見逃した表は平均から除かず失敗として数えます。自分でラベル付けした文書は `--labels フォルダ` で文書の系統・分割（開発/試験）ごとに採点します（形式はスクリプトの説明を参照）。合成ページなので実文書全般の精度を保証するものではありません。
 - **グリフの保存**: 上記コーパスと公開文書 9 件（arXiv 論文、IRS のフォームと説明書、米国勢調査局の報告書、Apple の 10-K など）を合わせた 18 件で、レイアウト解析を通る 2,343 ページすべてが表を含めて「PDFium のグリフ = 本文 + 表のセル」を満たします（欠落・重複なし）。残るページは文字方向の判定により PDFium のコンテンツ順を使います。PUA のアイコングリフは意図的に除外します。`python benchmarks/conservation.py file.pdf` で手元のファイルを確認できます。
 - **堅牢性**: mozilla/pdf.js のテストコーパス（2MB 未満の 678 件: 壊れた xref、Type3 フォント、回転、アラビア語、フォーム、注釈など）でクラッシュ・ハングは 0 件、成功は 665 件で PDFium の元の経路と同じです。テキストのあるすべてのファイルで PDFium の元テキストの 90% 以上を出し、フォームや注釈のある 58 件では 3,202 文字多く読み取ります。
 
@@ -169,13 +173,15 @@ sailing-pdf protected.pdf --ask-password
 | `open(source, *, password="", settings=None)` | パス・bytes・ストリームから読み取り専用 `Document` を開く、`with` 推奨 |
 | `doc.metadata`、`doc.get_toc()`、`doc.name` | 文書情報、しおり、パス（メモリ入力では空文字列） |
 | `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | 表の重複を除いた読み順のテキストと構造 |
-| `page.find_tables()` | `Table` のタプル: `rows` / `content` / `markdown` / `bbox` |
+| `page.find_tables(strict=False)` | `TableList`（`Table` のタプル + `warnings`）: `rows` / `cells` / `content` / `markdown` / `bbox`。警告がなく空なら表のないページで、`strict=True` なら一部を抽出できなかったページで最初の警告を持つ `ValueError` を送出します |
 | `page.get_pixmap(dpi=96)` | `Pixmap`: `save()` / `tobytes(output)` / `to_pil()` / `close()` |
 | `page.extract(dpi=96)` | `PageResult` |
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | テキストレイアウトのみ（`LayoutResult`） |
 
-`Page.number` は 0 始まり、`PageResult.number` は 1 始まりです。JSON の `schema_version` は `1` です。`blocks[].bbox` の `{x, y, w, h}` は**指定 DPI での表示ページ左上原点のピクセル**、`blocks[].rect`、`page.rect`、`Table.bbox`、`get_text("words"/"blocks")`、`LayoutResult`、`diagnostics.split_x` は**表示ページ左上原点の point** です（`pixel = point × dpi / 72`）。CropBox、`/Rotate`、Form XObject の変換を反映します。
+同じ `Page` オブジェクトで呼ぶメソッドはグリフ・行・表の計算を共有します。呼び出し順に関係なく結果は同じで、各ページで `words`・`text`・`find_tables()`・`markdown` を順に呼ぶと 9 件の文書で 0.3.3 の 0.38 倍の時間です。
+
+`Page.number` は 0 始まり、`PageResult.number` は 1 始まりです。JSON の `schema_version` は `1` です（0.3.4 で表ブロックに `cells` を追加）。`blocks[].bbox` の `{x, y, w, h}` は**指定 DPI での表示ページ左上原点のピクセル**、`blocks[].rect`、`page.rect`、`Table.bbox`、`TableCell.bbox`、`get_text("words"/"blocks")`、`LayoutResult`、`diagnostics.split_x` は**表示ページ左上原点の point** です（`pixel = point × dpi / 72`）。CropBox、`/Rotate`、Form XObject の変換を反映します。
 
 **並行性**: PDFium は文書が違ってもスレッドセーフではありません。sailing_pdf はすべての PDFium 呼び出しをプロセス全体のロックで直列化するため、スレッドプール（FastAPI など）から呼んでもクラッシュしませんが、スレッドで速くはなりません。スループットが必要なら `workers=N` を使ってください。ワーカーは multiprocessing ではなく通常の Python サブプロセスとして起動するので、`if __name__ == "__main__":` ガードは不要です。ページ数が少ない場合は起動コストを避けるため自動的に逐次処理します。同じプロセスで pypdfium2 を直接呼ぶコードはこのロックの外にあります。
 
@@ -187,7 +193,7 @@ sailing-pdf protected.pdf --ask-password
 - 横書きページ内の回転した文字（arXiv の余白スタンプ、グラフの縦軸タイトル、図の縦ラベル）は横の行に混ぜず、ページのテキストの後にまとまった段落として置きます。表のセル内にあればそのセルに入ります。1 文字ずつ回転して描かれていても基準線が水平な文字（一部ソフトの斜体など）は本文に残します。
 - 3 段以上の本文ページ（IRS の説明書、統計報告書など）は `multi_column` と判定し、全幅見出しの下の区間ごとに左の段から読みます。短いセルが並ぶ表のページは行順を保ちます。
 - 入力済みのフォーム値とテキスト注釈はその場所で読みます（例: "Applicant name: Jane Q Example"）。PDFium による注釈の平坦化は同じファイルを開いた 2 つ目のコピーで行い、元のページの文字が 1 つでも失われる場合は使いません。元のファイルは変わりません。
-- 罫線のある表は PDFium のベクターパスから、罫線のない表は短いセルが 3 行 3 列以上そろっている場合にだけ検出します。表の領域は本文から除き、表と画像は段組みの順序を崩さずに挿入します。スライドの枠や 1 セルの囲みは表とみなしません。
+- 罫線のある表は PDFium のベクターパスから、罫線のない表は短いセルが 3 行 3 列以上そろっている場合にだけ検出します。罫線のセルがあるページでは、その上・下・間の帯で罫線のない表を探し、縦の罫線が中を通る候補（図の枠）や格子の 40% 未満しか埋まらない候補（散らばったラベル、短く切れた文章）は表とみなしません。表の領域は本文から除き、表と画像は段組みの順序を崩さずに挿入します。スライドの枠や 1 セルの囲みは表とみなしません。
 
 診断 `kind`: `two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
 警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
@@ -197,7 +203,7 @@ sailing-pdf protected.pdf --ask-password
 - PDFium が開けない破損ファイルは `pdf_open_failed` で失敗します。pdf.js 回帰コーパス 678 件中 8 件が該当し、PyMuPDF が内容を復元できるのはそのうち 1 件（Brotli 圧縮、PDF 2.0 の新フィルター）です。
 - **OCR はありません。** テキスト層のないスキャンページはレンダリングできますが、本文は空で `no_text_layer` を返します。
 - グラフのラベルが混在する多段ページ、重なったテキスト、不規則な雑誌レイアウト、段をまたぐ図表の複雑な配置では読み順を保証しません。
-- 表の 1 行目を Markdown のヘッダーにします。結合セルは空セルを含む長方形の行列で表し、rowspan/colspan は復元しません。CropBox で切れた表は除外して警告します。
+- 表の 1 行目を Markdown のヘッダーにします。`rows` と Markdown は結合セルを空の位置を含む長方形の行列で表し、結合範囲は `Table.cells` と JSON の `blocks[].cells`（`row_span`・`column_span`）にあります。本当に空のセルは文字が "" のセルで、どのセルも覆わない位置（L 字形の表の空いた角など）にはセルがありません。描かれた罫線が重なるとセルも重なることがあります。CropBox で切れた表は除外して警告します。
 - SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。
 - 既定の上限: PDF 1 GiB、10,000 ページ、1 ページ 40 万文字、ページ PNG・デコード画像それぞれ 4,000 万ピクセル、エクスポート累計 100 億ピクセル・10 万画像、本文+Markdown 累計 6,400 万文字、JSON 256 MiB、DPI 36–300。文書全体の上限を超えると切り捨てずに失敗します。1 ページや 1 画像の問題（読み込めない、レンダリングやデコードの上限を超える、描画できる領域がない）はその項目だけを飛ばし、ページの警告で知らせます。
 - 表の検出はページごとにパスの線分 25 万本、罫線の交点 10 万個、段階ごと（交点の検査・セルの探索・文字の割り当て）400 万ステップまでです。超えるとそのページの罫線表は探さず、`vector_graphics_too_complex_for_tables`（罫線のない表は `text_too_complex_for_tables`）を警告し、文字は本文に残ります。数 KB の細かい格子 1 ページが数十秒・数 GB を使わないための上限で、実際の文書が必要とする量の 8 倍以上あります。
@@ -207,7 +213,9 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-`workers` が 2 以上のときは `Settings(worker_timeout=秒)` で worker プロセス全体の制限時間を設けられます。超えると worker を止め、この呼び出しが作ったファイルを削除して `TimeoutError("worker_timeout")` を送出します。worker の結果は sailing_pdf の結果型だけに復元するため、worker 側のパーサーが乗っ取られても呼び出し側のプロセスでコードは実行されません。
+`workers` が 2 以上のときは `Settings(worker_timeout=秒)` で worker プロセス全体の制限時間を設けられます（既定は制限なし）。超えると worker を止め、この呼び出しが作ったファイル（worker がすでに書いたものを含む）を削除して `TimeoutError("worker_timeout")` を送出します。実行中の中断（Ctrl+C）も同じように片付けます。worker が送る結果は合計で `max_json_bytes` を超えられず、超えると worker を止めて `output_limit_exceeded` を送出します。結果は JSON の半分ほどの大きさで渡るため、JSON の上限内の結果はすべて通ります。worker の結果は sailing_pdf の結果型だけに復元するため、worker 側のパーサーが乗っ取られても呼び出し側のプロセスでコードは実行されません。
+
+`document.json` はページ単位で書き進めるため、JSON 全体をメモリに作りません（940 ページの文書で JSON 書き出しの最大メモリ 69 MiB → 1 MiB、出力はバイト単位で同じ）。上限を超えるとすぐに止め、書きかけのファイルを削除します。文字列を返す `to_json()` は文字列全体の分のメモリを使います。
 
 上限は 1 プロセス内の実行時間制限やパーサーのサンドボックスではありません。サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
 
@@ -219,6 +227,7 @@ python setup.py build_ext --inplace   # 任意: ネイティブコア（エン�
 python -m pytest
 SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 代替エンジンの経路
 python benchmarks/reading_order.py
+python benchmarks/tables.py                  # 表の検出・構造・セルの採点（--labels フォルダ: 自分の文書）
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # エンジンのバインディングを再生成（pypdfium2 5.14.0 ベース）
 ```

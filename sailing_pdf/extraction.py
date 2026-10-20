@@ -11,21 +11,24 @@ import re
 import subprocess
 import sys
 import threading
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from concurrent.futures import ThreadPoolExecutor, wait
+from dataclasses import asdict, dataclass, fields, is_dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Callable, Iterable, Iterator, Sequence
 
 from ._engine import ENGINE_VERSION, PdfiumError
 from ._engine import pdfium_raw as raw
 
 from ._lock import serialized
 from .paper_columnfix import (
-    DEFAULT_PAGE_BOX, LAYOUT_VERSION, Box, PdfSource, Settings, _characters, _get_lines,
-    _reads_left_to_right, _split_upright, analyze_page, apply_rect, page_objects, page_size, visible_matrix,
+    DEFAULT_PAGE_BOX, LAYOUT_VERSION, Box, PdfSource, Settings, _analyze, _characters, _get_lines,
+    _reads_left_to_right, _split_upright, _text_rows, apply_rect, page_objects, page_size,
+    visible_matrix,
 )
 from . import tables as _tables
-from .tables import TooComplex, cell_rows, cells_bbox, find_cell_groups, ruling_edges, text_edges
+from .tables import (
+    TooComplex, cell_rows, cell_spans, cells_bbox, find_cell_groups, ruling_edges, text_edges,
+)
 
 if TYPE_CHECKING:
     from .document import Document
@@ -47,11 +50,30 @@ class PixelBox:
 
 
 @dataclass(frozen=True)
+class TableCell:
+    """One cell of a table: the grid position it starts at and the rows and columns it spans.
+
+    A grid position inside another cell's span is covered by that merged cell; an
+    empty cell is a cell with text ""; a position no cell covers (outside an
+    L-shaped table, say) has no TableCell at all.
+    """
+    row: int
+    column: int
+    row_span: int
+    column_span: int
+    text: str
+    bbox: Box
+
+
+@dataclass(frozen=True)
 class Table:
     bbox: Box
     rows: tuple[tuple[str, ...], ...]
     content: str
     markdown: str
+    # The cells in row-major order; ``rows`` shows a merged cell's text at its first
+    # position and "" at the positions it covers.
+    cells: tuple[TableCell, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,6 +86,7 @@ class Block:
     rows: tuple[tuple[str, ...], ...] | None = None
     # The same area in visible-page top-left points, independent of DPI.
     rect: Box | None = None
+    cells: tuple[TableCell, ...] | None = None  # table blocks, as Table.cells
 
 
 @dataclass(frozen=True)
@@ -120,10 +143,49 @@ class DocumentResult:
         return asdict(self)
 
     def to_json(self, *, indent: int | None = 2, max_bytes: int = MAX_JSON_BYTES) -> str:
-        encoded = json.dumps(self.to_dict(), ensure_ascii=False, indent=indent)
-        if len(encoded.encode("utf-8")) > max_bytes:
+        """The result as JSON; ``output_limit_exceeded`` as soon as it passes ``max_bytes``
+        UTF-8 bytes. ``extract(output_dir)`` streams document.json instead of building it."""
+        return "".join(_json_pieces(self, indent, max_bytes))
+
+
+def _json_pieces(value, indent: int | str | None, max_bytes: int) -> Iterator[str]:
+    """``json.dumps(asdict(value), ensure_ascii=False, indent=indent)`` one field, and one
+    item of a list of results (a page), at a time; raises ``output_limit_exceeded`` as soon
+    as the UTF-8 size passes ``max_bytes``, before the rest is built.
+
+    Each piece is encoded by ``json.dumps`` and indented to its depth afterwards: encoded
+    JSON holds no raw line breaks inside strings, so adding indentation after each line
+    break gives exactly the text the whole document would have.
+    """
+    unit = " " * indent if isinstance(indent, int) else indent
+    newline, separator = ("", ", ") if indent is None else ("\n", ",")
+    size = 0
+
+    def piece(text: str) -> str:
+        nonlocal size
+        size += len(text) if text.isascii() else len(text.encode("utf-8"))
+        if size > max_bytes:
             raise ValueError("output_limit_exceeded")
-        return encoded
+        return text
+
+    def encoded(item, depth: int) -> str:
+        text = json.dumps(asdict(item) if is_dataclass(item) else item,
+                          ensure_ascii=False, indent=indent)
+        return text.replace("\n", "\n" + unit * depth) if unit else text
+
+    pad = unit or ""
+    for number, field in enumerate(fields(value)):
+        item = getattr(value, field.name)
+        head = (separator if number else "{") + newline + pad + json.dumps(field.name) + ": "
+        if isinstance(item, (tuple, list)) and item and is_dataclass(item[0]):
+            yield piece(head + "[")
+            for position, element in enumerate(item):
+                yield piece((separator if position else "") + newline + pad * 2
+                            + encoded(element, 2))
+            yield piece(newline + pad + "]")
+        else:
+            yield piece(head + encoded(item, 1))
+    yield piece(newline + "}")
 
 
 def pixel_size(page_size: tuple[float, float], dpi: int, settings: Settings,
@@ -169,50 +231,77 @@ def _short_cell(text: str) -> bool:
             and not (len(text) >= 14 and text.endswith((".", "!", "?", "。", "！", "？"))))
 
 
-def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
-    """Ruled tables from vector rules; borderless ones only from aligned short cells.
+def _aligned_rows(lines: Sequence, width: float) -> int:
+    """Rows of three or more short, narrow lines: the evidence for a borderless table."""
+    rows: list[list] = []
+    for line in lines:
+        if not (_short_cell(line.text) and line.bbox.width <= width * 0.35):
+            continue
+        if rows and abs(rows[-1][0].y - line.y) <= 4:
+            rows[-1].append(line)
+        else:
+            rows.append([line])
+    return sum(len(row) >= 3 for row in rows)
 
-    Also returns the char indices of the glyphs placed in table cells. Each glyph
-    lands in at most one cell of one accepted table, and exactly those glyphs leave
-    the running text, so nothing is lost between a table's frame and its grid.
-    Rules over a work limit (see tables.MAX_TABLE_STEPS) give a warning instead of
-    ruled tables; cells over it give no tables at all, so the text stays running text.
+
+def _borderless_regions(lines: Sequence, ruled: Sequence[tuple[float, float]]) -> list[list]:
+    """Where borderless tables may be: the page, or the bands above, between and below
+    the ``(top, bottom)`` extents of its ruled cell groups.
+
+    Lines level with ruled cells are left out, so a borderless table never reaches
+    into a ruled one, nor into boxes that were not taken as tables: diagrams and
+    flow charts, whose aligned labels look like a borderless grid.
+    """
+    if not ruled:
+        return [list(lines)]
+    spans: list[list[float]] = []
+    for y0, y1 in sorted(ruled):
+        if spans and y0 <= spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], y1)
+        else:
+            spans.append([y0, y1])
+    edges = [-math.inf, *(y for span in spans for y in span), math.inf]
+    regions: list[list] = [[] for _ in range(len(spans) + 1)]
+    for line in lines:
+        for k, region in enumerate(regions):
+            if edges[2 * k] <= line.bbox.y0 and line.bbox.y1 <= edges[2 * k + 1]:
+                region.append(line)
+                break
+    return regions
+
+
+# Share of a borderless grid's cells that must hold text beside ruled cells. On the
+# documents measured, borderless tables filled 53% of their grids or more, while words
+# that merely line up (prose set in short runs, labels of a figure) filled 21-29%.
+MIN_BORDERLESS_FILL = 0.4
+
+
+def _not_a_grid(vertical: Sequence) -> Callable[[Box, tuple], bool]:
+    """Whether a borderless candidate is a drawing or loose words rather than a table:
+    a vertical rule runs through it (boxes of a diagram), or most of its grid is empty."""
+    inside = _tables.SNAP
+
+    def rejected(box: Box, rows: tuple) -> bool:
+        cells = [cell for row in rows for cell in row]
+        return (sum(bool(cell) for cell in cells) < MIN_BORDERLESS_FILL * len(cells)
+                or any(box.x0 + inside < x < box.x1 - inside
+                       and min(bottom, box.y1) - max(top, box.y0) >= _tables.MIN_EDGE
+                       for x, top, bottom in vertical))
+    return rejected
+
+
+def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budget: list[int],
+            size: tuple[float, float], warnings: list[str],
+            rejected: Callable[[Box, tuple], bool] | None = None) -> list[Table]:
+    """The groups that are tables; their glyphs join ``taken``. Raises TooComplex.
+
+    A group for whose box and rows ``rejected`` returns True is not a table.
     """
     glyphs, raw = prepared
-    width, height = page_size(page)
-    horizontal, vertical, too_complex = ruling_edges(page)
-    try:
-        groups = [] if too_complex else find_cell_groups(horizontal, vertical)
-    except TooComplex:
-        groups, too_complex = [], True
-    warnings = ["vector_graphics_too_complex_for_tables"] if too_complex else []
-    borderless = False
-    short_lines = [line for line in lines if _short_cell(line.text)
-                   and line.bbox.width <= width * 0.35]
-    aligned_rows: list[list] = []
-    for line in short_lines:
-        if aligned_rows and abs(aligned_rows[-1][0].y - line.y) <= 4:
-            aligned_rows[-1].append(line)
-        else:
-            aligned_rows.append([line])
-    if not groups and sum(len(row) >= 3 for row in aligned_rows) >= 3:
-        words = [word for line in lines for word in line.words]
-        try:
-            groups = find_cell_groups(*text_edges(words))
-        except TooComplex:
-            groups = []
-            warnings.append("text_too_complex_for_tables")
-        borderless = True
+    width, height = size
     result: list[Table] = []
-    taken: set[int] = set()
-    budget = [_tables.MAX_TABLE_STEPS]  # glyph assignment steps shared by the page's tables
     for cells in groups:
-        try:
-            extracted, used = cell_rows(cells, glyphs, raw, taken, budget)
-        except TooComplex:  # Tables are all or nothing, so no glyph is placed twice or lost.
-            warnings.append("text_too_complex_for_tables" if borderless
-                            else "vector_graphics_too_complex_for_tables")
-            return [], list(dict.fromkeys(warnings)), set()
+        extracted, used = cell_rows(cells, glyphs, raw, taken, budget)
         if borderless:
             filled = [row for row in extracted if any((cell or "").strip() for cell in row)]
             # Long or sentence-like cells mean multi-column prose, not a table.
@@ -229,12 +318,64 @@ def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]
         box = Box(*cells_bbox(cells))
         if box.x1 <= 0 or box.y1 <= 0 or box.x0 >= width or box.y0 >= height:
             continue
+        if rejected is not None and rejected(box, rows):
+            continue
         # Do not expose cells outside CropBox or remove visible text for a partial table.
         if box.x0 < -1 or box.y0 < -1 or box.x1 > width + 1 or box.y1 > height + 1:
             warnings.append("partially_clipped_table_not_extracted")
             continue
-        result.append(Table(box, rows, plain, markdown))
+        spans = cell_spans(cells)
+        table_cells = tuple(sorted(
+            (TableCell(row, column, row_span, column_span, rows[row][column], Box(*cell))
+             for cell, (row, column, row_span, column_span) in zip(cells, spans)),
+            key=lambda cell: (cell.row, cell.column)))
+        result.append(Table(box, rows, plain, markdown, table_cells))
         taken |= used
+    return result
+
+
+def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
+    """Ruled tables from vector rules, and borderless ones from aligned short cells in
+    the bands that ruled cells leave free.
+
+    Also returns the char indices of the glyphs placed in table cells. Each glyph
+    lands in at most one cell of one accepted table, and exactly those glyphs leave
+    the running text, so nothing is lost between a table's frame and its grid.
+    Rules over a work limit (see tables.MAX_TABLE_STEPS) give a warning instead of
+    ruled tables; cells over it give no tables of that kind, so the text stays running text.
+    """
+    size = page_size(page)
+    horizontal, vertical, too_complex = ruling_edges(page)
+    try:
+        groups = [] if too_complex else find_cell_groups(horizontal, vertical)
+    except TooComplex:
+        groups, too_complex = [], True
+    warnings = ["vector_graphics_too_complex_for_tables"] if too_complex else []
+    taken: set[int] = set()
+    budget = [_tables.MAX_TABLE_STEPS]  # glyph assignment steps shared by the page's tables
+    try:
+        ruled = _accept(groups, False, prepared, taken, budget, size, warnings)
+    except TooComplex:  # Tables are all or nothing, so no glyph is placed twice or lost.
+        warnings.append("vector_graphics_too_complex_for_tables")
+        return [], list(dict.fromkeys(warnings)), set()
+    borderless: list[Table] = []
+    in_ruled = set(taken)
+    try:
+        extents = [cells_bbox(cells)[1::2] for cells in groups]
+        for region in _borderless_regions(lines, extents):
+            if _aligned_rows(region, size[0]) >= 3:
+                words = [word for line in region for word in line.words]
+                # Beside ruled cells, a borderless table needs more evidence: pages with
+                # rules also hold diagrams and prose whose aligned words look like a grid.
+                borderless += _accept(find_cell_groups(*text_edges(words)), True, prepared,
+                                      taken, budget, size, warnings,
+                                      _not_a_grid(vertical) if groups else None)
+    except TooComplex:  # The ruled tables stand; borderless ones are all or nothing.
+        warnings.append("text_too_complex_for_tables")
+        borderless, taken = [], in_ruled
+    result = ruled + borderless
+    if ruled and borderless:
+        result.sort(key=lambda table: (table.bbox.y0, table.bbox.x0))
     return result, list(dict.fromkeys(warnings)), taken
 
 
@@ -322,6 +463,19 @@ class _Assets:
             with self._lock:
                 self.created.append(target)
             stream.write(data)
+
+    def write_text(self, name: str, pieces: Iterable[str]) -> None:
+        """Write text pieces as UTF-8 to the new file ``name`` as they come.
+
+        A failure part-way (an output limit, say) leaves a recorded file that
+        cleanup removes.
+        """
+        target = self.directory / name
+        with target.open("xb") as stream:
+            with self._lock:
+                self.created.append(target)
+            for piece in pieces:
+                stream.write(piece.encode("utf-8"))
 
     def _submit(self, function, *args) -> None:
         while len(self._pending) >= self.MAX_IN_FLIGHT:
@@ -484,9 +638,51 @@ def _unreadable_page(document: Document, index: int, dpi: int) -> PageResult:
                       Diagnostics("unreadable", 0.0, None, ("page_load_failed",)))
 
 
+def page_glyphs(page, settings: Settings, memo: dict):
+    """The page's glyphs and characters, read once per ``memo`` (one per page)."""
+    prepared = memo.get("prepared")
+    if prepared is None:
+        prepared = memo["prepared"] = _characters(page, settings)
+    return prepared
+
+
+def upright_lines(prepared, settings: Settings, memo: dict) -> tuple:
+    """``(rows, line memo, lines)`` of the page's upright glyphs, built once per ``memo``.
+
+    Layout over the same glyphs starts from these rows and lines instead of
+    building them again; with any glyph left out (table text) it builds its own.
+    """
+    shared = memo.get("lines")
+    if shared is None:
+        upright = _split_upright(prepared[0])[0]
+        rows = _text_rows(upright) if upright else []
+        line_memo: dict = {}
+        lines = _get_lines(upright, prepared[1], settings, rows=rows, memo=line_memo)
+        shared = memo["lines"] = (rows, line_memo, lines)
+    return shared
+
+
+def page_tables(page, settings: Settings, memo: dict) -> tuple[list[Table], list[str], set[int]]:
+    """``detect_tables`` on a loaded page, once per ``memo``; do not change the result."""
+    detected = memo.get("tables")
+    if detected is None:
+        prepared = page_glyphs(page, settings, memo)
+        if _reads_left_to_right(prepared[0]):
+            detected = detect_tables(page, prepared, upright_lines(prepared, settings, memo)[2])
+        else:
+            detected = detect_tables(page, None, [])
+        memo["tables"] = detected
+    return detected
+
+
 def extract_page(document: Document, index: int, dpi: int = 96,
                  assets: _Assets | None = None, *, render_pages: bool = False,
-                 extract_images: bool = False, tables: bool = True) -> PageResult:
+                 extract_images: bool = False, tables: bool = True,
+                 memo: dict | None = None) -> PageResult:
+    """One page's result. ``memo`` keeps glyphs, lines and tables for later calls on the
+    same page (``Page`` holds one); results do not depend on it."""
+    memo = {} if memo is None else memo
+    settings = document.settings
     # Without tables, renders or images, PDFium may skip vector paths (patched builds).
     text_only = not tables and (assets is None or not (render_pages or extract_images))
     try:
@@ -498,22 +694,20 @@ def extract_page(document: Document, index: int, dpi: int = 96,
     try:
         width, height = page_size(page)
         rendering = assets is not None and render_pages
-        size = pixel_size((width, height), dpi, document.settings, enforce_limit=False)
-        prepared = _characters(page, document.settings)
-        horizontal_text = _reads_left_to_right(prepared[0])
+        size = pixel_size((width, height), dpi, settings, enforce_limit=False)
+        prepared = page_glyphs(page, settings, memo)
         if tables:
-            upright = _split_upright(prepared[0])[0]
-            lines = _get_lines(upright, prepared[1], document.settings) if horizontal_text else []
-            tables, warnings, in_tables = detect_tables(
-                page, prepared if horizontal_text else None, lines)
+            found, warnings, in_tables = page_tables(page, settings, memo)
+            warnings = list(warnings)  # this result's own list: image warnings follow
         else:
-            tables, warnings, in_tables = [], [], set()
-        layout = analyze_page(page, index + 1, document.settings, prepared=prepared,
-                              excluded_glyphs=in_tables)
+            found, warnings, in_tables = [], [], set()
+        # Without table text the layout sees the very glyphs the table search lined up.
+        layout = _analyze(page, index + 1, settings, prepared=prepared, excluded_glyphs=in_tables,
+                          shared=None if in_tables else memo.get("lines"))
         blocks = [Block("text", bbox_pixels(p.bbox, dpi, size), p.text, p.text, rect=p.bbox)
                   for p in layout.paragraphs]
         visuals = [Block("table", bbox_pixels(t.bbox, dpi, size), t.content, t.markdown,
-                         rows=t.rows, rect=t.bbox) for t in tables]
+                         rows=t.rows, rect=t.bbox, cells=t.cells) for t in found]
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, dpi, size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
@@ -553,7 +747,7 @@ def extract_page(document: Document, index: int, dpi: int = 96,
 # A worker result is plain data plus these classes. It is read with nothing else
 # importable, so a worker whose parser was subverted cannot run code in this process.
 _RESULT_CLASSES = {(cls.__module__, cls.__qualname__): cls
-                   for cls in (PageResult, Block, PixelBox, Diagnostics, Box)}
+                   for cls in (PageResult, Block, PixelBox, Diagnostics, Box, TableCell)}
 _WORKER_ERRORS = {cls.__name__: cls for cls in (MemoryError, KeyboardInterrupt, ValueError,
                                                  TypeError, OSError, RuntimeError)}
 
@@ -582,13 +776,69 @@ def _worker_result(output: bytes):
     return status, _WORKER_ERRORS.get(kind, RuntimeError)(message)
 
 
+class _WorkerOutputs:
+    """Reads the workers' results side by side against one byte budget for all of them.
+
+    A result travels at about half the size of its JSON, so the budget is the JSON
+    limit; past it every worker is stopped instead of buffering without bound.
+    """
+
+    def __init__(self, processes: list, limit: int):
+        self.processes, self.limit = processes, limit
+        self.size = 0
+        self.exceeded = False
+        self._lock = threading.Lock()
+
+    def exchange(self, process, job: bytes) -> bytes:
+        """Send ``job`` to one worker and return all it writes back (empty once stopped)."""
+        try:
+            with process.stdin:
+                process.stdin.write(job)
+        except OSError:
+            pass  # The worker stopped reading; its output, if any, tells why.
+        chunks = []
+        while chunk := process.stdout.read1(1 << 20):
+            with self._lock:
+                first = not self.exceeded and self.size + len(chunk) > self.limit
+                self.size += len(chunk)
+                self.exceeded = self.exceeded or first
+                exceeded = self.exceeded
+            if first:
+                self.stop()
+            if exceeded:
+                return b""
+            chunks.append(chunk)
+        return b"".join(chunks)
+
+    def stop(self) -> None:
+        for process in self.processes:
+            if process.poll() is None:
+                process.kill()
+
+
+def _adopt_unreported(assets: _Assets) -> None:
+    """Record for cleanup the files of workers that could not report them.
+
+    The directory was empty when this call started, so files named like this call's
+    assets are its own, complete or not.
+    """
+    known = set(assets.created)
+    try:
+        found = [path for path in assets.directory.iterdir()
+                 if path not in known and _ASSET_NAME.fullmatch(path.name)]
+    except OSError:
+        return
+    assets.created.extend(found)
+
+
 def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | None,
                  render_pages: bool, extract_images: bool, tables: bool) -> list[PageResult]:
     """Extract pages in ``workers`` processes, each with its own PDFium instance.
 
     Pages are dealt round-robin for balance. Workers write assets straight into
     the output directory; the parent adopts their files for cleanup and applies
-    the document-wide image and pixel budgets.
+    the document-wide image and pixel budgets. Workers that time out, are
+    interrupted or send more than ``max_json_bytes`` are stopped and their files removed.
     """
     count = len(document)
     # Import this very copy of the package (also when run from a source tree),
@@ -606,21 +856,27 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.DEVNULL)
                  for _ in jobs]
+    reader = _WorkerOutputs(processes, document.settings.max_json_bytes)
     pool = ThreadPoolExecutor(max_workers=workers)
-    timeout = document.settings.worker_timeout  # all workers start together: one deadline
+    stopped = True
     try:
-        outputs = list(pool.map(lambda pair: pair[0].communicate(pair[1], timeout)[0],
-                                zip(processes, jobs)))
-    except subprocess.TimeoutExpired:
-        raise TimeoutError("worker_timeout") from None
+        futures = [pool.submit(reader.exchange, process, job)
+                   for process, job in zip(processes, jobs)]
+        # All workers start together: one deadline.
+        if wait(futures, timeout=document.settings.worker_timeout).not_done:
+            raise TimeoutError("worker_timeout")
+        outputs = [future.result() for future in futures]
+        stopped = reader.exceeded
     finally:
-        # On an interrupt, stop the workers first so the pipe readers can finish.
-        for process in processes:
-            if process.poll() is None:
-                process.kill()
+        if stopped:  # A timeout, an interrupt or a result over the budget.
+            reader.stop()  # Stopped workers end their pipes, so the readers finish.
         pool.shutdown(wait=True)
         for process in processes:
             process.wait()
+        if stopped and assets is not None:
+            _adopt_unreported(assets)
+    if reader.exceeded:
+        raise ValueError("output_limit_exceeded")
     pages: list[PageResult] = []
     failure: BaseException | None = None
     crashed = False
@@ -641,11 +897,7 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
         if assets is not None:
             assets.created.extend(assets.directory / name for name in created)
     if crashed and assets is not None:
-        # A worker that died could not report its files. The directory was empty when
-        # this call started, so files named like this call's assets are its own.
-        known = set(assets.created)
-        assets.created.extend(path for path in assets.directory.iterdir()
-                              if path not in known and _ASSET_NAME.fullmatch(path.name))
+        _adopt_unreported(assets)  # A worker that died could not report its files.
     if failure is not None:
         raise failure
     if assets is not None:
@@ -708,8 +960,8 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
         result = DocumentResult(dpi, tuple(pages), ENGINE_VERSION)
         if assets is not None:
             assets.finish()
-            encoded = result.to_json(max_bytes=document.settings.max_json_bytes).encode("utf-8")
-            assets.write("document.json", encoded)
+            assets.write_text("document.json",
+                              _json_pieces(result, 2, document.settings.max_json_bytes))
             assets.write("document.md", (result.markdown + "\n").encode("utf-8"))
         return result
     except BaseException:

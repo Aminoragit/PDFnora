@@ -78,7 +78,7 @@
   wheels for any later CPython.
 - Wheels are no longer committed to the repository; they are on the release pages only
   (`tools/install_wheel.py` takes the one a machine needs). `wheels/0.3.1/` is removed
-  from the tree; it stays in older commits, so `git clone --filter=blob:none` skips it.
+  from the tree, and since 2026-10-20 from the history as well.
 
 ## 0.3.2 — 2026-10-20
 
@@ -120,8 +120,8 @@
   local folder of wheels. Standard library only; the download is checked against the SHA-256
   that GitHub reports, and the token (`GH_TOKEN`) is not sent on to the storage host that
   downloads redirect to.
-- The repository keeps the 0.3.1 release wheels in `wheels/0.3.1/` with `SHA256SUMS.txt`
-  (excluded from the sdist). The READMEs show a partial clone that leaves them out.
+- The 0.3.1 release wheels were kept in `wheels/0.3.1/` for a while (excluded from the
+  sdist); 0.3.3 removed them, and on 2026-10-20 they were removed from the history.
 
 ## 0.3.1 — 2026-10-17
 

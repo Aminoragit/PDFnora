@@ -34,8 +34,6 @@ python tools/install_wheel.py --source wheels-cache    # offline: pick the match
 python tools/install_wheel.py --show                   # print what this Python needs (version, OS, CPU)
 ```
 
-Older commits contain the 0.3.1 wheels (about 112 MB). To clone without downloading files from history, use `git clone --filter=blob:none https://github.com/Aminoragit/sailing_pdf.git`.
-
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 
 **Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10 and later, tested on 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).

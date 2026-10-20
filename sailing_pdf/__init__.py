@@ -7,7 +7,7 @@ from .paper_columnfix import (
     analyze_pdf,
 )
 
-__version__ = "0.3.2"
+__version__ = "0.3.3"
 
 
 def engine_info() -> dict:

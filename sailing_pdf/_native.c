@@ -8,6 +8,9 @@
  * CPython's own character classes. Results are identical to the pure-Python path,
  * which remains the reference and the fallback. PDFium is called through function
  * addresses taken from pypdfium2's ctypes bindings; nothing links against it.
+ *
+ * Built with Py_LIMITED_API (setup.py), it uses only CPython's stable ABI, so one build
+ * serves CPython 3.10 and every later version. It also builds against the full API.
  */
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
@@ -25,6 +28,76 @@
 #define Py_READONLY READONLY
 #endif
 
+#ifdef Py_LIMITED_API
+/* The stable ABI has the function forms of these macros only. */
+#define PyList_GET_ITEM(op, i) PyList_GetItem(op, i)
+#define PyList_SET_ITEM(op, i, v) ((void)PyList_SetItem(op, i, v)) /* fresh lists only */
+#define PyList_GET_SIZE(op) PyList_Size(op)
+#define PyTuple_GET_ITEM(op, i) PyTuple_GetItem(op, i)
+#define PyTuple_SET_ITEM(op, i, v) ((void)PyTuple_SetItem(op, i, v)) /* fresh tuples only */
+#define PyTuple_GET_SIZE(op) PyTuple_Size(op)
+#define PySequence_Fast_GET_SIZE(op) (PyList_Check(op) ? PyList_Size(op) : PyTuple_Size(op))
+#define PySequence_Fast_GET_ITEM(op, i) \
+    (PyList_Check(op) ? PyList_GetItem(op, i) : PyTuple_GetItem(op, i))
+#define PyUnicode_GET_LENGTH(op) PyUnicode_GetLength(op)
+#define PyUnicode_READ_CHAR(op, i) PyUnicode_ReadChar(op, i)
+#endif
+#ifndef Py_SETREF
+#define Py_SETREF(dst, src) \
+    do { PyObject *old_ = (PyObject *)(dst); (dst) = (src); Py_DECREF(old_); } while (0)
+#define Py_XSETREF(dst, src) \
+    do { PyObject *old_ = (PyObject *)(dst); (dst) = (src); Py_XDECREF(old_); } while (0)
+#endif
+#ifndef Py_IS_TYPE
+#define Py_IS_TYPE(ob, type) (Py_TYPE(ob) == (type))
+#endif
+
+/* ------------------------------------------------------ character classes */
+
+/* CPython's own classes (str.isspace() and friends), as the pure-Python path sees
+ * them. The stable ABI has no Py_UNICODE_IS*: there each code point is classified
+ * once through the running interpreter's str methods, and the answer is kept. */
+#ifdef Py_LIMITED_API
+enum { CHAR_SPACE = 1, CHAR_PRINTABLE = 2, CHAR_DECIMAL = 4, CHAR_LOWER = 8, CHAR_KNOWN = 128 };
+static unsigned char char_classes[0x110000];
+static PyObject *class_methods[4]; /* "isspace", "isprintable", "isdecimal", "islower" */
+
+static int char_class(Py_UCS4 c, int bit) {
+    if (c > 0x10FFFF)
+        return 0;
+    unsigned char bits = char_classes[c];
+    if (!bits) {
+        PyObject *str = PyUnicode_FromOrdinal((int)c);
+        if (!str)
+            return 0; /* the error stays set and surfaces */
+        bits = CHAR_KNOWN;
+        for (int i = 0; i < 4; i++) {
+            PyObject *answer = PyObject_CallMethodObjArgs(str, class_methods[i], NULL);
+            if (!answer) {
+                Py_DECREF(str);
+                return 0;
+            }
+            if (answer == Py_True)
+                bits |= (unsigned char)(1 << i);
+            Py_DECREF(answer);
+        }
+        Py_DECREF(str);
+        char_classes[c] = bits;
+    }
+    return (bits & bit) != 0;
+}
+
+static int is_space(Py_UCS4 c) { return char_class(c, CHAR_SPACE); }
+static int is_printable(Py_UCS4 c) { return char_class(c, CHAR_PRINTABLE); }
+static int is_decimal(Py_UCS4 c) { return char_class(c, CHAR_DECIMAL); }
+static int is_lower(Py_UCS4 c) { return char_class(c, CHAR_LOWER); }
+#else
+static int is_space(Py_UCS4 c) { return Py_UNICODE_ISSPACE(c); }
+static int is_printable(Py_UCS4 c) { return Py_UNICODE_ISPRINTABLE(c); }
+static int is_decimal(Py_UCS4 c) { return Py_UNICODE_ISDECIMAL(c); }
+static int is_lower(Py_UCS4 c) { return Py_UNICODE_ISLOWER(c); }
+#endif
+
 /* ------------------------------------------------------------------ Glyph */
 
 typedef struct {
@@ -35,16 +108,45 @@ typedef struct {
     char upright;
 } GlyphObject;
 
-static PyTypeObject GlyphType;
+static PyTypeObject *GlyphType, *WordRunsType; /* created in PyInit__native */
+static newfunc object_new; /* object.__new__ */
 static PyObject *box_type = NULL, *paragraph_type = NULL; /* set by configure() */
 static PyObject *names_box[4], *names_line[3], *names_paragraph[3]; /* interned field names */
 
 /* An instance of a frozen dataclass built as its generated __init__ would (which
  * stores each field with object.__setattr__), without the per-field call overhead.
  * Falls back to calling the class when instances have no __dict__. */
+/* Whether instances of the class have a __dict__ (type.__dictoffset__ != 0). */
+static int has_instance_dict(PyObject *cls) {
+#ifdef Py_LIMITED_API
+    static PyObject *types[4];
+    static int answers[4], next;
+    for (int i = 0; i < 4; i++)
+        if (types[i] == cls)
+            return answers[i];
+    PyObject *offset = PyObject_GetAttrString(cls, "__dictoffset__");
+    if (!offset)
+        return -1;
+    Py_ssize_t value = PyLong_AsSsize_t(offset);
+    Py_DECREF(offset);
+    if (value == -1 && PyErr_Occurred())
+        return -1;
+    Py_INCREF(cls);
+    Py_XSETREF(types[next], cls);
+    answers[next] = value != 0;
+    next = (next + 1) % 4;
+    return value != 0;
+#else
+    return ((PyTypeObject *)cls)->tp_dictoffset != 0;
+#endif
+}
+
 static PyObject *build(PyObject *cls, PyObject **names, PyObject **values, int count) {
     PyTypeObject *type = (PyTypeObject *)cls;
-    if (type->tp_dictoffset == 0) {
+    int has_dict = has_instance_dict(cls);
+    if (has_dict < 0)
+        return NULL;
+    if (!has_dict) {
         PyObject *args = PyTuple_New(count);
         if (!args)
             return NULL;
@@ -57,7 +159,7 @@ static PyObject *build(PyObject *cls, PyObject **names, PyObject **values, int c
         return result;
     }
     PyObject *empty = PyTuple_New(0);
-    PyObject *obj = empty ? PyBaseObject_Type.tp_new(type, empty, NULL) : NULL;
+    PyObject *obj = empty ? object_new(type, empty, NULL) : NULL;
     Py_XDECREF(empty);
     if (!obj)
         return NULL;
@@ -89,7 +191,7 @@ static PyObject *glyph_new(PyTypeObject *type, PyObject *args, PyObject *kwds) {
     if (!PyArg_ParseTupleAndKeywords(args, kwds, "nOdddd|p:Glyph", names, &index, &chr, &x0,
                                      &y0, &x1, &y1, &upright))
         return NULL;
-    GlyphObject *self = (GlyphObject *)type->tp_alloc(type, 0);
+    GlyphObject *self = (GlyphObject *)((allocfunc)PyType_GetSlot(type, Py_tp_alloc))(type, 0);
     if (!self)
         return NULL;
     self->index = index;
@@ -105,8 +207,10 @@ static PyObject *glyph_new(PyTypeObject *type, PyObject *args, PyObject *kwds) {
 }
 
 static void glyph_dealloc(GlyphObject *self) {
+    PyTypeObject *type = Py_TYPE(self);
     Py_XDECREF(self->chr);
-    Py_TYPE(self)->tp_free((PyObject *)self);
+    ((freefunc)PyType_GetSlot(type, Py_tp_free))(self);
+    Py_DECREF(type); /* instances of heap types hold their type */
 }
 
 static PyObject *glyph_reduce(GlyphObject *self, PyObject *unused) {
@@ -144,17 +248,19 @@ static PyMethodDef glyph_methods[] = {
     {NULL},
 };
 
-static PyTypeObject GlyphType = {
-    PyVarObject_HEAD_INIT(NULL, 0)
-    .tp_name = "sailing_pdf.paper_columnfix.Glyph",
-    .tp_basicsize = sizeof(GlyphObject),
-    .tp_dealloc = (destructor)glyph_dealloc,
-    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
-    .tp_doc = "A visible character: char-array index, text and visible-page box.",
-    .tp_members = glyph_members,
-    .tp_getset = glyph_getset,
-    .tp_methods = glyph_methods,
-    .tp_new = glyph_new,
+static PyType_Slot glyph_slots[] = {
+    {Py_tp_dealloc, (void *)glyph_dealloc},
+    {Py_tp_doc, (void *)"A visible character: char-array index, text and visible-page box."},
+    {Py_tp_members, glyph_members},
+    {Py_tp_getset, glyph_getset},
+    {Py_tp_methods, glyph_methods},
+    {Py_tp_new, (void *)glyph_new},
+    {0, NULL},
+};
+
+static PyType_Spec glyph_spec = {
+    "sailing_pdf.paper_columnfix.Glyph", sizeof(GlyphObject), 0,
+    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE | Py_TPFLAGS_IMMUTABLETYPE, glyph_slots,
 };
 
 #define G(o) ((GlyphObject *)(o))
@@ -166,7 +272,7 @@ static int check_glyphs(PyObject *list) {
     }
     Py_ssize_t n = PyList_GET_SIZE(list);
     for (Py_ssize_t i = 0; i < n; i++)
-        if (!PyObject_TypeCheck(PyList_GET_ITEM(list, i), &GlyphType)) {
+        if (!PyObject_TypeCheck(PyList_GET_ITEM(list, i), GlyphType)) {
             PyErr_SetString(PyExc_TypeError, "expected native glyphs");
             return -1;
         }
@@ -187,13 +293,13 @@ typedef struct {
     PyObject *glyphs[1];
 } WordRunsObject;
 
-static PyTypeObject WordRunsType;
-
 static void word_runs_dealloc(WordRunsObject *self) {
+    PyTypeObject *type = Py_TYPE(self);
     for (Py_ssize_t i = 0; i < Py_SIZE(self); i++)
         Py_XDECREF(self->glyphs[i]);
     PyMem_Free(self->starts);
-    Py_TYPE(self)->tp_free((PyObject *)self);
+    ((freefunc)PyType_GetSlot(type, Py_tp_free))(self);
+    Py_DECREF(type);
 }
 
 static Py_ssize_t word_runs_length(WordRunsObject *self) {
@@ -247,27 +353,24 @@ static PyObject *word_runs_repr(WordRunsObject *self) {
     return text;
 }
 
-static PySequenceMethods word_runs_as_sequence = {
-    .sq_length = (lenfunc)word_runs_length,
-    .sq_item = (ssizeargfunc)word_runs_item,
-};
-
 static PyMethodDef word_runs_methods[] = {
     {"__reduce__", (PyCFunction)word_runs_reduce, METH_NOARGS, NULL},
     {NULL},
 };
 
-static PyTypeObject WordRunsType = {
-    PyVarObject_HEAD_INIT(NULL, 0)
-    .tp_name = "sailing_pdf._native.WordRuns",
-    .tp_basicsize = offsetof(WordRunsObject, glyphs),
-    .tp_itemsize = sizeof(PyObject *),
-    .tp_dealloc = (destructor)word_runs_dealloc,
-    .tp_repr = (reprfunc)word_runs_repr,
-    .tp_as_sequence = &word_runs_as_sequence,
-    .tp_flags = Py_TPFLAGS_DEFAULT,
-    .tp_doc = "A line's words as runs of glyphs; behaves as a tuple of glyph tuples.",
-    .tp_methods = word_runs_methods,
+static PyType_Slot word_runs_slots[] = {
+    {Py_tp_dealloc, (void *)word_runs_dealloc},
+    {Py_tp_repr, (void *)word_runs_repr},
+    {Py_sq_length, (void *)word_runs_length},
+    {Py_sq_item, (void *)word_runs_item},
+    {Py_tp_doc, (void *)"A line's words as runs of glyphs; behaves as a tuple of glyph tuples."},
+    {Py_tp_methods, word_runs_methods},
+    {0, NULL},
+};
+
+static PyType_Spec word_runs_spec = {
+    "sailing_pdf._native.WordRuns", offsetof(WordRunsObject, glyphs), sizeof(PyObject *),
+    Py_TPFLAGS_DEFAULT | Py_TPFLAGS_IMMUTABLETYPE, word_runs_slots,
 };
 
 /* ------------------------------------------------------------- helpers */
@@ -391,7 +494,7 @@ static int level_neighbour(PyObject *glyphs, Py_ssize_t position) {
  * As paper_columnfix._characters after the text page is open; addresses are ints. */
 static PyObject *characters(PyObject *self, PyObject *args) {
     PyObject *page_obj, *text_obj, *unicode_obj, *box_obj, *angle_obj;
-    PyTypeObject *glyph_type = &GlyphType;
+    PyTypeObject *glyph_type = GlyphType;
     int count, plain, bulk, rotation;
     double a, b, c, d, e, f, width, height, max_width, max_height;
     if (!PyArg_ParseTuple(args, "OiOOOO(dddddd)pddddpi", &page_obj, &count, &text_obj,
@@ -461,8 +564,8 @@ static PyObject *characters(PyObject *self, PyObject *args) {
             goto error;
         PyList_SetItem(chars, start, ch); /* steals ch, releases the empty string */
         Py_UCS4 u = (Py_UCS4)code;
-        if (Py_UNICODE_ISSPACE(u) || u == 0 || u == 0xFEFF || u == 0xFFFD ||
-            !Py_UNICODE_ISPRINTABLE(u))
+        if (is_space(u) || u == 0 || u == 0xFEFF || u == 0xFFFD ||
+            !is_printable(u))
             continue;
         if (!loose_box(page, start, rect))
             continue;
@@ -506,7 +609,7 @@ static PyObject *characters(PyObject *self, PyObject *args) {
             }
             Py_DECREF(position);
         }
-        GlyphObject *glyph = (GlyphObject *)glyph_type->tp_alloc(glyph_type, 0);
+        GlyphObject *glyph = (GlyphObject *)PyType_GenericAlloc(glyph_type, 0);
         if (!glyph)
             goto error;
         glyph->index = start;
@@ -730,8 +833,16 @@ static PyObject *text_rows(PyObject *self, PyObject *glyphs) {
         }
         if (sort_entries(entries, m) < 0)
             goto error;
+#ifdef Py_LIMITED_API
+        /* PyList_SetItem releases the slot's old item: hold every item first. */
+        for (Py_ssize_t i = 0; i < m; i++)
+            Py_INCREF(entries[i].item);
+        for (Py_ssize_t i = 0; i < m; i++)
+            PyList_SetItem(items, i, entries[i].item); /* same objects, new order */
+#else
         for (Py_ssize_t i = 0; i < m; i++)
             PyList_SET_ITEM(items, i, entries[i].item); /* same objects, new order */
+#endif
     }
     PyMem_Free(heights);
     PyMem_Free(entries);
@@ -852,6 +963,42 @@ static PyObject *word_groups(PyObject *self, PyObject *args) {
 /* ---------------------------------------------------------------- lines */
 
 /* " ".join of the words of glyphs[start:end] cut at `bounds`, built in one pass. */
+#ifdef Py_LIMITED_API
+static PyObject *line_text(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t words) {
+    Py_ssize_t start = bounds[0], end = bounds[words], length = words - 1;
+    for (Py_ssize_t i = start; i < end; i++) {
+        Py_ssize_t n = PyUnicode_GetLength(G(PyList_GET_ITEM(row, i))->chr);
+        if (n < 0)
+            return NULL;
+        length += n;
+    }
+    if (length <= 0)
+        return PyUnicode_FromStringAndSize("", 0);
+    Py_UCS4 *buffer = PyMem_Malloc(sizeof(Py_UCS4) * (size_t)length);
+    if (!buffer)
+        return PyErr_NoMemory();
+    Py_ssize_t at = 0;
+    for (Py_ssize_t w = 0; w < words; w++) {
+        if (w)
+            buffer[at++] = ' ';
+        for (Py_ssize_t i = bounds[w]; i < bounds[w + 1]; i++) {
+            PyObject *c = G(PyList_GET_ITEM(row, i))->chr;
+            Py_ssize_t n = PyUnicode_GetLength(c);
+            if (n > 0 && !PyUnicode_AsUCS4(c, buffer + at, length - at, 0)) {
+                PyMem_Free(buffer);
+                return NULL;
+            }
+            at += n;
+        }
+    }
+    const unsigned int one = 1;
+    int order = *(const unsigned char *)&one ? -1 : 1; /* the buffer's (native) byte order */
+    PyObject *text = PyUnicode_DecodeUTF32((const char *)buffer, (Py_ssize_t)sizeof(Py_UCS4) * at,
+                                           "surrogatepass", &order);
+    PyMem_Free(buffer);
+    return text;
+}
+#else
 static PyObject *line_text(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t words) {
     Py_ssize_t start = bounds[0], end = bounds[words], length = words - 1;
     Py_UCS4 widest = ' ';
@@ -879,6 +1026,7 @@ static PyObject *line_text(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t w
     }
     return text;
 }
+#endif
 
 /* tuple(tuple(word) for word in words): TextLine._groups. */
 static PyObject *group_tuples(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t words) {
@@ -906,9 +1054,9 @@ static PyObject *group_tuples(PyObject *row, const Py_ssize_t *bounds, Py_ssize_
 static PyObject *line_groups(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t words) {
     Py_ssize_t start = bounds[0], n = bounds[words] - start;
     for (Py_ssize_t i = 0; i < n; i++)
-        if (!Py_IS_TYPE(PyList_GET_ITEM(row, start + i), &GlyphType))
+        if (!Py_IS_TYPE(PyList_GET_ITEM(row, start + i), GlyphType))
             return group_tuples(row, bounds, words);
-    WordRunsObject *runs = PyObject_NewVar(WordRunsObject, &WordRunsType, n);
+    WordRunsObject *runs = PyObject_NewVar(WordRunsObject, WordRunsType, n);
     if (!runs)
         return NULL;
     for (Py_ssize_t i = 0; i < n; i++) {
@@ -1138,9 +1286,9 @@ static int read_box(PyObject *line, double *x0, double *y0, double *x1, double *
 /* len(text.strip()) */
 static Py_ssize_t stripped_length(PyObject *text) {
     Py_ssize_t n = PyUnicode_GET_LENGTH(text), start = 0, end = n;
-    while (start < end && Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(text, start)))
+    while (start < end && is_space(PyUnicode_READ_CHAR(text, start)))
         start++;
-    while (end > start && Py_UNICODE_ISSPACE(PyUnicode_READ_CHAR(text, end - 1)))
+    while (end > start && is_space(PyUnicode_READ_CHAR(text, end - 1)))
         end--;
     return end - start;
 }
@@ -1331,30 +1479,34 @@ typedef struct {
  * backtracking, so one greedy scan decides it. */
 static int numbered_heading(PyObject *text) {
     Py_ssize_t n = PyUnicode_GET_LENGTH(text), i = 0;
+#ifdef Py_LIMITED_API
+#define AT(k) PyUnicode_ReadChar(text, (k))
+#else
     int kind = PyUnicode_KIND(text);
     const void *data = PyUnicode_DATA(text);
 #define AT(k) PyUnicode_READ(kind, data, (k))
-    if (i >= n || !Py_UNICODE_ISDECIMAL(AT(i)))
+#endif
+    if (i >= n || !is_decimal(AT(i)))
         return 0;
-    while (i < n && Py_UNICODE_ISDECIMAL(AT(i)))
+    while (i < n && is_decimal(AT(i)))
         i++;
-    while (i + 1 < n && AT(i) == '.' && Py_UNICODE_ISDECIMAL(AT(i + 1))) {
+    while (i + 1 < n && AT(i) == '.' && is_decimal(AT(i + 1))) {
         i++;
-        while (i < n && Py_UNICODE_ISDECIMAL(AT(i)))
+        while (i < n && is_decimal(AT(i)))
             i++;
     }
     if (i < n && AT(i) == '.')
         i++;
-    if (i >= n || !Py_UNICODE_ISSPACE(AT(i)))
+    if (i >= n || !is_space(AT(i)))
         return 0;
-    while (i < n && Py_UNICODE_ISSPACE(AT(i)))
+    while (i < n && is_space(AT(i)))
         i++;
     return i < n && AT(i) >= 'A' && AT(i) <= 'Z';
 #undef AT
 }
 
 static double line_type_size(LineInfo *info) {
-    if (Py_IS_TYPE(info->groups, &WordRunsType)) {
+    if (Py_IS_TYPE(info->groups, WordRunsType)) {
         WordRunsObject *runs = (WordRunsObject *)info->groups;
         Py_ssize_t total = Py_SIZE(runs);
         double height = 0.0 >= info->y1 - info->y0 ? 0.0 : info->y1 - info->y0;
@@ -1405,7 +1557,7 @@ static double line_type_size(LineInfo *info) {
         }
         for (Py_ssize_t i = 0; i < PySequence_Fast_GET_SIZE(group); i++) {
             PyObject *g = PySequence_Fast_GET_ITEM(group, i);
-            if (!PyObject_TypeCheck(g, &GlyphType)) {
+            if (!PyObject_TypeCheck(g, GlyphType)) {
                 Py_DECREF(group);
                 PyMem_Free(heights);
                 Py_DECREF(seq);
@@ -1510,7 +1662,7 @@ static PyObject *paragraph_blocks(PyObject *self, PyObject *args) {
         for (Py_ssize_t i = first + 1; i < end && !failed; i++) {
             LineInfo *line = &info[order[i].tie];
             Py_ssize_t length = PyUnicode_GET_LENGTH(line->text);
-            int lower = length && Py_UNICODE_ISLOWER(PyUnicode_READ_CHAR(line->text, 0));
+            int lower = length && is_lower(PyUnicode_READ_CHAR(line->text, 0));
             if (!(has_last && last_char == '-' && lower)) {
                 PyObject *space = PyUnicode_FromStringAndSize(" ", 1);
                 failed = !space || PyList_Append(parts, space) < 0;
@@ -1869,8 +2021,18 @@ static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, "_native",
                                      methods};
 
 PyMODINIT_FUNC PyInit__native(void) {
-    if (PyType_Ready(&GlyphType) < 0 || PyType_Ready(&WordRunsType) < 0)
+    object_new = (newfunc)PyType_GetSlot(&PyBaseObject_Type, Py_tp_new);
+    if (!object_new)
         return NULL;
+    if (!(GlyphType = (PyTypeObject *)PyType_FromSpec(&glyph_spec)) ||
+        !(WordRunsType = (PyTypeObject *)PyType_FromSpec(&word_runs_spec)))
+        return NULL;
+#ifdef Py_LIMITED_API
+    const char *methods[4] = {"isspace", "isprintable", "isdecimal", "islower"};
+    for (int i = 0; i < 4; i++)
+        if (!(class_methods[i] = PyUnicode_InternFromString(methods[i])))
+            return NULL;
+#endif
     const char *box_fields[4] = {"x0", "y0", "x1", "y1"};
     const char *line_fields[3] = {"text", "bbox", "_groups"};
     const char *paragraph_fields[3] = {"text", "bbox", "lines"};
@@ -1884,15 +2046,15 @@ PyMODINIT_FUNC PyInit__native(void) {
     PyObject *m = PyModule_Create(&module);
     if (!m)
         return NULL;
-    Py_INCREF(&GlyphType);
-    if (PyModule_AddObject(m, "Glyph", (PyObject *)&GlyphType) < 0) {
-        Py_DECREF(&GlyphType);
+    Py_INCREF(GlyphType);
+    if (PyModule_AddObject(m, "Glyph", (PyObject *)GlyphType) < 0) {
+        Py_DECREF(GlyphType);
         Py_DECREF(m);
         return NULL;
     }
-    Py_INCREF(&WordRunsType);
-    if (PyModule_AddObject(m, "WordRuns", (PyObject *)&WordRunsType) < 0) {
-        Py_DECREF(&WordRunsType);
+    Py_INCREF(WordRunsType);
+    if (PyModule_AddObject(m, "WordRuns", (PyObject *)WordRunsType) < 0) {
+        Py_DECREF(WordRunsType);
         Py_DECREF(m);
         return NULL;
     }

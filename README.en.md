@@ -16,13 +16,13 @@ Familiar `open()` / `get_text()` / `get_pixmap()` calls are provided, but this i
 
 Python **3.10+**. Not yet on PyPI.
 
-**Release wheels (recommended)**: download the wheel for your Python version and platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) (SHA-256 on the release page) and install it. Pick it by file name: Windows x64 is `win_amd64`, Linux x86_64 `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`; a wheel tagged with a Python version such as `cp312-cp312` is for that version only. Wheels are not kept in the repository.
+**Release wheels (recommended)**: download the wheel for your platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) (SHA-256 on the release page) and install it. Pick it by file name: Windows x64 is `win_amd64`, Linux x86_64 `manylinux_…_x86_64`, Apple silicon Macs `macosx_…_arm64`. From 0.3.3 on there is one wheel per platform (`cp310-abi3`), for CPython 3.10 and every later version; up to 0.3.2 there is one per Python version (`cp312-cp312` is for 3.12 only). Wheels are not kept in the repository.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
 ```
 
 **Only the wheel you need**: `tools/install_wheel.py` reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get sailing_pdf (a venv's python, for example).
@@ -38,7 +38,7 @@ Older commits contain the 0.3.1 wheels (about 112 MB). To clone without download
 
 **From source**: download the repository and run `python -m pip install .` in its root (see the engine note below).
 
-**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+**Engine**: the release wheels (Windows x64, Linux x86_64 and aarch64 with glibc 2.17+, macOS arm64 and x86_64; CPython 3.10 and later, tested on 3.10–3.15) contain the sailing engine and the native core, and depend on `Pillow>=10.0` alone. Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine: results are identical, only text-only extraction is slower. `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one. With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
 
 ## Quick start
 

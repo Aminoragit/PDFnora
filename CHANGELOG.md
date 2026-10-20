@@ -4,6 +4,13 @@
 
 ### Changed
 
+- One wheel per platform: the native core uses only CPython's stable ABI (`Py_LIMITED_API`
+  3.10), so each release has 5 `cp310-abi3` wheels instead of 30, and they also run on
+  Python versions released later. cibuildwheel builds each once and tests it on 3.10-3.15.
+  The core's types are heap types now, and outside the full API it takes CPython's
+  character classes from the running interpreter's `str` methods (cached per code point),
+  so results stay identical to the pure-Python path. `tools/install_wheel.py` picks abi3
+  wheels for any later CPython.
 - Wheels are no longer committed to the repository; they are on the release pages only
   (`tools/install_wheel.py` takes the one a machine needs). `wheels/0.3.1/` is removed
   from the tree; it stays in older commits, so `git clone --filter=blob:none` skips it.

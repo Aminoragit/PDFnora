@@ -16,13 +16,13 @@ sailing_pdf は、PDF からテキスト・表・画像を**読み順どおり�
 
 Python **3.10 以上**。PyPI には未公開です。
 
-**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)から Python のバージョンとプラットフォームに合う wheel を取得してインストールします（SHA-256 はリリースページにあります）。ファイル名で選びます。たとえば Windows x64 は `win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルで、`cp312-cp312` のように Python のバージョンが付いた wheel はそのバージョン専用です。wheel はリポジトリに置きません。
+**リリース wheel（推奨）**: [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)からプラットフォームに合う wheel を取得してインストールします（SHA-256 はリリースページにあります）。ファイル名で選びます。たとえば Windows x64 は `win_amd64`、Linux x86_64 は `manylinux_…_x86_64`、Apple シリコンの Mac は `macosx_…_arm64` を含むファイルです。0.3.3 からはプラットフォームごとに wheel が 1 つ（`cp310-abi3`）で、CPython 3.10 以降のすべてのバージョンで動きます。0.3.2 までは Python のバージョンごとに分かれています（`cp312-cp312` は 3.12 専用）。wheel はリポジトリに置きません。
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
 ```
 
 **必要な wheel だけ取得**: `tools/install_wheel.py` は実行した Python のバージョン・OS・CPU（Linux は glibc、macOS は OS バージョンも）を読み取り、合う wheel を**1つだけ**取得してインストールします。標準ライブラリだけを使うので何も入っていない Python でもそのまま動き、取得したファイルは GitHub が示す SHA-256 と照合します。リポジトリは private なので、読み取り権限のあるトークンを環境変数 `GH_TOKEN` に入れます（トークンは表示せず、ダウンロードのリダイレクト先のストレージには送りません）。インストール先の Python（仮想環境の python など）で実行します。
@@ -38,7 +38,7 @@ python tools/install_wheel.py --show                   # この Python が必要
 
 **ソースから**: リポジトリを取得し、ルートで `python -m pip install .` を実行します（下のエンジンの説明を参照）。
 
-**エンジン**: リリース wheel（Windows x64、Linux x86_64・aarch64（glibc 2.17 以上）、macOS arm64・x86_64／CPython 3.10–3.15）には sailing エンジンとネイティブコアが入っており、依存は `Pillow>=10.0` だけです。エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf.engine_info()`（バージョン、エンジン、内蔵エンジン・ネイティブコア・テキスト専用パーサーの有無）と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
+**エンジン**: リリース wheel（Windows x64、Linux x86_64・aarch64（glibc 2.17 以上）、macOS arm64・x86_64／CPython 3.10 以上、3.10–3.15 で試験）には sailing エンジンとネイティブコアが入っており、依存は `Pillow>=10.0` だけです。エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。使用中のエンジンは `sailing_pdf.engine_info()`（バージョン、エンジン、内蔵エンジン・ネイティブコア・テキスト専用パーサーの有無）と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。C コンパイラがあればインストール時にレイアウト計算用の任意のネイティブコア（`sailing_pdf._native`）もビルドされ、なければ同じ結果の純 Python コードで動きます（`SAILING_PDF_PURE_PYTHON=1` で強制）。
 
 ## クイックスタート
 

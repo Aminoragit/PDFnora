@@ -6,7 +6,8 @@
 
 Run it with the interpreter that should get sailing_pdf (a venv's python, for example).
 The wheel is chosen from that interpreter's CPython version, the operating system, the CPU
-and, on Linux and macOS, the glibc and macOS versions. Nothing else is downloaded.
+and, on Linux and macOS, the glibc and macOS versions. Nothing else is downloaded. A
+stable-ABI wheel (``cp310-abi3``, one per platform from 0.3.3 on) fits CPython 3.10 and later.
 
 Sources:
 - the repository's GitHub release (default): one wheel is downloaded and its SHA-256 is
@@ -123,6 +124,20 @@ def _platform_fits(tag: str, target: Target) -> bool:
         target.macos is not None and target.macos >= needed)
 
 
+def _cpython(tag: str) -> tuple[int, int] | None:
+    match = re.fullmatch(r"cp(\d)(\d+)", tag)
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def _python_fits(py_tags: list[str], abi: str, python: str) -> bool:
+    if abi == "abi3":  # the stable ABI: built for one CPython, runs on every later one
+        wanted = _cpython(python)
+        return wanted is not None and any(
+            (built := _cpython(tag)) is not None and built[0] == wanted[0] and built <= wanted
+            for tag in py_tags)
+    return python in py_tags and abi == python
+
+
 def fits(filename: str, target: Target, version: str | None = None) -> bool:
     """Whether the wheel file ``filename`` installs on ``target`` (and is ``version``)."""
     match = WHEEL.match(filename)
@@ -130,7 +145,7 @@ def fits(filename: str, target: Target, version: str | None = None) -> bool:
         return False
     if version is not None and match.group("version") != version:
         return False
-    if target.python not in match.group("py").split(".") or match.group("abi") != target.python:
+    if not _python_fits(match.group("py").split("."), match.group("abi"), target.python):
         return False
     return any(_platform_fits(tag, target) for tag in match.group("plat").split("."))
 
@@ -145,7 +160,9 @@ def pick(filenames, target: Target, version: str | None = None) -> str:
     if not found:
         wanted = f" {version}" if version else ""
         raise Unsupported(f"no sailing_pdf{wanted} wheel fits {target.describe()}")
-    return max(found, key=lambda name: _version_key(WHEEL.match(name).group("version")))
+    # Newest version first; for one version, a wheel built for this exact Python wins.
+    return max(found, key=lambda name: (_version_key(WHEEL.match(name).group("version")),
+                                        WHEEL.match(name).group("abi") == target.python))
 
 
 class _DropAuthorizationOnHostChange(urllib.request.HTTPRedirectHandler):

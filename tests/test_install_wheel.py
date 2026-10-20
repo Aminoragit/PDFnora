@@ -59,6 +59,27 @@ def test_no_wheel_fits(target):
         iw.pick(RELEASED, target)
 
 
+ABI3 = [f"sailing_pdf-0.3.3-cp310-abi3-{plat}.whl" for plat in PLATFORMS]
+
+
+@pytest.mark.parametrize("python", ["cp310", "cp313", "cp315", "cp316"])
+def test_one_stable_abi_wheel_serves_every_later_python(python):
+    target = iw.Target(python, "linux", "x86_64", glibc=(2, 35))
+    assert iw.pick(RELEASED + ABI3, target) == f"sailing_pdf-0.3.3-cp310-abi3-{LINUX.format('x86_64')}.whl"
+    windows = iw.Target(python, "windows", "amd64")
+    assert [n for n in ABI3 if iw.fits(n, windows)] == ["sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl"]
+
+
+def test_stable_abi_wheels_need_their_python_or_later():
+    for target in (iw.Target("cp39", "windows", "amd64"), iw.Target("cp313", "macos", "arm64", macos=(12, 0))):
+        with pytest.raises(iw.Unsupported):
+            iw.pick(ABI3, target)
+    assert not iw.fits("sailing_pdf-0.3.3-cp312-abi3-win_amd64.whl", iw.Target("cp311", "windows", "amd64"))
+    # An older version-specific wheel stays reachable by version.
+    target = iw.Target("cp313", "windows", "amd64")
+    assert iw.pick(RELEASED + ABI3, target, "0.3.1") == "sailing_pdf-0.3.1-cp313-cp313-win_amd64.whl"
+
+
 def test_a_version_can_be_chosen():
     target = iw.Target("cp311", "windows", "amd64")
     assert iw.pick(RELEASED, target, "0.3.0") == "sailing_pdf-0.3.0-cp311-cp311-win_amd64.whl"

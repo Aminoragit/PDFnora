@@ -16,13 +16,13 @@ PyMuPDF와 익숙한 `open()` / `get_text()` / `get_pixmap()` 인터페이스를
 
 Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 
-**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 Python 버전과 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). 파일 이름으로 고릅니다. 예를 들어 Windows x64는 `win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일이고, `cp312-cp312`처럼 Python 버전이 붙은 wheel은 그 버전 전용입니다. wheel은 저장소에 두지 않습니다.
+**릴리스 wheel (권장)**: [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). 파일 이름으로 고릅니다. 예를 들어 Windows x64는 `win_amd64`, Linux x86_64는 `manylinux_…_x86_64`, Apple silicon Mac은 `macosx_…_arm64`가 들어간 파일입니다. 0.3.3부터는 플랫폼마다 wheel이 하나(`cp310-abi3`)이고 CPython 3.10 이상의 모든 버전에서 동작합니다. 0.3.2까지는 Python 버전마다 따로 있습니다(`cp312-cp312`는 3.12 전용). wheel은 저장소에 두지 않습니다.
 
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.2-cp312-cp312-win_amd64.whl
+python -m pip install sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl
 ```
 
 **필요한 wheel만 받기**: `tools/install_wheel.py`가 실행한 Python의 버전·OS·CPU(Linux는 glibc, macOS는 OS 버전까지)를 읽어 맞는 wheel **하나만** 받아 설치합니다. 표준 라이브러리만 쓰므로 아무것도 설치하지 않은 Python에서 바로 실행되고, 받은 파일은 GitHub가 알려 주는 SHA-256과 대조합니다. 저장소가 private이므로 읽기 권한이 있는 토큰을 환경 변수 `GH_TOKEN`에 넣습니다(토큰은 출력하지 않고, 다운로드가 넘어가는 저장소 서버로는 보내지 않습니다). 설치할 Python(가상환경의 python 등)으로 실행합니다.
@@ -38,7 +38,7 @@ python tools/install_wheel.py --show                   # 이 Python이 받을 wh
 
 **소스에서**: 저장소를 내려받아 루트에서 `python -m pip install .`을 실행합니다(아래 엔진 설명 참고).
 
-**엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.17 이상), macOS arm64·x86_64 / CPython 3.10–3.15)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
+**엔진**: 릴리스 wheel(Windows x64, Linux x86_64·aarch64(glibc 2.17 이상), macOS arm64·x86_64 / CPython 3.10 이상, 3.10–3.15에서 시험)에는 sailing 엔진과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다. 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 쓰며, 결과는 같고 텍스트만 추출할 때만 더 느립니다. 사용 중인 엔진은 `sailing_pdf.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다. C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
 
 ## 빠른 시작
 

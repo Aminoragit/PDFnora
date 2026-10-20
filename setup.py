@@ -98,8 +98,13 @@ class EngineDistribution(Distribution):
 copy_engine(ROOT / ENGINE_DIR / ENGINE_NAME)  # in-place use of the checkout
 # Results must match the pure-Python path bit for bit, so no fused multiply-add.
 flags = ["/fp:precise"] if sys.platform == "win32" else ["-ffp-contract=off", "-fno-fast-math"]
+# The native core uses CPython's stable ABI, so one build (an abi3 wheel per platform)
+# serves CPython 3.10 and every later version. Free-threaded builds have no stable ABI.
+LIMITED_API = not sysconfig.get_config_var("Py_GIL_DISABLED")
 
 setup(ext_modules=[Extension("sailing_pdf._native", ["sailing_pdf/_native.c"],
-                             extra_compile_args=flags, optional=True)],
+                             extra_compile_args=flags, optional=True, py_limited_api=LIMITED_API,
+                             define_macros=[("Py_LIMITED_API", "0x030A0000")] if LIMITED_API else [])],
+      options={"bdist_wheel": {"py_limited_api": "cp310"}} if LIMITED_API else {},
       install_requires=BASE_REQUIREMENTS + ([] if ENGINE is not None else [FALLBACK_ENGINE]),
       cmdclass={"build_py": BuildPyWithEngine}, distclass=EngineDistribution)

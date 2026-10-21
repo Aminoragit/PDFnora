@@ -1,0 +1,233 @@
+# 使用指南
+
+[← README](../README.zh-CN.md) · [基准测试](benchmarks.zh-CN.md) · [한국어](guide.md) · [English](guide.en.md) · **简体中文** · [日本語](guide.ja.md)
+
+- [安装](#安装)
+- [导出结果](#导出结果)
+- [API](#api)
+- [命令行](#命令行)
+- [并发与 workers](#并发与-workers)
+- [阅读顺序](#阅读顺序)
+- [诊断与警告](#诊断与警告)
+- [局限与处理限制](#局限与处理限制)
+- [开发](#开发)
+- [许可](#许可)
+
+## 安装
+
+需要 Python **3.10+**。尚未发布到 PyPI。
+
+### 发布版 wheel
+
+从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
+
+| 平台 | 文件名中的标签 |
+| --- | --- |
+| Windows x64 | `win_amd64` |
+| Linux x86_64 · aarch64（glibc 2.17+） | `manylinux_…_x86_64` · `manylinux_…_aarch64` |
+| macOS Apple 芯片 · Intel | `macosx_…_arm64` · `macosx_…_x86_64` |
+
+从 0.3.3 起每个平台只有一个 wheel（`cp310-abi3`），适用于 CPython 3.10 及之后的所有版本（已在 3.10–3.15 上测试）；0.3.2 及以前每个 Python 版本各有一个（`cp312-cp312` 只适用于 3.12）。
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+```
+
+### 只下载需要的 wheel：`tools/install_wheel.py`
+
+读取所运行 Python 的版本、操作系统和 CPU（Linux 还有 glibc，macOS 还有系统版本），**只下载并安装匹配的那一个** wheel。它只用标准库，在什么都没装的 Python 上也能直接运行，并用 GitHub 给出的 SHA-256 校验下载文件。仓库是私有的，请把有读取权限的令牌放进环境变量 `GH_TOKEN`（令牌不会被打印，也不会转发给下载重定向到的存储服务器）。请用要安装 sailing_pdf 的 Python（例如虚拟环境中的 python）运行。
+
+```bash
+python tools/install_wheel.py                          # 从最新发布版只下载并安装匹配的 wheel
+python tools/install_wheel.py --version 0.3.4 --download-only --dest wheels-cache
+python tools/install_wheel.py --source wheels-cache    # 离线：从文件夹中只挑选匹配的一个
+python tools/install_wheel.py --show                   # 只打印此 Python 需要的条件（版本、系统、CPU）
+```
+
+### 从源码安装
+
+下载仓库，在根目录运行 `python -m pip install .`。
+
+### 引擎
+
+发布版 wheel 内置 sailing 引擎（为文本提取打过补丁的 PDFium）和原生核心，唯一依赖是 `Pillow>=10.0`。
+
+- 没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎。结果相同，只有纯文本提取更慢。
+- 当前引擎见 `sailing_pdf.engine_info()`（版本、引擎，以及是否使用内置引擎、原生核心和纯文本解析器）和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。
+- 有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+
+引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](../pdfium/README.md)。
+
+## 导出结果
+
+```python
+result = sailing_pdf.extract("document.pdf", "output", workers=8)
+```
+
+```text
+output/
+  document.md          # 阅读顺序文本、表格、相对图片链接
+  document.json        # 页面、块、坐标、表格单元格、诊断
+  page-0001.png        # 页面预览（render_pages=False / --no-render 跳过）
+  image-<sha256>.jpg   # 内嵌 JPEG 原样保存
+  image-<sha256>.png   # 其他内嵌图片（extract_images=False / --no-images 跳过）
+```
+
+- `output` 必须是新目录或空目录（不存在的上级目录会自动创建），从不覆盖已有文件。相同图片在文档内只保存一次。
+- 除路径外也接受 `bytes` 和二进制流：`sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
+- 传入 `document_files=False` 时不写 `document.json` 和 `document.md`，适用于直接使用返回结果、只需要图片文件的调用方（例如服务）。
+- 块的顺序与 `dpi` 无关，`dpi` 只改变像素坐标和页面图像尺寸。
+- `document.json` 按页依次写出，不在内存中构建整个 JSON（940 页文档写出 JSON 的峰值内存 69 MiB → 1 MiB，输出逐字节相同）。超过上限时立即停止并删除写了一半的文件。返回字符串的 `to_json()` 需要容纳整个字符串的内存。
+
+## API
+
+| API | 行为 |
+| --- | --- |
+| `open(source, *, password="", settings=None)` | 从路径、bytes 或流打开只读 `Document`，建议使用 `with` |
+| `doc.metadata`、`doc.get_toc()`、`doc.name` | 文档信息、书签、路径（内存输入为空字符串） |
+| `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | 去除表格重复后的阅读顺序文本与结构 |
+| `page.find_tables(strict=False)` | `TableList`（`Table` 元组加 `warnings`）：`rows` / `cells` / `content` / `markdown` / `bbox`。无警告且为空表示该页没有表格；`strict=True` 时，部分表格未能提取的页面会以第一个警告抛出 `ValueError` |
+| `page.get_pixmap(dpi=96)` | `Pixmap`：`save()` / `tobytes(output)` / `to_pil()` / `close()` |
+| `page.extract(dpi=96)` | `PageResult` |
+| `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`：`text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
+| `analyze_pdf(source, settings=None, password="")` | 仅文本布局分析（`LayoutResult`） |
+
+在同一个 `Page` 对象上调用的方法共享字形、行和表格的计算。结果与调用顺序无关；在每页依次调用 `words`、`text`、`find_tables()` 和 `markdown` 时，9 份文档的用时为 0.3.3 的 0.38 倍。
+
+表格的 `rows` 和 Markdown 将合并单元格表示为含空位置的矩形矩阵（合并单元格的文字在首个位置），合并范围在 `Table.cells` 和 JSON `blocks[].cells` 的 `row_span`、`column_span` 中。
+
+```python
+for table in page.find_tables():
+    for cell in table.cells:
+        print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
+```
+
+### PyMuPDF 对照表
+
+| PyMuPDF | sailing_pdf | 说明 |
+| --- | --- | --- |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 只读 |
+| `len(doc)`、`doc.page_count`、`doc[i]`、`doc.load_page(i)` | 相同 | 支持负索引 |
+| `doc.metadata`、`doc.get_toc()` | 相同 | 键名相同（无 `format`/`encryption`/`trapped`），目录为 `[level, title, page]` |
+| `page.get_text()` | 相同 | **按阅读顺序排序**，表格区域输出表格文本 |
+| `page.get_text("blocks")`、`page.get_text("words")` | 相同的元组结构 | 坐标为可见页面左上角起的 point |
+| `page.get_text("dict")` | `page.get_text("dict")` | **结构不同**（`PageResult`） |
+| `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | 另有 `Table.cells`（合并单元格）、`Table.markdown`、`Table.bbox` |
+| `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 相同 | `save()` 不覆盖文件 |
+| `page.rect`、`page.rotation` | 相同 | `rect` 为 `Box(x0, y0, x1, y1)` |
+| 编辑、注释、表单、签名、OCR、其他格式 | 不支持 | |
+
+### 坐标与编号
+
+- `Page.number` 从 0 开始，`PageResult.number` 从 1 开始。
+- JSON `schema_version` 为 `1`（0.3.4 为表格块新增 `cells`）。
+- `blocks[].bbox` 的 `{x, y, w, h}` 是**所选 DPI 下以可见页面左上角为原点的像素**。
+- `blocks[].rect`、`page.rect`、`Table.bbox`、`TableCell.bbox`、`get_text("words"/"blocks")`、`LayoutResult` 和 `diagnostics.split_x` 是**以可见页面左上角为原点的 point**（`pixel = point × dpi / 72`）。
+- 已考虑 CropBox、`/Rotate` 和 Form XObject 变换。
+
+## 命令行
+
+```bash
+sailing-pdf document.pdf                         # Markdown 输出到 stdout
+sailing-pdf document.pdf --format text           # 纯文本
+sailing-pdf document.pdf --format json           # 结构化 JSON
+sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/图片
+sailing-pdf big.pdf -o output --workers 8        # 多进程处理
+sailing-pdf big.pdf --format text --no-tables --workers 8   # 最快的纯文本
+sailing-pdf protected.pdf --ask-password
+```
+
+- 自动化场景可用 `--password-stdin` 读取一行 UTF-8 密码；密码不作为命令行参数。
+- 退出码：成功 `0`，提取失败 `1`，用法错误 `2`。
+- 失败时 stderr 只输出 `{"ok": false, "error": {"code": "..."}}`，不含文档内容、密码或路径。导出成功时 stdout 为 `{"ok": true, "pages": N}`。
+
+## 并发与 workers
+
+- 即使是不同文档，PDFium 也不是线程安全的。sailing_pdf 用进程级锁串行化所有 PDFium 调用，因此线程池（FastAPI 等）不会使其崩溃，但多线程不会提速。需要吞吐量时请用 `workers=N`。
+- 工作进程以普通 Python 子进程（而非 multiprocessing）启动，因此无需 `if __name__ == "__main__":` 保护；页数较少时会自动顺序处理以避免启动开销。
+- 同一进程中直接调用 pypdfium2 的代码不受此锁保护。
+- `workers` 为 2 及以上时，可用 `Settings(worker_timeout=秒)` 限制 worker 进程的总时间（默认不限时）：超时后停止 worker，删除本次调用创建的文件（包括 worker 已写出的文件），并抛出 `TimeoutError("worker_timeout")`。运行中被中断（Ctrl+C）时同样清理。
+- worker 返回的结果合计不得超过 `max_json_bytes`，超过时停止 worker 并抛出 `output_limit_exceeded`。结果传输时约为其 JSON 大小的一半，因此 JSON 上限内的结果都能通过。
+- worker 的结果只还原为 sailing_pdf 的结果类型，因此即使 worker 中的解析器被攻破，也不能在调用进程中执行代码。
+
+## 阅读顺序
+
+- 由每个字形的 PDFium 坐标构建行、行片段和段落；根据栏距两侧重复出现的行判断双栏。通栏标题和行把页面分成若干区段，每个区段按**左栏自上而下、右栏自上而下、再到通栏行**的顺序阅读。段落在垂直间距、编号标题和字号变化（标题、图注、脚注）处分开。
+- 每页独立判断；后面的表单或表格页不会改变前面的论文页。
+- `/Rotate` 页面只要文字在屏幕上从左向右阅读，就按同样方式处理。以竖排、侧放或从右向左文字为主的页面保留 PDFium 的内容顺序。
+- 横排页面中的旋转字形（arXiv 页边印记、图表的竖排坐标轴标题、示意图的竖排标签）不混入横排行，而是作为完整段落放在页面文本之后；若位于表格单元格内则归入该单元格。逐字旋转但基线水平的文字（如某些软件的斜体）保留在正文中。
+- 三栏及以上的正文页面（IRS 说明、统计报告等）判定为 `multi_column`：通栏标题下的每个区段按栏从左到右阅读。由短单元格排列成的表格页保持行顺序。
+- 已填写的表单值和文本注释在原位置读出（如 "Applicant name: Jane Q Example"）。PDFium 在同一文件的第二个副本中扁平化注释，只有原页面的字符全部保留时才使用扁平化结果。原文件不会改变。
+- 有线表格来自 PDFium 矢量路径；无线表格仅在短单元格至少对齐 3 行 3 列时识别。在有框线单元格的页面上，只在其上方、下方和之间的区域查找无线表格；内部有竖线穿过的候选（示意图的方框）或网格填充不足 40% 的候选（零散标签、被切成短段的句子）不视为表格。表格区域从正文中移除，表格和图片在不破坏分栏顺序的前提下插入。幻灯片边框和单格文本框不视为表格。
+
+## 诊断与警告
+
+诊断 `kind`：`two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
+
+警告：`no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+
+## 局限与处理限制
+
+- PDFium 无法打开的损坏文件以 `pdf_open_failed` 失败：pdf.js 回归语料 678 个文件中有 8 个。其中 PyMuPDF 能恢复内容的只有 1 个（Brotli 压缩，PDF 2.0 新滤镜）。
+- **不提供 OCR。** 没有文本层的扫描页可以渲染，但正文为空并返回 `no_text_layer`。
+- 混有图表标签的多栏页面、重叠文字、不规则杂志版式、跨栏的复杂图表布局不保证阅读顺序。
+- 表格第一行作为 Markdown 表头。真正的空单元格是文字为 "" 的单元格；没有任何单元格覆盖的位置（如 L 形表格空出的角）没有单元格。绘制的框线重叠时，单元格也可能重叠。被 CropBox 截断的表格会跳过并给出警告。
+- 带 SMask 的 JPEG 原样导出，不含透明度（与 PyMuPDF 的 `extract_image()` 相同）。
+
+### 默认限制
+
+| 项目 | 默认值 |
+| --- | --- |
+| PDF 大小 · 页数 | 1 GiB · 10,000 页 |
+| 每页字符 | 40 万 |
+| 页面 PNG · 解码图片 | 各 4000 万像素 |
+| 导出累计 | 100 亿像素 · 10 万张图片 |
+| 正文 + Markdown 累计 | 6400 万字符 |
+| JSON | 256 MiB |
+| DPI | 36–300 |
+
+- 超出文档级限制时失败而不截断。单个页面或单张图片的问题（无法加载、超出渲染或解码预算、没有可渲染区域）只跳过该项，并给出页面警告。
+- 表格检测每页限制为 25 万条路径线段、10 万个框线交点、每个阶段（交点检查、单元格搜索、字符分配）400 万步。超出时该页不再查找框线表格，给出 `vector_graphics_too_complex_for_tables`（无框线表格为 `text_too_complex_for_tables`）警告，文字保留在正文中。这样几 KB 的密集网格不会耗费数十秒和数 GB 内存；这些限制至少是实际文档所需的 8 倍。
+
+```python
+settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
+result = sailing_pdf.extract("document.pdf", settings=settings)
+```
+
+这些限制不是单个进程内的执行时间限制或解析器沙箱。服务器处理不可信 PDF 时请另加进程隔离和超时。
+
+## 开发
+
+```bash
+python -m pip install -e ".[test]"
+python setup.py build_ext --inplace   # 可选：原生核心（有引擎二进制时一并放置）
+python -m pytest
+SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 备用引擎路径
+python benchmarks/reading_order.py
+python benchmarks/tables.py                  # 表格检测、结构与单元格评测（--labels 文件夹：自己的文档）
+python benchmarks/conservation.py your.pdf   # 检查文字有无丢失或重复
+python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.14.0）
+```
+
+- 测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。
+- `tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。
+- `.github/workflows/release.yml` 为各平台构建并测试引擎和 wheel，推送 `v*` 标签时附加到发布版。
+
+## 许可
+
+**sailing_pdf 自有源代码以 Apache License 2.0 发布**（Copyright 2026 Aminoragit）。全文见 [LICENSE](../LICENSE)，来源见 [NOTICE](../NOTICE)，第三方组件见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。这不是法律意见，各种再分发形式的义务请自行确认。
+
+**未来版本中自有代码的许可可能变更。** 变更会在相应版本中注明，不会追溯撤销已以 Apache-2.0 发布版本所授予的权利，且仅限于版权持有人有权重新许可的代码。外部贡献和第三方依赖保留各自的权利与许可。
+
+| 组件 | 作用 | 许可 |
+| --- | --- | --- |
+| sailing_pdf（含内部 paper_columnfix、tables） | API、布局、表格检测 | Apache-2.0 |
+| sailing 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](../pdfium/README.md) | 内置 PDF 引擎（`sailing_pdf/_pdfium`，发布版 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`sailing_pdf/_pdfium/licenses/pdfium`） |
+| 引擎绑定与辅助代码（取自 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)，仅更改包名） | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause（`sailing_pdf/_pdfium/licenses/pypdfium2`） |
+| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 没有内置引擎时的备用引擎 | Apache-2.0 OR BSD-3-Clause |
+| [Pillow](https://github.com/python-pillow/Pillow) | 图像缓冲与编码 | MIT-CMU（HPND 系） |
+
+表格检测在 PDFium 上重新实现了 pdfplumber（MIT）记载的方法，pdfplumber 不是依赖（声明见 THIRD_PARTY_NOTICES.md）。以二进制、wheel、可执行文件或容器再分发时，请保留 LICENSE/NOTICE 以及 `sailing_pdf/_pdfium/licenses` 中的引擎声明。[pypdfium2 许可说明](https://github.com/pypdfium2-team/pypdfium2#licensing)

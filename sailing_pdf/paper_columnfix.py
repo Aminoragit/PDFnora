@@ -1314,12 +1314,13 @@ def open_pdf(source: PdfSource, settings: Settings, password: str = ""):
         handle = pdfium_raw.FPDF_LoadDocument(name, secret)
     else:
         handle = pdfium_raw.FPDF_LoadMemDocument64(source, len(source), secret)
-    if pdfium_raw.FPDF_GetPageCount(handle) < 1:
-        error = pdfium_raw.FPDF_GetLastError()
-        if handle:
-            pdfium_raw.FPDF_CloseDocument(handle)
-        if error == pdfium_raw.FPDF_ERR_PASSWORD:
+    if not handle:
+        # PDFium sets the last error only when a load fails; it is stale after a success.
+        if pdfium_raw.FPDF_GetLastError() == pdfium_raw.FPDF_ERR_PASSWORD:
             raise ValueError("pdf_password_invalid" if password else "pdf_password_required")
+        raise ValueError("pdf_open_failed")
+    if pdfium_raw.FPDF_GetPageCount(handle) < 1:
+        pdfium_raw.FPDF_CloseDocument(handle)
         raise ValueError("pdf_open_failed")
     pdf = pdfium.PdfDocument(handle)
     if not isinstance(source, Path):

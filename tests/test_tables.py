@@ -6,6 +6,7 @@ Also: merged cells, ruled and borderless tables on one page, and what find_table
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from reportlab.lib.pagesizes import A4
@@ -358,8 +359,11 @@ def test_page_calls_share_work_in_any_order(pdf, monkeypatch):
 
 def test_table_scores_react_to_each_kind_of_error():
     import importlib.util
-    from builders import REPO_ROOT
-    spec = importlib.util.spec_from_file_location("table_bench", REPO_ROOT / "benchmarks" / "tables.py")
+    # Next to the tests, not the package: a wheel under test lives in site-packages.
+    path = Path(__file__).resolve().parents[1] / "benchmarks" / "tables.py"
+    if not path.exists():
+        pytest.skip("benchmarks/ is not next to the tests")
+    spec = importlib.util.spec_from_file_location("table_bench", path)
     bench = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bench)
 

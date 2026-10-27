@@ -67,6 +67,22 @@ jobs:
       - run: python -m pip install ".[test]"
       - run: python -m pytest -q
 
+  ocr:
+    name: OCR and process containment (Linux)
+    runs-on: ubuntu-latest
+    env:
+      SAILING_PDF_TEST_TESSDATA: /usr/share/tesseract-ocr/5/tessdata
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-kor fonts-nanum fonts-dejavu-core
+      - run: python -m pip install ".[test]"
+      - run: python -m pytest -q tests/test_ocr.py tests/test_ocr_refine.py tests/test_human_order.py tests/test_isolated.py
+
   minimum-dependencies:
     name: oldest supported dependencies
     runs-on: ubuntu-latest

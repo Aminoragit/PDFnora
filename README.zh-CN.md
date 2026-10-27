@@ -35,13 +35,13 @@
 
 ## 安装
 
-需要 Python 3.10+。尚未发布到 PyPI，请从 [Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与平台对应的 wheel 安装。
+需要 Python 3.10+。从 GitHub `main` 安装 0.4.0：
 
 ```bash
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-每个平台只有一个 wheel，唯一依赖是 Pillow。自动挑选匹配 wheel 的脚本和源码安装见[安装说明](docs/guide.zh-CN.md#安装)。
+源码安装使用 Pillow 和 pypdfium2，有编译器时会构建可选 C 核心。现有 [wheel](https://github.com/Aminoragit/sailing_pdf/releases) 和[安装说明](docs/guide.zh-CN.md#安装)也可参考。OCR 需另行安装 Tesseract 程序和语言数据。
 
 ## 快速开始
 
@@ -85,20 +85,28 @@ sailing-pdf document.pdf --format json            # 结构化 JSON
 sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 ```
 
-## 从 PyMuPDF 迁移
+## 主要方法
 
-`open()` / `get_text()` / `find_tables()` / `get_pixmap()` 的用法与 PyMuPDF 相同。
+| 方法 / 属性 | 功能 |
+| --- | --- |
+| `open(source, settings=...)`, `doc[i]` | 打开文档、访问页面 |
+| `extract(source, output_dir=None, ...)` | 提取整个文档，可选导出文件 |
+| `extract_isolated(source, ...)` | 独立进程、时间和内存限制 |
+| `page.extract()`, `page.get_text(format)` | 结构化块或 text / markdown / dict / words / blocks |
+| `page.find_tables()`, `page.get_pixmap(dpi=...)` | 表格、单元格和页面图像 |
+| `doc.metadata`, `doc.get_toc()` | 元数据和目录 |
+| `result.to_dict()`, `result.to_json()` | 序列化提取结果 |
+| `block.reading_order`, `.reading_zone_path`, `.rect` | 实际阅读顺序、区域路径和坐标 |
 
-```diff
-- import fitz
-- doc = fitz.open("document.pdf")
-- rows = doc[0].find_tables().tables[0].extract()
-+ import sailing_pdf
-+ doc = sailing_pdf.open("document.pdf")
-+ rows = doc[0].find_tables()[0].rows
-```
+## True Human Reading 示例
 
-它是只读的，不是 PyMuPDF 的完整替代：不支持编辑、注释和 OCR，`get_text("dict")` 的结构也不同。完整对照表见[使用指南](docs/guide.zh-CN.md#pymupdf-对照表)。
+读完一个面板再移动到下一个。编号与箭头由实际 OCR、THR 的输出顺序及块坐标生成，用于展示阅读路径，并非对人眼的实测。
+
+| 原 PDF 局部图像 | 实际 THR 阅读顺序 |
+| --- | --- |
+| <img src="docs/assets/examples/thr-panels.png" width="420" alt="由水平分隔线划分的四个面板"> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="左上1–3、右上4–6、左下7–9、右下10–12的阅读路径"> |
+
+[局部图像与提取结果对比](README.md#원본-일부와-실제-추출-결과) · [结果与坐标](docs/assets/examples/results.json) · [重新生成脚本](tools/readme_examples.py)。29 份合成 PDF 各运行3次，正文均匹配；这不保证任意文档的识别准确率达到100%。[测试条件](docs/ocr-quality.md)。
 
 ## 文档
 
@@ -109,9 +117,11 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 
 ## 局限
 
-- **不提供 OCR。** 没有文本层的扫描页可以渲染，但正文为空。
-- 不规则的杂志版式和重叠文字不保证阅读顺序。
-- 服务器处理不可信 PDF 时，请另加进程隔离和超时。
+- 可选本地 Tesseract OCR 处理没有可用文本层的扫描内容，也支持原生标题与扫描正文混合的页面，并限制像素、线程和执行时间。需单独安装程序和语言数据；缺失时返回 `ocr_unavailable`。
+- 应用 True Human Reading 的区域、标题、栏中心、分隔线、边框和编号锚定。模糊布局和低质量扫描仍需检查。
+- `extract(..., isolated=True)` / `extract_isolated()` 从打开 PDF 开始隔离，默认限制 60 秒、512 MiB；不等同于操作系统权限沙箱。
+
+配置与实测见 [OCR、THR 和隔离指南](docs/ocr-and-isolation.md)。
 
 ## 开发
 

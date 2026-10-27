@@ -17,6 +17,8 @@
 
 Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 
+OCR·THR·격리가 포함된 **0.4.0**은 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`으로 설치합니다. 아래 `0.3.4` 파일명은 기존 릴리스 wheel의 예시입니다.
+
 ### 릴리스 wheel
 
 [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). wheel은 저장소에 두지 않습니다.
@@ -118,7 +120,8 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`(병합 셀), `Table.markdown`, `Table.bbox` 제공 |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | 동일 | `save()`는 기존 파일을 덮어쓰지 않음 |
 | `page.rect`, `page.rotation` | 동일 | `rect`는 `Box(x0, y0, x1, y1)` |
-| 편집, 주석, 폼, 서명, OCR, 다른 형식 | 미지원 | |
+| 스캔 OCR | 선택적 로컬 Tesseract | [OCR·THR·격리 안내](ocr-and-isolation.md) |
+| 편집, 주석, 폼, 서명, 다른 형식 | 미지원 | |
 
 ### 좌표와 번호
 
@@ -165,15 +168,15 @@ sailing-pdf protected.pdf --ask-password
 
 ## 진단과 경고
 
-진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
+진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `regional`, `ocr`, `hybrid_ocr`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`. OCR·지역별 레이아웃은 THR 전략과 블록별 구역 경로를 반환합니다([상세](ocr-and-isolation.md)).
 
 주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
 
 ## 한계와 처리 제한
 
 - PDFium이 열지 못하는 손상 파일은 `pdf_open_failed`로 실패합니다. pdf.js 회귀 코퍼스 678개 중 8개가 해당하며, PyMuPDF가 내용을 복구하는 것은 그중 Brotli 압축(PDF 2.0 신규 필터) 파일 1개입니다.
-- **OCR은 없습니다.** 텍스트 층이 없는 스캔 페이지는 렌더링할 수 있지만 본문이 비고 `no_text_layer`를 반환합니다.
-- 그래프 라벨이 섞인 다단 쪽, 겹친 텍스트, 불규칙한 잡지 레이아웃, 여러 단에 걸친 그림·표의 복잡한 배치는 읽기 순서를 보장하지 않습니다.
+- 스캔 위주의 쪽에는 선택적 Tesseract OCR과 THR 읽기 순서 복원을 적용합니다. 실행 파일·언어 데이터를 별도로 설치하며, 없으면 `ocr_unavailable` 경고를 반환합니다([설치·설정](ocr-and-isolation.md)).
+- 구역별 단 변화·겹친 OCR 상자·패널·번호 조각을 처리합니다. 구조가 모호한 자유 배치나 저품질 스캔의 완전한 순서는 보장하지 않으며 진단을 확인해야 합니다.
 - 표의 첫 행을 Markdown 헤더로 씁니다. 실제로 빈 셀은 글자가 ""인 셀이고, 어느 셀도 덮지 않는 위치(ㄱ자 표의 빈 모서리 등)에는 셀이 없습니다. 그려진 괘선이 겹치면 셀도 겹칠 수 있습니다. CropBox에 걸친 표는 제외하고 경고합니다.
 - SMask가 있는 JPEG는 원본 바이트를 그대로 내보내므로 투명도가 빠집니다(PyMuPDF `extract_image()`와 같은 동작).
 
@@ -197,7 +200,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-크기 제한은 한 프로세스 안의 실행 시간 제한이나 네이티브 파서 샌드박스가 아닙니다. 서버에서 신뢰할 수 없는 PDF를 처리한다면 프로세스 격리와 타임아웃을 함께 적용하세요.
+신뢰할 수 없는 PDF에는 `extract(..., isolated=True)` 또는 `extract_isolated()`를 사용하세요. PDF 열기부터 별도 프로세스에서 실행하고 기본 60초·512 MiB 제한과 프로세스 트리 종료를 적용합니다. OS 권한 샌드박스와는 다릅니다([상세](ocr-and-isolation.md)).
 
 ## 개발
 

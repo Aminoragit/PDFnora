@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import math
+import os
 import pickle
 import re
 import subprocess
@@ -90,6 +91,9 @@ class Block:
     # The same area in visible-page top-left points, independent of DPI.
     rect: Box | None = None
     cells: tuple[TableCell, ...] | None = None  # table blocks, as Table.cells
+    reading_order: int | None = None
+    reading_zone_path: str | None = None
+    source: str = "native"
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,7 @@ class Diagnostics:
     confidence: float
     split_x: float | None
     warnings: tuple[str, ...]
+    reading_order_strategy: str = "paper-columnfix"
 
 
 @dataclass(frozen=True)
@@ -699,6 +704,12 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         rendering = assets is not None and render_pages
         size = pixel_size((width, height), dpi, settings, enforce_limit=False)
         prepared = page_glyphs(page, settings, memo)
+        if text_only and settings.ocr != "off":
+            from ._ocr import needs_full_page
+            if needs_full_page(page, settings, memo, prepared[0]):
+                # Reload only raster-bearing pages; text-only pages stay cheap.
+                page.close()
+                page = document._load(index, False)
         if tables:
             found, warnings, in_tables = page_tables(page, settings, memo)
             warnings = list(warnings)  # this result's own list: image warnings follow
@@ -707,14 +718,35 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         # Without table text the layout sees the very glyphs the table search lined up.
         layout = _analyze(page, index + 1, settings, prepared=prepared, excluded_glyphs=in_tables,
                           shared=None if in_tables else memo.get("lines"))
+        if settings.ocr != "off":
+            from ._ocr import recover
+            layout = recover(page, layout, prepared[0], settings, memo)
         order_size = pixel_size((width, height), ORDER_DPI, settings, enforce_limit=False)
         blocks = [Block("text", bbox_pixels(p.bbox, ORDER_DPI, order_size), p.text, p.text,
-                        rect=p.bbox) for p in layout.paragraphs]
+                        rect=p.bbox, reading_zone_path=memo.get("human_paths", {}).get(id(p)),
+                        source=memo.get("human_sources", {}).get(id(p), "native"))
+                  for p in layout.paragraphs]
         visuals = [Block("table", bbox_pixels(t.bbox, ORDER_DPI, order_size), t.content,
                          t.markdown, rows=t.rows, rect=t.bbox, cells=t.cells) for t in found]
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, ORDER_DPI, order_size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
+        human_strategy = layout.kind in ("ocr", "hybrid_ocr", "regional")
+        if human_strategy:
+            from ._human_order import Element, order_elements
+            # A full-page scan image is background, not a second body column.
+            background = [b for b in blocks if b.type == "image"
+                          and b.rect.width * b.rect.height >= width * height * 0.80]
+            foreground = [b for b in blocks if b not in background]
+            horizontal, vertical, containers = memo.get("human_hints", ((), (), ()))
+            ordered = order_elements([Element(i, b.rect, b.content, b.type)
+                                      for i, b in enumerate(foreground)], width, height,
+                                     horizontal=horizontal, vertical=vertical, containers=containers)
+            blocks = [replace(foreground[key], reading_zone_path=path)
+                      for key, path in zip(ordered.keys, ordered.paths)]
+            blocks.extend(replace(b, reading_zone_path="root.background") for b in background)
+            blocks = [replace(b, reading_order=i + 1) for i, b in enumerate(blocks)]
+            warnings.extend(ordered.warnings)
         if dpi != ORDER_DPI:
             blocks = [replace(b, bbox=bbox_pixels(b.rect, dpi, size)) for b in blocks]
         if sum(len(b.content) + len(b.markdown) for b in blocks) > document.settings.max_output_chars:
@@ -745,7 +777,9 @@ def extract_page(document: Document, index: int, dpi: int = 96,
             title = text_blocks[0].content.split("\n")[0].strip()
         return PageResult(index + 1, width, height, *size, page.get_rotation(), title,
                           tuple(blocks), Diagnostics(layout.kind, layout.confidence, layout.split_x,
-                                                     tuple(layout.warnings) + tuple(warnings)), image_path)
+                                                     tuple(dict.fromkeys((*layout.warnings, *warnings))),
+                                                     "thr-hierarchical-1" if human_strategy else
+                                                     "paper-columnfix"), image_path)
     finally:
         page.close()
 
@@ -819,7 +853,17 @@ class _WorkerOutputs:
     def stop(self) -> None:
         for process in self.processes:
             if process.poll() is None:
-                process.kill()
+                if os.name == "nt":
+                    process.kill()
+                else:
+                    import signal
+                    try:
+                        if os.getpgid(process.pid) == process.pid:
+                            os.killpg(process.pid, signal.SIGKILL)
+                        else:
+                            process.kill()  # Whole tree belongs to the outer isolated group.
+                    except ProcessLookupError:
+                        pass
 
 
 def _adopt_unreported(assets: _Assets) -> None:
@@ -860,7 +904,10 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
             for k in range(workers)]
     processes = [subprocess.Popen([sys.executable, "-c", launcher],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.DEVNULL)
+                                  stderr=subprocess.DEVNULL,
+                                  start_new_session=os.name != "nt" and
+                                  os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp()),
+                                  creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
                  for _ in jobs]
     reader = _WorkerOutputs(processes, document.settings.max_json_bytes)
     pool = ThreadPoolExecutor(max_workers=workers)
@@ -991,7 +1038,7 @@ def extract(source: PdfSource, output_dir: str | Path | None = None, *, dpi: int
             password: str = "", settings: Settings | None = None,
             render_pages: bool = True, extract_images: bool = True,
             workers: int = 1, tables: bool = True,
-            document_files: bool = True) -> DocumentResult:
+            document_files: bool = True, isolated: bool = False) -> DocumentResult:
     """Extract text and tables; with a directory, also export page PNGs, images, JSON, Markdown.
 
     ``source`` is a local path, PDF bytes or a readable binary stream.
@@ -999,7 +1046,17 @@ def extract(source: PdfSource, output_dir: str | Path | None = None, *, dpi: int
     table detection, the fastest way to plain text. ``document_files=False`` leaves
     ``document.json`` and ``document.md`` out of the directory, for callers that keep
     the returned result and need only the image files.
+    ``isolated=True`` also moves PDF opening into a disposable process tree with
+    ``Settings.isolation_timeout`` and ``Settings.isolation_memory_mb`` limits.
+    OCR is lazy and controlled by ``Settings.ocr`` (auto/off/force).
     """
+    if not isinstance(isolated, bool):
+        raise ValueError("invalid_isolation")
+    if isolated:
+        from ._isolated import extract_isolated
+        return extract_isolated(source, output_dir, dpi=dpi, password=password, settings=settings,
+                                render_pages=render_pages, extract_images=extract_images,
+                                workers=workers, tables=tables, document_files=document_files)
     from .document import Document
 
     with Document(source, password=password, settings=settings) as document:

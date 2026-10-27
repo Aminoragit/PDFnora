@@ -35,13 +35,13 @@
 
 ## インストール
 
-Python 3.10 以上が必要です。PyPI には未公開なので、[リリース](https://github.com/Aminoragit/sailing_pdf/releases)からプラットフォームに合う wheel を取得してインストールします。
+Python 3.10 以上が必要です。GitHub `main` の 0.4.0 をインストールします。
 
 ```bash
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-wheel はプラットフォームごとに 1 つで、依存は Pillow だけです。合う wheel を自動で選ぶスクリプトとソースからのインストールは[インストール案内](docs/guide.ja.md#インストール)を参照してください。
+ソース版は Pillow・pypdfium2 を使い、コンパイラがあれば C コアもビルドします。既存の [wheel](https://github.com/Aminoragit/sailing_pdf/releases) と[インストール案内](docs/guide.ja.md#インストール)も参照できます。OCR には Tesseract 実行ファイルと言語データが別途必要です。
 
 ## クイックスタート
 
@@ -85,20 +85,28 @@ sailing-pdf document.pdf --format json            # 構造化 JSON
 sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 ```
 
-## PyMuPDF からの移行
+## 主なメソッド
 
-`open()` / `get_text()` / `find_tables()` / `get_pixmap()` を PyMuPDF と同じ形で使えます。
+| メソッド・属性 | 機能 |
+| --- | --- |
+| `open(source, settings=...)`, `doc[i]` | 文書とページにアクセス |
+| `extract(source, output_dir=None, ...)` | 文書全体の抽出と任意のファイル出力 |
+| `extract_isolated(source, ...)` | 別プロセス・時間・メモリ制限付き抽出 |
+| `page.extract()`, `page.get_text(format)` | ブロック、text / markdown / dict / words / blocks |
+| `page.find_tables()`, `page.get_pixmap(dpi=...)` | 表・セルとページ画像 |
+| `doc.metadata`, `doc.get_toc()` | メタデータと目次 |
+| `result.to_dict()`, `result.to_json()` | 結果のシリアライズ |
+| `block.reading_order`, `.reading_zone_path`, `.rect` | 読み順・領域パス・座標 |
 
-```diff
-- import fitz
-- doc = fitz.open("document.pdf")
-- rows = doc[0].find_tables().tables[0].extract()
-+ import sailing_pdf
-+ doc = sailing_pdf.open("document.pdf")
-+ rows = doc[0].find_tables()[0].rows
-```
+## True Human Reading の例
 
-読み取り専用で、PyMuPDF の完全な代替ではありません。編集・注釈・OCR は非対応で、`get_text("dict")` はスキーマが異なります。対応表の全体は[利用ガイド](docs/guide.ja.md#pymupdf-対応表)にあります。
+各パネルを読み終えてから次へ移動します。番号と矢印は実際の OCR・THR の出力順と座標から生成した読み順の可視化で、人の視線計測ではありません。
+
+| 元 PDF の一部 | 実際の THR 出力順 |
+| --- | --- |
+| <img src="docs/assets/examples/thr-panels.png" width="420" alt="横線で区切られた四つのパネル"> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="左上1–3、右上4–6、左下7–9、右下10–12へ移動する読み順"> |
+
+[部分画像と抽出結果の比較](README.md#원본-일부와-실제-추출-결과) · [出力と座標](docs/assets/examples/results.json) · [再生成コード](tools/readme_examples.py)。合成 PDF 29 文書を各3回検証して本文一致を確認しました。任意の文書の完全認識を保証する数値ではありません。[測定条件](docs/ocr-quality.md)。
 
 ## ドキュメント
 
@@ -109,9 +117,11 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 
 ## 制限事項
 
-- **OCR はありません。** テキスト層のないスキャンページはレンダリングできますが、本文は空です。
-- 不規則な雑誌レイアウトや重なったテキストでは読み順を保証しません。
-- サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
+- 任意のローカル Tesseract OCR で、有効なテキスト層がないスキャンを認識します。長い見出しとスキャン本文が混在するページにも対応し、ピクセル・スレッド・時間を制限します。エンジンがない場合は `ocr_unavailable` を返します。
+- True Human Reading の階層領域、見出し、列中心、区切り線、パネル境界、番号の接続を適用します。曖昧な配置や低品質スキャンは確認が必要です。
+- `extract(..., isolated=True)` / `extract_isolated()` は PDF を開く段階から分離し、既定で 60 秒・512 MiB に制限します。OS の権限サンドボックスとは異なります。
+
+設定と実測は [OCR・THR・分離ガイド](docs/ocr-and-isolation.md)を参照してください。
 
 ## 開発
 

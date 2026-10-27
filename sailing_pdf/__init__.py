@@ -8,8 +8,9 @@ from .paper_columnfix import (
     LAYOUT_VERSION, Box, LayoutResult, Paragraph, Settings, TextLine, Word, analyze_page,
     analyze_pdf,
 )
+from ._isolated import extract_isolated
 
-__version__ = "0.3.4"
+__version__ = "0.4.0"
 
 
 def engine_info() -> dict:
@@ -28,6 +29,7 @@ def engine_info() -> dict:
 
 __all__ = [
     "__version__", "engine_info", "LAYOUT_VERSION", "Document", "Page", "Pixmap", "open", "extract",
+    "extract_isolated",
     "Box", "PixelBox", "Block", "Table", "TableCell", "TableList", "Diagnostics", "Settings",
     "LayoutResult", "Paragraph", "TextLine", "Word", "PageResult", "DocumentResult", "analyze_page",
     "analyze_pdf",

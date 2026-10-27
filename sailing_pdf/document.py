@@ -170,9 +170,17 @@ class Page:
             page = self._document._load(self.number, text_only=True)
             try:
                 prepared = page_glyphs(page, settings, self._memo)
-                if _reads_left_to_right(prepared[0]):
+                if settings.ocr != "off":
+                    from ._ocr import needs_full_page
+                    if needs_full_page(page, settings, self._memo, prepared[0]):
+                        page.close()
+                        page = self._document._load(self.number, text_only=False)
+                if _reads_left_to_right(prepared[0]) or settings.ocr == "force":
                     layout = _analyze(page, self.number + 1, settings, (), prepared,
                                       shared=upright_lines(prepared, settings, self._memo))
+                    if settings.ocr != "off":
+                        from ._ocr import recover
+                        layout = recover(page, layout, prepared[0], settings, self._memo)
                     blocks = [paragraph.lines for paragraph in layout.paragraphs]
                 else:
                     blocks = [(line,) for line in _get_lines(*prepared, settings)]

@@ -183,3 +183,63 @@ def test_no_pymupdf_imports():
     forbidden = re.compile(r"(?:from|import)\s+(?:fitz|pymupdf|pymupdf4llm)\b")
     for path in package.glob("*.py"):
         assert forbidden.search(path.read_text(encoding="utf-8")) is None, path.name
+
+
+def test_changing_magazine_columns_with_shuffled_content(pdf):
+    import random
+    document = canvas.Canvas(str(pdf), pagesize=(612, 792))
+    operations = []
+    token = 1
+    for top, starts, rows, width in ((740, (40, 320), 8, 240),
+                                    (480, (40, 230, 420), 8, 150)):
+        for x in starts:
+            for row in range(rows):
+                operations.append((x, top - row * 16, width,
+                                   f"Article {token:03d}. Every section keeps its own column reading order."))
+                token += 1
+    random.Random(7).shuffle(operations)
+    for x, y, width, text in operations:
+        line = document.beginText(x, y)
+        line.setFont("Helvetica", 9)
+        line.setHorizScale(100 * width / pdfmetrics.stringWidth(text, "Helvetica", 9))
+        line.textLine(text)
+        document.drawText(line)
+    document.save()
+    result = sailing_pdf.extract(pdf, tables=False).pages[0]
+    assert result.diagnostics.kind == "regional"
+    assert article_ids(result.text) == list(range(1, token))
+
+
+def test_duplicate_overprint_is_removed_without_losing_other_text(pdf):
+    document = canvas.Canvas(str(pdf))
+    document.setFont("Helvetica", 12)
+    for offset in (0, 0.15):
+        document.drawString(50 + offset, 700, "Repeated overprint stays readable.")
+    document.drawString(50, 670, "Separate text survives.")
+    document.save()
+    page = sailing_pdf.extract(pdf, tables=False).pages[0]
+    assert page.text.count("Repeated overprint stays readable.") == 1
+    assert "Separate text survives." in page.text
+    # Some PDFium builds already remove these overprints before returning glyphs.
+
+
+def test_nonconsecutive_duplicate_glyphs_are_removed():
+    from sailing_pdf._reading_order import clean_glyphs
+    from sailing_pdf.paper_columnfix import Glyph
+    glyphs = [Glyph(0, "A", 10, 10, 20, 20), Glyph(1, "B", 30, 10, 40, 20),
+              Glyph(2, "A", 10.15, 10, 20.15, 20)]
+    kept, duplicates, overlap = clean_glyphs(glyphs)
+    assert [g.char for g in kept] == ["A", "B"]
+    assert duplicates == 1 and not overlap
+
+
+def test_different_overlapping_letters_warn_instead_of_disappearing(pdf):
+    document = canvas.Canvas(str(pdf))
+    document.setFont("Courier", 12)
+    document.drawString(50, 700, "AAAA")
+    document.drawString(50, 700, "BBBB")
+    document.save()
+    page = sailing_pdf.extract(pdf, tables=False).pages[0]
+    assert page.text.count("A") == 4 and page.text.count("B") == 4
+    assert "overlapping_text" in page.diagnostics.warnings
+    assert page.diagnostics.confidence <= 0.25

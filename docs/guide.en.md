@@ -17,6 +17,8 @@
 
 Python **3.10+**. Not yet on PyPI.
 
+Install **0.4.0**, including OCR, THR and isolation, with `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`. The `0.3.4` filenames below are examples of existing release wheels.
+
 ### Release wheels
 
 Download the wheel for your platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) (SHA-256 on the release page) and install it. Wheels are not kept in the repository.
@@ -118,7 +120,8 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | plus `Table.cells` (merged cells), `Table.markdown`, `Table.bbox` |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | same | `save()` never overwrites |
 | `page.rect`, `page.rotation` | same | `rect` is `Box(x0, y0, x1, y1)` |
-| editing, annotations, forms, signatures, OCR, other formats | not supported | |
+| scan OCR | optional local Tesseract | [OCR/THR/isolation guide](ocr-and-isolation.md) |
+| editing, annotations, forms, signatures, other formats | not supported | |
 
 ### Coordinates and numbering
 
@@ -172,8 +175,8 @@ Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `ro
 ## Limitations and limits
 
 - Damaged files PDFium cannot open fail with `pdf_open_failed`: 8 of the 678 files in the pdf.js regression corpus. PyMuPDF recovers content from one of them (Brotli-compressed streams, a new PDF 2.0 filter).
-- **No OCR.** Scanned pages without a text layer render, but return no text and `no_text_layer`.
-- Multi-column pages mixed with chart labels, overlapping text, irregular magazine layouts and complex figures or tables across columns have no guaranteed reading order.
+- Optional local Tesseract OCR and THR order reconstruction handle scans without a usable text layer, including mixed native/scan pages. Install the executable/language data separately; missing OCR produces `ocr_unavailable` ([configuration](ocr-and-isolation.md)).
+- Regional column changes, overlapping OCR boxes, panels and number fragments are handled; ambiguous free-form layouts and poor scans still require review.
 - The first table row becomes the Markdown header. A really empty cell is a cell with text ""; a position no cell covers (the free corner of an L-shaped table) has no cell. Cells overlap where the drawn rules do. Tables cut by the CropBox are skipped with a warning.
 - JPEGs with an SMask are exported byte for byte, without transparency (as PyMuPDF's `extract_image()` does).
 
@@ -197,7 +200,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-Limits are not a time limit within one process or a parser sandbox. Servers processing untrusted PDFs should add process isolation and timeouts.
+Use `extract(..., isolated=True)` / `extract_isolated()` for untrusted PDFs. Even opening happens in the child, with a default 60 s deadline, 512 MiB budget and process-tree cleanup. This is not an OS permission sandbox ([details](ocr-and-isolation.md)).
 
 ## Development
 

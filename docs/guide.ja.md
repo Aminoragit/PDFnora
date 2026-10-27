@@ -17,6 +17,8 @@
 
 Python **3.10 以上**。PyPI には未公開です。
 
+OCR・THR・分離処理を含む **0.4.0** は `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` でインストールします。以下の `0.3.4` は既存リリースの wheel ファイル名の例です。
+
 ### リリース wheel
 
 [GitHub リリース](https://github.com/Aminoragit/sailing_pdf/releases)からプラットフォームに合う wheel を取得してインストールします（SHA-256 はリリースページにあります）。wheel はリポジトリに置きません。
@@ -118,7 +120,8 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`（結合セル）、`Table.markdown`、`Table.bbox` もあり |
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 同じ | `save()` は上書きしない |
 | `page.rect`、`page.rotation` | 同じ | `rect` は `Box(x0, y0, x1, y1)` |
-| 編集、注釈、フォーム、署名、OCR、他形式 | 非対応 | |
+| スキャン OCR | 任意のローカル Tesseract | [OCR/THR/分離ガイド](ocr-and-isolation.md) |
+| 編集、注釈、フォーム、署名、他形式 | 非対応 | |
 
 ### 座標と番号
 
@@ -172,8 +175,8 @@ sailing-pdf protected.pdf --ask-password
 ## 制限事項と処理上限
 
 - PDFium が開けない破損ファイルは `pdf_open_failed` で失敗します。pdf.js 回帰コーパス 678 件中 8 件が該当し、PyMuPDF が内容を復元できるのはそのうち 1 件（Brotli 圧縮、PDF 2.0 の新フィルター）です。
-- **OCR はありません。** テキスト層のないスキャンページはレンダリングできますが、本文は空で `no_text_layer` を返します。
-- グラフのラベルが混在する多段ページ、重なったテキスト、不規則な雑誌レイアウト、段をまたぐ図表の複雑な配置では読み順を保証しません。
+- 任意のローカル Tesseract OCR と THR で、有効なテキスト層がないスキャンやネイティブ見出しとスキャン本文が混在するページを読みます。プログラムと言語データは別途インストールし、ない場合は `ocr_unavailable` を返します（[設定](ocr-and-isolation.md)）。
+- 領域ごとの列変更、重なった OCR ボックス、パネル、番号片を処理します。曖昧な自由配置と低品質スキャンは確認が必要です。
 - 表の 1 行目を Markdown のヘッダーにします。本当に空のセルは文字が "" のセルで、どのセルも覆わない位置（L 字形の表の空いた角など）にはセルがありません。描かれた罫線が重なるとセルも重なることがあります。CropBox で切れた表は除外して警告します。
 - SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。
 
@@ -197,7 +200,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-上限は 1 プロセス内の実行時間制限やパーサーのサンドボックスではありません。サーバーで信頼できない PDF を処理する場合は、プロセス分離とタイムアウトを併用してください。
+信頼できない PDF には `extract(..., isolated=True)` / `extract_isolated()` を使用してください。PDF を開く段階から分離し、既定で 60 秒・512 MiB を制限して子プロセスツリーを終了します。OS 権限サンドボックスとは異なります（[詳細](ocr-and-isolation.md)）。
 
 ## 開発
 

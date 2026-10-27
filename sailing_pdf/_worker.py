@@ -11,6 +11,7 @@ strings rather than exception objects.
 from __future__ import annotations
 
 import pickle
+import os
 import sys
 
 
@@ -53,6 +54,8 @@ def report(error: BaseException) -> tuple[str, str]:
 
 
 def main() -> None:
+    if os.name != "nt":
+        os.environ["_SAILING_PDF_GROUP"] = str(os.getpgrp())
     try:
         payload = ("ok", run(pickle.load(sys.stdin.buffer)))
     except BaseException as error:  # Reported to the parent, which re-raises it.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sailing-pdf"
 dynamic = ["version", "dependencies"]  # dependencies: setup.py (engine or not)
-description = "Fast local PDF text, table and image extraction in reading order, with its own PDFium-based engine"
+description = "Local PDF text, tables, images and OCR with hierarchical reading order and bounded process isolation"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

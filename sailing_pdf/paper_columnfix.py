@@ -151,6 +151,18 @@ class Settings:
     max_output_chars: int = 64_000_000
     max_json_bytes: int = 256 * 1024 * 1024
     worker_timeout: float | None = None  # seconds for extract(workers=N > 1); None waits
+    ocr: str = "auto"  # auto: image-dominated pages with little native text; off / force
+    ocr_languages: str = "eng"
+    ocr_dpi: int = 300  # capped by scan resolution and max_ocr_pixels
+    ocr_psm: int = 0  # 0: choose single-block / automatic layout from ink projections
+    ocr_refine: bool = True  # image-grounded word crops, punctuation and spacing
+    max_ocr_pixels: int = 8_000_000
+    ocr_timeout: float = 30.0
+    ocr_min_confidence: float = 60.0
+    tesseract_command: str = "tesseract"
+    tessdata_dir: str | None = None
+    isolation_timeout: float = 60.0
+    isolation_memory_mb: int = 512
 
     def __post_init__(self) -> None:
         integer_fields = (
@@ -158,6 +170,7 @@ class Settings:
             "max_pdf_bytes", "max_chars_per_page", "max_page_pixels",
             "max_image_pixels", "max_total_pixels", "max_images", "max_output_chars",
             "max_json_bytes",
+            "max_ocr_pixels", "isolation_memory_mb",
         )
         for name in integer_fields:
             value = getattr(self, name)
@@ -175,6 +188,33 @@ class Settings:
         timeout = self.worker_timeout
         if timeout is not None and (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
                                     or not math.isfinite(timeout) or timeout <= 0):
+            raise ValueError("invalid_settings")
+        if self.ocr not in ("auto", "off", "force"):
+            raise ValueError("invalid_settings")
+        if (not isinstance(self.ocr_languages, str)
+                or not re.fullmatch(r"[A-Za-z0-9_]+(?:\+[A-Za-z0-9_]+)*", self.ocr_languages)
+                or len(self.ocr_languages) > 256):
+            raise ValueError("invalid_settings")
+        if (isinstance(self.ocr_dpi, bool) or not isinstance(self.ocr_dpi, int)
+                or not 72 <= self.ocr_dpi <= 300):
+            raise ValueError("invalid_settings")
+        if type(self.ocr_psm) is not int or self.ocr_psm not in (0, 3, 4, 6, 11, 13):
+            raise ValueError("invalid_settings")
+        if type(self.ocr_refine) is not bool:
+            raise ValueError("invalid_settings")
+        for value in (self.ocr_timeout, self.isolation_timeout):
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value) or value <= 0):
+                raise ValueError("invalid_settings")
+        if (isinstance(self.ocr_min_confidence, bool)
+                or not isinstance(self.ocr_min_confidence, (int, float))
+                or not math.isfinite(self.ocr_min_confidence)
+                or not 0 <= self.ocr_min_confidence <= 100):
+            raise ValueError("invalid_settings")
+        if (not isinstance(self.tesseract_command, str) or not self.tesseract_command
+                or "\x00" in self.tesseract_command
+                or (self.tessdata_dir is not None
+                    and (not isinstance(self.tessdata_dir, str) or "\x00" in self.tessdata_dir))):
             raise ValueError("invalid_settings")
 
 
@@ -846,6 +886,10 @@ def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box
     glyphs, chars = prepared if prepared is not None else _characters(page, settings)
     if not _reads_left_to_right(glyphs):
         return _content_order(page, number, settings)
+    from ._reading_order import clean_glyphs
+    glyphs, duplicates, overlap = clean_glyphs(glyphs)
+    if duplicates:
+        shared = None
     had_glyphs = bool(glyphs)
     if excluded_glyphs:
         glyphs = [g for g in glyphs if g.index not in excluded_glyphs]
@@ -859,6 +903,11 @@ def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box
     side = _side_paragraphs(turned, chars) if turned else ()
     kind, split, confidence, lines, warnings, blocks = _upright_layout(
         upright, chars, settings, page_size(page)[0], *(shared[:2] if shared else ()))
+    if duplicates:
+        warnings = (*warnings, "duplicate_text_removed")
+    if overlap:
+        warnings = (*warnings, "overlapping_text")
+        confidence = min(confidence, 0.25)
     if kind == "blank" and side:
         kind, warnings = "single_column", ()
     elif kind == "blank" and had_glyphs and (excluded_boxes or excluded_glyphs):
@@ -1019,6 +1068,11 @@ def _upright_layout(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
         if memo.get("largest_kept_gap", math.inf) <= 15:
             return lines
         return _get_lines(glyphs, chars, settings, maximum_gap=15, rows=text_rows, memo=memo)
+
+    from ._reading_order import changing_columns
+    regional = changing_columns(lines, settings)
+    if regional is not None:
+        return ("regional", None, 0.75, tuple(lines), (), tuple(regional))
 
     if _wide_rows(lines, settings.minimum_line_characters) >= settings.minimum_column_lines:
         # Narrow gutters can join neighbouring columns into one line; shorter gaps

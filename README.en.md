@@ -35,13 +35,13 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 
 ## Installation
 
-Requires Python 3.10+. It is not on PyPI yet, so download the wheel for your platform from the [releases](https://github.com/Aminoragit/sailing_pdf/releases).
+Requires Python 3.10+. Install version 0.4.0 from GitHub `main`:
 
 ```bash
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-There is one wheel per platform, and its only dependency is Pillow. For a script that picks the matching wheel, and for source installs, see the [installation guide](docs/guide.en.md#installation).
+Source installs use Pillow and pypdfium2; the optional C core builds when a compiler is available. Existing [release wheels](https://github.com/Aminoragit/sailing_pdf/releases) bundle their engine. OCR requires a separate Tesseract executable and language data. See the [installation guide](docs/guide.en.md#installation).
 
 ## Quick start
 
@@ -85,20 +85,28 @@ sailing-pdf document.pdf --format json            # structured JSON
 sailing-pdf document.pdf -o output --workers 8    # export to files
 ```
 
-## Migrating from PyMuPDF
+## Main methods
 
-`open()` / `get_text()` / `find_tables()` / `get_pixmap()` have the same shape as in PyMuPDF.
+| Method / property | Result |
+| --- | --- |
+| `open(source, settings=...)`, `doc[i]` | Document and page access |
+| `extract(source, output_dir=None, ...)` | Whole-document text, tables and optional exports |
+| `extract_isolated(source, ...)` | Extraction with process, time and memory limits |
+| `page.extract()`, `page.get_text(format)` | Structured blocks or text / markdown / dict / words / blocks |
+| `page.find_tables()`, `page.get_pixmap(dpi=...)` | Tables / cells and rendered page |
+| `doc.metadata`, `doc.get_toc()` | Metadata and outline |
+| `result.to_dict()`, `result.to_json()` | Serializable extraction results |
+| `block.reading_order`, `.reading_zone_path`, `.rect` | Actual reading sequence, zone path and coordinates |
 
-```diff
-- import fitz
-- doc = fitz.open("document.pdf")
-- rows = doc[0].find_tables().tables[0].extract()
-+ import sailing_pdf
-+ doc = sailing_pdf.open("document.pdf")
-+ rows = doc[0].find_tables()[0].rows
-```
+## True Human Reading example
 
-It is read-only and not a complete PyMuPDF replacement: there is no editing, annotation or OCR support, and `get_text("dict")` has a different schema. The full mapping is in the [user guide](docs/guide.en.md#pymupdf-mapping).
+Complete each panel before moving to the next. These arrows and numbered entries use the actual OCR/THR output order and block coordinates; they illustrate reading order, not measured human eye tracking.
+
+| Source PDF crop | Actual THR sequence |
+| --- | --- |
+| <img src="docs/assets/examples/thr-panels.png" width="420" alt="Four panels in two rows, separated by a horizontal rule"> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="Read top left 1–3, top right 4–6, bottom left 7–9, then bottom right 10–12"> |
+
+[Source crops and extraction comparison](README.md#원본-일부와-실제-추출-결과) · [Raw coordinates and output](docs/assets/examples/results.json) · [Regeneration script](tools/readme_examples.py). All examples use synthetic PDFs. The regression suite matched all 29 synthetic documents across three runs; this does not guarantee perfect recognition of arbitrary documents. [Measured results](docs/ocr-quality.md).
 
 ## Documentation
 
@@ -109,9 +117,11 @@ It is read-only and not a complete PyMuPDF replacement: there is no editing, ann
 
 ## Limitations
 
-- **No OCR.** Scanned pages without a text layer render, but return no text.
-- Irregular magazine layouts and overlapping text have no guaranteed reading order.
-- Servers processing untrusted PDFs should add process isolation and timeouts.
+- Optional local Tesseract OCR handles scans without a usable text layer, including mixed native/scan pages, with bounded pixels, threads and time. Install the executable/models separately; missing OCR is reported as `ocr_unavailable`.
+- True Human Reading provides hierarchical zones, headers, column centers, dividers, panel borders and number anchoring. Ambiguous layouts and poor scans still need review.
+- `extract(..., isolated=True)` / `extract_isolated()` isolate PDF opening too, with a default 60 s deadline and 512 MiB memory budget. This is process/resource containment, not an OS permission sandbox.
+
+See the [OCR, THR and isolation guide](docs/ocr-and-isolation.md) for configuration and measured synthetic results.
 
 ## Development
 

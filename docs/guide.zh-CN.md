@@ -17,6 +17,8 @@
 
 需要 Python **3.10+**。尚未发布到 PyPI。
 
+含 OCR、THR 和隔离处理的 **0.4.0** 可通过 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` 安装。下文 `0.3.4` 文件名是现有发布版 wheel 的示例。
+
 ### 发布版 wheel
 
 从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
@@ -118,7 +120,8 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | 另有 `Table.cells`（合并单元格）、`Table.markdown`、`Table.bbox` |
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 相同 | `save()` 不覆盖文件 |
 | `page.rect`、`page.rotation` | 相同 | `rect` 为 `Box(x0, y0, x1, y1)` |
-| 编辑、注释、表单、签名、OCR、其他格式 | 不支持 | |
+| 扫描 OCR | 可选本地 Tesseract | [OCR/THR/隔离指南](ocr-and-isolation.md) |
+| 编辑、注释、表单、签名、其他格式 | 不支持 | |
 
 ### 坐标与编号
 
@@ -172,8 +175,8 @@ sailing-pdf protected.pdf --ask-password
 ## 局限与处理限制
 
 - PDFium 无法打开的损坏文件以 `pdf_open_failed` 失败：pdf.js 回归语料 678 个文件中有 8 个。其中 PyMuPDF 能恢复内容的只有 1 个（Brotli 压缩，PDF 2.0 新滤镜）。
-- **不提供 OCR。** 没有文本层的扫描页可以渲染，但正文为空并返回 `no_text_layer`。
-- 混有图表标签的多栏页面、重叠文字、不规则杂志版式、跨栏的复杂图表布局不保证阅读顺序。
+- 可选本地 Tesseract OCR 和 THR 处理没有可用文本层的扫描内容，也支持原生标题和扫描正文混合的页面。程序和语言数据需单独安装，缺失时返回 `ocr_unavailable`（[配置](ocr-and-isolation.md)）。
+- 支持区域间栏数变化、重叠 OCR 框、面板和编号片段；模糊的自由布局和低质量扫描仍需检查。
 - 表格第一行作为 Markdown 表头。真正的空单元格是文字为 "" 的单元格；没有任何单元格覆盖的位置（如 L 形表格空出的角）没有单元格。绘制的框线重叠时，单元格也可能重叠。被 CropBox 截断的表格会跳过并给出警告。
 - 带 SMask 的 JPEG 原样导出，不含透明度（与 PyMuPDF 的 `extract_image()` 相同）。
 
@@ -197,7 +200,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-这些限制不是单个进程内的执行时间限制或解析器沙箱。服务器处理不可信 PDF 时请另加进程隔离和超时。
+不可信 PDF 可使用 `extract(..., isolated=True)` / `extract_isolated()`：从打开 PDF 开始隔离，默认限制 60 秒、512 MiB，并终止子进程树。这不是操作系统权限沙箱（[详情](ocr-and-isolation.md)）。
 
 ## 开发
 

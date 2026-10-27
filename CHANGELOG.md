@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.4.0 — 2026-10-27
+
+- Added lazy local Tesseract OCR for scans without a usable native text layer,
+  with native-text masking, adaptive segmentation, scan-resolution/pixel caps,
+  one CPU thread, per-page deadlines, word coordinates and page-local caching.
+- Adapted the owner's True Human Reading design for OCR/complex pages: divider
+  zones, spanning headers, center-based overlapping columns, border panels,
+  number/title fragments, atomic table/image blocks and zone-completion checks.
+  OCR blocks expose `source`, `reading_order`, `reading_zone_path`; diagnostics
+  expose `reading_order_strategy`. These are additive schema-1 fields.
+- Added `extract_isolated()` / `extract(..., isolated=True)` and CLI options:
+  PDF opening stays in the child, with wall-clock deadlines, memory budgets,
+  process-tree termination, bounded JSON IPC and staged, transactional exports.
+- Added reproducible synthetic OCR/resource measurements and failure regression
+  tests. Tesseract/models remain optional and are not bundled or downloaded.
+- Self-audit fixes: long native headers no longer suppress a scanned body; lazy
+  object/geometry probes preserve the text-only path for small logos and covered
+  scans, including images inside Form XObjects. Rebuild OCR lines from word boxes
+  to split merged columns and rejoin fragmented sentences. Complete horizontal
+  zones before moving between panel rows, and deduplicate thick panel borders.
+- Low-resolution small print can receive bounded 2x Bicubic preprocessing before
+  the initial OCR call; it retains a low-resolution warning. Korean automatic mode
+  recognizes words with PSM 6 and delegates columns to THR, avoiding the severe
+  vertical-fragment errors observed with PSM 3. Explicit PSM choices are honored.
+- Added optional image-grounded refinement (`ocr_refine=True`, CLI
+  `--no-ocr-refine` to disable): low-confidence word crops are recognized together
+  in at most one extra subprocess within the original OCR deadline, 64-word and
+  pixel budgets. Word coordinates are preserved and changes require a confidence
+  gain and script/edit guards. Low-resolution periods/commas and Hangul spacing
+  are checked against pixels; no evaluation labels or replacement dictionary are
+  consulted. Refinement failures keep original text and report a diagnostic.
+- Expanded accuracy audit to 29 synthetic regression PDFs, including real commas,
+  locale-specific numeric separators and Latin acronyms in Korean prose. All 29
+  match original body text (case, punctuation and word spaces, line breaks
+  normalized) in three runs each. This is a scoped regression result, not an OCR
+  correctness guarantee for arbitrary documents.
+- Added reproducible README crops paired with actual OCR/table output, and a
+  four-panel THR path overlay generated from extracted block coordinates, order
+  indices and hierarchical zone paths. Replaced migration snippets with method
+  summaries and documented installation of the current source version.
+
 ## 0.3.4 — 2026-10-21
 
 ### Fixed

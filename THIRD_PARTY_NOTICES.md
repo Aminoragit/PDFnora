@@ -10,6 +10,24 @@ sailing_pdf's Apache-2.0 license applies to project-owned code; the components b
 | sailing engine: PDFium + `pdfium/sailing-text-extraction.patch` (bundled in Windows x64 wheels) | PDFium 156.0.8076.0 (`chromium/8076`) | [PDFium LICENSE](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE) (BSD-3-Clause) plus its linked libraries (abseil, agg23, fast_float, FreeType, ICU, lcms, libjpeg-turbo, OpenJPEG, libpng, llvm-libc, simdutf, zlib) and pdfium-binaries' build patches; texts in `sailing_pdf/_pdfium/licenses/pdfium` |
 | pypdfium2 (fallback engine where none is bundled) | 5.0.0, 5.14.0 | [Apache-2.0 OR BSD-3-Clause; upstream licensing](https://github.com/pypdfium2-team/pypdfium2#licensing), plus the PDFium build it ships |
 | Pillow | 12.3.0 | [MIT-CMU (HPND family) and bundled component notices; upstream license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
+| Tesseract (optional external executable; not bundled) | 5.4.0.20240606 | [Apache-2.0](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE); [Leptonica and build dependencies](https://github.com/tesseract-ocr/tesseract#license) keep their own notices |
+| Official tessdata / tessdata_fast language models (optional local data; not bundled) | `kor.traineddata` SHA-256 `6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2` in the local test run; English build hash in `docs/resilience-benchmark.json` | [tessdata Apache-2.0](https://github.com/tesseract-ocr/tessdata/blob/main/LICENSE), [tessdata_fast Apache-2.0](https://github.com/tesseract-ocr/tessdata_fast/blob/main/LICENSE) |
+
+OCR calls the configured local executable through private pipes. It does not
+install or redistribute executables or models and never downloads a model at
+runtime. When distributing an OCR-enabled installer/container, preserve the
+licenses and notices for the exact Tesseract build, Leptonica, codecs and language
+models you include. The licenses of unrelated evaluation tools are not inherited:
+the True Human Reading adaptation uses the project owner's design and layout
+scenarios, not the paper harness's PyMuPDF/NumPy dependencies (see NOTICE).
+
+The local accuracy experiment also compared official `tessdata_best` models,
+whose [license is Apache-2.0](https://github.com/tesseract-ocr/tessdata_best/blob/main/LICENSE).
+These experimental downloads stay outside the package, and no larger model is
+required or selected automatically by the refinement code. The final regression
+results in `docs/self-audit-quality-after.json` use the original model hashes
+recorded in that file. Word refinement uses the already selected executable and
+language models; there is no runtime model download or new Python dependency.
 
 ## Algorithm reference: pdfplumber
 

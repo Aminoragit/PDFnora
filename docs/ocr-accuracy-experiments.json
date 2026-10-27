@@ -1,0 +1,313 @@
+{
+  "method": "Labels used only for post-recognition scoring; CER ignores whitespace/case, counts punctuation; no word replacement.",
+  "cases": [
+    {
+      "case": "korean_1col",
+      "model": "tessdata",
+      "dpi": 144,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.07336956521739131,
+      "confidence": 92.22281256249998,
+      "seconds": 0.7077327000442892,
+      "recognized": "Item 701. 문서 의 EMS USS 확인합니다.\nItem 702. 문서의 순서와 내용을 확인합니다.\nItem 703. 문서의 순서와 내용을 확인합니다.\nItem 704. 문서 의 EMS USS 확인합니다.\nItem 705. 문서의 순서와 내용을 확인합니다.\nItem 706. 문서의 순서와 내용을 확인합니다.\nItem 707. 문서 의 EMS USS 확인합니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. 문서의 순서와 내용을 확인 합니다.\nItem 710. 문서 의 EMS 내용을 확인합니다.\nItem 711. 문서의 순서와 내용을 확인합니다.\nItem 712. 문서의 순서와 내용을 확인합니다.\nItem 713. 문서 의 EMS 내용을 확인합니다.\nItem 714. 문서의 순서와 내용을 확인합니다.\nItem 715. 문서의 순서와 내용을 확인합니다.\nItem 716. 문서 의 EMS 내용을 확인합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata",
+      "dpi": 192,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.024456521739130436,
+      "confidence": 92.17305567934784,
+      "seconds": 0.7652019000379369,
+      "recognized": "Item 701. 문서의 순서와 HSS 확인합니다.\nItem 702. 문서의 순서와 내용을 확인합 니다.\nItem 703. 문서의 순서와 내용을 확인합 니다.\nItem 704. 문서의 순서와 내용을 확인합 니다.\nItem 705. 문서의 순서와 USS 확인합 니다.\nItem 706. 문서의 순서 와 내용을 확인합니다.\nItem 707. 문서 의 순서와 내용을 확인합 니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. 문서 의 순서와 내용을 확인합 니다.\nItem 710. 문서의 순서 와 ESS 확인합 니다.\nItem 711. 문서의 순서와 내용을 확인합 니다.\nItem 712. 문서의 순서 와 내용을 확인합 니다.\nItem 713. 문서의 순서 와 내용을 확인합니다.\nItem 714. 문서 의 순서와 내용을 확인합 니다.\nItem 715. 문서의 순서와 내용을 확인합니다.\nItem 716. 문서 의 순서와 내용을 확인합 니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata",
+      "dpi": 216,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.024456521739130436,
+      "confidence": 90.35764126358697,
+      "seconds": 0.8429930999991484,
+      "recognized": "Item 701. 문서의 순서 와 내용을 확인합니다.\nItem 702. 문서의 순서 와 내용을 확인합 니다.\nItem 703. 문서의 순서 와 WSS 확인합니다.\nItem 704. 문서의 순서 와 내용을 확인합니다.\nItem 705. 문서의 순서 와 내용을 확인합니다.\nItem 706. 문서의 순서 와 내용을 확인합니다.\nItem 707. 문서의 순서 와 WSS 확인합니다.\nItem 708. 문서의 순서 와 내용을 확인합니다.\nItem 709. 문서의 순서 와 내용을 확인합니다.\nItem 710. 문서의 순서 와 WSS 확인합니다.\nItem 711. 문서의 순서 와 내용을 확인합니다.\nItem 712. 문서의 순서 와 내용을 확인합니다.\nItem 713. 문서의 순서 와 내용을 확인합니다.\nItem 714. 문서의 순서 와 내용을 확인합니다.\nItem 715. 문서의 순서 와 내용을 확인합니다.\nItem 716. 문서의 순서 와 내용을 확인합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata",
+      "dpi": 288,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.08152173913043478,
+      "confidence": 91.36311987500004,
+      "seconds": 0.8859503000276163,
+      "recognized": "Item 701. 문서 의 순서 와 USS 확인 합니다.\nItem 702. 문서의 순서와 내 용 을 확인합 니다.\nItem 703. 문서의 순서와 WES 확인합 니다.\nItem 704. 문서 의 순서 와 내 용 을 확인합니다.\nItem 705. 문서의 순서와 내용을 확인합 니다.\nItem 706. 문서의 순서와 WES 확인합 니다.\nItem 707. 문서 의 순서 와 USS 확인 합니다.\nItem 708. 문서의 순서와 내 용 을 확인합니다.\nItem 709. 문서의 순서와 WES 확인합니다.\nItem 710. 문서 의 순서 와 내 용 을 확인 합니다.\nItem 711. 문서의 순서와 내용을 확인합 니다.\nItem 712. 문서의 순서와 WES 확인합 니다.\nItem 713. 문서 의 순서 와 USS 확인 합니다.\nItem 714. 문서의 순서와 WSS 확인 합니다.\nItem 715. 문서의 순서와 WES 확인합 니다.\nItem 716. 문서 의 순서 와 USS 확인 합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata",
+      "dpi": 300,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.057065217391304345,
+      "confidence": 91.69783038524595,
+      "seconds": 0.8789015999645926,
+      "recognized": "Item 701. 문서 의 순서 와 내 용을 확인 합니다.\nItem 702. 문서 의 순서 와 WSS 확인 합니다.\nItem 703. 문서 의 순서 와 내 용을 확인 합니다.\nItem 704. 문서 의 순서 와 내 용을 확인합니다.\nItem 705. 문서 의 순서 와 내 용을 확인 합니다.\nItem 706. 문서 의 순서 와 WSS 확인 합니다.\nItem 707. 문서의 순서 와 내용을 확인합니다.\nItem 708. 문서의 순서 와 내용을 확인합니다.\nItem 709. 문서의 SAL 내용을 확인합니다.\nItem 710. 문서의 순서와 USS 확인합니다.\nItem 711. 문서 의 순서와 USS 확인합 니다.\nItem 712. 문서의 순서 와 내용을 확인합니다.\nItem 713. 문서 의 순서 와 내 용을 확인합 니다.\nItem 714. 문서 의 순서 와 내 용을 확인합니다.\nItem 715. 문서 의 순서 와 SS 확인 합니다.\nItem 716. 문서 의 순서 와 SS 확인 합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata-best",
+      "dpi": 144,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.0,
+      "confidence": 90.31268997282606,
+      "seconds": 1.3910579000366852,
+      "recognized": "Item 701. 문서의 순서와 내용을 확인 합니다.\nItem 702. 문서의 순서와 내용을 확인합 니다.\nItem 703. 문서의 순서와 내용을 확인 합니다.\nItem 704. 문서 의 순서와 내용을 확인 합니다.\nItem 705. 문서의 순서와 내용을 확인합 니다.\nItem 706. 문서의 순서와 내용을 확인 합니다.\nItem 707. 문서의 순서와 내용을 확인 합니다.\nItem 708. 문서의 순서와 내용을 확인합 니다.\nItem 709. 문서의 순서와 내용을 확인 합니다.\nItem 710. 문서의 순서와 내용을 확인 합니다.\nItem 711. 문서의 순서와 내용을 확인합 니다.\nItem 712. 문서의 순서와 내용을 확인 합니다.\nItem 713. 문서의 순서와 내용을 확인합니다.\nItem 714. 문서의 순서와 내용을 확인합 니다.\nItem 715. 문서의 순서와 내용을 확인 합니다.\nItem 716. 문서 의 순서와 내용을 확인합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata-best",
+      "dpi": 192,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.15217391304347827,
+      "confidence": 90.08410885054346,
+      "seconds": 1.4679715000092983,
+      "recognized": "ltem 701. 문서의 순서와 내용을 확인 합니다.\nltem 702. 문서의 순서와 내용을 확인 합니다.\nItem 703. 문서의 순서와 내용을 확인합니다.\nltem 704. 문서의 순서와 내용을 확인 합니다.\nItem 705. 문서의 순서와 내용을 확인합니다.\nltem 706. 문서의 순서와 내용을 확인 합니다.\nltem 707. 문서 의 순서와 내용을 확인 합니다.\nltem 708. 문서의 순서와 내용을 확인 합니다.\nltem 709. 문서 의 순서와 내용을 확인 합니다.\nItem 710. 문서의 순서와 내용을 확인합니다.\nltem 711. 문서의 순서와 내용을 확인 합니다.\nItem 712. 문서의 순서와 내용을 확인합니다.\nltem 713. 문서의 순서와 내용을 확인 합니다.\nltem 714. 문서 의 순서와 내용을 확인 합니다.\nltem 715. 문서의 순서와 내용을 확인 합니다.\nltem 716. 문서 의 순서와 내용을 확인 합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata-best",
+      "dpi": 216,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.20652173913043478,
+      "confidence": 87.64449251436035,
+      "seconds": 1.430070500005968,
+      "recognized": "ltem 701. 문서의 순서 와 LIES 확인 합니다.\nltem 702. 문서의 순서 와 LIES 확인 합니다.\nltem 703. 문서의 순서 와 LIES 확인 합니다.\nltem 704. 문서의 순서 와 LIES 확인 합니다.\nltem 705. 문서의 순서 와 LIES 확인 합니다.\nltem 706. 문서의 순서 와 LIES 확인 합니다.\nltem 707. 문서의 순서 와 LIES 확인 합니다.\nltem 708. 문서의 순서 와 내용을 확인 합니다.\nltem 709. 문서의 순서 와 LIES 확인 합니다.\nltem 710. 문서의 순서 와 LIES 확인 합니다.\nltem 711. 문서의 순서 와 LIES 확인 합니다.\nltem 712. 문서의 순서 와 LIES 확인 합니다.\nltem 713. 문서의 순서 와 LIES 확인 합니다.\nltem 714. 문서의 순서 와 LIES 확인 합니다.\nltem 715. 문서의 순서 와 LIES 확인 합니다.\nltem 716. 문서의 순서 와 LIES 확인 합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata-best",
+      "dpi": 288,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.0,
+      "confidence": 80.95157254076092,
+      "seconds": 1.6350742000504397,
+      "recognized": "Item 701. 문서 의 순서 와 내 용 을 확 인 합니다.\nItem 702. 문서의 순서와 내용을 확인 합니다.\nItem 703. 문서의 순서와 내용을 확인 합니다.\nItem 704. 문서 의 순서 와 내 용 을 확인합니다.\nItem 705. 문서의 순서와 내용을 확인 합니다.\nItem 706. 문서 의 순서 와 내용을 확인 합니다.\nItem 707. 문서 의 순서 와 내 용 을 확 인 합니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. 문서 의 순서와 내용을 확인합니다.\nItem 710. 문서 의 순서 와 내 용 을 확 인 합니다.\nItem 711. 문서의 순서와 내용을 확인 합니다.\nItem 712. 문서의 순서와 내용을 확인 합니다.\nItem 713. 문서 의 순서 와 내 용 을 확인 합니다.\nItem 714. 문서의 순서와 내용을 확인 합니다.\nItem 715. 문서의 순서와 내용을 확인 합니다.\nItem 716. 문서 의 순서 와 내 용 을 확 인 합니다."
+    },
+    {
+      "case": "korean_1col",
+      "model": "tessdata-best",
+      "dpi": 300,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.5815217391304348,
+      "confidence": 85.60836046756755,
+      "seconds": 1.6165960000362247,
+      "recognized": "ltem 701. 문서 의 순서 와 내 용을 확인 합니다.\nltem 702. 문서 의 순서 와 내 용을 확인 합니다.\nltem 703. 문서 의 순서 와 내 용을 확인 합니다.\nltem 704. 문서 의 순서 와 내 용을 확인합니다.\nltem 705. 문서 의 순서 와 내 용을 확인 합니다.\nltem 706. 문서 의 순서 와 내 용 을 확인 합 니다.\nltem 707. 문서의 순서 와 내용을 확인합니다.\nltem 708. 문서의 순서 와 내용을 확인합니다.\nltem 709. 문서의 순서 와 내용을 확인합니다.\nItem 710. 문서의 순서와 LIES 확인합니다.\nItem 711. 문서의 순서와 LIES 확인합니다.\nltem 712. 문서의 순서 와 내용을 확인합니다.\nItem 713. 문서 의 순서 와 내 용을 확인 합니다.\nltem 714. 문서 의 순서 와 내 용을 확인합니다.\nltem 715. 문서 의 순서 와 내 용을 확인 합니다.\nltem 716. 문서 의 순서 와 내 용을 확인 합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata",
+      "dpi": 144,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.1480978260869565,
+      "confidence": 90.79206423513513,
+      "seconds": 1.2267875999677926,
+      "recognized": "Item 701. 문서의 순서와 USS 확인합니다.\nItem 702. 문서의 순서 와 내용을 확인합 니다.\nItem 703. BAO] EMS USS 확인합니다.\nItem 704. 문서의 순서와 내용을 확인합니다.\nItem 705. 문서의 순서 와 USS 확인합 니다.\nItem 706. 문서의 순서와 내용을 확인합니다.\nItem 707. 문서의 순서와 내용을 확인합니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. BAO] EMS 내용을 확인합니다.\nItem 710. 문서의 순서와 USS 확인합니다.\nItem 711. 문서의 순서 와 USS 확인합 니다.\nItem 712. BAO] EMS USS 확인합니다.\nItem 713. 문서의 순서와 내용을 확인합니다.\nItem 714. 문서의 순서 와 USS 확인합 니다.\nItem 715. BAO] EMS USS 확인합니다.\nItem 716. 문서의 순서와 내용을 확인합니다.\nItem 717. 문서의 순서와 USS 확인합니다.\nItem 718. 문서의 순서 와 USS 확인합 니다.\nItem 719. 문서의 EMS USS 확인합니다.\nItem 720. 문서의 순서와 내용을 확인합니다.\nItem 721. 문서의 순서 와 USS 확인합 니다.\nItem 722. 문서의 EMS USS 확인합니다.\nItem 723. 문서의 순서와 내용을 확인합니다.\nItem 724. 문서의 순서와 USS 확인합니다.\nItem 725. 문서의 EMS USS 확인합니다.\nItem 726. 문서의 순서와 USS 확인합니다.\nItem 727. 문서의 순서 와 USS 확인합 니다.\nItem 728. 문서의 EMS USS 확인합니다.\nItem 729. 문서의 순서와 USS 확인합니다.\nItem 730. 문서의 순서 와 USS 확인합 니다.\nItem 731. 문서의 EMS USS 확인합니다.\nItem 732. 문서의 순서와 USS 확인합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata",
+      "dpi": 192,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.05298913043478261,
+      "confidence": 91.64358426057295,
+      "seconds": 1.3286000000080094,
+      "recognized": "Item 701. 문서의 순서 와 SS 확인합 니다.\nItem 702. 문서의 순서 와 내용을 확인합니다.\nItem 703. 문서의 순서와 USS 확인합니다.\nItem 704. 문서의 순서 와 내용을 확인합 니다.\nItem 705. 문서의 순서와 USS 확인합 니다.\nItem 706. 문서의 순서 와 내용을 확인합니다.\nItem 707. 문서의 순서 와 내용을 확인합니다.\nItem 708. 문서의 순서 와 ESS 확인합 니다.\nItem 709. 문서의 순서와 내용을 확인합니다.\nItem 710. 문서의 순서와 HSS 확인합니다.\nItem 711. 문서의 순서와 내용을 확인합 니다.\nItem 712. 문서의 순서와 USS 확인합니다.\nItem 713. 문서의 순서와 내 용을 확인합니다.\nItem 714. 문서의 순서와 LSS 확인합니다.\nItem 715. 문서의 순서 와 내용을 확인합 니다.\nItem 716. 문서 의 순서 와 내용을 확인합니다.\nItem 717. 문서의 순서와 USS 확인합니다.\nItem 718. 문서의 순서와 SS 확인합 니다.\nItem 719. 문서의 순서와 USS 확인합니다.\nItem 720. 문서의 순서와 내용을 확인합니다.\nItem 721. 문서의 순서와 내용을 확인합니다.\nItem 722. 문서의 순서 와 내용을 확인합니다.\nItem 723. 문서 의 순서와 내용을 확인합니다.\nItem 724. 문서의 순서와 내용을 확인합니다.\nItem 725. 문서 의 순서와 ESS 확인합 니다.\nItem 726. 문서의 순서와 HSS 확인합니다.\nItem 727. 문서의 순서와 내용을 확인합니다.\nItem 728. 문서의 순서와 내용을 확인합 니다.\nItem 729. 문서의 순서와 내 용을 확인합니다.\nItem 730. 문서의 순서와 내용을 확인합니다.\nItem 731. 문서 의 순서와 내용을 확인 합니다.\nItem 732. 문서의 순서 와 SS 확인합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata",
+      "dpi": 216,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.04891304347826087,
+      "confidence": 91.34104010068026,
+      "seconds": 1.3944199999677949,
+      "recognized": "Item 701. 문서 의 순서 와 LSS 확인 합 니다.\nItem 702. 문서 의 순서 와 LSS 확인 합 니다.\nItem 703. 문서 의 순서 와 LSS 확인 합 니다.\nItem 704. 문서 의 순서 와 내용을 확인 합 니다.\nItem 705. 문서 의 순서 와 LSS 확인 합 니다.\nItem 706. 문서 의 순서 와 내용 을 확인 합 니다.\nItem 707. 문서 의 순서 와 LSS 확인 합 니다.\nItem 708. 문서 의 순서 와 내용을 확인 합 니다.\nItem 709. 문서 의 순서 와 내용을 확인 합 니다.\nItem 710. 문서 의 순서 와 내용 을 확인 합 니다.\nItem 711. 문서 의 순서 와 LSS 확인 합 니다.\nItem 712. 문서 의 순서 와 LSS 확인 합 니다.\nItem 713. 문서 의 순서 와 SS 확인 합 니다.\nItem 714. 문서 의 순서 와 LSS 확인 합 니다.\nItem 715. 문서 의 순서 와 LSS 확인 합 니다.\nItem 716. 문서 의 순서 와 LSS 확인 합 니다.\nItem 717. 문서 의 순서 와 내 용을 확인 합니다.\nItem 718. 문서 의 순서 와 내 용을 확인 합니다.\nItem 719. 문서 의 순서 와 내 용을 확인 합니다.\nItem 720. 문서 의 순서 와 WSS 확인 합니다.\nItem 721. 문서 의 순서 와 내 용을 확인 합니다.\nItem 722. 문서 의 순서 와 내 용을 확인 합니다.\nItem 723. 문서 의 순서 와 내 용을 확인 합니다.\nItem 724. 문서 의 순서 와 내 용을 확인 합니다.\nItem 725. 문서 의 순서 와 내 용을 확인 합니다.\nItem 726. 문서 의 순서 와 내 용을 확인 합니다.\nItem 727. 문서 의 순서 와 내 용을 확인 합니다.\nItem 728. 문서 의 순서 와 내 용을 확인 합니다.\nItem 729. 문서 의 순서 와 내 용을 확인 합니다.\nItem 730. 문서 의 순서 와 내 용을 확인 합니다.\nItem 731. 문서 의 순서 와 내 용을 확인 합니다.\nItem 732. 문서 의 순서 와 내 용을 확인 합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata",
+      "dpi": 288,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.042119565217391304,
+      "confidence": 92.68978671662128,
+      "seconds": 1.5146527999895625,
+      "recognized": "Item 701. 문서의 순서 와 내 용 을 확인 합 니다.\nItem 702. 문서의 순서와 내 용 을 확인합 니다.\nItem 703. 문서의 순서와 SS 확인합 니다.\nItem 704. 문서의 순서 와 내 용 을 확인합니다.\nItem 705. 문서의 순서와 내 용 을 확인합 니다.\nItem 706. 문서의 순서와 내 용 을 확인합 니다.\nItem 707. 문서의 순서 와 USS 확인 합 니다.\nItem 708. 문서의 순서와 내 용 을 확인합니다.\nItem 709. 문서의 순서와 내 용 을 확인합 니다.\nItem 710. 문서의 순서 와 내 용 을 확인 합 니다.\nItem 711. 문서의 순서와 SS 확인합 니다.\nItem 712. 문서의 순서와 내 용 을 확인합 니다.\nItem 713. 문서의 순서 와 내 용 을 확인 합 니다.\nItem 714. 문서의 순서와 내 용 을 확인합 니다.\nItem 715. 문서의 순서와 내 용 을 확인합 니다.\nItem 716. 문서의 순서 와 내 용 을 확인 합 니다.\nItem 717. 문서의 순서 와 USS 확인 합 니다.\nItem 718. 문서의 순서와 내 용 을 확인합 니다.\nItem 719. 문서의 순서와 WES 확인 합니다.\nItem 720. 문서의 순서 와 USS 확인합니다.\nItem 721. 문서의 순서와 내 용 을 확인합 니다.\nItem 722. 문서의 순서와 WES 확인합 니다.\nItem 723. 문서의 순서 와 USS 확인 합 니다.\nItem 724. 문서의 순서와 내 용 을 확인합니다.\nItem 725. 문서의 순서와 내용을 확인 합니다.\nItem 726. 문서의 순서와 내 용 을 확인 합 니다.\nItem 727. 문서의 순서와 내 용 을 확인합 니다.\nItem 728. 문서의 순서와 내 용 을 확인합 니다.\nItem 729. 문서의 순서 와 내 용 을 확인 합 니다.\nItem 730. 문서의 순서와 내 용 을 확인합 니다.\nItem 731. 문서의 순서와 WSS 확인합 니다.\n1160 732. 문서의 순서 와 내 용 을 확인 합 니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata",
+      "dpi": 300,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.08967391304347826,
+      "confidence": 91.65929945628422,
+      "seconds": 1.5662609999999404,
+      "recognized": "Item 701. 문서 의 순 서 와 내 용 을 확인합 니다.\nItem 702. 문서 의 순서 와 내 용 을 확인 합 니다.\nItem 703. 문서 의 순서 와 내 용을 확인합 니다.\nItem 704. 문서 의 순서 와 내 용을 확인합니다.\nItem 705. 문서 의 순서 와 LSS 확인합 니다.\nItem 706. 문서 의 순서와 USS 확인합 니다.\nItem 707. 문서 의 순서와 USS 확인합 니다.\nItem 708. 문서의 순서 와 내용을 확인합니다.\nItem 709. 문서 의 순서와 USS 확인합니다.\nItem 710. 문서 의 순서 와 USS 확인합니다.\nItem 711. 문서 의 순서와 USS 확인합니다.\nItem 712. 문서 의 순서 와 USS 확인합니다.\nItem 713. 문서 의 순서 와 내 용을 확인합니다.\nItem 714. 문서 의 순서 와 내 용을 확인합니다.\nItem 715. 문서 의 순서 와 내 용을 확인합 니다.\nItem 716. 문서 의 순서 와 내 용 을 확인 합 니다.\nItem 717. 문서의 순서 와 USS 확인 합 니다.\nItem 718. 문서의 순서 와 SS 확인 합 니다.\nItem 719. 문서 의 순서 와 USS 확인합 니다.\nItem 720. 문서 의 순서 와 내 용을 확인합니다.\nItem 721. 문서 의 순서 와 USS 확인합 니다.\nItem 722. 문서 의 순서 와 WSS 확인합 니다.\nItem 723. 문서의 순서 와 SS 확인 합니다.\nItem 724. 문서의 SAL USS 확인합니다.\nItem 725. 문서의 순서 와 SS 확인합니다.\nItem 726. 문서 의 순서 와 USS 확인합니다.\nItem 727. 문서 의 순서 와 내 용 을 확인합니다.\nItem 728. 문서 의 순서 와 USS 확인합니다.\nItem 729. 문서의 순서 와 SS 확인합니다.\nItem 730. 문서 의 순서 와 USS 확인합니다.\nItem 731. 문서 의 순서 와 USS 확인합 니다.\nItem 732. 문서의 순서 와 USS 확인 합 니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata-best",
+      "dpi": 144,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.0,
+      "confidence": 89.05944615353266,
+      "seconds": 2.6936468000058085,
+      "recognized": "Item 701. 문서의 순서와 내용을 확인 합니다.\nItem 702. 문서의 순서와 내용을 확인 합니다.\nItem 703. 문서의 순서와 내용을 확인합니다.\nItem 704. 문서의 순서와 내용을 확인합니다.\nItem 705. 문서의 순서와 내용을 확인 합니다.\nItem 706. 문서의 순서와 내용을 확인합니다.\nItem 707. 문서의 순서와 내용을 확인합니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. 문서의 순서와 내용을 확인합니다.\nItem 710. 문서의 순서와 내용을 확인합 니다.\nItem 711. 문서의 순서와 내용을 확인 합니다.\nItem 712. 문서의 순서와 내용을 확인합니다.\nItem 713. 문서의 순서와 내용을 확인합니다.\nItem 714. 문서의 순서와 내용을 확인 합니다.\nItem 715. 문서의 순서와 내용을 확인합니다.\nItem 716. 문서의 순서와 내용을 확인합니다.\nItem 717. 문서의 순서와 내용을 확인 합니다.\nItem 718. 문서의 순서와 내용을 확인 합니다.\nItem 719. 문서의 순서와 내용을 확인합니다.\nItem 720. 문서의 순서와 내용을 확인합 니다.\nItem 721. 문서의 순서와 내용을 확인 합니다.\nItem 722. 문서의 순서와 내용을 확인합니다.\nItem 723. 문서의 순서와 내용을 확인합니다.\nItem 724. 문서의 순서와 내용을 확인합 니다.\nItem 725. 문서의 순서와 내용을 확인합니다.\nItem 726. 문서의 순서와 내용을 확인 합니다.\nItem 727. 문서의 순서와 내용을 확인 합니다.\nItem 728. 문서의 순서와 내용을 확인합니다.\nItem 729. 문서의 순서와 내용을 확인합 니다.\nItem 730. 문서의 순서와 내용을 확인 합니다.\nItem 731. 문서의 순서와 내용을 확인합니다.\nItem 732. 문서의 순서와 내용을 확인합 니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata-best",
+      "dpi": 192,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.03260869565217391,
+      "confidence": 86.93120687821386,
+      "seconds": 2.745060099987313,
+      "recognized": "Item 701. 문서의 순서와 내용을 확인합니다.\nItem 702. 문서의 순서 와 내용을 확인 합니다.\nltem 703. 문서의 순서와 내용을 확인 합니다.\nItem 704. 문서의 순서와 내용을 확인합니다.\nltem 705. 문서의 순서와 내용을 확인 합니다.\nltem 706. 문서의 순서와 내용을 확인 합니다.\nItem 707. 문서 의 순서 와 내용을 확인 합니다.\nItem 708. 문서의 순서와 내용을 확인합니다.\nItem 709. 문서 의 순서 와 내용을 확인 합니다.\nltem 710. 문서의 순서와 내용을 확인 합니다.\nItem 711. 문서의 순서와 내용을 확인합니다.\nltem 712. 문서의 순서와 내용을 확인 합니다.\nItem 713. 문서 의 순서 와 내용을 확인 합니다.\nItem 714. 문서 의 순서 와 내용을 확인 합니다.\nItem 715. 문서의 순서와 내용을 확인합니다.\nItem 716. 문서 의 순서 와 내용을 확인 합니다.\nItem 717. 문서 의 순서 와 LIES 확인 합니다.\nItem 718. 문서의 순서와 내용을 확인합니다.\nltem 719. 문서의 순서와 내용을 확인 합니다.\nltem 720. 문서의 순서와 내용을 확인 합니다.\nltem 721. 문서의 순서와 내용을 확인 합니다.\nltem 722. 문서의 순서와 내용을 확인 합니다.\nItem 723. 문서의 순서와 내용을 확인합니다.\nItem 724. 문서의 순서와 LIES 확인 합니다.\nItem 725. 문서의 순서와 내용을 확인합니다.\nltem 726. 문서의 순서와 내용을 확인 합니다.\nltem 727. 문서의 순서와 내용을 확인 합니다.\nltem 728. 문서의 순서와 내용을 확인 합니다.\nItem 729. 문서의 순서와 내 용을 확인 합니다.\nItem 730. 문서의 순서와 내용을 확인합니다.\nItem 731. 문서 의 순서 와 LIES 확인 합니다.\nItem 732. 문서의 순서와 내용을 확인합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata-best",
+      "dpi": 216,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.03260869565217391,
+      "confidence": 87.3764930788043,
+      "seconds": 2.9429374000173993,
+      "recognized": "Item 701. 문서 의 순서 와 내용을 확인 합니다.\nltem 702. 문서 의 순서 와 내용을 확인 합니다.\nItem 703. 문서 의 순서 와 내용을 확인 합니다.\nltem 704. 문서 의 순서 와 내용을 확인 합니다.\nItem 705. 문서 의 순서 와 내용을 확인 합니다.\nItem 706. 문서 의 순서 와 내용을 확인 합니다.\nltem 707. 문서 의 순서 와 내용을 확인 합니다.\nItem 708. 문서 의 순서 와 내용을 확인 합니다.\nItem 709. 문서 의 순서 와 내용을 확인 합니다.\nItem 710. 문서 의 순서 와 내용을 확인 합니다.\nItem 711. 문서 의 순서 와 내용을 확인 합니다.\nltem 712. 문서 의 순서 와 내용을 확인 합니다.\nltem 713. 문서 의 순서 와 내용을 확인 합니다.\nltem 714. 문서 의 순서 와 내용을 확인 합니다.\nltem 715. 문서 의 순서 와 내용을 확인 합니다.\nltem 716. 문서 의 순서 와 내용을 확인 합니다.\nltem 717. 문서 의 순서 와 내 용을 확인 합니다.\nltem 718. 문서 의 순서 와 내 용을 확인 합니다.\nltem 719. 문서 의 순서 와 내 용을 확인 합니다.\nltem 720. 문서 의 순서 와 내 용을 확인 합니다.\nltem 721. 문서 의 순서 와 내 용을 확인 합니다.\nltem 722. 문서 의 순서 와 내 용을 확인 합니다.\nltem 723. 문서 의 순서 와 내 용을 확인 합니다.\nltem 724. 문서 의 순서 와 내 용을 확인 합니다.\nltem 725. 문서 의 순서 와 내 용을 확인 합니다.\nltem 726. 문서 의 순서 와 내 용을 확인 합니다.\nltem 727. 문서 의 순서 와 내 용을 확인 합니다.\nltem 728. 문서 의 순서 와 내 용을 확인 합니다.\nltem 729. 문서 의 순서 와 내 용을 확인 합니다.\nltem 730. 문서 의 순서 와 내 용을 확인 합니다.\nltem 731. 문서 의 순서 와 내 용을 확인 합니다.\nltem 732. 문서 의 순서 와 내 용을 확인 합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata-best",
+      "dpi": 288,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.001358695652173913,
+      "confidence": 83.24020827581518,
+      "seconds": 3.195243299996946,
+      "recognized": "Item 701. 문서 의 순서 와 내용 을 확인 합니다.\nItem 702. 문서의 순서와 내 용 을 확인 합니다.\nItem 703. 문서의 순서와 내 용 을 확인 합니다.\nItem 704. 문서 의 순서 와 내용 을 확인합니다.\nItem 705. 문서의 순서와 내용을 확인 합니다.\nItem 706. 문서의 순서와 내용을 확인 합니다.\nItem 707. 문서 의 순서 와 내용 을 확인 합니다.\nItem 708. 문서의 순서와 내 용 을 확인합니다.\nItem 709. 문서의 순서와 내 용 을 확인 합니다.\nItem 710. 문서 의 순서 와 내용 을 확인 합니다.\nItem 711. 문서의 순서와 내 용 을 확인 합니다.\nItem 712. 문서의 순서와 내 용 을 확인 합니다.\nItem 713. 문서의 순서 와 내용 을 확인 합니다.\nItem 714. 문서의 순서와 내 용 을 확인 합니다.\nItem 715. 문서의 순서와 내 용 을 확인 합니다.\nItem 716. 문서의 순서 와 내용 을 확인 합니다.\nItem 717. 문서 의 순서 와 내용 을 확인 합니다.\nItem 718. 문서의 순서와 내 용 을 확인 합니다.\nItem 719. 문서의 순서와 내 용 을 확인 합니다.\nItem 720. 문서 의 순서 와 내용 을 확인합니다.\nItem 721. 문서의 순서와 내용을 확인 합니다.\nltem 722. 문서 의 순서 와 내용을 확인 합니다.\nItem 723. 문서의 순서 와 내용 을 확인 합니다.\nItem 724. 문서 의 순서와 내용을 확인합니다.\nItem 725. 문서의 순서와 내용을 확인 합니다.\nItem 726. 문서 의 순서 와 내용 을 확인 합니다.\nItem 727. 문서 의 순서 와 내용을 확인 합니다.\nItem 728. 문서의 순서 와 내용을 확인 합니다.\nItem 729. 문서 의 순서 와 내용 을 확인 합니다.\nItem 730. 문서의 순서와 내 용 을 확인 합니다.\nItem 731. 문서의 순서와 내용을 확인 합니다.\nItem 732. 문서 의 순서 와 내용 을 확인 합니다."
+    },
+    {
+      "case": "korean_2col",
+      "model": "tessdata-best",
+      "dpi": 300,
+      "psm": 6,
+      "code": 0,
+      "cer": 0.02309782608695652,
+      "confidence": 81.37256135317995,
+      "seconds": 3.3019709000363946,
+      "recognized": "Item 701. 문서 의 순 서 와 내 용 을 확인 합니다.\nItem 702. 문서 의 순 서 와 내 용 을 확인 합니다.\nItem 703. 문서 의 순서 와 내 용을 확인 합니다.\nltem 704. 문서 의 순서 와 내 용을 확인합니다.\nItem 705. 문서 의 순서 와 내 용을 확인 합니다.\nItem 706. 문서 의 순서와 LIES 확인합니다.\nItem 707. 문서 의 순서와 내용을 확인합 니다.\nItem 708. 문서의 순서 와 내용을 확인합니다.\nItem 709. 문서 의 순서와 LIES 확인합니다.\nItem 710. 문서 의 순서 와 내 용 을 확인합니다.\nItem 711. 문서 의 순서 와 내 용 을 확인합니다.\nItem 712. 문서 의 순서 와 내 용을 확인합니다.\nItem 713. 문서 의 순서 와 내 용을 확인합니다.\nltem 714. 문서 의 순서 와 내 용을 확인합니다.\nltem 715. 문서 의 순서 와 내 용을 확인 합니다.\nItem 716. 문서 의 순 서 와 내 용 을 확인 합니다.\nItem 717. 문서 의 순서 와 내 용 을 확인 합니다.\nItem 718. 문서 의 순서 와 내 용 을 확인 합니다.\nItem 719. 문서 의 순서 와 내 용을 확인 합니다.\nItem 720. 문서 의 순서 와 내 용을 확인합니다.\nItem 721. 문서 의 순서 와 내 용을 확인 합니다.\nItem 722. 문서 의 순 서 와 내 용 을 확인 합니다.\nItem 723. 문서의 순서 와 LIES 확인 합 니다.\nltem 724. 문서 의 순서 와 내용을 확인합니다.\nItem 725. 문서의 순서 와 내용을 확인합니다.\nItem 726. 문서 의 순서와 내 용 을 확인합니다.\nltem 727. 문서 의 순서와 내 용 을 확인합니다.\nItem 728. 문서 의 순서와 내 용을 확인합니다.\nItem 729. 문서의 순서 와 내용 을 확인합니다.\nItem 730. 문서 의 순서 와 내 용을 확인합니다.\nItem 731. 문서 의 순서 와 내 용을 확인 합니다.\nItem 732. 문서 의 순서 와 내 용 을 확인 합니다."
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata",
+      "dpi": 144,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.04389880952380952,
+      "confidence": 89.65314905332355,
+      "seconds": 0.6155008000205271,
+      "recognized": "Document reading order audit\nItem 101. Read this line in order,\nItem 102. Read this line in order,\nItem 103, Read this line in order,\nItem 104, Read this line in order,\nItem 105, Read this line in order,\nItem 106, Read this line in order,\nItem 107. Read this tine in order,\nItem 108, Read this line in order,\nItem 109, Read this line in order,\nItem 110. Read this line in order,\nItem 111. Read this line in order,\nItem 112. Read this line in order,\nItem 113, Read this line in order,\nItem 114, Read this line in order,\nItem 115, Read this line in order,\nItem 116, Read this line in order,\nItem 117, Read this line in order.\nItem 118, Read this line in order.\nItem 119, Read this line in order.\nItem 120, Read this line in order.\nItem 121, Read this line in order.\nItem 122, Read this line in order.\nItem 123, Read this line in order.\nItem 124, Read this line in order.\nItem 125, Read this line in order.\nItem 126, Read this line in order.\nItem 127, Read this line in order.\nItem 128, Read this line in order.\nItem 129, Read this line in order.\nItem 130, Read this line in order.\nItem 131, Read this line in order.\nItem 132, Read this line in order.\nItem 133, Read this line in order.\nItem 134, Read this line in order.\nItem 135, Read this line in order.\nItem 136, Read this line in order.\nItem 137, Read this line in order.\nItem 138, Read this line in order.\nItem 139, Read this line in order.\nItem 140, Read this line in order.\nItem 141, Read this line in order.\nItem 142, Read this line in order.\nItem 143, Read this line in order.\nItem 144, Read this line in order.\nItem 145, Read this line in order.\nItem 146, Read this line in order.\nItem 147, Read this line in order.\nItem 148, Read this line in order."
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata",
+      "dpi": 216,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.3787202380952381,
+      "confidence": 88.90840578889703,
+      "seconds": 0.7185197999933735,
+      "recognized": "Document reading order audit\nitem 101, Read this line in order,\nitem 102. Read this line in order,\nitem 103, Read this line in order,\nitem 104, Read this line in order,\nitem 105, Read this line in order,\nitem 106, Read this line in order,\nitem 107, Read this line in order,\nitem 108, Read this line in order,\nitem 109, Read this line in order,\nitem 110, Read this line in order,\nitem 111, Read this line in order,\nitem 112. Read this line in order,\nitem 113, Read this line in order,\nitem 114, Read this line in order,\nitem 115, Read this line in order,\nitem 116, Read this line in order,\nItem 117, Read this line in order.\nItem 118, Read this line in order,\nItem 119, Read this line in order,\nItem 120, Read this line in order,\nItem 121, Read this line in order,\nItem 122, Read this line in order,\nItem 123, Read this line in order,\nItem 124, Read this line in order,\nItem 125, Read this line in order,\nItem 126, Read this line in order,\nItem 127. Read this line in order,\nItem 128, Read this line in order,\nItem 129. Read this line in order,\nItem 130, Read this line in order,\nItem 131, Read this line in order,\nItem 132, Read this line in order,\nItem 133, Read this line in order,\nItem 134, Read this line in order,\nItem 135, Read this line in order,\nItem 136, Read this line in order,\nItem 137, Read this line in order,\nItem 138, Read this line in order,\nItem 139, Read this line in order,\nItem 140, Read this line in order,\nItem 141, Read this line in order,\nItem 142, Read this line in order,\nItem 143, Read this line in order,\nItem 144, Read this line in order,\nItem 145, Read this line in order,\nItem 146, Read this line in order,\nItem 147, Read this line in order,\nItem 148, Read this line in order,"
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata",
+      "dpi": 288,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.36086309523809523,
+      "confidence": 90.6353912089116,
+      "seconds": 0.8359651999780908,
+      "recognized": "Document reading order audit\nitem 101, Read this line in order,\nitem 102. Read this line in order,\nitem 103, Read this line in order,\nitem 104, Read this line in order,\nitem 105, Read this line in order,\nitem 106, Read this line in order,\nitem 107. Read this line in order,\nitem 108, Read this line in order,\nitem 109, Read this line in order,\nitem 110, Read this line in order,\nitem 111, Read this line in order,\nitem 112. Read this line in order,\nitem 113, Read this line in order,\nitem 114, Read this line in order,\nttem 115, Read this line in order,\nItem 116, Read this line in order,\nItem 117, Read this line in order,\nItem 118, Read this line in order,\nItem 119, Read this line in order,\nItem 120, Read this line in order,\nItem 121, Read this line in order,\nItem 122, Read this line in order,\nItem 123, Read this line in order,\nItem 124, Read this line in order,\nItem 125, Read this line in order,\nItem 126, Read this line in order,\nItem 127, Read this line in order,\nItem 128, Read this line in order,\nItem 129, Read this line in order,\nItem 130, Read this line in order,\nItem 131, Read this line in order,\nItem 132, Read this line in order,\nItem 133, Read this line in order,\nItem 134, Read this line in order,\nItem 135, Read this line in order,\nItem 136, Read this line in order,\nItem 137, Read this line in order,\nItem 138, Read this line in order,\nItem 139, Read this line in order,\nItem 140, Read this line in order,\nItem 141, Read this line in order,\nItem 142, Read this line in order,\nItem 143, Read this line in order,\nItem 144, Read this line in order,\nItem 145, Read this line in order,\nItem 146, Read this line in order,\nItem 147, Read this line in order.\nItem 148, Read this line in order,"
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata",
+      "dpi": 300,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.36532738095238093,
+      "confidence": 88.25183346018991,
+      "seconds": 0.88335439999355,
+      "recognized": "Document reading order audit\nitem 101, Read this line in order,\nitem 102. Read this line in order,\nitem 103, Read this line in order,\nitem 104, Read this line in order,\nitem 105, Read this line in order,\nitem 106, Read this line in order,\nitem 107. Read this line in order,\nitem 108, Read this line in order,\nitem 109, Read this line in order,\nitem 110, Read this line in order,\nitem 111, Read this line in order,\nitem 112. Read this line in order,\nitem 113, Read this line in order,\nitem 114, Read this line in order,\nitem 115, Read this line in order,\nitem 116, Read this line in order,\nItem 117, Read this line in order,\nItem 118, Read this line in order,\nItem 119, Read this line in order.\nItem 120, Read this line in order.\nItem 121, Read this line in order,\nItem 122, Read this line in order.\nItem 123, Read this line in order.\nItem 124, Read this line in order.\nItem 125, Read this line in order,\nItem 126, Read this line in order.\nItem 127, Read this line in order,\nItem 128, Read this line in order.\nItem 129, Read this line in order,\nItem 130, Read this line in order.\nItem 131, Read this line in order,\nItem 132, Read this line in order.\nItem 133, Read this line in order.\nItem 134, Read this line in order,\nItem 135, Read this line in order,\nItem 136, Read this line in order.\nItem 137, Read this line in order.\nItem 138, Read this line in order.\nItem 139, Read this line in order.\nItem 140, Read this line in order,\nItem 141, Read this line in order.\nItem 142, Read this line in order.\nItem 143, Read this line in order.\nItem 144, Read this line in order.\nItem 145, Read this line in order.\nItem 146, Read this line in order.\nItem 147, Read this line in order.\nItem 148, Read this line in order,"
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata-best",
+      "dpi": 144,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.019345238095238096,
+      "confidence": 89.30159776844415,
+      "seconds": 1.2946513000060804,
+      "recognized": "Document reading order audit\nItem 101. Read this line in order,\nItem 102. Read this line in order,\nItem 103. Read this line in order,\nItem 104, Read this line in order,\nItem 105. Read this line in order,\nItem 106. Read this line in order,\nItem 107. Read this line in order,\nItem 108. Read this line in order,\nItem 109. Read this line in order,\nItem 110. Read this line in order,\nItem 111. Read this line in order,\nItem 112. Read this line in order,\nItem 113. Read this line in order,\nItem 114. Read this line in order,\nItem 115. Read this line in order,\nItem 116. Read this line in order,\nItem 117. Read this line in order.\nItem 118, Read this line in order.\nItem 119. Read this line in order.\nItem 120. Read this line in order.\nItem 121. Read this line in order.\nItem 122. Read this line in order.\nItem 123. Read this line in order.\nItem 124. Read this line in order.\nItem 125. Read this line in order.\nItem 126. Read this line in order.\nItem 127. Read this line in order.\nItem 128. Read this line in order.\nItem 129. Read this line in order.\nItem 130. Read this line in order.\nItem 131. Read this line in order.\nItem 132. Read this line in order.\nItem 133, Read this line in order.\nItem 134, Read this line in order.\nItem 135, Read this line in order.\nItem 136. Read this line in order.\nItem 137. Read this line in order.\nItem 138. Read this line in order.\nItem 139. Read this line in order.\nItem 140. Read this line in order.\nItem 141, Read this line in order.\nItem 142. Read this line in order.\nItem 143, Read this line in order.\nItem 144, Read this line in order.\nItem 145, Read this line in order.\nItem 146. Read this line in order.\nItem 147. Read this line in order.\nItem 148, Read this line in order."
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata-best",
+      "dpi": 216,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.019345238095238096,
+      "confidence": 90.89572407815923,
+      "seconds": 1.4834399000392295,
+      "recognized": "Document reading order audit\nItem 101. Read this line in order,\nItem 102. Read this line in order,\nItem 103. Read this line in order,\nItem 104, Read this line in order,\nItem 105. Read this line in order,\nItem 106. Read this line in order,\nItem 107. Read this line in order,\nItem 108. Read this line in order,\nItem 109. Read this line in order,\nItem 110. Read this line in order,\nItem 111, Read this line in order,\nItem 112. Read this line in order,\nItem 113, Read this line in order,\nItem 114, Read this line in order,\nItem 115, Read this line in order,\nItem 116, Read this line in order,\nItem 117. Read this line in order.\nItem 118. Read this line in order.\nItem 119. Read this line in order.\nItem 120. Read this line in order.\nItem 121. Read this line in order.\nItem 122. Read this line in order.\nItem 123. Read this line in order.\nItem 124. Read this line in order,\nItem 125. Read this line in order.\nItem 126. Read this line in order.\nItem 127. Read this line in order,\nItem 128. Read this line in order.\nItem 129. Read this line in order.\nItem 130. Read this line in order.\nItem 131. Read this line in order.\nItem 132. Read this line in order.\nItem 133. Read this line in order.\nItem 134. Read this line in order.\nItem 135. Read this line in order.\nItem 136. Read this line in order.\nItem 137. Read this line in order,\nItem 138. Read this line in order.\nItem 139. Read this line in order.\nItem 140. Read this line in order.\nItem 141. Read this line in order.\nItem 142. Read this line in order.\nItem 143. Read this line in order.\nItem 144. Read this line in order.\nItem 145. Read this line in order.\nItem 146. Read this line in order.\nItem 147. Read this line in order,\nItem 148. Read this line in order."
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata-best",
+      "dpi": 288,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.061755952380952384,
+      "confidence": 89.81684232359392,
+      "seconds": 1.7178226000396535,
+      "recognized": "Document reading order audit\nItem 101. Read this line in order,\nItem 102. Read this line in order,\nItem 103, Read this line in order,\nItem 104, Read this line in order,\nItem 105, Read this line in order,\nItem 106, Read this line in order,\nItem 107. Read this line in order,\nItem 108, Read this line in order,\nItem 109. Read this line in order,\nItem 110. Read this line in order,\nItem 111, Read this line in order,\nItem 112. Read this line in order,\nItem 113, Read this line in order,\nItem 114, Read this line in order,\nItem 115, Read this line in order,\nitem 116, Read this line in order,\nItem 117, Read this line in order,\nItem 118, Read this line in order,\nItem 119, Read this line in order,\nItem 120. Read this line in order,\nItem 121, Read this line in order,\nItem 122. Read this line in order,\nItem 123, Read this line in order,\nItem 124, Read this line in order,\nItem 125, Read this line in order,\nItem 126, Read this line in order,\nItem 127. Read this line in order,\nItem 128, Read this line in order,\nItem 129. Read this line in order,\nItem 130, Read this line in order,\nItem 131, Read this line in order,\nItem 132, Read this line in order,\nItem 133, Read this line in order,\nItem 134, Read this line in order,\nItem 135, Read this line in order,\nItem 136, Read this line in order,\nItem 137. Read this line in order,\nItem 138, Read this line in order,\nItem 139. Read this line in order,\nItem 140, Read this line in order,\nItem 141, Read this line in order,\nItem 142, Read this line in order,\nItem 143, Read this line in order,\nItem 144, Read this line in order,\nItem 145, Read this line in order,\nItem 146, Read this line in order,\nItem 147, Read this line in order.\nItem 148, Read this line in order,"
+    },
+    {
+      "case": "lowres_3col",
+      "model": "tessdata-best",
+      "dpi": 300,
+      "psm": 3,
+      "code": 0,
+      "cer": 0.04092261904761905,
+      "confidence": 89.73152926461984,
+      "seconds": 1.7872250999789685,
+      "recognized": "Document reading order audit\nItem 101. Read this line in order,\nItem 102. Read this line in order,\nItem 103. Read this line in order,\nItem 104, Read this line in order,\nItem 105. Read this line in order,\nItem 106. Read this line in order,\nItem 107. Read this line in order,\nItem 108, Read this line in order,\nItem 109. Read this line in order,\nItem 110. Read this line in order,\nItem 111, Read this line in order,\nItem 112. Read this line in order,\nItem 113, Read this line in order,\nItem 114, Read this line in order,\nItem 115. Read this line in order,\ntem 116. Read this line in order,\nItem 117. Read this line in order.\nItem 118, Read this line in order,\nItem 119, Read this line in order.\nItem 120. Read this line in order.\nItem 121. Read this line in order,\nItem 122, Read this line in order,\nItem 123, Read this line in order,\nItem 124. Read this line in order,\nItem 125. Read this line in order,\nItem 126. Read this line in order.\nItem 127. Read this line in order.\nItem 128, Read this line in order,\nItem 129. Read this line in order,\nItem 130. Read this line in order,\nItem 131. Read this line in order,\nItem 132. Read this line in order.\nItem 133, Read this line in order,\nItem 134. Read this line in order,\nItem 135. Read this line in order.\nItem 136. Read this line in order,\nItem 137. Read this line in order,\nItem 138, Read this line in order,\nItem 139. Read this line in order,\nItem 140. Read this line in order,\nItem 141. Read this line in order.\nItem 142. Read this line in order.\nItem 143, Read this line in order,\nItem 144, Read this line in order,\nItem 145, Read this line in order,\nItem 146, Read this line in order,\nItem 147. Read this line in order.\nItem 148, Read this line in order."
+    }
+  ]
+}

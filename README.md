@@ -41,7 +41,7 @@ Python 3.10 이상이 필요합니다. 아직 PyPI에는 없으므로 [릴리스
 python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
-wheel은 플랫폼마다 하나이고 의존성은 Pillow뿐입니다. 맞는 wheel을 자동으로 고르는 스크립트와 소스 설치는 [설치 안내](docs/guide.md#설치)를 보세요.
+wheel은 플랫폼마다 하나이고 Python 의존성은 Pillow뿐입니다. 맞는 wheel을 자동으로 고르는 스크립트와 소스 설치는 [설치 안내](docs/guide.md#설치)를 보세요. 위 설치 예시는 **릴리스 0.3.4** 기준이며, 아래 OCR·THR·격리 기능은 별도 개발본의 구현·검증 기록입니다.
 
 ## 빠른 시작
 
@@ -98,20 +98,53 @@ sailing-pdf document.pdf -o output --workers 8    # 파일로 내보내기
 + rows = doc[0].find_tables()[0].rows
 ```
 
-읽기 전용이며 PyMuPDF와 완전히 호환되지는 않습니다. 편집·주석·OCR은 지원하지 않고, `get_text("dict")`는 스키마가 다릅니다. 전체 대응표는 [사용 안내](docs/guide.md#pymupdf-대응표)에 있습니다.
+읽기 전용이며 PyMuPDF와 완전히 호환되지는 않습니다. 편집·주석은 지원하지 않고, `get_text("dict")`는 스키마가 다릅니다. 스캔 OCR은 아래 개발본에서 지원합니다. 전체 대응표는 [사용 안내](docs/guide.md#pymupdf-대응표)에 있습니다.
 
 ## 문서
 
 - **[사용 안내](docs/guide.md)** — 설치 옵션, API와 좌표계, CLI, 동시성, 진단 코드, 처리 제한
 - **[벤치마크](docs/benchmarks.md)** — 속도·정확도 측정 방법과 문서별 결과
+- **[OCR·THR·격리 안내](docs/ocr-and-isolation.md)** — 개발본의 설치 조건, API, 진단과 처리 한도
+- **[최신 OCR 검증 보고서](docs/ocr-quality.md)** — 잔여 오류 개선, 29개 문서 반복 측정과 한계
 - **[sailing 엔진](pdfium/README.md)** — PDFium 텍스트 추출 패치와 빌드
 - **[변경 내역](CHANGELOG.md)** — 버전별 변경 사항
 
-## 한계
+## 개발본: OCR·True Human Reading·격리 처리
 
-- **OCR이 없습니다.** 텍스트 층이 없는 스캔 쪽은 렌더링은 되지만 본문이 비어 있습니다.
-- 불규칙한 잡지 레이아웃이나 겹친 텍스트는 읽기 순서를 보장하지 않습니다.
-- 신뢰할 수 없는 PDF를 서버에서 처리한다면 프로세스 격리와 타임아웃을 함께 쓰세요.
+> 아래 내용은 2026-10-27에 구현·검증한 **로컬 개발본** 기준입니다. 해당 구현 소스는 아직 GitHub `main`에 반영되지 않았으며, 배포된 0.3.4 wheel에는 포함되어 있지 않습니다. 예시 API는 그 개발본에서 사용합니다.
+
+- **필요한 영역에 로컬 OCR** — 사용 가능한 텍스트 층이 없는 큰 스캔 이미지를 인식합니다. 긴 native 제목 아래의 스캔 본문도 처리하고, 이미 읽은 native 글자는 중복 인식하지 않도록 가립니다.
+- **사람의 읽기 순서를 따르는 THR** — 큰 구역 → 전폭 제목 → 열·패널 → 본문 순서로 분해하고, 한 구역을 완료한 뒤 이동합니다. OCR이 합쳐 버린 열과 잘게 나눈 문장을 단어 좌표로 복원하고, 표·그림·번호 조각도 배치합니다.
+- **이미지 근거 보정** — 낮은 신뢰도의 문제 단어만 최대 64개를 묶어 재인식하고, 한글 띄어쓰기와 점·쉼표는 실제 픽셀로 점검합니다. 정답 사전·LLM을 사용하지 않으며 원래 좌표와 결과 캐시를 유지합니다.
+- **시간·자원 제한** — OCR CPU 스레드 1개, 기본 인식 이미지 800만 픽셀, 1차 인식과 재인식 합계 30초로 제한합니다. `isolated=True`는 PDF 열기부터 별도 프로세스에서 처리하며 기본 60초·512 MiB 한도와 자식 프로세스 정리를 적용합니다.
+
+```python
+# OCR·THR 개발본에서 실행
+settings = sailing_pdf.Settings(ocr_languages="kor+eng", ocr_refine=True)
+result = sailing_pdf.extract("scan.pdf", settings=settings, isolated=True)
+print(result.markdown)
+for page in result.pages:
+    print(page.diagnostics.reading_order_strategy, page.diagnostics.warnings)
+```
+
+Tesseract 실행 파일과 `kor`·`eng` 언어 데이터는 별도 설치가 필요합니다. 모델을 실행 중 다운로드하지 않으며 GPU·외부 API는 필요 없습니다. 설치 경로는 `tesseract_command`와 `tessdata_dir`로 지정합니다. OCR이 없으면 `ocr_unavailable` 경고로 알립니다. 구성 요소별 라이선스와 재배포 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 확인하세요.
+
+### 직접 실행한 검증 결과
+
+| 항목 | 결과 |
+| --- | --- |
+| 본문 일치 | **29개 합성 회귀 PDF × 3회 = 87회 모두 일치** |
+| 문자 오류율 | **0%** — 대소문자·문장부호·단어 공백 포함, 줄바꿈·연속 공백 정규화 |
+| 읽기 순서 | **932개 항목**의 순서·누락·중복 검사와 **81개 좌표 배치 사례** 통과 |
+| 자동 회귀 테스트 | 전체 **193개** 통과; 대체 엔진·순수 Python 핵심 테스트 각각 **74개** 통과 |
+| 영문 스캔 1–3단 | 약 **0.47–0.94초/쪽**, 최대 트리 RSS 약 **105–109 MiB** |
+| 한글 스캔 1–2단 | 약 **1.11–1.76초/쪽**, 최대 트리 RSS 약 **121–125 MiB** |
+
+Windows x64·Python 3.15·Tesseract 5.4.0에서 측정했습니다. 시간은 3회 중앙값이며 import를 제외하고 렌더링·OCR 프로세스 시작·단어 보정·THR 처리를 포함합니다. 3도 기울임, 흐림, JPEG 압축, 작은 72dpi 글자, 긴 제목과 스캔 혼합, 패널, 한영 혼합 문장·약어·실제 쉼표·숫자 구분자를 시험했습니다.
+
+기존 25개 문서 중 남았던 한글 CER **2.45–4.89%**와 저해상도 3단 CER **4.39%**를 해당 입력에서 **0%**로 개선했습니다. 상세 조건과 원자료는 [최신 검증 보고서](docs/ocr-quality.md)와 [3회 측정 JSON](docs/self-audit-quality-after.json)에 있습니다.
+
+**검증 범위의 한계:** 이 결과는 정답을 아는 합성 회귀 문서에서 얻었습니다. 문서 앞쪽 제목·문단 경계의 재현은 본문 일치 지표에 포함하지 않습니다. 임의의 실문서, 손글씨, 심하게 손상된 글자, 자유 배치의 100% 인식을 보장하지 않습니다. 프로세스 격리는 파일·네트워크 권한을 제한하는 OS 샌드박스와 다릅니다.
 
 ## 개발
 

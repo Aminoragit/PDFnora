@@ -19,6 +19,18 @@ claim about a separately licensed external PyPI package. No PyMuPDF or
 PyMuPDF4LLM source code or dependency is included. This provenance notice
 does not certify a formal clean-room development process.
 
+sailing_pdf/_human_order.py adapts the project owner's True Human Reading
+design, at their request, from the manuscript (sections 4.2-4.6, Appendix A)
+and controlled layout scenarios in experiments/run_eval.py:
+  reference repository: true_human_reading_paper
+  reviewed revision: e1cd329 (Publish True Human Reading paper)
+The paper repository refers to an external production reading_order module
+which is not included there; no claim is made that it was copied or ported
+in full. This implementation uses hierarchical zones, spanning headers,
+center-based columns, bounded relaxed cuts, number/title anchoring and
+zone-completion validation. No evaluation-harness code requiring PyMuPDF,
+NumPy, model servers or VLMs is imported or distributed as a runtime dependency.
+
 Native table detection (sailing_pdf/tables.py) re-implements, on PDFium
 vector paths, the edge/intersection/cell method and default tolerances
 documented by pdfplumber (MIT License, Copyright (c) 2015, Jeremy

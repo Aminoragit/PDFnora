@@ -9,15 +9,20 @@ sailing_pdf's Apache-2.0 license applies to project-owned code; the components b
 | Engine binding layer `sailing_pdf/_pdfium` (from pypdfium2) | 5.14.0 code, package names changed | [Apache-2.0 OR BSD-3-Clause](https://github.com/pypdfium2-team/pypdfium2#licensing); texts in `sailing_pdf/_pdfium/licenses/pypdfium2` |
 | sailing engine: PDFium + `pdfium/sailing-text-extraction.patch` (bundled in Windows x64 wheels) | PDFium 156.0.8076.0 (`chromium/8076`) | [PDFium LICENSE](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE) (BSD-3-Clause) plus its linked libraries (abseil, agg23, fast_float, FreeType, ICU, lcms, libjpeg-turbo, OpenJPEG, libpng, llvm-libc, simdutf, zlib) and pdfium-binaries' build patches; texts in `sailing_pdf/_pdfium/licenses/pdfium` |
 | pypdfium2 (fallback engine where none is bundled) | 5.0.0, 5.14.0 | [Apache-2.0 OR BSD-3-Clause; upstream licensing](https://github.com/pypdfium2-team/pypdfium2#licensing), plus the PDFium build it ships |
-| Pillow | 12.3.0 | [MIT-CMU (HPND family) and bundled component notices; upstream license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
-| Tesseract (optional external executable; not bundled) | 5.4.0.20240606 | [Apache-2.0](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE); [Leptonica and build dependencies](https://github.com/tesseract-ocr/tesseract#license) keep their own notices |
-| Official tessdata / tessdata_fast language models (optional local data; not bundled) | `kor.traineddata` SHA-256 `6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2` in the local test run; English build hash in `docs/resilience-benchmark.json` | [tessdata Apache-2.0](https://github.com/tesseract-ocr/tessdata/blob/main/LICENSE), [tessdata_fast Apache-2.0](https://github.com/tesseract-ocr/tessdata_fast/blob/main/LICENSE) |
+| Pillow | 10.0.0, 12.3.0, 13.0.0 | [MIT-CMU (HPND family) and bundled component notices; upstream license](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
+| tesserocr (required pip dependency, including native OCR runtime) | 2.12.0; wheels include Tesseract 5.5.3 / Leptonica 1.87.0 | [MIT](https://github.com/sirfz/tesserocr/blob/master/LICENSE); native libraries keep the notices in each tesserocr wheel's `dist-info/licenses/` |
+| Tesseract / Leptonica (inside the dependency's wheels) | 5.5.3 / 1.87.0 | [Tesseract Apache-2.0](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE), [Leptonica BSD-2-Clause](https://github.com/DanBloomberg/leptonica/blob/master/leptonica-license.txt); codecs, toolchain runtimes and other linked libraries have their own terms |
+| Official tessdata_fast `kor` and `eng` models (bundled in wheel and sdist) | revision `87416418657359cb625c412a48b6e1d6d41c29bd`; file sizes and SHA-256 in `sailing_pdf/tessdata/NOTICE` | [Apache-2.0](https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE); original model bytes, full LICENSE and attribution NOTICE included in `sailing_pdf/tessdata/` |
 
-OCR calls the configured local executable through private pipes. It does not
-install or redistribute executables or models and never downloads a model at
-runtime. When distributing an OCR-enabled installer/container, preserve the
-licenses and notices for the exact Tesseract build, Leptonica, codecs and language
-models you include. The licenses of unrelated evaluation tools are not inherited:
+From 0.5.0, pip installs tesserocr's native runtime as a required dependency;
+sailing_pdf itself redistributes the two original language models with their
+Apache-2.0 license and notices. OCR runs in a private subprocess through pipes.
+It never downloads models or code at runtime. Dependency wheels retain their own
+license inventory; for example, the Windows tesserocr wheel includes LGPL-2.1
+libiconv alongside permissive components and Microsoft runtime notices. Do not
+describe the entire dependency stack as exclusively Apache/MIT. Preserve the
+exact distribution's notices and satisfy its terms when repackaging or modifying
+native dependencies. The licenses of unrelated evaluation tools are not inherited:
 the True Human Reading adaptation uses the project owner's design and layout
 scenarios, not the paper harness's PyMuPDF/NumPy dependencies (see NOTICE).
 
@@ -27,7 +32,7 @@ These experimental downloads stay outside the package, and no larger model is
 required or selected automatically by the refinement code. The final regression
 results in `docs/self-audit-quality-after.json` use the original model hashes
 recorded in that file. Word refinement uses the already selected executable and
-language models; there is no runtime model download or new Python dependency.
+language models; it does not download additional models at runtime.
 
 ## Documentation examples: real public PDFs
 

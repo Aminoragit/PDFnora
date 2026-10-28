@@ -35,13 +35,13 @@
 
 ## 安装
 
-需要 Python 3.10+。从 GitHub `main` 安装 0.4.2：
+支持 CPython 3.10–3.15。从 GitHub `main` 安装 0.5.0：
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-源码安装使用 Pillow 和 pypdfium2，有编译器时会构建可选 C 核心。现有 [wheel](https://github.com/Aminoragit/sailing_pdf/releases) 和[安装说明](docs/guide.zh-CN.md#安装)也可参考。OCR 需另行安装 Tesseract 程序和语言数据。
+**pip 同时安装 OCR 引擎及韩语、英语数据。** 安装后使用默认配置即可离线识别。[支持平台](docs/guide.zh-CN.md#安装)。
 
 ## 快速开始
 
@@ -130,7 +130,7 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 
 ## 局限
 
-- 可选本地 Tesseract OCR 处理没有可用文本层的扫描内容，也支持原生标题与扫描正文混合的页面，并限制像素、线程和执行时间。需单独安装程序和语言数据；缺失时返回 `ocr_unavailable`。
+- 默认提供本地韩语、英语 OCR，pip 同时安装引擎及两种语言数据，识别可离线运行。支持无可用文本层的扫描及混合页面，并限制像素、线程和执行时间。
 - 应用 True Human Reading 的区域、标题、栏中心、分隔线、边框和编号锚定。模糊布局和低质量扫描仍需检查。
 - `extract(..., isolated=True)` / `extract_isolated()` 从打开 PDF 开始隔离，默认限制 60 秒、512 MiB；不等同于操作系统权限沙箱。
 

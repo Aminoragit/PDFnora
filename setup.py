@@ -26,7 +26,7 @@ from setuptools.dist import Distribution
 ROOT = Path(__file__).resolve().parent
 ENGINE_DIR = Path("sailing_pdf", "_pdfium", "_raw")
 LOCAL_ENGINE = ROOT / "build" / "pdfium" / "chromium-8076-sailing-win-x64" / "pdfium.dll"
-BASE_REQUIREMENTS = ["Pillow>=10.0"]
+BASE_REQUIREMENTS = ["Pillow>=10.0", "tesserocr==2.12.0"]
 FALLBACK_ENGINE = "pypdfium2>=5.0,<6"
 
 

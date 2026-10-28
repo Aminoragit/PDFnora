@@ -15,9 +15,15 @@
 
 ## インストール
 
-Python **3.10 以上**。PyPI には未公開です。
+CPython **3.10–3.15**。PyPI には未公開です。
 
-OCR・THR・分離処理を含む **0.4.2** は `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` でインストールします。以下の `0.3.4` は既存リリースの wheel ファイル名の例です。
+**0.5.0** は次の1コマンドでインストールします。OCR エンジンと韓国語・英語データも含み、標準設定でオフライン認識できます。
+
+```bash
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+```
+
+自動インストール対応: Windows x64、Linux x86_64・aarch64（glibc 2.27 以上）、macOS 15 以上（Intel・Apple silicon）。OCR 依存のビルド済み wheel に基づきます。Windows ARM64・32ビット・古い OS は対象外です。以下の `0.3.4` ファイル名とタグは以前のリリースの例です。
 
 ### リリース wheel
 
@@ -55,7 +61,7 @@ python tools/install_wheel.py --show                   # この Python が必要
 
 ### エンジン
 
-リリース wheel には sailing エンジン（テキスト抽出向けにパッチを当てた PDFium）とネイティブコアが入っており、依存は `Pillow>=10.0` だけです。
+現在の依存は `Pillow>=10.0` と `tesserocr==2.12.0` です。pip が Tesseract・Leptonica 入りの OCR wheel を導入し、sailing_pdf は韓国語・英語モデルを同梱します。実行ファイルの別途インストールやデータ取得は不要です。
 
 - エンジンが入っていないインストール（ソースからのインストール、その他のプラットフォーム）には `pypdfium2`（>=5.0,<6）が依存として入り、その PDFium を代替エンジンとして使います。結果は同じで、テキストのみの抽出だけが遅くなります。
 - 使用中のエンジンは `sailing_pdf.engine_info()`（バージョン、エンジン、内蔵エンジン・ネイティブコア・テキスト専用パーサーの有無）と結果の `engine_version` に表れ、`SAILING_PDF_ENGINE=bundled|pypdfium2` で選べます。
@@ -120,7 +126,7 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`（結合セル）、`Table.markdown`、`Table.bbox` もあり |
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 同じ | `save()` は上書きしない |
 | `page.rect`、`page.rotation` | 同じ | `rect` は `Box(x0, y0, x1, y1)` |
-| スキャン OCR | 任意のローカル Tesseract | [OCR/THR/分離ガイド](ocr-and-isolation.md) |
+| スキャン OCR | 標準搭載の韓国語・英語 OCR | [OCR/THR/分離ガイド](ocr-and-isolation.md) |
 | 編集、注釈、フォーム、署名、他形式 | 非対応 | |
 
 ### 座標と番号
@@ -175,7 +181,7 @@ sailing-pdf protected.pdf --ask-password
 ## 制限事項と処理上限
 
 - PDFium が開けない破損ファイルは `pdf_open_failed` で失敗します。pdf.js 回帰コーパス 678 件中 8 件が該当し、PyMuPDF が内容を復元できるのはそのうち 1 件（Brotli 圧縮、PDF 2.0 の新フィルター）です。
-- 任意のローカル Tesseract OCR と THR で、有効なテキスト層がないスキャンやネイティブ見出しとスキャン本文が混在するページを読みます。プログラムと言語データは別途インストールし、ない場合は `ocr_unavailable` を返します（[設定](ocr-and-isolation.md)）。
+- 標準搭載の韓国語・英語 OCR と THR で、テキスト層のないスキャンや混在ページを読みます。pip にエンジンと言語データを含み、実行時のモデル取得は行いません（[設定](ocr-and-isolation.md)）。
 - 領域ごとの列変更、重なった OCR ボックス、パネル、番号片を処理します。曖昧な自由配置と低品質スキャンは確認が必要です。
 - 表の 1 行目を Markdown のヘッダーにします。本当に空のセルは文字が "" のセルで、どのセルも覆わない位置（L 字形の表の空いた角など）にはセルがありません。描かれた罫線が重なるとセルも重なることがあります。CropBox で切れた表は除外して警告します。
 - SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。

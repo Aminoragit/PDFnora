@@ -257,6 +257,11 @@ jobs:
               requires = meta.get_all("Requires-Dist") or []
               assert any(n.endswith("/_pdfium/_raw/" + binary) for n in names), path
               assert not any(r.startswith("pypdfium2") for r in requires), (path, requires)
+              assert any(r.startswith("tesserocr==2.12.0") for r in requires), (path, requires)
+              assert "sailing_pdf/tessdata/kor.traineddata" in names, path
+              assert "sailing_pdf/tessdata/eng.traineddata" in names, path
+              assert "sailing_pdf/tessdata/LICENSE" in names, path
+              assert "sailing_pdf/tessdata/NOTICE" in names, path
               # the engine's license texts inside the package, not only in dist-info
               assert any(n.startswith("sailing_pdf/_pdfium/licenses/pdfium/") for n in names), path
               assert any(n.startswith("sailing_pdf/_pdfium/licenses/pypdfium2/") for n in names), path

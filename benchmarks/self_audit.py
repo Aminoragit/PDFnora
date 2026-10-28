@@ -366,15 +366,17 @@ def run(args, directory):
             "max_tree_rss_mib": max(m["peak_tree_rss_mib"] for m in measurements)})
     source_hashes = {name: hashlib.sha256((ROOT / "sailing_pdf" / name).read_bytes()).hexdigest()
                      for name in ("_human_order.py", "_ocr.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py",
-                                  "tables.py", "extraction.py", "document.py")}
-    version = subprocess.run([args.tesseract, "--version"], capture_output=True, timeout=10,
+                                  "tables.py", "extraction.py", "document.py", "_ocr_runtime.py", "_tesseract.py")}
+    from sailing_pdf._ocr_runtime import command, TESSDATA
+    from sailing_pdf import Settings
+    prefix = command(Settings(tesseract_command=args.tesseract))
+    version = subprocess.run([*prefix, "--version"], capture_output=True, timeout=20,
         check=True, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0).stdout.decode().splitlines()[0]
     models = {}
-    if args.tessdata_dir:
-        for language in ("eng", "kor"):
-            path = args.tessdata_dir / (language + ".traineddata")
-            if path.is_file():
-                models[language] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for language in ("eng", "kor"):
+        path = (args.tessdata_dir or TESSDATA) / (language + ".traineddata")
+        if path.is_file():
+            models[language] = hashlib.sha256(path.read_bytes()).hexdigest()
     report = {"python": platform.python_version(), "platform": platform.system(),
         "cpu": platform.processor(), "logical_cpus": os.cpu_count(),
         "tesseract": version, "model_sha256": models,
@@ -406,12 +408,10 @@ def main():
     parser.add_argument("--no-refine", action="store_true", help="Measure the same input with refinement disabled")
     parser.add_argument("--input", help=argparse.SUPPRESS)
     parser.add_argument("--languages", default="eng", help=argparse.SUPPRESS)
-    local_data = ROOT / ".venv" / "tessdata"
-    parser.add_argument("--tessdata-dir", type=Path, default=local_data if local_data.is_dir() else None)
+    parser.add_argument("--tessdata-dir", type=Path, help="Override the packaged language data")
     parser.add_argument("--korean-font", type=Path, default=Path("C:/Windows/Fonts/malgun.ttf")
                         if os.name == "nt" else Path("/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
-    parser.add_argument("--tesseract", default="C:/Program Files/Tesseract-OCR/tesseract.exe"
-                        if os.name == "nt" else "tesseract")
+    parser.add_argument("--tesseract", default="auto")
     args = parser.parse_args()
     if args.input:
         _child(args)

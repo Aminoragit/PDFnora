@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0 — 2026-10-28
+
+- Include Korean and English OCR in a normal pip installation: require the
+  tesserocr native-runtime wheel and ship both official tessdata_fast models,
+  their original license, provenance and SHA-256 values in wheel and sdist.
+  Default to `kor+eng`, without external executable setup or runtime downloads.
+- Run the pip OCR runtime in the existing bounded subprocess protocol, preserving
+  deadlines, pixel limits, one CPU thread, word coordinates and refinement.
+  Retain explicit engine/data overrides and reuse an existing system engine if
+  the native dependency cannot load, with a diagnostic warning.
+- Remove raster grid lines for bilingual scan-only tables while preserving
+  contextual OCR of mixed native Korean report pages. Re-read low-confidence
+  digit/pipe script confusions from their pixels with confidence-gain gates;
+  short numeric values remain unchanged.
+- Preserve real-document label and typewriter repairs with the new runtime:
+  require strong pixel evidence for Latin-looking Korean cells and matching
+  resampling variants for small-confidence-gain Latin repairs. Both variants
+  count toward the existing 64-frame, pixel and time budgets.
+- Verify default bilingual OCR with an empty PATH and invalid external data
+  path, including isolated extraction and packaged language-data integrity.
+
 ## 0.4.2 — 2026-10-28
 
 - Re-read low-confidence Korean grid cells independently of neighboring text

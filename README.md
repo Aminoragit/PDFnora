@@ -7,7 +7,7 @@
 **PDF의 텍스트·표·이미지를 읽기 순서대로 추출하는 로컬 Python 라이브러리**
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Version](https://img.shields.io/badge/version-0.4.2-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-2563eb)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **한국어** · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
@@ -32,13 +32,13 @@ sailing_pdf는 보고서·논문·업무 양식의 내용을 **검색·RAG·문�
 
 ## 설치
 
-Python **3.10 이상**. 현재 버전은 GitHub에서 설치합니다.
+CPython **3.10–3.15**. 현재 버전은 GitHub에서 설치합니다.
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-소스 설치는 Pillow와 pypdfium2를 사용하며, 컴파일러가 있으면 C 코어를 빌드합니다. OCR에는 **Tesseract 실행 파일과 사용할 언어 데이터**가 별도로 필요합니다. 한글·영문 문서는 `kor`·`eng` 데이터를 설치하세요. 실행 중 모델을 다운로드하지 않습니다. [플랫폼별 설치·엔진 안내](docs/guide.md#설치)
+**pip 설치에 한국어·영어 OCR 엔진과 언어 데이터가 함께 포함됩니다.** 설치 후 기본 설정으로 오프라인 인식이 가능합니다. [지원 플랫폼](docs/guide.md#설치)
 
 ## 빠른 시작
 
@@ -55,9 +55,7 @@ print(result.markdown)
 ### 한글 스캔과 서버 처리
 
 ```python
-settings = sailing_pdf.Settings(ocr_languages="kor+eng")
-
-result = sailing_pdf.extract("scan.pdf", settings=settings, isolated=True)
+result = sailing_pdf.extract("scan.pdf", isolated=True)
 print(result.markdown)
 
 for page in result.pages:
@@ -85,7 +83,7 @@ sailing_pdf.extract("report.pdf", "output", workers=4)
 
 ```bash
 sailing-pdf report.pdf --format json
-sailing-pdf scan.pdf --ocr-languages kor+eng --isolated -o output
+sailing-pdf scan.pdf --isolated -o output
 ```
 
 파일 내보내기는 새 디렉터리에 다음 결과를 만듭니다.
@@ -181,7 +179,7 @@ Windows 11·Python 3.15·16 논리 코어·내장 PDFium 엔진과 C 코어, PyM
 
 | 라이브러리 | 주로 제공하는 기능 | OCR·실행 방식 | 코드 라이선스 |
 | --- | --- | --- | --- |
-| **sailing_pdf** | **PDF 읽기 순서·표·이미지 → Markdown·JSON**, 좌표·병합 정보, 격리 추출 | PDFium·좌표 기반 분석 + 선택적 로컬 Tesseract. GPU·LLM 불필요 | Apache-2.0 |
+| **sailing_pdf** | **PDF 읽기 순서·표·이미지 → Markdown·JSON**, 좌표·병합 정보, 격리 추출 | PDFium·좌표 기반 분석 + 기본 포함된 한글·영문 OCR. GPU·LLM 불필요 | Apache-2.0 |
 | [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html) | PDF 추출·렌더링·편집·주석·표 등 범용 처리 | MuPDF 기반. [OCR 엔진 연동](https://pymupdf.readthedocs.io/en/latest/ocr/index.html) 지원 | [AGPL-3.0 / 상용](https://pymupdf.io/licensing) |
 | [pdfplumber](https://github.com/jsvine/pdfplumber) | 문자·선·영역의 상세 분석, 표 추출과 시각적 디버깅 | pdfminer.six 기반. OCR은 별도 구성 | MIT |
 | [pypdf](https://pypdf.readthedocs.io/en/stable/) | PDF 병합·분할·변환·메타데이터와 텍스트 추출 | 순수 Python. [스캔은 별도 OCR 필요](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) | [BSD](https://github.com/py-pdf/pypdf/blob/main/LICENSE) |
@@ -208,10 +206,10 @@ sailing_pdf는 **PDF 추출을 로컬 CPU 환경의 서비스에 연결할 때**
 ## 지원 범위
 
 - 읽기 순서와 OCR 정확도는 문서 품질·레이아웃에 따라 달라집니다. 손글씨·심한 훼손·자유 배치의 완전한 인식을 보장하지 않습니다.
-- OCR 실행 파일·언어 데이터가 없거나 인식이 실패하면 진단 경고를 반환합니다. 중요한 추출 작업은 `page.diagnostics.warnings`를 확인하세요.
+- OCR이 실패하거나 처리 한도를 넘으면 진단 경고를 반환합니다. 중요한 추출 작업은 `page.diagnostics.warnings`를 확인하세요.
 - `isolated=True`의 기본 한도는 60초·512 MiB입니다. 프로세스·자원 격리이며 파일·네트워크 권한을 제한하는 OS 샌드박스는 아닙니다.
 
-정답이 있는 합성 PDF 29개 × 3회에서 본문·문장부호·단어 공백이 일치했고, 읽기 순서 932개 항목·좌표 배치 81개 사례를 통과했습니다. 이 수치는 임의 실문서의 정확도를 뜻하지 않습니다. [정확도 측정 범위](docs/ocr-quality.md) · [회귀 원자료](docs/self-audit-0.4.2.json)
+정답이 있는 합성 PDF 29개 × 3회에서 본문·문장부호·단어 공백이 일치했고, 읽기 순서 932개 항목·좌표 배치 81개 사례를 통과했습니다. 이 수치는 임의 실문서의 정확도를 뜻하지 않습니다. [정확도 측정 범위](docs/ocr-quality.md) · [회귀 원자료](docs/self-audit-0.5.0.json) · [pip OCR 검증](docs/pip-ocr-installation.md)
 
 ## 문서와 라이선스
 

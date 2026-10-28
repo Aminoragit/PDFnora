@@ -152,14 +152,14 @@ class Settings:
     max_json_bytes: int = 256 * 1024 * 1024
     worker_timeout: float | None = None  # seconds for extract(workers=N > 1); None waits
     ocr: str = "auto"  # auto: image-dominated pages with little native text; off / force
-    ocr_languages: str = "eng"
+    ocr_languages: str = "kor+eng"
     ocr_dpi: int = 300  # capped by scan resolution and max_ocr_pixels
     ocr_psm: int = 0  # 0: choose single-block / automatic layout from ink projections
     ocr_refine: bool = True  # image-grounded word crops, punctuation and spacing
     max_ocr_pixels: int = 8_000_000
     ocr_timeout: float = 30.0
     ocr_min_confidence: float = 60.0
-    tesseract_command: str = "tesseract"
+    tesseract_command: str = "auto"  # pip-installed runtime; custom executable is optional
     tessdata_dir: str | None = None
     isolation_timeout: float = 60.0
     isolation_memory_mb: int = 512

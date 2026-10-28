@@ -82,7 +82,8 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
 
     Cells are recognized independently of rules and adjacent text. Low-resolution
     word crops include unassigned edge ink, bounded by neighboring word midpoints.
-    A one-letter repair needs >=93 confidence and a >=3-point gain. Cell repairs
+    A one-letter repair needs >=93 confidence and a >=3-point gain, or matching
+    bicubic/bilinear retries with a >=1-point gain. Cell repairs
     need >=90 confidence and a >=3-point gain. Numeric values retain every digit;
     label-only script repairs have separate, stricter evidence gates.
     No native glyph, dictionary or document-specific answer reaches this code.
@@ -97,11 +98,19 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
         return lines, ('ocr_region_limit_exceeded',)
     if not targets:
         return lines, ()
-    limited, targets = len(targets) > 64, targets[:64]
-    frames, transforms, pixels = [], [], 0
+    # Count actual TIFF frames, including both low-resolution word variants.
+    selected, count = [], 0
+    for target in targets:
+        cost = 2 if target[0] == 'word' else 1
+        if count + cost > 64:
+            break
+        selected.append(target)
+        count += cost
+    limited, targets = len(selected) < len(targets), selected
+    frames, owners, transforms, pixels = [], [], [], 0
     sx, sy = image.width / dimensions[0], image.height / dimensions[1]
     try:
-        for kind, box, _members, _original in targets:
+        for index, (kind, box, _members, _original) in enumerate(targets):
             inset = .8 if kind == 'cell' else 0
             bounds = (max(0, math.floor((box.x0 + inset) * sx)),
                       max(0, math.floor((box.y0 + inset) * sy) - (kind == 'word')),
@@ -118,12 +127,15 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
                         bounds = (bounds[0] + left, bounds[1], bounds[0] + right, bounds[3])
                 factor = min(3, max(1, math.ceil(settings.ocr_dpi / (sx * 72)))) if kind == 'word' else 1
             size = ((bounds[2] - bounds[0]) * factor, (bounds[3] - bounds[1]) * factor)
-            pixels += (size[0] + 20) * (size[1] + 20)
+            modes = (Image.Resampling.BICUBIC, Image.Resampling.BILINEAR) if kind == 'word' else (Image.Resampling.BICUBIC,)
+            pixels += (size[0] + 20) * (size[1] + 20) * len(modes)
             if pixels > min(settings.max_ocr_pixels, settings.max_page_pixels):
                 return lines, ('ocr_region_limit_exceeded',)
             with image.crop(bounds) as crop:
-                with crop.resize(size, Image.Resampling.BICUBIC) as resized:
-                    frames.append(ImageOps.expand(resized, border=10, fill=255))
+                for mode in modes:
+                    with crop.resize(size, mode) as resized:
+                        frames.append(ImageOps.expand(resized, border=10, fill=255))
+                        owners.append(index)
             transforms.append((bounds[0], bounds[1], factor))
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -144,12 +156,11 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
         for row in csv.DictReader(io.StringIO(data.decode('utf-8-sig')), delimiter='\t', quoting=csv.QUOTE_NONE):
             if row.get('level') == '5' and (row.get('text') or '').strip():
                 page = int(row['page_num']) - 1
-                if 0 <= page < len(targets):
+                if 0 <= page < len(frames):
                     rows.setdefault(page, []).append(row)
-        removed, additions, replacements = set(), [], {}
-        for index, raw in rows.items():
-            kind, box, members, original = targets[index]
-            frame = frames[index]
+        alternatives = {}
+        for page, raw in rows.items():
+            frame = frames[page]
             writer = io.StringIO()
             fields = list(raw[0])
             output = csv.DictWriter(writer, fieldnames=fields, delimiter='\t', quoting=csv.QUOTE_NONE)
@@ -161,8 +172,15 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
                 continue
             text = ''.join(w.text for w in words)
             score = _score(words)
+            alternatives.setdefault(owners[page], []).append((score, text, words))
+        removed, additions, replacements = set(), [], {}
+        for index, variants in alternatives.items():
+            kind, box, members, original = targets[index]
+            score, text, words = max(variants, key=lambda value: value[0])
             if kind == 'word':
-                if not (_one_edit(original.text, text) and score >= 93 and score >= _score(members) + 3):
+                agreement = sum(value[1] == text and value[0] >= 80 for value in variants) >= 2
+                gain = 1 if agreement else 3
+                if not (_one_edit(original.text, text) and score >= 93 and score >= _score(members) + gain):
                     continue
                 revised = Word(text, original.bbox)
                 revised.__dict__.update({k: v for k, v in original.__dict__.items() if k not in ('text', 'bbox')})
@@ -179,12 +197,16 @@ def refine_regions(image, lines, dimensions, groups, command, *, run, settings, 
                 label_digit = (not digits(substantial) and len(digits(words)) == 1
                                and letters(substantial) == letters(words)
                                and any('\uac00' <= c <= '\ud7af' for c in letters(words)))
+                latin_label = (not digits(substantial) and len(digits(words)) == 1
+                               and re.fullmatch('[A-Za-z]{2,6}', letters(substantial))
+                               and re.fullmatch('[\uac00-\ud7af]+', letters(words))
+                               and _score(members) < 50 and score >= _score(members) + 40)
                 script_repair = (not digits(words) and bool(digits(substantial))
                                  and any('\uac00' <= c <= '\ud7af' for c in letters(substantial))
                                  and any('\uac00' <= c <= '\ud7af' for c in letters(words))
                                  and score >= 93 and score >= _score(members) + 8)
                 if (score < 90 or score < _score(members) + 3
-                        or digits(words) != digits(substantial) and not (label_digit or script_repair)):
+                        or digits(words) != digits(substantial) and not (label_digit or latin_label or script_repair)):
                     continue
                 left, top, factor = transforms[index]
                 for word in words:

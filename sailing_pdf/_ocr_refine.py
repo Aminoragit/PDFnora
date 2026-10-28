@@ -195,7 +195,7 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
         for word_index, word in enumerate(words):
             core = word.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
             candidate = (re.fullmatch(r"[A-Za-z0-9|]{2,16}", core) and
-                         (any(char.isalpha() for char in core) or len(core) >= 4))
+                         (any(char.isalpha() for char in core) or len(core) >= 4 or "|" in core))
             if (not candidate or getattr(word, "confidence", 100) >= (85 if korean else 80)):
                 continue
             before = any(_hangul(w.text) for w in words[max(0, word_index - 2):word_index])
@@ -266,9 +266,12 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
             valid_word = (text.isascii() and text.isalpha()
                           and len(text) == len(original.text)
                           and sum(a.casefold() != b.casefold() for a, b in zip(text, original.text)) <= 1)
-            numeric_word = (kind == "script" and core.isdigit() and len(core) >= 4
+            numeric_word = (kind == "script" and
+                            (core.isdigit() and len(core) >= 4
+                             or "|" in core and re.fullmatch(r"[0-9|]{2,16}", core))
                             and retry_core.isascii() and retry_core.isalpha() and 2 <= len(retry_core) <= 16
-                            and score >= 95 and score >= getattr(original, "confidence", 100) + 20)
+                            and score >= (90 if "|" in core else 95)
+                            and score >= getattr(original, "confidence", 100) + 20)
             numeric_marks = (core.isdigit() and re.fullmatch(r"\d+(?:[.,]\d+)+", text)
                              and re.sub(r"[.,]", "", text) == core and score >= 90)
             if ((valid_script or valid_word or numeric_word or numeric_marks) and score >= (85 if kind == "script" else 90)

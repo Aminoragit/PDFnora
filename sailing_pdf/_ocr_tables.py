@@ -135,6 +135,24 @@ def without_rules(image, groups, dimensions):
     return cleaned
 
 
+def grid_only(image, groups, dimensions):
+    """A table-only raster can contain an invisible native text layer."""
+    from PIL import Image
+    ratio = min(1, 800 / max(image.size))
+    size = tuple(max(1, round(v * ratio)) for v in image.size)
+    with image.resize(size, Image.Resampling.BOX) as small:
+        with small.point(lambda p: 255 if p < 150 else 0) as ink:
+            bounds = ink.getbbox()
+    if bounds is None:
+        return False
+    x0, y0, x1, y1 = (bounds[i] * dimensions[i % 2] / size[i % 2] for i in range(4))
+    for cells in groups:
+        left, top, right, bottom = tables.cells_bbox(cells)
+        if len(cells) >= 4 and left - 3 <= x0 and top - 3 <= y0 and x1 <= right + 3 and y1 <= bottom + 3:
+            return True
+    return False
+
+
 def _word_rows(words):
     rows = []
     for word in sorted(words, key=lambda w: (w.bbox.center_y, w.bbox.x0)):

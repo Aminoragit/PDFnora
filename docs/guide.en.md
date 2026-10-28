@@ -15,9 +15,15 @@
 
 ## Installation
 
-Python **3.10+**. Not yet on PyPI.
+CPython **3.10–3.15**. Not yet on PyPI.
 
-Install **0.4.2**, including OCR, THR and isolation, with `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`. The `0.3.4` filenames below are examples of existing release wheels.
+Install **0.5.0** with one command. pip also installs the OCR runtime and Korean/English data; default recognition works offline.
+
+```bash
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+```
+
+Automatic installation supports Windows x64, Linux x86_64/aarch64 (glibc 2.27+), and macOS 15+ (Intel/Apple silicon), based on the OCR dependency's prebuilt wheels. Windows ARM64, 32-bit systems and older OS versions are outside this automatic-installation matrix. The `0.3.4` filenames and platform tags below describe previous releases.
 
 ### Release wheels
 
@@ -55,7 +61,7 @@ Download the repository and run `python -m pip install .` in its root.
 
 ### Engine
 
-The release wheels contain the sailing engine (PDFium patched for text extraction) and the native core, and depend on `Pillow>=10.0` alone.
+Current installations require `Pillow>=10.0` and `tesserocr==2.12.0`. pip installs the OCR wheel containing Tesseract and Leptonica; sailing_pdf ships Korean/English models. No separate executable installation or data download is required.
 
 - Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine. Results are identical; only text-only extraction is slower.
 - `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one.
@@ -120,7 +126,7 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | plus `Table.cells` (merged cells), `Table.markdown`, `Table.bbox` |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | same | `save()` never overwrites |
 | `page.rect`, `page.rotation` | same | `rect` is `Box(x0, y0, x1, y1)` |
-| scan OCR | optional local Tesseract | [OCR/THR/isolation guide](ocr-and-isolation.md) |
+| scan OCR | built-in Korean/English local OCR | [OCR/THR/isolation guide](ocr-and-isolation.md) |
 | editing, annotations, forms, signatures, other formats | not supported | |
 
 ### Coordinates and numbering
@@ -175,7 +181,7 @@ Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `ro
 ## Limitations and limits
 
 - Damaged files PDFium cannot open fail with `pdf_open_failed`: 8 of the 678 files in the pdf.js regression corpus. PyMuPDF recovers content from one of them (Brotli-compressed streams, a new PDF 2.0 filter).
-- Optional local Tesseract OCR and THR order reconstruction handle scans without a usable text layer, including mixed native/scan pages. Install the executable/language data separately; missing OCR produces `ocr_unavailable` ([configuration](ocr-and-isolation.md)).
+- Built-in Korean/English OCR and THR handle scans without a usable text layer, including mixed native/scan pages. pip includes the runtime and language data; recognition never downloads models ([configuration](ocr-and-isolation.md)).
 - Regional column changes, overlapping OCR boxes, panels and number fragments are handled; ambiguous free-form layouts and poor scans still require review.
 - The first table row becomes the Markdown header. A really empty cell is a cell with text ""; a position no cell covers (the free corner of an L-shaped table) has no cell. Cells overlap where the drawn rules do. Tables cut by the CropBox are skipped with a warning.
 - JPEGs with an SMask are exported byte for byte, without transparency (as PyMuPDF's `extract_image()` does).

@@ -10,12 +10,13 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [{ name = "Aminoragit" }]
-license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "sailing_pdf/_pdfium/licenses/*/*"]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "sailing_pdf/_pdfium/licenses/*/*", "sailing_pdf/tessdata/LICENSE", "sailing_pdf/tessdata/NOTICE"]
 keywords = [
     "pdf", "pdfium", "pdf-extraction", "text-extraction", "table-extraction",
     "reading-order", "pymupdf-alternative", "rag", "document-parsing",
 ]
-# Dependencies (setup.py): Pillow>=10.0, plus pypdfium2>=5.0,<6 as the PDF engine for any
+# Dependencies (setup.py): Pillow>=10.0 and the native tesserocr OCR runtime, plus
+# pypdfium2>=5.0,<6 as the PDF engine for any
 # build that does not bundle the sailing engine. Lower bounds are the oldest versions the
 # test suite has passed with.
 classifiers = [
@@ -57,6 +58,7 @@ sailing_pdf = [
     "py.typed",
     "_pdfium/*.json", "_pdfium/_raw/*.json",
     "_pdfium/licenses/*/*",
+    "tessdata/*.traineddata", "tessdata/LICENSE", "tessdata/NOTICE",
 ]
 
 [tool.setuptools.exclude-package-data]

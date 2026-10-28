@@ -1,29 +1,27 @@
 # OCR, True Human Reading, 격리 처리
 
-버전 0.4.0부터 지원합니다. 소스 설치로 사용할 수 있으며, 0.3.4 wheel에는 포함되지 않습니다.
+버전 0.5.0은 pip 설치에 OCR 엔진과 한국어·영어 데이터를 기본 포함합니다.
 
 스캔 PDF의 글자는 로컬 Tesseract로 인식하고, 인식한 요소의 순서는 **True Human
 Reading(THR)의 계층 구역화**로 복원합니다. 일반 텍스트 PDF에는 OCR을 실행하지
-않습니다. 추가 Python 런타임 의존성이나 GPU, 외부 API, 모델 서버는 필요 없습니다.
+않습니다. GPU, 외부 API, 모델 서버는 필요 없습니다.
 
 ## 설치와 사용
 
-Tesseract 4/5 실행 파일과 인식할 언어의 `.traineddata`가 필요합니다. 공식
-[tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast)는 정수형 모델이며
-속도와 메모리 사용을 우선할 때 쓸 수 있습니다. Tesseract와 언어 데이터는 이
-라이브러리의 wheel에 포함하지 않으며 **실행 중 다운로드하지 않습니다**.
+```bash
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+```
+
+pip가 `tesserocr==2.12.0`의 Tesseract·Leptonica 포함 wheel을 함께 설치합니다.
+공식 [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast)의 한국어·영어
+데이터는 sailing_pdf의 wheel과 소스 패키지에 들어 있습니다. 기본 언어는
+`kor+eng`이며 설치 후 오프라인으로 인식합니다. 별도 실행 파일 설치, PATH 설정,
+언어 데이터 다운로드는 필요 없습니다. [지원 플랫폼](guide.md#설치).
 
 ```python
 import sailing_pdf
 
-settings = sailing_pdf.Settings(
-    ocr_languages="kor+eng",          # 해당 언어 데이터가 설치되어 있어야 함
-    # tesseract_command="/path/to/tesseract",
-    # tessdata_dir="/path/to/tessdata",
-    isolation_timeout=60,
-    isolation_memory_mb=512,
-)
-result = sailing_pdf.extract("scan.pdf", settings=settings, isolated=True)
+result = sailing_pdf.extract("scan.pdf", isolated=True)
 print(result.markdown)
 for page in result.pages:
     print(page.diagnostics.reading_order_strategy, page.diagnostics.warnings)
@@ -38,15 +36,22 @@ for page in result.pages:
 사용하세요. PDF 원본에 검색용 텍스트 층을 쓰거나 파일을 수정하지는 않습니다.
 
 ```bash
-sailing-pdf scan.pdf --ocr-languages kor+eng --isolated --timeout 60 --memory-mb 512
-sailing-pdf scan.pdf -o output --ocr-languages kor+eng --isolated
+sailing-pdf scan.pdf --isolated
+sailing-pdf scan.pdf -o output --isolated
 sailing-pdf document.pdf --ocr off --no-tables
 ```
 
-PATH의 실행 파일을 우선하며 Windows에서는 일반 Tesseract 설치 경로도 확인합니다.
-여러 설치가 있으면 `tesseract_command` / `--tesseract`로 명시하세요. 언어 데이터
-경로는 `tessdata_dir` / `--tessdata-dir`로 지정할 수 있습니다. 한글 데이터가
-없는 설치에서 `kor+eng`를 요청하면 `ocr_failed`가 나옵니다.
+기본 `tesseract_command="auto"`는 pip의 OCR 런타임을 별도 프로세스에서 실행하며
+외부 `TESSDATA_PREFIX` 대신 패키지 데이터를 사용합니다. 호스트 정책 등으로 해당
+런타임을 로드하지 못하면 이미 설치된 시스템 Tesseract를 같은 시간 한도 안에서
+시도하고 `ocr_runtime_fallback` 경고를 남깁니다. 엔진이 모두 없으면
+`ocr_unavailable`, 데이터 로드·인식에 실패하면 `ocr_failed`를 반환합니다.
+
+고급 설정에서만 `tesseract_command` / `--tesseract`로 다른 실행 파일을,
+`tessdata_dir` / `--tessdata-dir`로 다른 언어 데이터를 지정할 수 있습니다.
+영문 전용 작업은 `Settings(ocr_languages="eng")`로 언어를 좁힐 수 있습니다.
+설치·오프라인 검증은 [pip 설치 검증](pip-ocr-installation.md), 구성 요소별 라이선스는
+[제3자 고지](../THIRD_PARTY_NOTICES.md)에 있습니다.
 
 ## 필요한 쪽만 인식
 

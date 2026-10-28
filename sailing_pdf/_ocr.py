@@ -6,10 +6,8 @@ import csv
 import io
 import math
 import os
-import shutil
 import time
 from dataclasses import replace
-from pathlib import Path
 
 from ._engine import PdfiumError, pdfium_raw
 from ._process import run_bounded
@@ -385,18 +383,9 @@ def recover(page, layout, glyphs, settings, memo):
     except (PdfiumError, OSError):
         return failed("ocr_failed")
 
-    executable = shutil.which(settings.tesseract_command)
-    if executable is None and os.name == "nt" and settings.tesseract_command == "tesseract":
-        for base in (os.environ.get("ProgramFiles"), os.environ.get("LOCALAPPDATA")):
-            if base:
-                for relative in ("Tesseract-OCR/tesseract.exe", "Programs/Tesseract-OCR/tesseract.exe"):
-                    candidate = Path(base, relative)
-                    if candidate.is_file():
-                        executable = str(candidate)
-                        break
-            if executable is not None:
-                break
-    if executable is None:
+    from . import _ocr_runtime
+    prefix = _ocr_runtime.command(settings)
+    if prefix is None:
         return failed("ocr_unavailable")
     width, height = page_size(page)
     budget = min(settings.max_ocr_pixels, settings.max_page_pixels)
@@ -444,7 +433,7 @@ def recover(page, layout, glyphs, settings, memo):
         from .tables import TooComplex
         try:
             memo["ocr_table_rules"] = raster_rules(image, (width, height))
-            from ._ocr_tables import _faint_cells, grid_geometry, without_rules
+            from ._ocr_tables import _faint_cells, grid_geometry, grid_only, without_rules
             grids = grid_geometry(page, memo)
             if grids:
                 memo["ocr_faint_rules"] = raster_rules(image, (width, height), faint=True)
@@ -455,7 +444,8 @@ def recover(page, layout, glyphs, settings, memo):
             grids = []
         with io.BytesIO() as stream:
             if (any(len(cells) >= 4 for cells in grids)
-                    and "kor" not in settings.ocr_languages.casefold().split("+")
+                    and (not glyphs or "kor" not in settings.ocr_languages.casefold().split("+")
+                         or grid_only(image, grids, (width, height)))
                     and (not glyphs or settings.ocr == "force")):
                 with without_rules(image, grids, (width, height)) as cleaned:
                     cleaned.save(stream, format="PNG", compress_level=1)
@@ -464,16 +454,28 @@ def recover(page, layout, glyphs, settings, memo):
             else:
                 image.save(stream, format="PNG", compress_level=1)
             pixels = stream.getvalue()
-        command = [executable, "stdin", "stdout", "-l", settings.ocr_languages,
+        command = [*prefix, "stdin", "stdout", "-l", settings.ocr_languages,
                    "--oem", "1", "--psm", str(psm), "--dpi", str(round(scale * 72))]
-        if settings.tessdata_dir is not None:
-            command.extend(["--tessdata-dir", settings.tessdata_dir])
+        command.extend(["--tessdata-dir", settings.tessdata_dir or str(_ocr_runtime.TESSDATA)])
         command.extend(["-c", "tessedit_create_tsv=1"])
-        env = dict(os.environ, OMP_THREAD_LIMIT="1", OMP_NUM_THREADS="1")
+        env = dict(os.environ, OMP_THREAD_LIMIT="1", OMP_NUM_THREADS="1",
+                   SAILING_PDF_OCR_PIXEL_LIMIT=str(budget))
         deadline = time.monotonic() + settings.ocr_timeout
         code, output = run_bounded(command, pixels, timeout=settings.ocr_timeout,
                                    max_bytes=min(settings.max_json_bytes,
                                                  settings.max_chars_per_page * 256), env=env)
+        if code == 77 and settings.tesseract_command == "auto" and len(prefix) > 1:
+            _ocr_runtime.native_unavailable()
+            fallback = _ocr_runtime.external_command()
+            if fallback is None:
+                return failed("ocr_unavailable")
+            command = [*fallback, *command[len(prefix):]]
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return failed("ocr_timeout")
+            code, output = run_bounded(command, pixels, timeout=remaining,
+                max_bytes=min(settings.max_json_bytes, settings.max_chars_per_page * 256), env=env)
+            memo["ocr_runtime_fallback"] = True
         if code:
             return failed("ocr_failed")
         lines, confidence = _parse_tsv(output, image.size, (width, height), settings)
@@ -539,6 +541,8 @@ def _compose(page, layout, settings, memo, lines, confidence):
     memo["human_paths"], memo["human_sources"] = zone_paths, sources
     warnings = [warning for warning in layout.warnings if warning != "no_text_layer"]
     warnings.append("ocr_applied")
+    if memo.get("ocr_runtime_fallback"):
+        warnings.append("ocr_runtime_fallback")
     warnings.extend(memo.get("ocr_refinement_warnings", ()))
     if memo.get("ocr_source_dpi", 300) < 120:
         warnings.append("ocr_low_resolution")

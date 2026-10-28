@@ -35,13 +35,13 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 
 ## Installation
 
-Requires Python 3.10+. Install version 0.4.2 from GitHub `main`:
+Requires CPython 3.10–3.15. Install version 0.5.0 from GitHub `main`:
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 ```
 
-Source installs use Pillow and pypdfium2; the optional C core builds when a compiler is available. Existing [release wheels](https://github.com/Aminoragit/sailing_pdf/releases) bundle their engine. OCR requires a separate Tesseract executable and language data. See the [installation guide](docs/guide.en.md#installation).
+**pip includes the OCR engine and Korean/English language data.** Default settings recognize both languages offline after installation. See [supported platforms](docs/guide.en.md#installation).
 
 ## Quick start
 
@@ -130,7 +130,7 @@ Version 0.4.2 restores the Korean OCR table's headers and stage labels, plus typ
 
 ## Limitations
 
-- Optional local Tesseract OCR handles scans without a usable text layer, including mixed native/scan pages, with bounded pixels, threads and time. Install the executable/models separately; missing OCR is reported as `ocr_unavailable`.
+- Built-in local Korean/English OCR handles scans without a usable text layer, including mixed native/scan pages, with bounded pixels, threads and time. pip installs the runtime and both language models; recognition works offline.
 - True Human Reading provides hierarchical zones, headers, column centers, dividers, panel borders and number anchoring. Ambiguous layouts and poor scans still need review.
 - `extract(..., isolated=True)` / `extract_isolated()` isolate PDF opening too, with a default 60 s deadline and 512 MiB memory budget. This is process/resource containment, not an OS permission sandbox.
 

@@ -1,0 +1,227 @@
+{
+  "date": "2026-10-28",
+  "version": "0.5.0",
+  "method": "Fresh venvs; pip installs runtime dependencies; import installed site-packages outside checkout; PATH empty, TESSDATA_PREFIX invalid, socket connections blocked in parent and workers. Sample timings are single checks, not throughput benchmarks. Real documents: one selected PDF page per fresh process, three runs, default kor+eng and packaged runtime/data; import excluded; rendering, OCR startup/refinement and reading order included. Reference answers are checked only after extraction.",
+  "installations": [
+    {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.10",
+      "installed_module": "site-packages/sailing_pdf/__init__.py",
+      "version": "0.5.0",
+      "tesserocr": "2.12.0",
+      "runtime": "tesseract 5.5.3",
+      "network_blocked": true,
+      "path_empty": true,
+      "external_data_invalid": true,
+      "models": {
+        "eng.traineddata": {
+          "bytes": 4113088,
+          "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        },
+        "kor.traineddata": {
+          "bytes": 1677415,
+          "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+        }
+      },
+      "parser_imports_native_ocr": false,
+      "runs": [
+        {
+          "isolated": false,
+          "pages": 1,
+          "seconds": 1.450855600007344,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "text": "한국어 문서 인식 English OCR 12345"
+        },
+        {
+          "isolated": true,
+          "pages": 1,
+          "seconds": 4.4286025000037625,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "text": "한국어 문서 인식 English OCR 12345"
+        }
+      ],
+      "install_format": "wheel"
+    },
+    {
+      "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "installed_module": "site-packages/sailing_pdf/__init__.py",
+      "version": "0.5.0",
+      "tesserocr": "2.12.0",
+      "runtime": "tesseract 5.5.3",
+      "network_blocked": true,
+      "path_empty": true,
+      "external_data_invalid": true,
+      "models": {
+        "eng.traineddata": {
+          "bytes": 4113088,
+          "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+        },
+        "kor.traineddata": {
+          "bytes": 1677415,
+          "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+        }
+      },
+      "parser_imports_native_ocr": false,
+      "runs": [
+        {
+          "isolated": false,
+          "pages": 1,
+          "seconds": 0.4055558890104294,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "text": "한국어 문서 인식 English OCR 12345"
+        },
+        {
+          "isolated": true,
+          "pages": 1,
+          "seconds": 0.559579371009022,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "text": "한국어 문서 인식 English OCR 12345"
+        }
+      ],
+      "install_format": "sdist"
+    }
+  ],
+  "real_documents": [
+    {
+      "source": "krihs",
+      "median_seconds": 3.9391625999705866,
+      "output_stable": true,
+      "runs": [
+        {
+          "source": "krihs",
+          "source_sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 5.494116900023073,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": true,
+          "output_sha256": "b91f3891af9605100ab348454ed2d9d2b33f6f2346a8c348e004a0c0f6b4551d",
+          "warnings": [
+            "ocr_applied",
+            "ocr_script_refined",
+            "ocr_region_refined",
+            "ocr_tables_reconstructed"
+          ]
+        },
+        {
+          "source": "krihs",
+          "source_sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 3.7820997000089847,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": true,
+          "output_sha256": "b91f3891af9605100ab348454ed2d9d2b33f6f2346a8c348e004a0c0f6b4551d",
+          "warnings": [
+            "ocr_applied",
+            "ocr_script_refined",
+            "ocr_region_refined",
+            "ocr_tables_reconstructed"
+          ]
+        },
+        {
+          "source": "krihs",
+          "source_sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 3.9391625999705866,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": true,
+          "output_sha256": "b91f3891af9605100ab348454ed2d9d2b33f6f2346a8c348e004a0c0f6b4551d",
+          "warnings": [
+            "ocr_applied",
+            "ocr_script_refined",
+            "ocr_region_refined",
+            "ocr_tables_reconstructed"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "nist",
+      "median_seconds": 3.0691286000073887,
+      "output_stable": true,
+      "runs": [
+        {
+          "source": "nist",
+          "source_sha256": "1dee528935308ddc14de8a6232335b42d8d3bce803aa970d917a664df4e29e37",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 3.163755099987611,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": null,
+          "output_sha256": "f2ed3ba12d93dbe769b8dc0385c091d34806294dd9e8aced0550e057e592caa9",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
+            "ocr_low_resolution"
+          ]
+        },
+        {
+          "source": "nist",
+          "source_sha256": "1dee528935308ddc14de8a6232335b42d8d3bce803aa970d917a664df4e29e37",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 3.0691286000073887,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": null,
+          "output_sha256": "f2ed3ba12d93dbe769b8dc0385c091d34806294dd9e8aced0550e057e592caa9",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
+            "ocr_low_resolution"
+          ]
+        },
+        {
+          "source": "nist",
+          "source_sha256": "1dee528935308ddc14de8a6232335b42d8d3bce803aa970d917a664df4e29e37",
+          "pdf_page": 7,
+          "pages_processed": 1,
+          "seconds": 2.793331600027159,
+          "languages": "kor+eng",
+          "reference_exact": true,
+          "header_span": null,
+          "output_sha256": "f2ed3ba12d93dbe769b8dc0385c091d34806294dd9e8aced0550e057e592caa9",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
+            "ocr_low_resolution"
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "windows": {
+      "passed": 242,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 238,
+      "skipped": 4,
+      "skip_reason": "C core tests; no C compiler on this host"
+    }
+  },
+  "source_sha256": {
+    "_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "_ocr.py": "e0d2fbd1609f2e7c15a1a422f0ee8fdce185f27708e62abcfb51fccf36823477",
+    "_ocr_refine.py": "a895ccb3b361e6afffaf28f1cd5a30ee99d46eef89f3173b0d0e455e6b9dd7c0",
+    "_ocr_regions.py": "13392b8706e9e5dcdfd82fa18155581a82d40405eb0888d03c452943c42d9058",
+    "_ocr_tables.py": "0360bc50fafadfd8e1439fc8da2d2f337d21f5465b688528079575ebeee3a362"
+  }
+}

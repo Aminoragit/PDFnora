@@ -44,7 +44,7 @@ def test_low_resolution_retries_preserve_original_boxes_and_surrounding_line(sou
     calls = []
     def run(command, payload, **kwargs):
         with Image.open(io.BytesIO(payload)) as frames:
-            assert frames.n_frames == 1
+            assert frames.n_frames == 2
         calls.append(kwargs['timeout'])
         return 0, response(retry, score)
     with Image.new('L', (400, 200), 255) as image:
@@ -106,6 +106,29 @@ def test_region_batch_limit_and_high_confidence_negative_controls():
             run=lambda *a, **k: pytest.fail('unexpected retry'), settings=Settings(),
             env={}, deadline=time.monotonic() + 2, low_resolution=True)
         assert result == stable and not warnings
+
+
+@pytest.mark.parametrize('agree,retry_score,expected', [(True, 93.5, 'forces'), (False, 93.5, 'torces'),
+                                                       (True, 92.5, 'torces')])
+def test_two_resampling_variants_can_support_a_small_confidence_gain(agree, retry_score, expected):
+    original = word('torces', (30, 5, 70, 20), 92)
+    def run(*args, **kwargs):
+        return 0, response('forces', retry_score) + response('forces' if agree else 'torces', 85, page=2).split(b'\n', 1)[1]
+    with Image.new('L', (400, 200), 255) as image:
+        result, _ = refine_regions(image, [line([original])], (200, 100), [], ['tesseract', '--psm', '6'],
+            run=run, settings=Settings(), env={}, deadline=time.monotonic() + 2, low_resolution=True)
+    assert result[0].words[0].text == expected
+    assert result[0].words[0].bbox == original.bbox
+
+
+@pytest.mark.parametrize('confidence,expected', [(30, '1단계'), (60, 'dal')])
+def test_latin_looking_korean_cell_needs_strong_pixel_evidence(confidence, expected):
+    original = word('dal', (20, 6, 45, 20), confidence)
+    with Image.new('L', (400, 200), 255) as image:
+        result, _ = refine_regions(image, [line([original])], (200, 100), [[(0, 0, 80, 30)]],
+            ['tesseract', '--psm', '6'], run=lambda *a, **k: (0, response('1단계', 93)),
+            settings=Settings(), env={}, deadline=time.monotonic() + 2)
+    assert ''.join(w.text for row in result for w in row.words) == expected
 
 
 def test_one_edit_does_not_drop_punctuation_or_change_multiple_letters():

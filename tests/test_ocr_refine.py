@@ -31,7 +31,11 @@ def _script_line(text="WSS", confidence=60):
 ])
 def test_punctuation_uses_pixels_and_preserves_real_commas(source, expected):
     with Image.new("L", (600, 180), 255) as high:
-        ImageDraw.Draw(high).text((30, 30), source, font=scan_font(25), fill=0)
+        draw, font = ImageDraw.Draw(high), scan_font(25)
+        # This classifier requires an isolated mark. Font-dependent kerning can
+        # join 'r.' after downsampling, which is intentionally left ambiguous.
+        draw.text((30, 30), source[:-1], font=font, fill=0)
+        draw.text((34 + draw.textlength(source[:-1], font=font), 30), source[-1:], font=font, fill=0)
         with high.resize((200, 60), Image.Resampling.LANCZOS) as low:
             with low.resize((400, 120), Image.Resampling.BICUBIC) as image:
                 with image.point(lambda p: 255 if p < 180 else 0) as ink:
@@ -133,6 +137,10 @@ def test_large_refinement_request_retries_only_64_lowest_confidence_crops():
     ("2338", "2,338", 80, "2338"),
     ("《600001", "(Random", 96, "(Random"),
     ("CPU", "(Random", 99, "CPU"),
+    ("40|", "API", 96, "API"),
+    ("40|", "API", 91, "API"),
+    ("40|", "API", 89, "40|"),
+    ("200", "ZOO", 99, "200"),
 ])
 def test_pixel_retry_can_restore_numeric_marks_and_punctuated_script_errors(original, retry, score, expected):
     def run(*args, **kwargs):
@@ -159,11 +167,11 @@ def test_spacing_requires_visible_blank_columns():
 
 def test_cached_page_and_words_share_one_batched_retry(pdf, monkeypatch):
     import sailing_pdf
-    from sailing_pdf import _ocr
+    from sailing_pdf import _ocr, _ocr_runtime
     from test_ocr import scanned
     scanned(pdf)
     calls = []
-    monkeypatch.setattr(_ocr.shutil, "which", lambda _: "tesseract")
+    monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
 
     def recognition(command, payload, **kwargs):
         calls.append(kwargs)

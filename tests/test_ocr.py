@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import importlib.util
 import shutil
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from reportlab.pdfgen import canvas
 
 import sailing_pdf
 from sailing_pdf import Settings
-from sailing_pdf import _ocr
+from sailing_pdf import _ocr, _ocr_runtime
 
 
 def scan_font(size):
@@ -44,7 +45,8 @@ def scanned(path, *, native=False, text="LOCAL OCR TEST 12345"):
 def executable():
     return (os.environ.get("SAILING_PDF_TEST_TESSERACT") or shutil.which("tesseract")
             or ("C:/Program Files/Tesseract-OCR/tesseract.exe" if
-                os.path.isfile("C:/Program Files/Tesseract-OCR/tesseract.exe") else None))
+                os.path.isfile("C:/Program Files/Tesseract-OCR/tesseract.exe") else None)
+            or ("auto" if importlib.util.find_spec("tesserocr") is not None else None))
 
 
 def test_native_text_never_starts_ocr(pdf, monkeypatch):
@@ -169,7 +171,7 @@ def test_small_low_resolution_print_respects_pixel_budget_and_coordinates(pdf, m
     doc.save()
     image.close()
     sizes = []
-    monkeypatch.setattr(_ocr.shutil, "which", lambda _: "tesseract")
+    monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
 
     def recognized(command, data, **kwargs):
         import io
@@ -199,7 +201,7 @@ def test_missing_optional_engine_is_explicit(pdf):
 
 def test_timeout_is_reported_and_native_text_preserved(pdf, monkeypatch):
     scanned(pdf, native=True)
-    monkeypatch.setattr(_ocr.shutil, "which", lambda _: "tesseract")
+    monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
 
     def timeout(*args, **kwargs):
         raise TimeoutError("process_timeout")
@@ -212,7 +214,7 @@ def test_timeout_is_reported_and_native_text_preserved(pdf, monkeypatch):
 
 def test_ocr_pixel_budget_is_checked_before_rendering(pdf, monkeypatch):
     scanned(pdf)
-    monkeypatch.setattr(_ocr.shutil, "which", lambda _: "tesseract")
+    monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
     monkeypatch.setattr(_ocr, "run_bounded", lambda *a, **k: pytest.fail("unexpected OCR"))
     page = sailing_pdf.extract(pdf, settings=Settings(max_ocr_pixels=10)).pages[0]
     assert "ocr_pixel_limit_exceeded" in page.diagnostics.warnings
@@ -252,7 +254,7 @@ def test_blank_page_does_not_require_ocr(pdf, monkeypatch):
     doc = canvas.Canvas(str(pdf))
     doc.showPage()
     doc.save()
-    monkeypatch.setattr(_ocr.shutil, "which", lambda _: pytest.fail("unexpected OCR probe"))
+    monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: pytest.fail("unexpected OCR probe"))
     page = sailing_pdf.extract(pdf, tables=False).pages[0]
     assert page.text == "" and page.diagnostics.warnings == ("no_text_layer",)
 
@@ -260,8 +262,8 @@ def test_blank_page_does_not_require_ocr(pdf, monkeypatch):
 def test_real_korean_scan(pdf):
     command = executable()
     data = os.environ.get("SAILING_PDF_TEST_TESSDATA")
-    font = Path("C:/Windows/Fonts/malgun.ttf") if os.name == "nt" else Path(
-        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf")
+    font = Path(os.environ.get("SAILING_PDF_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
+                              else "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
     if not command or not data or not font.is_file():
         pytest.skip("Korean OCR requires SAILING_PDF_TEST_TESSDATA and a Korean test font")
     from benchmarks.resilience import KOREAN, _cer, _scan
@@ -275,8 +277,8 @@ def test_real_korean_two_columns_do_not_use_vertical_fragment_segmentation(pdf):
     import re
     command = executable()
     data = os.environ.get("SAILING_PDF_TEST_TESSDATA")
-    font_path = Path("C:/Windows/Fonts/malgun.ttf") if os.name == "nt" else Path(
-        "/usr/share/fonts/truetype/nanum/NanumGothic.ttf")
+    font_path = Path(os.environ.get("SAILING_PDF_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
+                                   else "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
     if not command or not data or not font_path.is_file():
         pytest.skip("Korean OCR requires SAILING_PDF_TEST_TESSDATA and a Korean test font")
     template = "Item {}. 문서의 순서와 내용을 확인합니다."

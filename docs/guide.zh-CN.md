@@ -15,9 +15,15 @@
 
 ## 安装
 
-需要 Python **3.10+**。尚未发布到 PyPI。
+支持 CPython **3.10–3.15**。尚未发布到 PyPI。
 
-含 OCR、THR 和隔离处理的 **0.4.2** 可通过 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` 安装。下文 `0.3.4` 文件名是现有发布版 wheel 的示例。
+**0.5.0** 使用以下单条命令安装，同时包含 OCR 引擎及韩语、英语数据，默认配置即可离线识别。
+
+```bash
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+```
+
+自动安装支持 Windows x64、Linux x86_64/aarch64（glibc 2.27+）、macOS 15+（Intel/Apple 芯片），以 OCR 依赖的预编译 wheel 为准。Windows ARM64、32位及更旧系统不在自动安装支持范围内。下文 `0.3.4` 文件名与平台标签是旧发布版的示例。
 
 ### 发布版 wheel
 
@@ -55,7 +61,7 @@ python tools/install_wheel.py --show                   # 只打印此 Python 需
 
 ### 引擎
 
-发布版 wheel 内置 sailing 引擎（为文本提取打过补丁的 PDFium）和原生核心，唯一依赖是 `Pillow>=10.0`。
+当前依赖为 `Pillow>=10.0` 和 `tesserocr==2.12.0`。pip 安装包含 Tesseract、Leptonica 的 OCR wheel，sailing_pdf 自带韩语、英语模型，无需另行安装程序或下载数据。
 
 - 没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎。结果相同，只有纯文本提取更慢。
 - 当前引擎见 `sailing_pdf.engine_info()`（版本、引擎，以及是否使用内置引擎、原生核心和纯文本解析器）和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。
@@ -120,7 +126,7 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | 另有 `Table.cells`（合并单元格）、`Table.markdown`、`Table.bbox` |
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 相同 | `save()` 不覆盖文件 |
 | `page.rect`、`page.rotation` | 相同 | `rect` 为 `Box(x0, y0, x1, y1)` |
-| 扫描 OCR | 可选本地 Tesseract | [OCR/THR/隔离指南](ocr-and-isolation.md) |
+| 扫描 OCR | 默认内置韩语、英语 OCR | [OCR/THR/隔离指南](ocr-and-isolation.md) |
 | 编辑、注释、表单、签名、其他格式 | 不支持 | |
 
 ### 坐标与编号
@@ -175,7 +181,7 @@ sailing-pdf protected.pdf --ask-password
 ## 局限与处理限制
 
 - PDFium 无法打开的损坏文件以 `pdf_open_failed` 失败：pdf.js 回归语料 678 个文件中有 8 个。其中 PyMuPDF 能恢复内容的只有 1 个（Brotli 压缩，PDF 2.0 新滤镜）。
-- 可选本地 Tesseract OCR 和 THR 处理没有可用文本层的扫描内容，也支持原生标题和扫描正文混合的页面。程序和语言数据需单独安装，缺失时返回 `ocr_unavailable`（[配置](ocr-and-isolation.md)）。
+- 默认内置韩语、英语 OCR 和 THR，处理无可用文本层的扫描及混合页面。pip 包含引擎和语言数据，运行时不下载模型（[配置](ocr-and-isolation.md)）。
 - 支持区域间栏数变化、重叠 OCR 框、面板和编号片段；模糊的自由布局和低质量扫描仍需检查。
 - 表格第一行作为 Markdown 表头。真正的空单元格是文字为 "" 的单元格；没有任何单元格覆盖的位置（如 L 形表格空出的角）没有单元格。绘制的框线重叠时，单元格也可能重叠。被 CropBox 截断的表格会跳过并给出警告。
 - 带 SMask 的 JPEG 原样导出，不含透明度（与 PyMuPDF 的 `extract_image()` 相同）。

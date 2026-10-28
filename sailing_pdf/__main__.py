@@ -41,13 +41,13 @@ def main(argv: list[str] | None = None) -> int:
                         help="Worker processes for large documents (default 1)")
     parser.add_argument("--ocr", choices=("auto", "off", "force"), default="auto",
                         help="OCR image-dominated pages automatically, disable, or force")
-    parser.add_argument("--ocr-languages", default="eng", help="Tesseract languages, e.g. kor+eng")
+    parser.add_argument("--ocr-languages", default="kor+eng", help="OCR languages (default: bundled Korean+English)")
     parser.add_argument("--ocr-psm", type=int, choices=(0, 3, 4, 6, 11, 13), default=0,
                         help="Tesseract page segmentation (0 selects automatically)")
     parser.add_argument("--no-ocr-refine", action="store_true",
                         help="Disable image-grounded word/punctuation/spacing refinement")
-    parser.add_argument("--tesseract", default="tesseract", help="Tesseract executable path")
-    parser.add_argument("--tessdata-dir", help="Local traineddata directory; no downloads")
+    parser.add_argument("--tesseract", default="auto", help="Optional external Tesseract path; default uses the pip runtime")
+    parser.add_argument("--tessdata-dir", help="Optional custom language data; Korean+English are bundled")
     parser.add_argument("--isolated", action="store_true", help="Parse in a disposable process tree")
     parser.add_argument("--timeout", type=float, default=60, help="Isolation deadline in seconds")
     parser.add_argument("--memory-mb", type=int, default=512, help="Isolated memory limit in MiB")

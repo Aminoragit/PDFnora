@@ -15,9 +15,15 @@
 
 ## 설치
 
-Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
+CPython **3.10–3.15**. 아직 PyPI에 공개되지 않았습니다.
 
-OCR·THR·격리가 포함된 **0.4.2**는 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`으로 설치합니다. 아래 `0.3.4` 파일명은 기존 릴리스 wheel의 예시입니다.
+**0.5.0**은 다음 한 명령으로 설치합니다. OCR 엔진과 한국어·영어 데이터도 함께 설치되며 기본 설정으로 오프라인 인식합니다.
+
+```bash
+python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+```
+
+자동 설치 지원: Windows x64, Linux x86_64·aarch64(glibc 2.27 이상), macOS 15 이상(Intel·Apple silicon). OCR 의존성의 사전 빌드 wheel 기준이며 Windows ARM64·32비트와 더 오래된 OS는 자동 설치 지원 대상이 아닙니다. 아래 `0.3.4` 파일명과 플랫폼 태그는 이전 릴리스의 예시입니다.
 
 ### 릴리스 wheel
 
@@ -55,7 +61,7 @@ python tools/install_wheel.py --show                   # 이 Python이 받을 wh
 
 ### 엔진
 
-릴리스 wheel에는 sailing 엔진(텍스트 추출에 맞춰 패치한 PDFium)과 네이티브 코어가 들어 있어 의존성은 `Pillow>=10.0` 하나입니다.
+현재 설치는 `Pillow>=10.0`과 `tesserocr==2.12.0`에 의존합니다. pip가 Tesseract·Leptonica를 포함한 OCR wheel을 설치하며, 한국어·영어 모델은 sailing_pdf 패키지에 포함됩니다. 별도 실행 파일 설치나 데이터 다운로드는 필요 없습니다.
 
 - 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 씁니다. 결과는 같고 텍스트만 추출할 때만 더 느립니다.
 - 사용 중인 엔진은 `sailing_pdf.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다.
@@ -120,7 +126,7 @@ for table in page.find_tables():
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`(병합 셀), `Table.markdown`, `Table.bbox` 제공 |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | 동일 | `save()`는 기존 파일을 덮어쓰지 않음 |
 | `page.rect`, `page.rotation` | 동일 | `rect`는 `Box(x0, y0, x1, y1)` |
-| 스캔 OCR | 선택적 로컬 Tesseract | [OCR·THR·격리 안내](ocr-and-isolation.md) |
+| 스캔 OCR | 기본 포함 한국어·영어 로컬 OCR | [OCR·THR·격리 안내](ocr-and-isolation.md) |
 | 편집, 주석, 폼, 서명, 다른 형식 | 미지원 | |
 
 ### 좌표와 번호
@@ -175,7 +181,7 @@ sailing-pdf protected.pdf --ask-password
 ## 한계와 처리 제한
 
 - PDFium이 열지 못하는 손상 파일은 `pdf_open_failed`로 실패합니다. pdf.js 회귀 코퍼스 678개 중 8개가 해당하며, PyMuPDF가 내용을 복구하는 것은 그중 Brotli 압축(PDF 2.0 신규 필터) 파일 1개입니다.
-- 스캔 위주의 쪽에는 선택적 Tesseract OCR과 THR 읽기 순서 복원을 적용합니다. 실행 파일·언어 데이터를 별도로 설치하며, 없으면 `ocr_unavailable` 경고를 반환합니다([설치·설정](ocr-and-isolation.md)).
+- 스캔 위주의 쪽에는 기본 포함된 한국어·영어 OCR과 THR 읽기 순서 복원을 적용합니다. 엔진·데이터는 pip 설치에 포함되며 실행 중 다운로드하지 않습니다([설정](ocr-and-isolation.md)).
 - 구역별 단 변화·겹친 OCR 상자·패널·번호 조각을 처리합니다. 구조가 모호한 자유 배치나 저품질 스캔의 완전한 순서는 보장하지 않으며 진단을 확인해야 합니다.
 - 표의 첫 행을 Markdown 헤더로 씁니다. 실제로 빈 셀은 글자가 ""인 셀이고, 어느 셀도 덮지 않는 위치(ㄱ자 표의 빈 모서리 등)에는 셀이 없습니다. 그려진 괘선이 겹치면 셀도 겹칠 수 있습니다. CropBox에 걸친 표는 제외하고 경고합니다.
 - SMask가 있는 JPEG는 원본 바이트를 그대로 내보내므로 투명도가 빠집니다(PyMuPDF `extract_image()`와 같은 동작).

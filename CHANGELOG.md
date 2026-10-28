@@ -2,6 +2,11 @@
 
 ## 0.4.0 — 2026-10-27
 
+- 2026-10-28 follow-up: replaced README toy examples with attributed public Korean
+  reports, IRS forms and an archival NBS scan. Published actual output-coordinate
+  reading paths, per-document/per-page timings, raw results and observed failures.
+  Fixed wide typewritten punctuation spaces being mistaken for column gutters;
+  194 tests and all 29 synthetic PDFs across three runs pass after the change.
 - Added lazy local Tesseract OCR for scans without a usable native text layer,
   with native-text masking, adaptive segmentation, scan-resolution/pixel caps,
   one CPU thread, per-page deadlines, word coordinates and page-local caching.

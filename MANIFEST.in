@@ -4,5 +4,6 @@ include sailing_pdf/_native.c
 recursive-include tests *.py
 recursive-include tools *.py
 recursive-include benchmarks *.py
+include docs/real-document-cases.json
 global-exclude *.dll *.so *.dylib *.pyd *.pdb
 prune wheels

@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "krihs": {
+      "filename": "krihs-202505.pdf",
+      "title": "2025년 5월 부동산시장 소비자 심리조사",
+      "publisher": "국토연구원",
+      "url": "https://www.krihs.re.kr/boardDownload.es?bid=0054&list_no=397693&seq=2",
+      "sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
+      "license": "공공누리 출처표시: 원본 PDF 1쪽의 이용 조건. 부분 렌더링 및 읽기 경로 주석 추가.",
+      "license_url": "https://www.krihs.re.kr/boardDownload.es?bid=0054&list_no=397693&seq=2"
+    },
+    "irs": {
+      "filename": "w9.pdf",
+      "title": "Form W-9 (Rev. March 2024)",
+      "publisher": "U.S. Internal Revenue Service",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+      "license": "U.S. federal government work; credit provided. No endorsement implied.",
+      "license_url": "https://www.irs.gov/about-irs/use-of-content-from-irsgov"
+    },
+    "nist": {
+      "filename": "nist-nepa.pdf",
+      "title": "NEPA and the Environmental Movement: A Brief History, NBSIR 73-218 (1973)",
+      "publisher": "Lynn G. Llewellyn and P. Clare Peiser, National Bureau of Standards (now NIST)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir73-218.pdf",
+      "sha256": "1dee528935308ddc14de8a6232335b42d8d3bce803aa970d917a664df4e29e37",
+      "license": "Republished courtesy of the National Institute of Standards and Technology. Cropped rendering with reading-order annotations, 2026-10-28. See NIST Technical Series Publications reuse terms.",
+      "license_url": "https://www.nist.gov/open/license"
+    }
+  },
+  "cases": [
+    {"id": "korean-native", "source": "krihs", "page": 7, "ocr": "auto", "languages": "kor+eng", "crop": [50, 50, 375, 145]},
+    {"id": "korean-table", "source": "krihs", "page": 1, "ocr": "auto", "languages": "kor+eng", "crop": [465, 165, 790, 265]},
+    {"id": "korean-order", "source": "krihs", "page": 7, "ocr": "auto", "languages": "kor+eng", "crop": [45, 45, 800, 555], "path_style": "headings"},
+    {"id": "korean-thr", "source": "krihs", "page": 7, "ocr": "force", "languages": "kor+eng", "crop": [45, 45, 800, 555], "path_style": "headings"},
+    {"id": "w9-form", "source": "irs", "page": 1, "ocr": "auto", "languages": "eng", "crop": [30, 346, 580, 441]},
+    {"id": "w9-thr", "source": "irs", "page": 2, "ocr": "force", "languages": "eng", "crop": [28, 50, 584, 765], "path_style": "leaves"},
+    {"id": "archive-scan", "source": "nist", "page": 7, "ocr": "force", "languages": "eng", "crop": [15, 460, 495, 536]}
+  ],
+  "checks": {
+    "korean_table_rows": [["주요 상승지역", "", "주요 하락지역", ""], ["서울", "+5.2p", "세종", "-11.4p"], ["부산", "+3.9p", "인천", "-3.4p"], ["경북", "+3.9p", "충북", "-2.4p"]],
+    "korean_native_excerpt": "6. 조사 방법 훈련된 조사원을 통한 전화조사 7. 표본수 전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소",
+    "archive_excerpt": "The paper concludes with a critique of NEPA's first one thousand days. In particular it examines the requirement for environmental impact statements which has created a furor in the courts, and some of the challenges facing the environmental movement today."
+  }
+}

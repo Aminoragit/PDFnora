@@ -100,13 +100,24 @@ sailing-pdf document.pdf -o output --workers 8    # export to files
 
 ## True Human Reading example
 
-Complete each panel before moving to the next. These arrows and numbered entries use the actual OCR/THR output order and block coordinates; they illustrate reading order, not measured human eye tracking.
+Real public PDFs replace the synthetic showcase. The Korean KRIHS report contains two printed pages per PDF page, small type, footnotes and a dashed table. Left: actual native reading order, selected PDF page 7 in **0.021 s**. Right: actual OCR/THR order from IRS W-9 page 2 in **4.243 s**. Numbers combine consecutive output blocks; they are not measured eye tracking.
 
-| Source PDF crop | Actual THR sequence |
+| Korean report: native reading sequence | IRS W-9: forced OCR / THR |
 | --- | --- |
-| <img src="docs/assets/examples/thr-panels.png" width="420" alt="Four panels in two rows, separated by a horizontal rule"> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="Read top left 1–3, top right 4–6, bottom left 7–9, then bottom right 10–12"> |
+| <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="Korean report: finish the left column and footnote, then move to the right column and table"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 instructions: actual OCR/THR path from the complete left column to Foreign person and Backup Withholding on the right"></a> |
 
-[Source crops and extraction comparison](README.md#원본-일부와-실제-추출-결과) · [Raw coordinates and output](docs/assets/examples/results.json) · [Regeneration script](tools/readme_examples.py). All examples use synthetic PDFs. The regression suite matched all 29 synthetic documents across three runs; this does not guarantee perfect recognition of arbitrary documents. [Measured results](docs/ocr-quality.md).
+[Korean text, source crops and extracted output](README.md#실제-pdf-부분-이미지와-추출-결과) · [Korean OCR/THR path](docs/assets/real/korean-thr-path.png) · [Raw results](docs/assets/real/results.json) · [Reproduction and source attribution](docs/real-document-examples.md). Forced OCR on the Korean page still misreads some numbers/Latin text and the order inside its table; these errors remain visible in the output.
+
+| Document / mode | Pages actually processed | Total seconds | Average per processed page |
+| --- | --- | ---: | ---: |
+| KRIHS Korean report, default | **All 13** | **1.028** | **0.079** |
+| IRS W-9, default | **All 6** | **0.083** | **0.014** |
+| NBSIR 73-218, default, existing OCR layer included | **All 46** | **2.591** | **0.056** |
+| KRIHS, forced OCR/THR | **Only page 7** | **2.970** | **2.970** |
+| W-9, forced OCR/THR | **Only page 2** | **4.243** | **4.243** |
+| NBSIR 73-218, forced OCR/THR | **Only page 7** | **1.571** | **1.571** |
+
+2026-10-28, Windows x64 / Python 3.15 / Tesseract 5.4.0; median of three fresh-process runs. PDF opening and extraction, including internal OCR rendering/startup/refinement and reading order, are timed; imports, downloads and README PNG generation are excluded. Full-document correctness is not asserted. [Method and observed errors](docs/real-document-examples.md).
 
 ## Documentation
 

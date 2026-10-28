@@ -100,13 +100,24 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 
 ## True Human Reading 示例
 
-读完一个面板再移动到下一个。编号与箭头由实际 OCR、THR 的输出顺序及块坐标生成，用于展示阅读路径，并非对人眼的实测。
+改用实际公开业务 PDF。左图是含小号韩文、脚注和虚线表格的 KRIHS 报告的 native 阅读顺序（PDF 第7页，仅1页，**0.021秒**）；右图是 IRS W-9 的实际 OCR、THR 输出顺序（PDF 第2页，仅1页，**4.243秒**）。编号只合并连续的输出块，并非人眼实测。
 
-| 原 PDF 局部图像 | 实际 THR 阅读顺序 |
+| 韩文报告的实际阅读顺序 | W-9 的实际 OCR、THR 顺序 |
 | --- | --- |
-| <img src="docs/assets/examples/thr-panels.png" width="420" alt="由水平分隔线划分的四个面板"> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="左上1–3、右上4–6、左下7–9、右下10–12的阅读路径"> |
+| <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="读完韩文报告左栏及脚注，再转到右栏和表格"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 实际 OCR、THR 输出先读完整左栏，再读右栏"></a> |
 
-[局部图像与提取结果对比](README.md#원본-일부와-실제-추출-결과) · [结果与坐标](docs/assets/examples/results.json) · [重新生成脚本](tools/readme_examples.py)。29 份合成 PDF 各运行3次，正文均匹配；这不保证任意文档的识别准确率达到100%。[测试条件](docs/ocr-quality.md)。
+[韩文正文、局部图像与输出](README.md#실제-pdf-부분-이미지와-추출-결과) · [韩文 OCR、THR 路径](docs/assets/real/korean-thr-path.png) · [原始结果和坐标](docs/assets/real/results.json) · [来源、复现及剩余错误](docs/real-document-examples.md)。强制韩文 OCR 仍存在部分数字、英文误识和表格内部顺序错误。
+
+| 文档 / 模式 | 实际处理范围 | 总秒数 | 每处理一页平均秒数 |
+| --- | --- | ---: | ---: |
+| KRIHS 韩文报告，默认 | **全部13页** | **1.028** | **0.079** |
+| IRS W-9，默认 | **全部6页** | **0.083** | **0.014** |
+| NBSIR 73-218，默认，含已有 OCR 文本层 | **全部46页** | **2.591** | **0.056** |
+| KRIHS，强制 OCR/THR | **仅第7页** | **2.970** | **2.970** |
+| W-9，强制 OCR/THR | **仅第2页** | **4.243** | **4.243** |
+| NBSIR 73-218，强制 OCR/THR | **仅第7页** | **1.571** | **1.571** |
+
+2026-10-28，Windows x64、Python 3.15、Tesseract 5.4.0；各运行3次取中位数。包含打开 PDF、提取、OCR 内部渲染、启动、修正及阅读顺序处理；不含 import、下载和 README 图像生成。不代表整份文档完全正确。[测量条件](docs/real-document-examples.md)。
 
 ## 文档
 

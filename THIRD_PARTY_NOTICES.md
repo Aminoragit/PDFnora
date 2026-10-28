@@ -29,6 +29,20 @@ results in `docs/self-audit-quality-after.json` use the original model hashes
 recorded in that file. Word refinement uses the already selected executable and
 language models; there is no runtime model download or new Python dependency.
 
+## Documentation examples: real public PDFs
+
+Images and extracted text under `docs/assets/real/` retain the source documents'
+reuse terms; they are not relicensed as project-owned Apache-2.0 content.
+The Korea Research Institute for Human Settlements (KRIHS) report is used
+under its original PDF's public-works attribution notice; IRS material is credited
+under its federal-employee content policy. The NBSIR 73-218 excerpts are
+**Republished courtesy of the National Institute of Standards and Technology**.
+On 2026-10-28 the examples were cropped/rendered and reading-order annotations
+were added. No source institution endorses the library.
+Exact authors, titles, download links, SHA-256 values, applicable reuse-policy
+links and modifications are recorded in [the source manifest](docs/real-document-cases.json)
+and [the example report](docs/real-document-examples.md).
+
 ## Algorithm reference: pdfplumber
 
 `sailing_pdf/tables.py`는 pdfplumber가 문서화한 표 탐지 방법(괘선 → 교차점 → 셀 → 표, 단어 정렬 기반 무괘선 표)과 기본 허용오차를 PDFium 벡터 경로 위에 다시 구현했습니다. pdfplumber는 런타임 의존성이 아니며 그 소스 파일을 포함하지 않습니다. 출처 표시를 위해 원 라이선스 고지를 남깁니다.

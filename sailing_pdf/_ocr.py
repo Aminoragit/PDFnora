@@ -283,7 +283,13 @@ def _reconstruct_lines(groups):
     """
     fragments = []
     for words in groups:
-        gap_limit = max(8.0, median([word.bbox.height for word in words]) * 1.5)
+        heights = [word.bbox.height for word in words]
+        # Typewritten archival scans have shallow ink boxes and two spaces after
+        # punctuation. Height alone mistakes those spaces for column gutters,
+        # then THR moves an inline numbered clause ahead of its sentence.
+        widths = [word.bbox.width / len(word.text) for word in words if len(word.text) >= 2]
+        gap_limit = max(8.0, median(heights) * 1.5,
+                        (median(widths) if widths else median(heights) * 0.5) * 5)
         group = [words[0]]
         for previous, word in zip(words, words[1:]):
             if word.bbox.x0 - previous.bbox.x1 >= gap_limit:

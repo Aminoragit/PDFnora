@@ -82,6 +82,19 @@ def test_ocr_line_ids_do_not_merge_columns_or_break_sentences():
         w.text for group in groups for w in group)
 
 
+def test_typewritten_double_spaces_do_not_become_false_columns():
+    from sailing_pdf import Box, Word
+    # Real NBS typewritten reports use large punctuation spaces but shallow ink
+    # bounds. An inline list number must stay after the preceding clause.
+    words = [Word("threefold:", Box(10, 10, 66, 18)),
+             Word("(1)", Box(93, 10, 109, 19)),
+             Word("to", Box(121, 10, 134, 18)),
+             Word("trace", Box(143, 10, 176, 18))]
+    lines = _ocr._reconstruct_lines([words])
+    assert [line.text for line in lines] == ["threefold: (1) to trace"]
+    assert tuple(lines[0].words) == tuple(words)
+
+
 @pytest.mark.parametrize("nested", [False, True])
 def test_long_native_header_cannot_hide_a_scanned_body(pdf, nested):
     command = executable()

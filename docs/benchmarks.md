@@ -1,5 +1,7 @@
 # 벤치마크
 
+[공개 실문서 3건의 최신 시험](real-document-examples.md): 한글 보고서·W-9 양식·타자기 스캔의 원본 이미지, 실제 추출 결과, 읽기 경로와 **전체 쪽 수·총시간·쪽당 평균**을 확인할 수 있습니다.
+
 [← README](../README.md) · [사용 안내](guide.md) · **한국어** · [English](benchmarks.en.md) · [简体中文](benchmarks.zh-CN.md) · [日本語](benchmarks.ja.md)
 
 - [속도](#속도)

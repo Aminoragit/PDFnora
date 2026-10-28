@@ -37,25 +37,47 @@
 
 비교 기준: [PyMuPDF 공식 API](https://pymupdf.readthedocs.io/en/latest/page.html), [OCR](https://pymupdf.readthedocs.io/en/latest/ocr/index.html), [라이선스](https://github.com/pymupdf/PyMuPDF#license-and-copyright). 속도 비교의 입력·버전·측정 조건은 [벤치마크](docs/benchmarks.md)에 있습니다.
 
-## True Human Reading: 시선 이동 순서
+## 실제 한글 업무 문서: 읽기 순서
 
-**왼쪽 위 패널 완료 → 오른쪽 위 완료 → 왼쪽 아래 완료 → 오른쪽 아래.** 스캔 PDF에서 OCR로 얻은 12개 블록에 실제 THR 출력 순서대로 번호와 화살표를 표시했습니다. 색은 패널 구역, 테두리는 추출 좌표입니다.
+[국토연구원 「2025년 5월 부동산시장 소비자 심리조사」](https://www.krihs.re.kr/boardDownload.es?bid=0054&list_no=397693&seq=2)의 <strong>PDF 7쪽(인쇄 13–14쪽)</strong>입니다. 작은 한글 본문·번호 제목·각주·점선 표가 있는 두 면을 **왼쪽 끝까지 읽고 오른쪽으로 이동**합니다. 기본 추출 1쪽 **0.021초**.
 
-| 원본 PDF 부분 이미지 | 실제 THR 순서·좌표를 겹친 결과 |
+<a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="900" alt="실제 추출 순서를 1–8번과 화살표로 표시. 왼쪽 조사 방법부터 추정과 각주를 완료하고 오른쪽 문장, 지수 단계 표, 유의사항으로 이동"></a>
+
+번호는 **연속된 출력 블록을 묶은 순서**입니다. 이미지를 클릭하면 확대됩니다. 이 예시는 native 좌표 분석(`paper-columnfix`)이며, OCR·THR의 실제 결과는 아래와 같습니다. [주석 없는 원본 이미지](docs/assets/real/korean-order.png) · [추출된 1쪽 전문](docs/assets/real/korean-order.md) · [블록·순서·좌표 원자료](docs/assets/real/results.json)
+
+## True Human Reading: 실제 문서의 OCR 경로
+
+같은 한글 보고서와 [IRS W-9 안내서](https://www.irs.gov/pub/irs-pdf/fw9.pdf)에 `ocr="force"`를 적용해 **텍스트 층 대신 페이지 픽셀을 인식**했습니다. 실제 `reading_order`·`reading_zone_path`·좌표로 생성한 그림이며, 안구를 측정한 자료는 아닙니다.
+
+| 한글 보고서 원본 · PDF 7쪽 | 실제 OCR+THR 경로 · 한 쪽 **2.970초** |
 | --- | --- |
-| <img src="docs/assets/examples/thr-panels.png" width="420" alt="구분선 위아래로 네 패널이 배치된 스캔 PDF 원본. 각 패널에는 세 문장이 있다."> | <img src="docs/assets/examples/thr-eye-path.png" width="420" alt="THR이 왼쪽 위 1·2·3, 오른쪽 위 4·5·6, 왼쪽 아래 7·8·9, 오른쪽 아래 10·11·12 순으로 읽는 경로. 번호와 화살표로 다음 패널로 이동하는 순서를 표시했다."> |
+| <a href="docs/assets/real/korean-thr.png"><img src="docs/assets/real/korean-thr.png" width="420" alt="국토연구원 한글 보고서의 작은 글자, 각주, 표가 포함된 실제 원본"></a> | <a href="docs/assets/real/korean-thr-path.png"><img src="docs/assets/real/korean-thr-path.png" width="420" alt="한글 보고서의 실제 OCR·THR 경로. 왼쪽 열을 마친 후 오른쪽 열로 이동하며 표 내부의 순서 오류도 그대로 표시"></a> |
 
-출력: `Item 101 → 102 → 103 → 104 → 105 → 106 → 107 → 108 → 109 → 110 → 111 → 112`. 그림은 `reading_order`·`reading_zone_path`·블록 좌표로 생성한 **읽기 경로 시각화**이며 사람의 안구를 측정한 자료는 아닙니다. [순서·좌표 원자료](docs/assets/examples/results.json) · [재생성 코드](tools/readme_examples.py)
+**확인 결과:** 두 문서 모두 열 간 이동은 왼쪽 → 오른쪽입니다. 한글 강제 OCR에는 `2,338 → 2338`, 영문 괄호 오독과 **표 내부 순서 오류**가 남습니다. 인식 결과를 수작업으로 고치지 않았습니다. W-9는 PDF 2쪽 한 쪽 **4.243초**이며 [실제 THR 경로](docs/assets/real/w9-thr-path.png)에서 확인할 수 있습니다. [한글 OCR 전문](docs/assets/real/korean-thr.md) · [W-9 OCR 전문](docs/assets/real/w9-thr.md) · [관찰한 오류](docs/real-document-examples.md#확인한-결과와-남은-오류)
 
-## 원본 일부와 실제 추출 결과
+## 실제 PDF 부분 이미지와 추출 결과
 
-재생성 가능한 **합성 PDF**를 직접 렌더링한 부분 이미지와 동일 PDF의 실제 추출 결과입니다. 출력은 수작업으로 고치지 않았습니다. [전체 결과·좌표](docs/assets/examples/results.json) · [재생성 스크립트](tools/readme_examples.py)
+<table>
+<thead><tr><th width="50%">원본 부분 이미지</th><th width="50%">sailing_pdf의 실제 출력·검증 범위</th></tr></thead>
+<tbody>
+<tr><td width="50%"><strong>한글 보고서 · PDF 7쪽 · 1쪽 0.022초</strong><br><a href="docs/assets/real/korean-native.png"><img src="docs/assets/real/korean-native.png" width="470" alt="국토연구원 원본의 6. 조사 방법과 7. 표본수"></a></td><td width="50%"><code>6. 조사 방법</code><br>훈련된 조사원을 통한 전화조사<br><br><code>7. 표본수</code><br>전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소<br><br>표시한 발췌 본문은 원문과 일치합니다.</td></tr>
+<tr><td width="50%"><strong>한글 통계 표 · PDF 1쪽 · 1쪽 0.047초</strong><br><a href="docs/assets/real/korean-table.png"><img src="docs/assets/real/korean-table.png" width="470" alt="주요 상승지역과 하락지역의 병합 머리글, 서울·부산·경북과 세종·인천·충북의 증감 수치"></a></td><td width="50%"><code>서울 &#124; +5.2p &#124; 세종 &#124; -11.4p</code><br><code>부산 &#124; +3.9p &#124; 인천 &#124; -3.4p</code><br><code>경북 &#124; +3.9p &#124; 충북 &#124; -2.4p</code><br><br>선택한 표의 <strong>4행 × 4열 전체 일치</strong>, 머리글 두 셀의 <code>column_span=2</code> 확인.</td></tr>
+<tr><td width="50%"><strong>1973년 NBS 타자기 스캔 · PDF 7쪽 · 강제 OCR 1쪽 1.571초</strong><br><a href="docs/assets/real/archive-scan.png"><img src="docs/assets/real/archive-scan.png" width="470" alt="NEPA 보고서의 누런 종이와 타자기 글자가 남아 있는 마지막 문단 스캔"></a></td><td width="50%">The paper concludes with a critique of NEPA's first one thousand days. In particular it examines the requirement for environmental impact statements which has created a furor in the courts, and some of the challenges facing the environmental movement today.<br><br>표시한 문단은 줄바꿈 정규화 후 일치합니다. 다른 문단의 오독은 보고서에 기록했습니다.</td></tr>
+</tbody>
+</table>
 
-| 추출 대상 이미지 | sailing_pdf 결과 |
-| --- | --- |
-| **한글·영문 스캔 OCR**<br><img src="docs/assets/examples/korean-ocr.png" width="520" alt="CPU·API 약어와 한영 혼합 문장이 있는 스캔 PDF 일부"> | CPU 사용량과 API 응답을 확인합니다.<br><br>첫째, 원문을 보존하고 순서를 점검합니다.<br><br>한글과 English 문장을 함께 읽습니다. |
-| **2단 읽기 순서**<br><img src="docs/assets/examples/reading-order.png" width="520" alt="왼쪽 Step 01–06과 오른쪽 Step 07–12가 나란히 배치된 PDF 일부"> | **왼쪽 열을 완료한 뒤 오른쪽 열로 이동**<br><code>Step 01 → 02 → 03 → 04 → 05 → 06</code><br><code>→ 07 → 08 → 09 → 10 → 11 → 12</code><br><br>PDF에는 오른쪽 열을 먼저 기록했지만, 출력은 시각적 열 순서를 따릅니다. |
-| **표를 셀·Markdown으로 복원**<br><img src="docs/assets/examples/table.png" width="520" alt="Item·Quantity·Amount 열과 Notebook·Pen·Total 행을 가진 표"> | <code>Item &#124; Quantity &#124; Amount</code><br><code>--- &#124; --- &#124; ---</code><br><code>Notebook &#124; 12 &#124; 36.00</code><br><code>Pen &#124; 20 &#124; 10.00</code><br><code>Total &#124; 32 &#124; 46.00</code> |
+## 문서별 처리 시간
+
+| 문서·방식 | 실제 처리 범위 | 총시간 | 처리한 1쪽당 평균 |
+| --- | --- | ---: | ---: |
+| 국토연구원 한글 보고서 · 기본 추출 | **전체 13쪽** | **1.028초** | **0.079초** |
+| IRS W-9 · 기본 추출 | **전체 6쪽** | **0.083초** | **0.014초** |
+| NBSIR 73-218 · 기본 추출(기존 OCR 텍스트 포함) | **전체 46쪽** | **2.591초** | **0.056초** |
+| 국토연구원 · OCR+THR | PDF 7쪽 **한 쪽만** | **2.970초** | **2.970초** |
+| IRS W-9 · OCR+THR | PDF 2쪽 **한 쪽만** | **4.243초** | **4.243초** |
+| NBSIR 73-218 · OCR+THR | PDF 7쪽 **한 쪽만** | **1.571초** | **1.571초** |
+
+2026-10-28, Windows x64·Python 3.15·Tesseract 5.4.0. **각 3회 중앙값**, PDF 열기·추출·OCR 내부 렌더링·인식·보정·읽기 순서 포함. import·다운로드·README 이미지 생성은 제외. 기본 추출과 강제 OCR은 별도 측정이며 전체 문서의 무오류를 뜻하지 않습니다. [전체 측정값·조건](docs/assets/real/results.json) · [출처·이용 조건·재현](docs/real-document-examples.md)
 
 ## 설치
 
@@ -111,14 +133,13 @@ sailing-pdf scan.pdf --ocr-languages kor+eng --isolated -o output
 | 본문 일치 | **29개 합성 PDF × 3회, 87회 모두 일치** |
 | 문자 오류율 | **0%** — 대소문자·문장부호·단어 공백 포함, 줄바꿈·연속 공백 정규화 |
 | 읽기 순서 | **932개 항목** 및 **81개 좌표 배치 사례** 통과 |
-| 회귀 테스트 | 전체 **193개**, 대체 엔진·순수 Python 핵심 각각 **74개** 통과 |
-| 영문 스캔 1–3단 | **0.47–0.94초/쪽**, 최대 트리 RSS **105–109 MiB** |
-| 한글 스캔 1–2단 | **1.11–1.76초/쪽**, 최대 트리 RSS **121–125 MiB** |
+| 회귀 테스트 | 전체 **194개**, 대체 엔진·순수 Python 핵심 각각 **75개** 통과 |
+| 실문서 | 위 **3개 문서·10개 작업**의 처리 범위·시간·실제 결과를 공개 |
 
-Windows x64·Python 3.15·Tesseract 5.4.0, 3회 중앙값. import 제외, 렌더링·OCR 시작·보정·THR 포함. 합성 회귀 시험의 결과이며 임의 문서의 100% 정확도를 보장하지 않습니다. [조건·원자료](docs/ocr-quality.md)
+합성 회귀 문서의 본문 일치 수치는 실문서 정확도와 구분합니다. 타자기 문장 간격 보정 후에도 87회 일치를 유지했습니다. [최신 회귀 원자료](docs/self-audit-real-gap-regression.json) · [조건·과거 측정](docs/ocr-quality.md)
 
 ## 문서
 
-[API·설치](docs/guide.md) · [OCR·THR·격리](docs/ocr-and-isolation.md) · [검증 보고서](docs/ocr-quality.md) · [벤치마크](docs/benchmarks.md) · [엔진 빌드](pdfium/README.md) · [변경 내역](CHANGELOG.md)
+[API·설치](docs/guide.md) · [실문서 예시·시간·오류](docs/real-document-examples.md) · [OCR·THR·격리](docs/ocr-and-isolation.md) · [검증 보고서](docs/ocr-quality.md) · [벤치마크](docs/benchmarks.md) · [엔진 빌드](pdfium/README.md) · [변경 내역](CHANGELOG.md)
 
 [Apache-2.0](LICENSE). 제3자 라이선스와 재배포 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 따릅니다.

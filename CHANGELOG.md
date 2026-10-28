@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.1 — 2026-10-28
+
+- Repaired open-sided shaded tables by continuing outer header borders only
+  through rows supported by internal rules. Adjacent notice boxes stay separate.
+- Reconstructed ruled OCR tables from vector or bounded raster geometry and
+  original OCR word coordinates. Accepted cells become an atomic table before
+  the following heading; assigned words occur once. Forced OCR never borrows
+  native table text. `find_tables()` and `get_text("words")` share cached results.
+- Preserved form sections without exhausting THR's depth budget one divider at
+  a time; wide instructions no longer act as spanning headings over side labels.
+  Native form text and words complete the instructions before reading fields.
+- Allowed image-grounded retries to restore missing numeric separators only
+  when every digit is unchanged, and to repair punctuated numeric/Latin errors.
+  At most 64 lowest-confidence crops are retried within the existing deadline.
+- Added regression coverage for actual observed failure patterns and retained
+  original real-document outputs for before/after comparison. Recognition errors
+  in some Hangul/table labels and degraded typewritten letters remain documented.
+
 ## 0.4.0 — 2026-10-27
 
 - 2026-10-28 follow-up: replaced README toy examples with attributed public Korean

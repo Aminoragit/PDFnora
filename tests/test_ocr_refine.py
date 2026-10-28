@@ -95,10 +95,10 @@ def test_native_abbreviations_and_high_confidence_text_are_preserved():
     assert result == lines and not warnings
 
 
-@pytest.mark.parametrize("reason", ["timeout", "pixels", "words", "process"])
+@pytest.mark.parametrize("reason", ["timeout", "pixels", "process"])
 def test_refinement_is_bounded_and_keeps_original_on_failure(reason):
     settings = Settings(ocr_languages="kor+eng", max_ocr_pixels=1 if reason == "pixels" else 8_000_000)
-    lines = [_script_line()] * (65 if reason == "words" else 1)
+    lines = [_script_line()]
 
     def run(*args, **kwargs):
         if reason == "process":
@@ -111,6 +111,37 @@ def test_refinement_is_bounded_and_keeps_original_on_failure(reason):
     assert result == lines
     assert warnings == (("ocr_refinement_timeout",) if reason in ("timeout", "process") else
                         ("ocr_refinement_limit_exceeded",))
+
+
+def test_large_refinement_request_retries_only_64_lowest_confidence_crops():
+    frames = []
+    def run(command, payload, **kwargs):
+        with Image.open(io.BytesIO(payload)) as tiff:
+            frames.append(tiff.n_frames)
+        return 0, b"level\tpage_num\tconf\ttext\n"
+    with Image.new("L", (200, 100), 255) as image:
+        lines = [_script_line(confidence=60)] * 70
+        result, warnings = refine_words(image, lines, (200, 100), ["tesseract", "--psm", "6"],
+            run=run, settings=Settings(ocr_languages="kor+eng"), env={}, deadline=time.monotonic() + 5)
+    assert result == lines and frames == [64]
+    assert warnings == ("ocr_refinement_limit_exceeded",)
+
+
+@pytest.mark.parametrize("original,retry,score,expected", [
+    ("2338", "2,338", 96, "2,338"),
+    ("2338", "2,339", 99, "2338"),
+    ("2338", "2,338", 80, "2338"),
+    ("《600001", "(Random", 96, "(Random"),
+    ("CPU", "(Random", 99, "CPU"),
+])
+def test_pixel_retry_can_restore_numeric_marks_and_punctuated_script_errors(original, retry, score, expected):
+    def run(*args, **kwargs):
+        return 0, f"level\tpage_num\tconf\ttext\n5\t1\t{score}\t{retry}\n".encode()
+    with Image.new("L", (200, 100), 255) as image:
+        result, _ = refine_words(image, [_script_line(original, 60)], (200, 100),
+            ["tesseract", "--psm", "6"], run=run, settings=Settings(ocr_languages="kor+eng"),
+            env={}, deadline=time.monotonic() + 2)
+    assert result[0].words[1].text == expected
 
 
 def test_spacing_requires_visible_blank_columns():

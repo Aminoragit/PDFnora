@@ -69,6 +69,30 @@ def selected(page, crop):
         crop[1] <= b["rect"]["y0"] and b["rect"]["y1"] <= crop[3]]
 
 
+def issue_checks(examples, manifest):
+    cases = {e["id"]: e["page_result"] for e in examples}
+    open_tables = [b for b in cases["korean-table"]["blocks"] if b["type"] == "table"
+                   and b["rect"]["x0"] < 60 and 150 < b["rect"]["y0"] < 525]
+    matches = sum(b["rows"] == expected for b, expected in zip(
+        open_tables, manifest["checks"]["korean_open_table_rows"]))
+    ocr = cases["korean-thr"]["blocks"]
+    text = "\n\n".join(b["content"] for b in ocr)
+    next_heading = next((i for i, b in enumerate(ocr) if b["content"].startswith("12.")), -1)
+    grid = [(i, b) for i, b in enumerate(ocr) if b["type"] == "table"
+            and b["rect"]["x0"] > 400 and 140 < b["rect"]["y0"] < 165]
+    form = "\n\n".join(b["content"] for b in cases["w9-form"]["blocks"])
+    note, label = form.find("Number To Give the Requester"), form.find("Social security number")
+    return {"open_tables_exact": matches, "open_tables_total": 5,
+        "all_30_outer_cells_recovered": len(open_tables) == matches == 5,
+        "numeric_separator_restored": "2,338" in text,
+        "first_parenthesized_english_restored": any("등록된" in b["content"] and
+            "(Random Sampling)" in b["content"] for b in ocr),
+        "ocr_table_atomic_before_following_heading": len(grid) == 1 and grid[0][0] < next_heading
+            and "65 미만" in grid[0][1]["content"] and "175 이상" in grid[0][1]["content"]
+            and grid[0][1]["source"] == "ocr",
+        "form_tin_prose_precedes_field_labels": 0 <= note < label}
+
+
 def path_groups(page, case):
     """Coalesce consecutive output blocks for legible labels; never reorder them."""
     groups = []
@@ -242,8 +266,13 @@ def run(args, manifest):
             for lang in ("eng", "kor") if args.tessdata_dir and (args.tessdata_dir / (lang + ".traineddata")).is_file()},
         "settings": {"ocr_threads": 1, "max_ocr_pixels": 8_000_000, "ocr_refine": True},
         "source_sha256": {n: hashlib.sha256((ROOT / "sailing_pdf" / n).read_bytes()).hexdigest()
-            for n in ("_ocr.py", "_ocr_refine.py", "_human_order.py", "extraction.py")},
-        "measurements": measurements, "manual_reference_checks": checks, "examples": examples}
+            for n in ("_ocr.py", "_ocr_refine.py", "_ocr_tables.py", "_human_order.py",
+                      "tables.py", "document.py", "extraction.py")},
+        "measurements": measurements, "manual_reference_checks": checks,
+        "observed_issue_checks": issue_checks(examples, manifest), "examples": examples}
+    before = args.output / "results-before-0.4.1.json"
+    if before.exists():
+        report["observed_issue_checks_before"] = issue_checks(load(before)["examples"], manifest)
     (args.output / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for example in examples:
         (args.output / (example["id"] + ".md")).write_text(

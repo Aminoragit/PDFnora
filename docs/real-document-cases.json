@@ -30,6 +30,7 @@
   },
   "cases": [
     {"id": "korean-native", "source": "krihs", "page": 7, "ocr": "auto", "languages": "kor+eng", "crop": [50, 50, 375, 145]},
+    {"id": "korean-open-table", "source": "krihs", "page": 1, "ocr": "auto", "languages": "kor+eng", "crop": [38, 130, 385, 211]},
     {"id": "korean-table", "source": "krihs", "page": 1, "ocr": "auto", "languages": "kor+eng", "crop": [465, 165, 790, 265]},
     {"id": "korean-order", "source": "krihs", "page": 7, "ocr": "auto", "languages": "kor+eng", "crop": [45, 45, 800, 555], "path_style": "headings"},
     {"id": "korean-thr", "source": "krihs", "page": 7, "ocr": "force", "languages": "kor+eng", "crop": [45, 45, 800, 555], "path_style": "headings"},
@@ -38,6 +39,13 @@
     {"id": "archive-scan", "source": "nist", "page": 7, "ocr": "force", "languages": "eng", "crop": [15, 460, 495, 536]}
   ],
   "checks": {
+    "korean_open_table_rows": [
+      [["지 역", "2025년 4월", "", "⇨", "2025년 5월", "", "전월대비 변화폭"], ["전 국", "102.7", "보합국면", "", "104.7", "보합국면", "+2.0p"], ["수 도 권", "105.9", "보합국면", "", "108.5", "보합국면", "+2.6p"], ["비수도권", "99.1", "보합국면", "", "100.3", "보합국면", "+1.2p"]],
+      [["지 역", "2025년 4월", "", "⇨", "2025년 5월", "", "전월대비 변화폭"], ["전 국", "104.7", "보합국면", "", "107.0", "보합국면", "+2.3p"], ["수 도 권", "107.9", "보합국면", "", "110.7", "보합국면", "+2.8p"], ["비수도권", "101.0", "보합국면", "", "102.4", "보합국면", "+1.4p"]],
+      [["지 역", "2025년 4월", "", "⇨", "2025년 5월", "", "전월대비 변화폭"], ["전 국", "108.7", "보합국면", "", "113.0", "보합국면", "+4.3p"], ["수 도 권", "112.5", "보합국면", "", "118.3", "상승국면", "+5.8p"], ["비수도권", "104.2", "보합국면", "", "106.2", "보합국면", "+2.0p"]],
+      [["지 역", "2025년 4월", "", "⇨", "2025년 5월", "", "전월대비 변화폭"], ["전 국", "100.7", "보합국면", "", "101.0", "보합국면", "+0.3p"], ["수 도 권", "103.2", "보합국면", "", "103.0", "보합국면", "-0.2p"], ["비수도권", "97.7", "보합국면", "", "98.6", "보합국면", "+0.9p"]],
+      [["지 역", "2025년 4월", "", "⇨", "2025년 5월", "", "전월대비 변화폭"], ["전 국", "84.6", "하강국면", "", "84.3", "하강국면", "-0.3p"], ["수 도 권", "88.4", "하강국면", "", "89.2", "하강국면", "+0.8p"], ["비수도권", "82.5", "하강국면", "", "82.0", "하강국면", "-0.5p"]]
+    ],
     "korean_table_rows": [["주요 상승지역", "", "주요 하락지역", ""], ["서울", "+5.2p", "세종", "-11.4p"], ["부산", "+3.9p", "인천", "-3.4p"], ["경북", "+3.9p", "충북", "-2.4p"]],
     "korean_native_excerpt": "6. 조사 방법 훈련된 조사원을 통한 전화조사 7. 표본수 전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소",
     "archive_excerpt": "The paper concludes with a critique of NEPA's first one thousand days. In particular it examines the requirement for environmental impact statements which has created a furor in the courts, and some of the challenges facing the environmental movement today."

@@ -35,7 +35,7 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 
 ## Installation
 
-Requires Python 3.10+. Install version 0.4.0 from GitHub `main`:
+Requires Python 3.10+. Install version 0.4.1 from GitHub `main`:
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
@@ -100,22 +100,24 @@ sailing-pdf document.pdf -o output --workers 8    # export to files
 
 ## True Human Reading example
 
-Real public PDFs replace the synthetic showcase. The Korean KRIHS report contains two printed pages per PDF page, small type, footnotes and a dashed table. Left: actual native reading order, selected PDF page 7 in **0.021 s**. Right: actual OCR/THR order from IRS W-9 page 2 in **4.243 s**. Numbers combine consecutive output blocks; they are not measured eye tracking.
+The Korean KRIHS report contains two printed pages per PDF page, small type, footnotes and a dashed table. Left: actual native reading order, selected PDF page 7 in **0.021 s**. Right: actual OCR/THR order from IRS W-9 page 2 in **5.301 s**. Numbers combine consecutive output blocks; they are not measured eye tracking.
 
 | Korean report: native reading sequence | IRS W-9: forced OCR / THR |
 | --- | --- |
 | <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="Korean report: finish the left column and footnote, then move to the right column and table"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 instructions: actual OCR/THR path from the complete left column to Foreign person and Backup Withholding on the right"></a> |
 
-[Korean text, source crops and extracted output](README.md#실제-pdf-부분-이미지와-추출-결과) · [Korean OCR/THR path](docs/assets/real/korean-thr-path.png) · [Raw results](docs/assets/real/results.json) · [Reproduction and source attribution](docs/real-document-examples.md). Forced OCR on the Korean page still misreads some numbers/Latin text and the order inside its table; these errors remain visible in the output.
+[Korean text, source crops and extracted output](README.md#실제-pdf-부분-이미지와-추출-결과) · [Korean OCR/THR path](docs/assets/real/korean-thr-path.png) · [Raw results](docs/assets/real/results.json) · [Reproduction and source attribution](docs/real-document-examples.md).
+
+Version 0.4.1 recovers 30 missing outer cells across five Korean tables, restores `2,338` and the first `(Random Sampling)` from image evidence, keeps the OCR table before the following heading, and finishes W-9 TIN prose before adjacent field labels. All five table matrices match the reference. Some Korean labels and degraded typewritten letters still misread. [Before/after evidence and remaining limits](docs/real-document-fixes.md).
 
 | Document / mode | Pages actually processed | Total seconds | Average per processed page |
 | --- | --- | ---: | ---: |
-| KRIHS Korean report, default | **All 13** | **1.028** | **0.079** |
-| IRS W-9, default | **All 6** | **0.083** | **0.014** |
-| NBSIR 73-218, default, existing OCR layer included | **All 46** | **2.591** | **0.056** |
-| KRIHS, forced OCR/THR | **Only page 7** | **2.970** | **2.970** |
-| W-9, forced OCR/THR | **Only page 2** | **4.243** | **4.243** |
-| NBSIR 73-218, forced OCR/THR | **Only page 7** | **1.571** | **1.571** |
+| KRIHS Korean report, default | **All 13** | **1.203** | **0.093** |
+| IRS W-9, default | **All 6** | **0.092** | **0.015** |
+| NBSIR 73-218, default, existing OCR layer included | **All 46** | **3.168** | **0.069** |
+| KRIHS, forced OCR/THR | **Only page 7** | **2.672** | **2.672** |
+| W-9, forced OCR/THR | **Only page 2** | **5.301** | **5.301** |
+| NBSIR 73-218, forced OCR/THR | **Only page 7** | **1.519** | **1.519** |
 
 2026-10-28, Windows x64 / Python 3.15 / Tesseract 5.4.0; median of three fresh-process runs. PDF opening and extraction, including internal OCR rendering/startup/refinement and reading order, are timed; imports, downloads and README PNG generation are excluded. Full-document correctness is not asserted. [Method and observed errors](docs/real-document-examples.md).
 

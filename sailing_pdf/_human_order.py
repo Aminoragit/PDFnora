@@ -9,6 +9,7 @@ none of the evaluation harness's PDF, array, OCR-server or VLM dependencies.
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from dataclasses import dataclass
 
 from .paper_columnfix import Box, median, union_box
@@ -159,18 +160,27 @@ def order_elements(elements, width, height, *, horizontal=(), vertical=(), conta
         dividers = [y for y in horizontal if bounds.y0 < y < bounds.y1
                     and sum(e.bbox.y0 < y < e.bbox.y1 for e in region) <= len(region) * 0.20]
         if dividers:
-            cut = min(dividers)
-            above = [e for e in region if e.bbox.center_y < cut]
-            below = [e for e in region if e.bbox.center_y >= cut]
-            if above and below:
-                visit(above, path + ".zone:0", depth + 1)
-                visit(below, path + ".zone:1", depth + 1)
+            # Many form sections must not consume the nesting budget one rule
+            # at a time, leaving later sections in raw row order.
+            cuts = sorted(set(dividers))
+            zones = [[] for _ in range(len(cuts) + 1)]
+            for entry in region:
+                zones[bisect_right(cuts, entry.bbox.center_y)].append(entry)
+            populated = [zone for zone in zones if zone]
+            if len(populated) >= 2:
+                for i, zone in enumerate(populated):
+                    visit(zone, path + f".zone:{i}", depth + 1)
                 return
         # A spanning header separates the independent column flows above/below.
         narrow = [e for e in region if e.bbox.width < bounds.width * 0.62]
         headers = [e for e in region if e.kind == "text"
                    and e.bbox.width >= bounds.width * 0.68
-                   and e.bbox.height <= max(44, height * 0.12)] if len(narrow) >= 4 else []
+                   and e.bbox.height <= max(44, height * 0.12)
+                   # A wide instruction beside input labels is still one column.
+                   # Its text box must reach the other column's starts before it
+                   # can split that column's flow as a spanning heading.
+                   and sum(other.bbox.x0 > e.bbox.x1 + max(5, width * .008)
+                           for other in narrow) < 2] if len(narrow) >= 4 else []
         if headers:
             header = min(headers, key=lambda e: e.bbox.y0)
             above = [e for e in region if e.key != header.key and e.bbox.center_y < header.bbox.center_y]
@@ -189,7 +199,9 @@ def order_elements(elements, width, height, *, horizontal=(), vertical=(), conta
                 return
         xgap, left, right = _gap(region, "x")
         ygap, above, below = _gap(region, "y")
-        if xgap >= max(5, width * 0.008):
+        if (xgap >= max(5, width * 0.008)
+                and all(any(e.kind != "text" or any(c.isalnum() for c in e.text)
+                            for e in group) for group in (left, right))):
             visit(left, path + ".col:0", depth + 1)
             visit(right, path + ".col:1", depth + 1)
             return

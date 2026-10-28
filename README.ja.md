@@ -35,7 +35,7 @@
 
 ## インストール
 
-Python 3.10 以上が必要です。GitHub `main` の 0.4.0 をインストールします。
+Python 3.10 以上が必要です。GitHub `main` の 0.4.1 をインストールします。
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
@@ -100,22 +100,24 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 
 ## True Human Reading の例
 
-実際の公開業務 PDF を使います。左は小さい韓国語・脚注・点線表を含む KRIHS 報告書の native 読み順（PDF 7ページの1ページ、**0.021秒**）、右は IRS W-9 の実際の OCR・THR 出力順（PDF 2ページの1ページ、**4.243秒**）です。番号は連続する出力ブロックをまとめたもので、人の視線計測ではありません。
+実際の公開業務 PDF を使います。左は小さい韓国語・脚注・点線表を含む KRIHS 報告書の native 読み順（PDF 7ページの1ページ、**0.021秒**）、右は IRS W-9 の実際の OCR・THR 出力順（PDF 2ページの1ページ、**5.301秒**）です。番号は連続する出力ブロックをまとめたもので、人の視線計測ではありません。
 
 | 韓国語報告書の実際の読み順 | W-9 の実際の OCR・THR 読み順 |
 | --- | --- |
 | <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="韓国語の左列と脚注を読み終えてから右列と表へ移動"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 の左列を完了して右列へ移動する OCR・THR 出力順"></a> |
 
-[韓国語本文・部分画像と出力](README.md#실제-pdf-부분-이미지와-추출-결과) · [韓国語 OCR・THR 図](docs/assets/real/korean-thr-path.png) · [生の結果と座標](docs/assets/real/results.json) · [出典・再現・残る誤り](docs/real-document-examples.md)。韓国語の強制 OCR では一部の数字・英語と表内部の順序に誤りが残ります。
+[韓国語本文・部分画像と出力](README.md#실제-pdf-부분-이미지와-추출-결과) · [韓国語 OCR・THR 図](docs/assets/real/korean-thr-path.png) · [生の結果と座標](docs/assets/real/results.json) · [出典・再現](docs/real-document-examples.md)。
+
+0.4.1 は韓国語の表5個で欠けていた外側の30セルを復元し、全5表の行列が参照と一致しました。画像から `2,338` と最初の `(Random Sampling)` を復元し、OCR の表全体を次の見出しより先に出力します。W-9 の TIN 説明に隣の入力欄ラベルが割り込む問題も修正しました。一部の韓国語ラベルと劣化したタイプ文字の誤認識は残ります。[修正前後と制限](docs/real-document-fixes.md)。
 
 | 文書・方式 | 実際に処理した範囲 | 合計秒 | 処理1ページ平均秒 |
 | --- | --- | ---: | ---: |
-| KRIHS 韓国語報告書・既定 | **全13ページ** | **1.028** | **0.079** |
-| IRS W-9・既定 | **全6ページ** | **0.083** | **0.014** |
-| NBSIR 73-218・既存 OCR 層を含む既定 | **全46ページ** | **2.591** | **0.056** |
-| KRIHS・強制 OCR/THR | **7ページ目だけ** | **2.970** | **2.970** |
-| W-9・強制 OCR/THR | **2ページ目だけ** | **4.243** | **4.243** |
-| NBSIR 73-218・強制 OCR/THR | **7ページ目だけ** | **1.571** | **1.571** |
+| KRIHS 韓国語報告書・既定 | **全13ページ** | **1.203** | **0.093** |
+| IRS W-9・既定 | **全6ページ** | **0.092** | **0.015** |
+| NBSIR 73-218・既存 OCR 層を含む既定 | **全46ページ** | **3.168** | **0.069** |
+| KRIHS・強制 OCR/THR | **7ページ目だけ** | **2.672** | **2.672** |
+| W-9・強制 OCR/THR | **2ページ目だけ** | **5.301** | **5.301** |
+| NBSIR 73-218・強制 OCR/THR | **7ページ目だけ** | **1.519** | **1.519** |
 
 2026-10-28、Windows x64・Python 3.15・Tesseract 5.4.0、各3回の中央値。PDF を開いて抽出する時間に、OCR 内部レンダリング・起動・補正・読み順処理を含みます。import・ダウンロード・README画像の生成は除外。文書全体の完全一致を意味しません。[測定条件](docs/real-document-examples.md)。
 

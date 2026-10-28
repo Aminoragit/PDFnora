@@ -718,20 +718,47 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         # Without table text the layout sees the very glyphs the table search lined up.
         layout = _analyze(page, index + 1, settings, prepared=prepared, excluded_glyphs=in_tables,
                           shared=None if in_tables else memo.get("lines"))
+        native_layout = layout
         if settings.ocr != "off":
             from ._ocr import recover
             layout = recover(page, layout, prepared[0], settings, memo)
+        ocr_tables = []
+        if tables and "ocr_lines" in memo:
+            from ._ocr_tables import extract_tables
+            from ._ocr import _compose
+            ocr_lines, confidence = memo["ocr_lines"]
+            ocr_tables, remainder, table_warnings = extract_tables(
+                page, ocr_lines, memo, found, force=settings.ocr == "force")
+            found = ocr_tables if settings.ocr == "force" else [*found, *ocr_tables]
+            if ocr_tables:
+                layout = _compose(page, native_layout, settings, memo, remainder, confidence)
+            warnings.extend(table_warnings)
+        if tables:
+            memo["extracted_tables"] = found
+            memo["extracted_table_warnings"] = tuple(w for w in warnings if w != "ocr_tables_reconstructed")
         order_size = pixel_size((width, height), ORDER_DPI, settings, enforce_limit=False)
         blocks = [Block("text", bbox_pixels(p.bbox, ORDER_DPI, order_size), p.text, p.text,
                         rect=p.bbox, reading_zone_path=memo.get("human_paths", {}).get(id(p)),
                         source=memo.get("human_sources", {}).get(id(p), "native"))
                   for p in layout.paragraphs]
+        ocr_ids = {id(t) for t in ocr_tables}
         visuals = [Block("table", bbox_pixels(t.bbox, ORDER_DPI, order_size), t.content,
-                         t.markdown, rows=t.rows, rect=t.bbox, cells=t.cells) for t in found]
+                         t.markdown, rows=t.rows, rect=t.bbox, cells=t.cells,
+                         source="ocr" if id(t) in ocr_ids else "native") for t in found]
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, ORDER_DPI, order_size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
         human_strategy = layout.kind in ("ocr", "hybrid_ocr", "regional")
+        if (not human_strategy and tables and layout.kind == "two_column"
+                and sum(b.type == "text" and b.rect.width > width * .58 for b in blocks) >= 3):
+            horizontal, _vertical, too_complex = ruling_edges(page)
+            dividers = [y for y, left, right in _tables.merge_edges(horizontal)
+                        if right - left >= width * .75]
+            if not too_complex and len(dividers) >= 3:
+                # Native forms switch between full-width instructions and side
+                # input fields. Their visible section rules define the zones.
+                memo["human_hints"] = (dividers, (), ())
+                human_strategy = True
         if human_strategy:
             from ._human_order import Element, order_elements
             # A full-page scan image is background, not a second body column.

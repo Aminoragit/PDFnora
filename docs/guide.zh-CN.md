@@ -17,7 +17,7 @@
 
 需要 Python **3.10+**。尚未发布到 PyPI。
 
-含 OCR、THR 和隔离处理的 **0.4.0** 可通过 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` 安装。下文 `0.3.4` 文件名是现有发布版 wheel 的示例。
+含 OCR、THR 和隔离处理的 **0.4.1** 可通过 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` 安装。下文 `0.3.4` 文件名是现有发布版 wheel 的示例。
 
 ### 发布版 wheel
 

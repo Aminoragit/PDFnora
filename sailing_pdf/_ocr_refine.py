@@ -193,8 +193,9 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
     for line_index, line in enumerate(lines):
         words = line.words
         for word_index, word in enumerate(words):
-            candidate = (re.fullmatch(r"[A-Za-z0-9|]{2,16}", word.text) and
-                         (any(char.isalpha() for char in word.text) or len(word.text) >= 4))
+            core = word.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
+            candidate = (re.fullmatch(r"[A-Za-z0-9|]{2,16}", core) and
+                         (any(char.isalpha() for char in core) or len(core) >= 4))
             if (not candidate or getattr(word, "confidence", 100) >= (85 if korean else 80)):
                 continue
             before = any(_hangul(w.text) for w in words[max(0, word_index - 2):word_index])
@@ -205,8 +206,9 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
                 targets.append((line_index, word_index, word, "small"))
     if not targets:
         return lines, ()
-    if len(targets) > 64:
-        return lines, ("ocr_refinement_limit_exceeded",)
+    limited = len(targets) > 64
+    if limited:
+        targets = sorted(targets, key=lambda target: getattr(target[2], "confidence", 100))[:64]
     from PIL import Image, ImageOps
     crops, pixels = [], 0
     try:
@@ -257,15 +259,19 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
             text = "".join(text for text, _score in fragments)
             score = sum(score * len(text) for text, score in fragments) / max(1, len(text))
             line_index, word_index, original, kind = targets[page]
+            core = original.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
+            retry_core = text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
             valid_script = (kind == "script" and text and len(text) <= 16
                             and all("\uac00" <= char <= "\ud7af" for char in text))
             valid_word = (text.isascii() and text.isalpha()
                           and len(text) == len(original.text)
                           and sum(a.casefold() != b.casefold() for a, b in zip(text, original.text)) <= 1)
-            numeric_word = (kind == "script" and original.text.isdigit() and len(original.text) >= 4
-                            and text.isascii() and text.isalpha() and 2 <= len(text) <= 16
+            numeric_word = (kind == "script" and core.isdigit() and len(core) >= 4
+                            and retry_core.isascii() and retry_core.isalpha() and 2 <= len(retry_core) <= 16
                             and score >= 95 and score >= getattr(original, "confidence", 100) + 20)
-            if ((valid_script or valid_word or numeric_word) and score >= (85 if kind == "script" else 90)
+            numeric_marks = (core.isdigit() and re.fullmatch(r"\d+(?:[.,]\d+)+", text)
+                             and re.sub(r"[.,]", "", text) == core and score >= 90)
+            if ((valid_script or valid_word or numeric_word or numeric_marks) and score >= (85 if kind == "script" else 90)
                     and score >= getattr(original, "confidence", 100) + 10):
                 if text == original.text:
                     continue
@@ -273,7 +279,7 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
                 refined.__dict__["confidence"] = score
                 replacements[line_index, word_index] = refined
         changed = [kind for li, wi, _word, kind in targets if (li, wi) in replacements]
-        warnings = []
+        warnings = ["ocr_refinement_limit_exceeded"] if limited else []
         if "script" in changed:
             warnings.append("ocr_script_refined")
         if "small" in changed:

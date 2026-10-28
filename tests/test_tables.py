@@ -21,6 +21,41 @@ DIVIDED_AT_100 = [["A", "B C"], ["D", "E F"]]
 DIVIDED_AT_200 = [["A B", "C"], ["D E", "F"]]
 
 
+def test_open_sides_below_shaded_header_preserve_outer_column_cells(pdf):
+    doc = canvas.Canvas(str(pdf), pagesize=(400, 250))
+    for y in (80, 110, 140, 170):
+        doc.line(30, y, 370, y)
+    for x in (30, 370):
+        doc.line(x, 140, x, 170)  # Outer rules intentionally stop below header.
+    doc.line(200, 80, 200, 170)
+    for y, values in ((150, ("Region", "Change")), (120, ("North", "+2.0")),
+                      (90, ("South", "-1.0"))):
+        for x, value in zip((40, 210), values):
+            doc.drawString(x, y, value)
+    doc.save()
+    with sailing_pdf.open(pdf) as document:
+        table = document[0].find_tables()[0]
+        assert table.rows == (("Region", "Change"), ("North", "+2.0"), ("South", "-1.0"))
+        assert document[0].extract().text.count("North") == 1
+
+
+def test_open_edge_inference_requires_an_existing_anchor_and_local_rows():
+    horizontal = [(y, 20, 200) for y in (20, 40, 60)]
+    assert not tables.find_cell_groups(horizontal, [(110, 20, 60)])
+    distant = [(y, 20, 200) for y in (20, 40, 300)]
+    groups = tables.find_cell_groups(distant, [(20, 20, 40), (110, 20, 300), (200, 20, 40)])
+    assert all(cell[3] <= 40 for group in groups for cell in group)
+
+
+def test_open_edges_do_not_absorb_a_nearby_full_width_notice_box():
+    horizontal = [(y, 20, 200) for y in (20, 40, 60, 80, 85, 105)]
+    vertical = [(20, 20, 40), (200, 20, 40), (110, 20, 80),
+                (20, 85, 105), (200, 85, 105)]
+    groups = tables.find_cell_groups(horizontal, vertical)
+    assert len(groups) == 1
+    assert tables.cells_bbox(groups[0]) == (20, 20, 200, 80)
+
+
 def framed_grid(document: canvas.Canvas, x: float, y: float, divider: float) -> None:
     """One path: frame, a vertical rule at ``divider`` and a middle rule.
 

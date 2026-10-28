@@ -167,6 +167,11 @@ class Page:
         words = self._memo.get("words")
         if words is None:
             settings = self._document.settings
+            if settings.ocr == "force":
+                from ._ocr_tables import ordered_words
+                result = self.extract()
+                words = self._memo["words"] = ordered_words(result, self._memo["ocr_lines"][0])
+                return list(words)
             page = self._document._load(self.number, text_only=True)
             try:
                 prepared = page_glyphs(page, settings, self._memo)
@@ -181,6 +186,18 @@ class Page:
                     if settings.ocr != "off":
                         from ._ocr import recover
                         layout = recover(page, layout, prepared[0], settings, self._memo)
+                        if layout.kind == "ocr":
+                            from ._ocr_tables import ordered_words
+                            result = self.extract()
+                            words = self._memo["words"] = ordered_words(result, self._memo["ocr_lines"][0])
+                            return list(words)
+                    if (layout.kind == "two_column" and sum(
+                            p.bbox.width > page_size(page)[0] * .58 for p in layout.paragraphs) >= 3):
+                        result = self.extract()
+                        if result.diagnostics.reading_order_strategy == "thr-hierarchical-1":
+                            from ._ocr_tables import ordered_words
+                            words = self._memo["words"] = ordered_words(result, layout.lines)
+                            return list(words)
                     blocks = [paragraph.lines for paragraph in layout.paragraphs]
                 else:
                     blocks = [(line,) for line in _get_lines(*prepared, settings)]
@@ -203,13 +220,23 @@ class Page:
         """
         self._document._ensure_open()
         detected = self._memo.get("tables")
+        needs_ocr = self._document.settings.ocr == "force" or "ocr_lines" in self._memo
         if detected is None:
             page = self._document._load(self.number)
             try:
                 detected = page_tables(page, self._document.settings, self._memo)
+                if self._document.settings.ocr != "off" and not needs_ocr:
+                    from ._ocr import needs_full_page
+                    needs_ocr = needs_full_page(page, self._document.settings, self._memo,
+                                                page_glyphs(page, self._document.settings, self._memo)[0])
             finally:
                 page.close()
         tables, warnings, _used = detected
+        if needs_ocr:
+            result = self.extract()
+            tables = self._memo.get("extracted_tables", tables)
+            warnings = (*self._memo.get("extracted_table_warnings", warnings), *(w for w in
+                result.diagnostics.warnings if w in ("ocr_failed", "ocr_unavailable", "ocr_timeout")))
         if strict and warnings:
             raise ValueError(warnings[0])
         return TableList(tables, warnings)

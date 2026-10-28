@@ -19,7 +19,7 @@ from typing import Callable, Sequence
 from ._engine import pdfium_raw
 
 from .paper_columnfix import (
-    Glyph, Matrix, Word, _native, _native_addresses, multiply, text_block, visible_matrix,
+    Glyph, Matrix, Word, _native, _native_addresses, median, multiply, text_block, visible_matrix,
 )
 
 SNAP = 3.0                  # parallel rules this close share one position
@@ -304,7 +304,64 @@ def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> li
     horizontal, vertical = merge_edges(horizontal), merge_edges(vertical)
     if not horizontal or not vertical:
         return []
+    vertical = _open_outer_edges(horizontal, vertical)
     return _group_cells(_cells(_intersections(horizontal, vertical)))
+
+
+def _open_outer_edges(horizontal, vertical):
+    """Continue a header's outer rule along repeated, aligned row endpoints.
+
+    Open-sided shaded tables often draw the outer verticals only in the header.
+    At least three horizontal endpoints and an existing touching vertical are
+    required. Large gaps, long extrapolations and interior rules are excluded.
+    No glyph or expected cell text participates in the inference.
+    """
+    result = list(vertical)
+    budget = MAX_TABLE_STEPS
+    xs = [edge[0] for edge in sorted(vertical)]
+    ordered = sorted(vertical)
+    for endpoint in (1, 2):
+        for group in _cluster(horizontal, lambda e: e[endpoint], INTERSECT):
+            if len(group) < 3:
+                continue
+            x = sum(e[endpoint] for e in group) / len(group)
+            first, last = bisect_left(xs, x - INTERSECT), bisect_right(xs, x + INTERSECT)
+            anchors = ordered[first:last]
+            if not anchors:
+                continue
+            positions = sorted({e[0] for e in group})
+            gaps = [b - a for a, b in zip(positions, positions[1:]) if b - a > SNAP]
+            if not gaps:
+                continue
+            typical = median(gaps)
+            inner_left = min(e[1] for e in group) + INTERSECT
+            inner_right = max(e[2] for e in group) - INTERSECT
+            interior = [edge for edge in vertical if inner_left < edge[0] < inner_right]
+            runs = [[]]
+            for y in positions:
+                if runs[-1]:
+                    previous = runs[-1][-1]
+                    budget -= len(interior)
+                    if budget < 0:
+                        raise TooComplex
+                    supported = any(top <= previous + INTERSECT and bottom >= y - INTERSECT
+                                    for _x, top, bottom in interior)
+                    if y - previous > min(160, typical * 2.5) or not supported:
+                        runs.append([])
+                runs[-1].append(y)
+            for run in runs:
+                if len(run) < 3:
+                    continue
+                budget -= len(anchors)
+                if budget < 0:
+                    raise TooComplex
+                top, bottom = run[0], run[-1]
+                for vx, vt, vb in anchors:
+                    if (min(vb, bottom) - max(vt, top) >= MIN_EDGE
+                            and max(vt - top, bottom - vb) <= min(120, typical * 6)
+                            and (abs(vt - top) <= INTERSECT or abs(vb - bottom) <= INTERSECT)):
+                        result.append((vx, min(top, vt), max(bottom, vb)))
+    return merge_edges(result)
 
 
 def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str],

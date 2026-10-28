@@ -434,15 +434,36 @@ def recover(page, layout, glyphs, settings, memo):
             image = enlarged
             scale *= 2
             memo["ocr_upscaled"] = True
-        with io.BytesIO() as stream:
-            image.save(stream, format="PNG", compress_level=1)
-            pixels = stream.getvalue()
         # Tesseract PSM 3 can mistake Korean multi-column lines for vertical
         # fragments. PSM 6 recognizes their words reliably; THR reconstructs the
         # columns from those word boxes, without a second recognition pass.
         psm = settings.ocr_psm or (6 if "kor" in settings.ocr_languages.casefold().split("+")
                                    else _segmentation(image))
         memo["human_hints"] = _layout_hints(image, (width, height))
+        from ._ocr_tables import raster_rules
+        from .tables import TooComplex
+        try:
+            memo["ocr_table_rules"] = raster_rules(image, (width, height))
+            from ._ocr_tables import _faint_cells, grid_geometry, without_rules
+            grids = grid_geometry(page, memo)
+            if grids:
+                memo["ocr_faint_rules"] = raster_rules(image, (width, height), faint=True)
+                grids = memo["ocr_table_groups"] = [
+                    _faint_cells(cells, memo["ocr_faint_rules"]) for cells in grids]
+        except TooComplex:
+            memo["ocr_table_rules"] = ((), ())
+            grids = []
+        with io.BytesIO() as stream:
+            if (any(len(cells) >= 4 for cells in grids)
+                    and "kor" not in settings.ocr_languages.casefold().split("+")
+                    and (not glyphs or settings.ocr == "force")):
+                with without_rules(image, grids, (width, height)) as cleaned:
+                    cleaned.save(stream, format="PNG", compress_level=1)
+                if not settings.ocr_psm:
+                    psm = 6
+            else:
+                image.save(stream, format="PNG", compress_level=1)
+            pixels = stream.getvalue()
         command = [executable, "stdin", "stdout", "-l", settings.ocr_languages,
                    "--oem", "1", "--psm", str(psm), "--dpi", str(round(scale * 72))]
         if settings.tessdata_dir is not None:

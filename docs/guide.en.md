@@ -17,7 +17,7 @@
 
 Python **3.10+**. Not yet on PyPI.
 
-Install **0.4.0**, including OCR, THR and isolation, with `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`. The `0.3.4` filenames below are examples of existing release wheels.
+Install **0.4.1**, including OCR, THR and isolation, with `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`. The `0.3.4` filenames below are examples of existing release wheels.
 
 ### Release wheels
 

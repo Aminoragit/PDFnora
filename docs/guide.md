@@ -17,7 +17,7 @@
 
 Python **3.10 이상**. 아직 PyPI에 공개되지 않았습니다.
 
-OCR·THR·격리가 포함된 **0.4.0**은 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`으로 설치합니다. 아래 `0.3.4` 파일명은 기존 릴리스 wheel의 예시입니다.
+OCR·THR·격리가 포함된 **0.4.1**은 `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"`으로 설치합니다. 아래 `0.3.4` 파일명은 기존 릴리스 wheel의 예시입니다.
 
 ### 릴리스 wheel
 

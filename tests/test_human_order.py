@@ -103,3 +103,20 @@ def test_major_zone_divider_precedes_panel_column_order():
                                    f"Item {key}"))
     result = order_elements(entries[::-1], 720, 800, horizontal=(380,), containers=panels)
     assert result.keys == tuple(range(12))
+
+
+def test_many_form_rules_do_not_exhaust_column_analysis_depth():
+    entries = [Element(i, Box(20, 20 + i * 30, 650, 32 + i * 30), f"Section {i}")
+               for i in range(12)]
+    for i in range(4):
+        entries.append(Element(12 + i, Box(20, 400 + i * 20, 390, 410 + i * 20), f"Instructions {i}"))
+        entries.append(Element(16 + i, Box(420, 400 + i * 20, 600, 410 + i * 20), f"Field label {i}"))
+    result = order_elements(entries[::-1], 700, 550, horizontal=tuple(40 + i * 30 for i in range(12)))
+    assert result.keys == tuple(range(20))
+
+
+def test_wide_instructions_do_not_become_headers_over_adjacent_input_labels():
+    entries = [Element(i, Box(20, 40 + i * 20, 390, 50 + i * 20), f"Body {i}") for i in range(4)]
+    entries += [Element(4 + i, Box(420, 40 + i * 20, 570, 50 + i * 20), f"Label {i}") for i in range(4)]
+    result = order_elements(entries[::-1], 612, 220)
+    assert result.keys == tuple(range(8))

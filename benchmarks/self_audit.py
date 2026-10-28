@@ -365,7 +365,8 @@ def run(args, directory):
             "median_seconds": statistics.median(m["seconds"] for m in measurements),
             "max_tree_rss_mib": max(m["peak_tree_rss_mib"] for m in measurements)})
     source_hashes = {name: hashlib.sha256((ROOT / "sailing_pdf" / name).read_bytes()).hexdigest()
-                     for name in ("_human_order.py", "_ocr.py", "_ocr_refine.py", "extraction.py", "document.py")}
+                     for name in ("_human_order.py", "_ocr.py", "_ocr_refine.py", "_ocr_tables.py",
+                                  "tables.py", "extraction.py", "document.py")}
     version = subprocess.run([args.tesseract, "--version"], capture_output=True, timeout=10,
         check=True, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0).stdout.decode().splitlines()[0]
     models = {}

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.2 — 2026-10-28
+
+- Re-read low-confidence Korean grid cells independently of neighboring text
+  and rules, using a bounded TIFF batch and the original pixels. Restored the
+  report's header and stage labels without substituting reference answers.
+- Kept long dotted dividers even when nearby letter stems share their raster
+  position; partial row endpoints keep body dividers out of merged headers.
+- Re-read low-resolution Latin words below 95 confidence with neighboring
+  whitespace included. This recovers ink clipped from the original word box.
+  One-letter repairs require at least 93 confidence and a 3-point gain; their
+  original coordinates, punctuation and line placement are preserved.
+- Added negative controls for numeric changes, unrelated labels, punctuation,
+  high-confidence text, batch size, time/pixel budgets and failed retries.
+  Published repeated real-document results and actual source crops.
+
 ## 0.4.1 — 2026-10-28
 
 - Repaired open-sided shaded tables by continuing outer header borders only

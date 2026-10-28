@@ -1,6 +1,8 @@
 # 0.4.1: 실문서에서 발견한 오류의 수정과 재검사
 
-2026-10-28에 같은 원본 PDF·OCR 모델·설정으로 다시 실행했습니다. 수정을 검증한 기준은 문서별 정답 치환이 아니라 표 경계·출력 순서·원래 픽셀의 재인식입니다. [수정 전 원자료](assets/real/results-before-0.4.1.json)와 [수정 후 원자료](assets/real/results.json)의 `observed_issue_checks_before` / `observed_issue_checks`를 비교할 수 있습니다.
+이 문서는 0.4.1 시점의 기록입니다. 이후 남은 한글 라벨과 타자기 오독을 고친 [0.4.2 재검사](ocr-label-repair.md)를 확인하세요.
+
+2026-10-28에 같은 원본 PDF·OCR 모델·설정으로 다시 실행했습니다. 수정을 검증한 기준은 문서별 정답 치환이 아니라 표 경계·출력 순서·원래 픽셀의 재인식입니다. [수정 전 원자료](assets/real/results-before-0.4.1.json)와 [0.4.1 수정 후 원자료](assets/real/results-before-0.4.2.json)의 `observed_issue_checks_before` / `observed_issue_checks`를 비교할 수 있습니다.
 
 ## 동일 입력의 수정 전후
 

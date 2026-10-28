@@ -17,7 +17,7 @@
 
 Python **3.10 以上**。PyPI には未公開です。
 
-OCR・THR・分離処理を含む **0.4.1** は `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` でインストールします。以下の `0.3.4` は既存リリースの wheel ファイル名の例です。
+OCR・THR・分離処理を含む **0.4.2** は `python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"` でインストールします。以下の `0.3.4` は既存リリースの wheel ファイル名の例です。
 
 ### リリース wheel
 

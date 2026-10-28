@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Region retries must fix pixels without inventing text or changing line order."""
+from __future__ import annotations
+
+import io
+import time
+
+import pytest
+from PIL import Image
+
+from sailing_pdf import Box, Settings, TextLine, Word
+from sailing_pdf._ocr_regions import _one_edit, refine_regions
+
+
+def word(text, box, confidence):
+    result = Word(text, Box(*box))
+    result.__dict__['confidence'] = confidence
+    return result
+
+
+def line(words):
+    result = TextLine(' '.join(w.text for w in words), Box(0, 0, 200, 30))
+    result.__dict__['words'] = tuple(words)
+    return result
+
+
+def response(text, score=96, page=1):
+    return ('level\tpage_num\tblock_num\tpar_num\tline_num\tleft\ttop\twidth\theight\tconf\ttext\n'
+            f'5\t{page}\t1\t1\t1\t12\t12\t30\t10\t{score}\t{text}\n').encode()
+
+
+@pytest.mark.parametrize('source,retry,score,expected', [
+    ('torces', 'forces', 96, 'forces'),
+    ('equatio:', 'equation:', 96, 'equation:'),
+    ('torces', 'forces', 92, 'torces'),
+    ('torces', 'forces', 91, 'torces'),
+    ('order,', 'order.', 99, 'order,'),
+    ('sample', 'unrelated', 99, 'sample'),
+])
+def test_low_resolution_retries_preserve_original_boxes_and_surrounding_line(source, retry, score, expected):
+    original = word(source, (30, 5, 70, 20), 90)
+    source_line = line([word('Before', (2, 5, 25, 20), 99), original,
+                        word('after', (85, 5, 110, 20), 99)])
+    calls = []
+    def run(command, payload, **kwargs):
+        with Image.open(io.BytesIO(payload)) as frames:
+            assert frames.n_frames == 1
+        calls.append(kwargs['timeout'])
+        return 0, response(retry, score)
+    with Image.new('L', (400, 200), 255) as image:
+        result, warnings = refine_regions(image, [source_line], (200, 100), [], ['tesseract', '--psm', '6'],
+            run=run, settings=Settings(), env={}, deadline=time.monotonic() + 2, low_resolution=True)
+    words = [w for row in result for w in row.words]
+    assert [w.text for w in words] == ['Before', expected, 'after']
+    assert len(result) == 1 and words[1].bbox == original.bbox
+    assert original.text == source and 0 < calls[0] <= 2
+    assert bool(warnings) == (source != expected)
+
+
+@pytest.mark.parametrize('source,retry,score,expected', [
+    ('7분', '구분', 96, '구분'),
+    ('단계', '1단계', 96, '1단계'),
+    ('단계', '7무관', 96, '단계'),
+    ('2338', '2339', 99, '2338'),
+    ('1단계', '2단계', 93, '1단계'),
+])
+def test_grid_label_retries_require_script_evidence_and_protect_numeric_fields(source, retry, score, expected):
+    original = word(source, (20, 6, 45, 20), 80)
+    with Image.new('L', (400, 200), 255) as image:
+        result, _ = refine_regions(image, [line([original])], (200, 100), [[(0, 0, 80, 30)]],
+            ['tesseract', '--psm', '6'], run=lambda *a, **k: (0, response(retry, score)),
+            settings=Settings(ocr_languages='kor+eng'), env={}, deadline=time.monotonic() + 2)
+    words = [w for row in result for w in row.words]
+    assert [w.text for w in words] == [expected]
+    assert all(0 <= w.bbox.x0 < w.bbox.x1 < 80 and 0 <= w.bbox.y0 < w.bbox.y1 < 30 for w in words)
+
+
+@pytest.mark.parametrize('reason', ['timeout', 'pixels', 'process', 'malformed'])
+def test_region_failure_retains_all_original_words(reason):
+    lines = [line([word('torces', (30, 5, 70, 20), 90)])]
+    def run(*args, **kwargs):
+        if reason == 'process':
+            raise TimeoutError
+        if reason == 'malformed':
+            return 0, b'level\tpage_num\n5\tinvalid\n'
+        pytest.fail('budget was exhausted')
+    with Image.new('L', (400, 200), 255) as image:
+        result, _ = refine_regions(image, lines, (200, 100), [], ['tesseract', '--psm', '6'],
+            run=run, settings=Settings(max_ocr_pixels=1 if reason == 'pixels' else 8_000_000),
+            env={}, deadline=time.monotonic() + (-1 if reason == 'timeout' else 2), low_resolution=True)
+    assert result == lines
+
+
+def test_region_batch_limit_and_high_confidence_negative_controls():
+    lines = [line([word('sample', (30, 5, 70, 20), 90)]) for _ in range(70)]
+    def run(command, payload, **kwargs):
+        with Image.open(io.BytesIO(payload)) as frames:
+            assert frames.n_frames == 64
+        return 0, b'level\tpage_num\n'
+    with Image.new('L', (400, 200), 255) as image:
+        result, warnings = refine_regions(image, lines, (200, 100), [], ['tesseract', '--psm', '6'],
+            run=run, settings=Settings(), env={}, deadline=time.monotonic() + 2, low_resolution=True)
+        assert result == lines and warnings == ('ocr_region_limit_exceeded',)
+        stable = [line([word('CPU', (2, 5, 20, 20), 80), word('sample', (30, 5, 70, 20), 96)])]
+        result, warnings = refine_regions(image, stable, (200, 100), [], ['tesseract', '--psm', '6'],
+            run=lambda *a, **k: pytest.fail('unexpected retry'), settings=Settings(),
+            env={}, deadline=time.monotonic() + 2, low_resolution=True)
+        assert result == stable and not warnings
+
+
+def test_one_edit_does_not_drop_punctuation_or_change_multiple_letters():
+    assert _one_edit('equatio:', 'equation:')
+    assert not _one_edit('force,', 'forces')
+    assert not _one_edit('sample', 'simplex')

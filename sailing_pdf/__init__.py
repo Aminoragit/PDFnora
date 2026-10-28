@@ -10,7 +10,7 @@ from .paper_columnfix import (
 )
 from ._isolated import extract_isolated
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 
 
 def engine_info() -> dict:

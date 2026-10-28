@@ -1,8 +1,8 @@
 {
   "date": "2026-10-28",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "engine": {
-    "version": "0.4.1",
+    "version": "0.4.2",
     "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
     "bundled_engine": true,
     "native_core": true,
@@ -53,9 +53,10 @@
     "ocr_refine": true
   },
   "source_sha256": {
-    "_ocr.py": "d16dc510891bb9d0e8d154532a4300f3cbad64d0a06c16c55a39b6c399323a62",
+    "_ocr.py": "ded463e52cd250aa5861ffe3c5a221b3ebaf4ca2aca5bfe51a5dd13608692ec9",
     "_ocr_refine.py": "e0596992521fc65e28371c44c8871dda0e2ed8afdf54eab807e86b2328714200",
-    "_ocr_tables.py": "d5d1a7fc9be07b8e7f1ad15479cc7f8a880e268704b83ed54e601df1d0226288",
+    "_ocr_regions.py": "b894d63410d0c352e4dcc8ce1a5d8ddb6734c5e945f6f8770dab37cfba6f7bea",
+    "_ocr_tables.py": "9ce778fb15c83f9d5df6fd9d77f58a506b1c07b7c6d8edf6ce475ce2c8ce1bcf",
     "_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
     "tables.py": "7a002a8f28f0da926f160d6daab9c5b5df4de09b0933d2e0a8e1d8f8cd09eb6a",
     "document.py": "d7c152ae7897e01a3f68d27b8ccbdcd8a79ea68f5929b3b090746f126362e882",
@@ -66,12 +67,12 @@
       "id": "whole-krihs",
       "source_pages": 13,
       "pages_processed": 13,
-      "median_seconds": 1.2027673000120558,
+      "median_seconds": 1.0550514999777079,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.09252056153938891,
+      "mean_seconds_per_processed_page": 0.08115780769059291,
       "runs": [
         {
-          "seconds": 1.376387500029523,
+          "seconds": 1.0550514999777079,
           "source_pages": 13,
           "pages_processed": 13,
           "output_chars": 32205,
@@ -80,7 +81,7 @@
           "warnings": []
         },
         {
-          "seconds": 1.0901231999741867,
+          "seconds": 1.0824619000195526,
           "source_pages": 13,
           "pages_processed": 13,
           "output_chars": 32205,
@@ -89,7 +90,7 @@
           "warnings": []
         },
         {
-          "seconds": 1.2027673000120558,
+          "seconds": 1.0245179999619722,
           "source_pages": 13,
           "pages_processed": 13,
           "output_chars": 32205,
@@ -103,12 +104,12 @@
       "id": "whole-irs",
       "source_pages": 6,
       "pages_processed": 6,
-      "median_seconds": 0.09157270001014695,
+      "median_seconds": 0.08443400001851842,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.015262116668357825,
+      "mean_seconds_per_processed_page": 0.014072333336419737,
       "runs": [
         {
-          "seconds": 0.09157270001014695,
+          "seconds": 0.08788010000716895,
           "source_pages": 6,
           "pages_processed": 6,
           "output_chars": 37819,
@@ -117,7 +118,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.08539650001330301,
+          "seconds": 0.08443400001851842,
           "source_pages": 6,
           "pages_processed": 6,
           "output_chars": 37819,
@@ -126,7 +127,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.0932223999989219,
+          "seconds": 0.08352200000081211,
           "source_pages": 6,
           "pages_processed": 6,
           "output_chars": 37819,
@@ -140,12 +141,12 @@
       "id": "whole-nist",
       "source_pages": 46,
       "pages_processed": 46,
-      "median_seconds": 3.1679349999758415,
+      "median_seconds": 2.6078919999999925,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.06886815217338786,
+      "mean_seconds_per_processed_page": 0.05669330434782593,
       "runs": [
         {
-          "seconds": 2.945524299982935,
+          "seconds": 2.6078919999999925,
           "source_pages": 46,
           "pages_processed": 46,
           "output_chars": 83037,
@@ -158,6 +159,7 @@
             "ocr_low_resolution",
             "ocr_no_text",
             "ocr_refinement_limit_exceeded",
+            "ocr_region_limit_exceeded",
             "reading_order_center_split",
             "reading_order_relaxed_split",
             "text_direction_not_supported",
@@ -165,7 +167,7 @@
           ]
         },
         {
-          "seconds": 3.7782793999649584,
+          "seconds": 2.4815784000093117,
           "source_pages": 46,
           "pages_processed": 46,
           "output_chars": 83037,
@@ -178,6 +180,7 @@
             "ocr_low_resolution",
             "ocr_no_text",
             "ocr_refinement_limit_exceeded",
+            "ocr_region_limit_exceeded",
             "reading_order_center_split",
             "reading_order_relaxed_split",
             "text_direction_not_supported",
@@ -185,7 +188,7 @@
           ]
         },
         {
-          "seconds": 3.1679349999758415,
+          "seconds": 2.6107581999967806,
           "source_pages": 46,
           "pages_processed": 46,
           "output_chars": 83037,
@@ -198,6 +201,7 @@
             "ocr_low_resolution",
             "ocr_no_text",
             "ocr_refinement_limit_exceeded",
+            "ocr_region_limit_exceeded",
             "reading_order_center_split",
             "reading_order_relaxed_split",
             "text_direction_not_supported",
@@ -210,12 +214,12 @@
       "id": "korean-native",
       "source_pages": 13,
       "pages_processed": 1,
-      "median_seconds": 0.021989100030623376,
+      "median_seconds": 0.023482399992644787,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.021989100030623376,
+      "mean_seconds_per_processed_page": 0.023482399992644787,
       "runs": [
         {
-          "seconds": 0.021989100030623376,
+          "seconds": 0.023482399992644787,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -224,7 +228,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.022202499967534095,
+          "seconds": 0.02355020004324615,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -233,7 +237,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.02120149997062981,
+          "seconds": 0.021920700033660978,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -247,12 +251,12 @@
       "id": "korean-open-table",
       "source_pages": 13,
       "pages_processed": 1,
-      "median_seconds": 0.04652070003794506,
+      "median_seconds": 0.04616869997698814,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.04652070003794506,
+      "mean_seconds_per_processed_page": 0.04616869997698814,
       "runs": [
         {
-          "seconds": 0.04652070003794506,
+          "seconds": 0.04616869997698814,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -261,7 +265,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.04534030001377687,
+          "seconds": 0.044364499975927174,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -270,7 +274,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.046896600048057735,
+          "seconds": 0.0464837999898009,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -284,12 +288,12 @@
       "id": "korean-table",
       "source_pages": 13,
       "pages_processed": 1,
-      "median_seconds": 0.05201890005264431,
+      "median_seconds": 0.044675399956759065,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.05201890005264431,
+      "mean_seconds_per_processed_page": 0.044675399956759065,
       "runs": [
         {
-          "seconds": 0.05201890005264431,
+          "seconds": 0.044675399956759065,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -298,7 +302,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.05314120004186407,
+          "seconds": 0.044028199976310134,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -307,7 +311,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.04849190003005788,
+          "seconds": 0.044724199979100376,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 2691,
@@ -321,12 +325,12 @@
       "id": "korean-order",
       "source_pages": 13,
       "pages_processed": 1,
-      "median_seconds": 0.021324200031813234,
+      "median_seconds": 0.02003869996406138,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.021324200031813234,
+      "mean_seconds_per_processed_page": 0.02003869996406138,
       "runs": [
         {
-          "seconds": 0.021713800029829144,
+          "seconds": 0.02323619998060167,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -335,7 +339,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.020828800043091178,
+          "seconds": 0.019506299984641373,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -344,7 +348,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.021324200031813234,
+          "seconds": 0.02003869996406138,
           "source_pages": 13,
           "pages_processed": 1,
           "output_chars": 1188,
@@ -358,45 +362,100 @@
       "id": "korean-thr",
       "source_pages": 13,
       "pages_processed": 1,
-      "median_seconds": 2.6718145000049844,
+      "median_seconds": 2.6162463999935426,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 2.6718145000049844,
+      "mean_seconds_per_processed_page": 2.6162463999935426,
       "runs": [
         {
-          "seconds": 2.5664063000003807,
+          "seconds": 2.6162463999935426,
           "source_pages": 13,
           "pages_processed": 1,
-          "output_chars": 1217,
+          "output_chars": 1227,
           "tables": 1,
-          "output_sha256": "b2963427d44a6c835af86f55d7cdcbb984aedd09c0398573b209e8938a6b14d6",
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
           "warnings": [
             "ocr_applied",
+            "ocr_region_refined",
             "ocr_script_refined",
             "ocr_tables_reconstructed"
           ]
         },
         {
-          "seconds": 2.7040382999693975,
+          "seconds": 2.6329936999827623,
           "source_pages": 13,
           "pages_processed": 1,
-          "output_chars": 1217,
+          "output_chars": 1227,
           "tables": 1,
-          "output_sha256": "b2963427d44a6c835af86f55d7cdcbb984aedd09c0398573b209e8938a6b14d6",
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
           "warnings": [
             "ocr_applied",
+            "ocr_region_refined",
             "ocr_script_refined",
             "ocr_tables_reconstructed"
           ]
         },
         {
-          "seconds": 2.6718145000049844,
+          "seconds": 2.5636893000337295,
           "source_pages": 13,
           "pages_processed": 1,
-          "output_chars": 1217,
+          "output_chars": 1227,
           "tables": 1,
-          "output_sha256": "b2963427d44a6c835af86f55d7cdcbb984aedd09c0398573b209e8938a6b14d6",
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
           "warnings": [
             "ocr_applied",
+            "ocr_region_refined",
+            "ocr_script_refined",
+            "ocr_tables_reconstructed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korean-ocr-table",
+      "source_pages": 13,
+      "pages_processed": 1,
+      "median_seconds": 2.650836499989964,
+      "recognition_stable": true,
+      "mean_seconds_per_processed_page": 2.650836499989964,
+      "runs": [
+        {
+          "seconds": 2.650836499989964,
+          "source_pages": 13,
+          "pages_processed": 1,
+          "output_chars": 1227,
+          "tables": 1,
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
+            "ocr_script_refined",
+            "ocr_tables_reconstructed"
+          ]
+        },
+        {
+          "seconds": 2.661489900026936,
+          "source_pages": 13,
+          "pages_processed": 1,
+          "output_chars": 1227,
+          "tables": 1,
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
+            "ocr_script_refined",
+            "ocr_tables_reconstructed"
+          ]
+        },
+        {
+          "seconds": 2.6007831000024453,
+          "source_pages": 13,
+          "pages_processed": 1,
+          "output_chars": 1227,
+          "tables": 1,
+          "output_sha256": "e57d4f50c91ad8e281a2ed735b73590d5dabb70bc94abffaee4a71bbfc4ec42e",
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
             "ocr_script_refined",
             "ocr_tables_reconstructed"
           ]
@@ -407,12 +466,12 @@
       "id": "w9-form",
       "source_pages": 6,
       "pages_processed": 1,
-      "median_seconds": 0.047272800002247095,
+      "median_seconds": 0.02963980002095923,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 0.047272800002247095,
+      "mean_seconds_per_processed_page": 0.02963980002095923,
       "runs": [
         {
-          "seconds": 0.03126680001150817,
+          "seconds": 0.027656699996441603,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 5716,
@@ -421,7 +480,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.05698059999849647,
+          "seconds": 0.030761900008656085,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 5716,
@@ -430,7 +489,7 @@
           "warnings": []
         },
         {
-          "seconds": 0.047272800002247095,
+          "seconds": 0.02963980002095923,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 5716,
@@ -444,12 +503,12 @@
       "id": "w9-thr",
       "source_pages": 6,
       "pages_processed": 1,
-      "median_seconds": 5.301368599990383,
+      "median_seconds": 4.434842900023796,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 5.301368599990383,
+      "mean_seconds_per_processed_page": 4.434842900023796,
       "runs": [
         {
-          "seconds": 5.301368599990383,
+          "seconds": 4.440531800035387,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 8206,
@@ -460,7 +519,7 @@
           ]
         },
         {
-          "seconds": 5.067856699984986,
+          "seconds": 4.279214899986982,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 8206,
@@ -471,7 +530,7 @@
           ]
         },
         {
-          "seconds": 5.5635253000073135,
+          "seconds": 4.434842900023796,
           "source_pages": 6,
           "pages_processed": 1,
           "output_chars": 8206,
@@ -487,44 +546,96 @@
       "id": "archive-scan",
       "source_pages": 46,
       "pages_processed": 1,
-      "median_seconds": 1.519480500021018,
+      "median_seconds": 1.675451899995096,
       "recognition_stable": true,
-      "mean_seconds_per_processed_page": 1.519480500021018,
+      "mean_seconds_per_processed_page": 1.675451899995096,
       "runs": [
         {
-          "seconds": 1.4890436999849044,
+          "seconds": 1.5897513999952935,
           "source_pages": 46,
           "pages_processed": 1,
-          "output_chars": 2081,
+          "output_chars": 2082,
           "tables": 0,
-          "output_sha256": "21a6f524d88bb23be7e3bf2850b85b5bfa272d5841a8afbe3ce51332fc1595ee",
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
           "warnings": [
             "ocr_applied",
-            "ocr_low_resolution"
+            "ocr_low_resolution",
+            "ocr_region_refined"
           ]
         },
         {
-          "seconds": 1.5202376000233926,
+          "seconds": 1.722844299976714,
           "source_pages": 46,
           "pages_processed": 1,
-          "output_chars": 2081,
+          "output_chars": 2082,
           "tables": 0,
-          "output_sha256": "21a6f524d88bb23be7e3bf2850b85b5bfa272d5841a8afbe3ce51332fc1595ee",
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
           "warnings": [
             "ocr_applied",
-            "ocr_low_resolution"
+            "ocr_low_resolution",
+            "ocr_region_refined"
           ]
         },
         {
-          "seconds": 1.519480500021018,
+          "seconds": 1.675451899995096,
           "source_pages": 46,
           "pages_processed": 1,
-          "output_chars": 2081,
+          "output_chars": 2082,
           "tables": 0,
-          "output_sha256": "21a6f524d88bb23be7e3bf2850b85b5bfa272d5841a8afbe3ce51332fc1595ee",
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
           "warnings": [
             "ocr_applied",
-            "ocr_low_resolution"
+            "ocr_low_resolution",
+            "ocr_region_refined"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive-typewriter",
+      "source_pages": 46,
+      "pages_processed": 1,
+      "median_seconds": 1.599718900048174,
+      "recognition_stable": true,
+      "mean_seconds_per_processed_page": 1.599718900048174,
+      "runs": [
+        {
+          "seconds": 1.599718900048174,
+          "source_pages": 46,
+          "pages_processed": 1,
+          "output_chars": 2082,
+          "tables": 0,
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution",
+            "ocr_region_refined"
+          ]
+        },
+        {
+          "seconds": 1.5917699999990873,
+          "source_pages": 46,
+          "pages_processed": 1,
+          "output_chars": 2082,
+          "tables": 0,
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution",
+            "ocr_region_refined"
+          ]
+        },
+        {
+          "seconds": 1.6821787999942899,
+          "source_pages": 46,
+          "pages_processed": 1,
+          "output_chars": 2082,
+          "tables": 0,
+          "output_sha256": "189c9f060bd4ce3be7f61edb59b7afb4b0e9d312322d0b6ad5da71b6e0c4d28c",
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution",
+            "ocr_region_refined"
           ]
         }
       ]
@@ -553,6 +664,13 @@
     "first_parenthesized_english_restored": true,
     "ocr_table_atomic_before_following_heading": true,
     "form_tin_prose_precedes_field_labels": true
+  },
+  "residual_ocr_checks": {
+    "korean_ocr_table_exact": true,
+    "korean_ocr_header_span": true,
+    "typewriter_opening_section_exact": true,
+    "typewriter_forces_restored": true,
+    "typewriter_equation_restored": true
   },
   "examples": [
     {
@@ -9569,8 +9687,8 @@
       "path_style": "headings",
       "source_sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
       "render_dpi": 200,
-      "displayed_markdown": "6. 조사 방법\n\n훈련된 조사원을 통한 전화조사\n\n7. 표본수\n\n전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소\n\nss 8. 표본추출방법\n\n(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에\n\n등록된 중개업소) 내 무작위 추출(Random Sampling)\n\n：\n\n- 1차 추줄단위: 시군구\n\n이 - 2차 추출단위: 중개업소 oie Peek\n\n(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =\n\n(Random Sampling)\n\n- 1차 추출단위: 시군구\n\n- 2차 추출단위: 일반가구의 자가 및 차가\n\n9. 조사모집단\n\n(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소\n\n(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에\n\n서 거주하고 있는 일반가구\n\n10. 추정\n\n- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,\n\n최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정\n\n- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에\n\n1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만\n\n명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용\n\n이 가능함.\n\n따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여\n\n11. 지수 단계 구분\n\n지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류\n\n| 7 분 | 스 지1 수 |\n| --- | --- |\n| 3단계 하강 국면 2단계 단계 | 65 미만 |\n|  | 65 ~ 85 미만 |\n|  | 85 ~ 95 미만 |\n| . 약보합 보합 국면 보합 강보합 그 | 95 ~ 100 미만 |\n|  | 100 ~ 105 미만 |\n|  | 105 ~ 115 미만 |\n| 단계 1 상승 국면 2단계 . 3단계 | 115 ~ 135 미만 |\n|  | 135 ~ 175 미만 |\n|  | 175 이상 |\n\n12. 통계 이용시 유의사항\n\n- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면\n\n가격상승이나 거래증가 응답이 많음을 의미\n\n- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
-      "displayed_text": "6. 조사 방법\n\n훈련된 조사원을 통한 전화조사\n\n7. 표본수\n\n전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소\n\nss 8. 표본추출방법\n\n(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에\n\n등록된 중개업소) 내 무작위 추출(Random Sampling)\n\n：\n\n- 1차 추줄단위: 시군구\n\n이 - 2차 추출단위: 중개업소 oie Peek\n\n(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =\n\n(Random Sampling)\n\n- 1차 추출단위: 시군구\n\n- 2차 추출단위: 일반가구의 자가 및 차가\n\n9. 조사모집단\n\n(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소\n\n(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에\n\n서 거주하고 있는 일반가구\n\n10. 추정\n\n- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,\n\n최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정\n\n- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에\n\n1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만\n\n명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용\n\n이 가능함.\n\n따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여\n\n11. 지수 단계 구분\n\n지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류\n\n7 분 | 스 지1 수\n3단계 하강 국면 2단계 단계 | 65 미만\n | 65 ~ 85 미만\n | 85 ~ 95 미만\n. 약보합 보합 국면 보합 강보합 그 | 95 ~ 100 미만\n | 100 ~ 105 미만\n | 105 ~ 115 미만\n단계 1 상승 국면 2단계 . 3단계 | 115 ~ 135 미만\n | 135 ~ 175 미만\n | 175 이상\n\n12. 통계 이용시 유의사항\n\n- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면\n\n가격상승이나 거래증가 응답이 많음을 의미\n\n- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
+      "displayed_markdown": "6. 조사 방법\n\n훈련된 조사원을 통한 전화조사\n\n7. 표본수\n\n전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소\n\nss 8. 표본추출방법\n\n(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에\n\n등록된 중개업소) 내 무작위 추출(Random Sampling)\n\n：\n\n- 1차 추줄단위: 시군구\n\n이 - 2차 추출단위: 중개업소 oie Peek\n\n(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =\n\n(Random Sampling)\n\n- 1차 추출단위: 시군구\n\n- 2차 추출단위: 일반가구의 자가 및 차가\n\n9. 조사모집단\n\n(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소\n\n(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에\n\n서 거주하고 있는 일반가구\n\n10. 추정\n\n- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,\n\n최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정\n\n- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에\n\n1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만\n\n명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용\n\n이 가능함.\n\n따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여\n\n11. 지수 단계 구분\n\n지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류\n\n| 구분 |  | 지수 |\n| --- | --- | --- |\n| 하강 국면 | 3단계 | 65 미만 |\n|  | 2단계 | 65 ~ 85 미만 |\n|  | 1단계 | 85 ~ 95 미만 |\n| 보합 국면 | 약보합 | 95 ~ 100 미만 |\n|  | 보합 | 100 ~ 105 미만 |\n|  | 강보합 | 105 ~ 115 미만 |\n| 상승 국면 | 1단계 | 115 ~ 135 미만 |\n|  | 2단계 | 135 ~ 175 미만 |\n|  | 3단계 | 175 이상 |\n\n12. 통계 이용시 유의사항\n\n- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면\n\n가격상승이나 거래증가 응답이 많음을 의미\n\n- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
+      "displayed_text": "6. 조사 방법\n\n훈련된 조사원을 통한 전화조사\n\n7. 표본수\n\n전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소\n\nss 8. 표본추출방법\n\n(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에\n\n등록된 중개업소) 내 무작위 추출(Random Sampling)\n\n：\n\n- 1차 추줄단위: 시군구\n\n이 - 2차 추출단위: 중개업소 oie Peek\n\n(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =\n\n(Random Sampling)\n\n- 1차 추출단위: 시군구\n\n- 2차 추출단위: 일반가구의 자가 및 차가\n\n9. 조사모집단\n\n(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소\n\n(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에\n\n서 거주하고 있는 일반가구\n\n10. 추정\n\n- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,\n\n최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정\n\n- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에\n\n1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만\n\n명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용\n\n이 가능함.\n\n따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여\n\n11. 지수 단계 구분\n\n지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류\n\n구분 |  | 지수\n하강 국면 | 3단계 | 65 미만\n | 2단계 | 65 ~ 85 미만\n | 1단계 | 85 ~ 95 미만\n보합 국면 | 약보합 | 95 ~ 100 미만\n | 보합 | 100 ~ 105 미만\n | 강보합 | 105 ~ 115 미만\n상승 국면 | 1단계 | 115 ~ 135 미만\n | 2단계 | 135 ~ 175 미만\n | 3단계 | 175 이상\n\n12. 통계 이용시 유의사항\n\n- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면\n\n가격상승이나 거래증가 응답이 많음을 의미\n\n- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
       "path_groups": [
         {
           "number": 1,
@@ -9792,7 +9910,7 @@
           "zone_paths": [
             "root.col:1.band:0.band:1.band:1.leaf"
           ],
-          "text": "7 분 | 스 지1 수\n3단계 하강 국면 2단계 단계 | 65 미만\n | 65 ~ 85 미만\n | 85 ~ 95 미만\n. 약보합 보합 국면 보합 강보합 그 | 95 ~ 100 미만\n | 100 ~ 105 미만\n | 105 ~ 115 미만\n단계 1 상승 국면 2단계 . 3단계 | 115 ~ 135 미만\n | 135 ~ 175 미만\n | 175 이상"
+          "text": "구분 |  | 지수\n하강 국면 | 3단계 | 65 미만\n | 2단계 | 65 ~ 85 미만\n | 1단계 | 85 ~ 95 미만\n보합 국면 | 약보합 | 95 ~ 100 미만\n | 보합 | 100 ~ 105 미만\n | 강보합 | 105 ~ 115 미만\n상승 국면 | 1단계 | 115 ~ 135 미만\n | 2단계 | 135 ~ 175 미만\n | 3단계 | 175 이상"
         },
         {
           "number": 9,
@@ -10485,48 +10603,58 @@
               "w": 351,
               "h": 171
             },
-            "content": "7 분 | 스 지1 수\n3단계 하강 국면 2단계 단계 | 65 미만\n | 65 ~ 85 미만\n | 85 ~ 95 미만\n. 약보합 보합 국면 보합 강보합 그 | 95 ~ 100 미만\n | 100 ~ 105 미만\n | 105 ~ 115 미만\n단계 1 상승 국면 2단계 . 3단계 | 115 ~ 135 미만\n | 135 ~ 175 미만\n | 175 이상",
-            "markdown": "| 7 분 | 스 지1 수 |\n| --- | --- |\n| 3단계 하강 국면 2단계 단계 | 65 미만 |\n|  | 65 ~ 85 미만 |\n|  | 85 ~ 95 미만 |\n| . 약보합 보합 국면 보합 강보합 그 | 95 ~ 100 미만 |\n|  | 100 ~ 105 미만 |\n|  | 105 ~ 115 미만 |\n| 단계 1 상승 국면 2단계 . 3단계 | 115 ~ 135 미만 |\n|  | 135 ~ 175 미만 |\n|  | 175 이상 |",
+            "content": "구분 |  | 지수\n하강 국면 | 3단계 | 65 미만\n | 2단계 | 65 ~ 85 미만\n | 1단계 | 85 ~ 95 미만\n보합 국면 | 약보합 | 95 ~ 100 미만\n | 보합 | 100 ~ 105 미만\n | 강보합 | 105 ~ 115 미만\n상승 국면 | 1단계 | 115 ~ 135 미만\n | 2단계 | 135 ~ 175 미만\n | 3단계 | 175 이상",
+            "markdown": "| 구분 |  | 지수 |\n| --- | --- | --- |\n| 하강 국면 | 3단계 | 65 미만 |\n|  | 2단계 | 65 ~ 85 미만 |\n|  | 1단계 | 85 ~ 95 미만 |\n| 보합 국면 | 약보합 | 95 ~ 100 미만 |\n|  | 보합 | 100 ~ 105 미만 |\n|  | 강보합 | 105 ~ 115 미만 |\n| 상승 국면 | 1단계 | 115 ~ 135 미만 |\n|  | 2단계 | 135 ~ 175 미만 |\n|  | 3단계 | 175 이상 |",
             "image_path": null,
             "rows": [
               [
-                "7 분",
-                "스 지1 수"
+                "구분",
+                "",
+                "지수"
               ],
               [
-                "3단계 하강 국면 2단계 단계",
+                "하강 국면",
+                "3단계",
                 "65 미만"
               ],
               [
                 "",
+                "2단계",
                 "65 ~ 85 미만"
               ],
               [
                 "",
+                "1단계",
                 "85 ~ 95 미만"
               ],
               [
-                ". 약보합 보합 국면 보합 강보합 그",
+                "보합 국면",
+                "약보합",
                 "95 ~ 100 미만"
               ],
               [
                 "",
+                "보합",
                 "100 ~ 105 미만"
               ],
               [
                 "",
+                "강보합",
                 "105 ~ 115 미만"
               ],
               [
-                "단계 1 상승 국면 2단계 . 3단계",
+                "상승 국면",
+                "1단계",
                 "115 ~ 135 미만"
               ],
               [
                 "",
+                "2단계",
                 "135 ~ 175 미만"
               ],
               [
                 "",
+                "3단계",
                 "175 이상"
               ]
             ],
@@ -10541,23 +10669,23 @@
                 "row": 0,
                 "column": 0,
                 "row_span": 1,
-                "column_span": 1,
-                "text": "7 분",
+                "column_span": 2,
+                "text": "구분",
                 "bbox": {
                   "x0": 505.12701416015625,
                   "y0": 149.20001220703125,
-                  "x1": 638.541015625,
+                  "x1": 638.48453125,
                   "y1": 164.4320068359375
                 }
               },
               {
                 "row": 0,
-                "column": 1,
+                "column": 2,
                 "row_span": 1,
                 "column_span": 1,
-                "text": "스 지1 수",
+                "text": "지수",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 149.20001220703125,
                   "x1": 768.5989990234375,
                   "y1": 164.4320068359375
@@ -10568,11 +10696,11 @@
                 "column": 0,
                 "row_span": 3,
                 "column_span": 1,
-                "text": "3단계 하강 국면 2단계 단계",
+                "text": "하강 국면",
                 "bbox": {
                   "x0": 505.12701416015625,
                   "y0": 164.4320068359375,
-                  "x1": 638.541015625,
+                  "x1": 583.44375,
                   "y1": 201.83745583038868
                 }
               },
@@ -10581,9 +10709,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "3단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 164.4320068359375,
+                  "x1": 638.48453125,
+                  "y1": 176.60777385159008
+                }
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "65 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 164.4320068359375,
                   "x1": 768.5989990234375,
                   "y1": 176.60777385159008
@@ -10594,9 +10735,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "2단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 176.60777385159008,
+                  "x1": 638.48453125,
+                  "y1": 189.2226148409894
+                }
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "65 ~ 85 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 176.60777385159008,
                   "x1": 768.5989990234375,
                   "y1": 189.2226148409894
@@ -10607,9 +10761,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "1단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 189.2226148409894,
+                  "x1": 638.48453125,
+                  "y1": 201.83745583038868
+                }
+              },
+              {
+                "row": 3,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "85 ~ 95 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 189.2226148409894,
                   "x1": 768.5989990234375,
                   "y1": 201.83745583038868
@@ -10620,11 +10787,11 @@
                 "column": 0,
                 "row_span": 3,
                 "column_span": 1,
-                "text": ". 약보합 보합 국면 보합 강보합 그",
+                "text": "보합 국면",
                 "bbox": {
                   "x0": 505.12701416015625,
                   "y0": 201.83745583038868,
-                  "x1": 638.541015625,
+                  "x1": 583.44375,
                   "y1": 239.68197879858656
                 }
               },
@@ -10633,9 +10800,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "약보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 201.83745583038868,
+                  "x1": 638.48453125,
+                  "y1": 214.45229681978796
+                }
+              },
+              {
+                "row": 4,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "95 ~ 100 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 201.83745583038868,
                   "x1": 768.5989990234375,
                   "y1": 214.45229681978796
@@ -10646,9 +10826,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 214.45229681978796,
+                  "x1": 638.48453125,
+                  "y1": 227.06713780918727
+                }
+              },
+              {
+                "row": 5,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "100 ~ 105 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 214.45229681978796,
                   "x1": 768.5989990234375,
                   "y1": 227.06713780918727
@@ -10659,9 +10852,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "강보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 227.06713780918727,
+                  "x1": 638.48453125,
+                  "y1": 239.68197879858656
+                }
+              },
+              {
+                "row": 6,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "105 ~ 115 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 227.06713780918727,
                   "x1": 768.5989990234375,
                   "y1": 239.68197879858656
@@ -10672,11 +10878,11 @@
                 "column": 0,
                 "row_span": 3,
                 "column_span": 1,
-                "text": "단계 1 상승 국면 2단계 . 3단계",
+                "text": "상승 국면",
                 "bbox": {
                   "x0": 505.12701416015625,
                   "y0": 239.68197879858656,
-                  "x1": 638.541015625,
+                  "x1": 583.44375,
                   "y1": 277.62429949757063
                 }
               },
@@ -10685,9 +10891,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "1단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 239.68197879858656,
+                  "x1": 638.48453125,
+                  "y1": 252.29681978798584
+                }
+              },
+              {
+                "row": 7,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "115 ~ 135 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 239.68197879858656,
                   "x1": 768.5989990234375,
                   "y1": 252.29681978798584
@@ -10698,9 +10917,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "2단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 252.29681978798584,
+                  "x1": 638.48453125,
+                  "y1": 264.9116607773851
+                }
+              },
+              {
+                "row": 8,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "135 ~ 175 미만",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 252.29681978798584,
                   "x1": 768.5989990234375,
                   "y1": 264.9116607773851
@@ -10711,9 +10943,22 @@
                 "column": 1,
                 "row_span": 1,
                 "column_span": 1,
+                "text": "3단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 264.9116607773851,
+                  "x1": 638.48453125,
+                  "y1": 277.62429949757063
+                }
+              },
+              {
+                "row": 9,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
                 "text": "175 이상",
                 "bbox": {
-                  "x0": 638.541015625,
+                  "x0": 638.48453125,
                   "y0": 264.9116607773851,
                   "x1": 768.5989990234375,
                   "y1": 277.62429949757063
@@ -10824,6 +11069,1159 @@
           "warnings": [
             "ocr_applied",
             "ocr_script_refined",
+            "ocr_region_refined",
+            "ocr_tables_reconstructed"
+          ],
+          "reading_order_strategy": "thr-hierarchical-1"
+        },
+        "image_path": null
+      }
+    },
+    {
+      "id": "korean-ocr-table",
+      "source": "krihs",
+      "page": 7,
+      "ocr": "force",
+      "languages": "kor+eng",
+      "crop": [
+        500,
+        145,
+        775,
+        282
+      ],
+      "source_sha256": "a38cec21fe94208e6653ae6d97b08582e51461432015a73fa3551107b7021eef",
+      "render_dpi": 200,
+      "displayed_markdown": "| 구분 |  | 지수 |\n| --- | --- | --- |\n| 하강 국면 | 3단계 | 65 미만 |\n|  | 2단계 | 65 ~ 85 미만 |\n|  | 1단계 | 85 ~ 95 미만 |\n| 보합 국면 | 약보합 | 95 ~ 100 미만 |\n|  | 보합 | 100 ~ 105 미만 |\n|  | 강보합 | 105 ~ 115 미만 |\n| 상승 국면 | 1단계 | 115 ~ 135 미만 |\n|  | 2단계 | 135 ~ 175 미만 |\n|  | 3단계 | 175 이상 |",
+      "displayed_text": "구분 |  | 지수\n하강 국면 | 3단계 | 65 미만\n | 2단계 | 65 ~ 85 미만\n | 1단계 | 85 ~ 95 미만\n보합 국면 | 약보합 | 95 ~ 100 미만\n | 보합 | 100 ~ 105 미만\n | 강보합 | 105 ~ 115 미만\n상승 국면 | 1단계 | 115 ~ 135 미만\n | 2단계 | 135 ~ 175 미만\n | 3단계 | 175 이상",
+      "path_groups": [],
+      "page_result": {
+        "number": 7,
+        "width": 841.0,
+        "height": 595.0,
+        "width_px": 1122,
+        "height_px": 794,
+        "rotation": 0,
+        "title": "6. 조사 방법",
+        "blocks": [
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 81,
+              "w": 66,
+              "h": 11
+            },
+            "content": "6. 조사 방법",
+            "markdown": "6. 조사 방법",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.572023809523806,
+              "y0": 60.57635675220867,
+              "x1": 110.38125,
+              "y1": 69.33740008413967
+            },
+            "cells": null,
+            "reading_order": 1,
+            "reading_zone_path": "root.col:0.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 107,
+              "w": 158,
+              "h": 10
+            },
+            "content": "훈련된 조사원을 통한 전화조사",
+            "markdown": "훈련된 조사원을 통한 전화조사",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.58511904761905,
+              "y0": 80.35128312999579,
+              "x1": 189.72559523809522,
+              "y1": 88.11106436684898
+            },
+            "cells": null,
+            "reading_order": 2,
+            "reading_zone_path": "root.col:0.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 144,
+              "w": 50,
+              "h": 11
+            },
+            "content": "7. 표본수",
+            "markdown": "7. 표본수",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.572023809523806,
+              "y0": 107.63567522086664,
+              "x1": 98.36696428571429,
+              "y1": 116.39671855279765
+            },
+            "cells": null,
+            "reading_order": 3,
+            "reading_zone_path": "root.col:0.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 96,
+              "y": 167,
+              "w": 351,
+              "h": 16
+            },
+            "content": "전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소",
+            "markdown": "전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.83541666666666,
+              "y0": 125.40807740849812,
+              "x1": 335.3988095238095,
+              "y1": 137.1729070256626
+            },
+            "cells": null,
+            "reading_order": 4,
+            "reading_zone_path": "root.col:0.header",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 211,
+              "w": 84,
+              "h": 12
+            },
+            "content": "ss 8. 표본추출방법",
+            "markdown": "ss 8. 표본추출방법",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.572023809523806,
+              "y0": 158.19941102229703,
+              "x1": 123.89732142857143,
+              "y1": 166.96045435422803
+            },
+            "cells": null,
+            "reading_order": 5,
+            "reading_zone_path": "root.col:0.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 237,
+              "w": 386,
+              "h": 11
+            },
+            "content": "(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에",
+            "markdown": "(1) 중개업소 : 표집틀 (온나라 부동산정보 통합포털과 한국공인중개사협회에",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.33482142857143,
+              "y0": 177.97433740008415,
+              "x1": 360.9291666666667,
+              "y1": 185.9844341607068
+            },
+            "cells": null,
+            "reading_order": 6,
+            "reading_zone_path": "root.col:0.band:1.header",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 172,
+              "y": 258,
+              "w": 259,
+              "h": 12
+            },
+            "content": "등록된 중개업소) 내 무작위 추출(Random Sampling)",
+            "markdown": "등록된 중개업소) 내 무작위 추출(Random Sampling)",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 128.65297619047618,
+              "y0": 193.4938998737905,
+              "x1": 323.13422619047617,
+              "y1": 202.2549432057215
+            },
+            "cells": null,
+            "reading_order": 7,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 148,
+              "y": 286,
+              "w": 3,
+              "h": 1
+            },
+            "content": "：",
+            "markdown": "：",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 111.13214285714285,
+              "y0": 214.27008834665546,
+              "x1": 113.38482142857143,
+              "y1": 215.02103491796385
+            },
+            "cells": null,
+            "reading_order": 8,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:0.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 112,
+              "y": 284,
+              "w": 117,
+              "h": 23
+            },
+            "content": "- 1차 추줄단위: 시군구",
+            "markdown": "- 1차 추줄단위: 시군구",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 83.84970238095238,
+              "y0": 213.26882625157762,
+              "x1": 171.45386904761904,
+              "y1": 230.5405973916702
+            },
+            "cells": null,
+            "reading_order": 9,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:0.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 112,
+              "y": 314,
+              "w": 128,
+              "h": 10
+            },
+            "content": "이 - 2차 추출단위: 중개업소 oie Peek",
+            "markdown": "이 - 2차 추출단위: 중개업소 oie Peek",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 83.84970238095238,
+              "y0": 235.2965923432899,
+              "x1": 179.71369047619046,
+              "y1": 243.3066891039125
+            },
+            "cells": null,
+            "reading_order": 10,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:0.band:1.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 340,
+              "w": 388,
+              "h": 15
+            },
+            "content": "(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =",
+            "markdown": "(2) 일반가구 : 표집틀(한국리서치에서보유한 Master SampleD) 내 무작위 =",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.33482142857143,
+              "y0": 255.071518721077,
+              "x1": 361.93035714285713,
+              "y1": 266.3357172907026
+            },
+            "cells": null,
+            "reading_order": 11,
+            "reading_zone_path": "root.col:0.band:1.band:1.header",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 172,
+              "y": 363,
+              "w": 103,
+              "h": 11
+            },
+            "content": "(Random Sampling)",
+            "markdown": "(Random Sampling)",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 129.15357142857144,
+              "y0": 272.0929743374001,
+              "x1": 206.49553571428572,
+              "y1": 280.60370214556167
+            },
+            "cells": null,
+            "reading_order": 12,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:0.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 112,
+              "y": 390,
+              "w": 117,
+              "h": 11
+            },
+            "content": "- 1차 추출단위: 시군구",
+            "markdown": "- 1차 추출단위: 시군구",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 83.84970238095238,
+              "y0": 292.86916281026504,
+              "x1": 171.45386904761904,
+              "y1": 300.62894404711824
+            },
+            "cells": null,
+            "reading_order": 13,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:0.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 112,
+              "y": 418,
+              "w": 209,
+              "h": 11
+            },
+            "content": "- 2차 추출단위: 일반가구의 자가 및 차가",
+            "markdown": "- 2차 추출단위: 일반가구의 자가 및 차가",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 83.84970238095238,
+              "y0": 313.64535128313,
+              "x1": 241.03660714285715,
+              "y1": 321.65544804375264
+            },
+            "cells": null,
+            "reading_order": 14,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:0.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 455,
+              "w": 74,
+              "h": 12
+            },
+            "content": "9. 조사모집단",
+            "markdown": "9. 조사모집단",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.572023809523806,
+              "y0": 341.1800588977703,
+              "x1": 116.38839285714286,
+              "y1": 349.9411022297013
+            },
+            "cells": null,
+            "reading_order": 15,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 480,
+              "w": 315,
+              "h": 16
+            },
+            "content": "(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소",
+            "markdown": "(1) 중개업소: 전국 152개 시군구 지역에서 영업 중인 중개업소",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.33482142857143,
+              "y0": 359.95372318047964,
+              "x1": 307.3654761904762,
+              "y1": 371.9688683214136
+            },
+            "cells": null,
+            "reading_order": 16,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.header",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 508,
+              "w": 386,
+              "h": 16
+            },
+            "content": "(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에",
+            "markdown": "(2) 일반가구: 인구주택총조사의 일반가구 중에서 전국 152개 시군구 지역에",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.33482142857143,
+              "y0": 380.7299116533446,
+              "x1": 360.9291666666667,
+              "y1": 392.995372318048
+            },
+            "cells": null,
+            "reading_order": 17,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 167,
+              "y": 530,
+              "w": 135,
+              "h": 10
+            },
+            "content": "서 거주하고 있는 일반가구",
+            "markdown": "서 거주하고 있는 일반가구",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 124.8985119047619,
+              "y0": 397.25073622212875,
+              "x1": 226.51934523809524,
+              "y1": 405.01051745898195
+            },
+            "cells": null,
+            "reading_order": 18,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 566,
+              "w": 42,
+              "h": 12
+            },
+            "content": "10. 추정",
+            "markdown": "10. 추정",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.82232142857143,
+              "y0": 424.53512831299963,
+              "x1": 92.61011904761905,
+              "y1": 433.2961716449306
+            },
+            "cells": null,
+            "reading_order": 19,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 592,
+              "w": 387,
+              "h": 11
+            },
+            "content": "- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,",
+            "markdown": "- 시군구내 중개업소 및 일반가구는 모두 동일한 방식의 가중치를 가지며,",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.58511904761905,
+              "y0": 444.3100546907867,
+              "x1": 361.6800595238095,
+              "y1": 452.32015145140934
+            },
+            "cells": null,
+            "reading_order": 20,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 107,
+              "y": 613,
+              "w": 365,
+              "h": 11
+            },
+            "content": "최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정",
+            "markdown": "최종가중치는 분석 단위 또는 사후 정보(일반가구 점유형태)에 따라 보정",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 80.59583333333333,
+              "y0": 459.8296171644931,
+              "x1": 353.67053571428573,
+              "y1": 467.83971392511575
+            },
+            "cells": null,
+            "reading_order": 21,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 95,
+              "y": 639,
+              "w": 388,
+              "h": 37
+            },
+            "content": "- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에",
+            "markdown": "- 152개 지역의 표본을 시군구별로 균등 배분하였기 때문에 시군구 단위로 분 석할 경우, 일반가구는 점유형태(자가, 차가), 주택유형(아파트/아파트 이외)에",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 71.58511904761905,
+              "y0": 479.35422801851075,
+              "x1": 361.93035714285713,
+              "y1": 507.1392511569205
+            },
+            "cells": null,
+            "reading_order": 22,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 81,
+              "y": 698,
+              "w": 403,
+              "h": 12
+            },
+            "content": "1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만",
+            "markdown": "1) Master Sample : 지역, 성별, 연령, 학력, 소득, 혼인 비율 등에 있어서 전체 인구분포와 유사하게 구성된 21만",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 60.82232142857143,
+              "y0": 523.6600757257047,
+              "x1": 362.9315476190476,
+              "y1": 532.6714345814052
+            },
+            "cells": null,
+            "reading_order": 23,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 91,
+              "y": 705,
+              "w": 392,
+              "h": 18
+            },
+            "content": "명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용",
+            "markdown": "명의 패널로서, 조사를위해 접촉할수 있는 연락처 및 기본적인 인구통계 정보를 사전에 등록하여 활용",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 68.58154761904761,
+              "y0": 528.6663862010938,
+              "x1": 361.93035714285713,
+              "y1": 542.1834244846445
+            },
+            "cells": null,
+            "reading_order": 24,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 92,
+              "y": 722,
+              "w": 34,
+              "h": 7
+            },
+            "content": "이 가능함.",
+            "markdown": "이 가능함.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 68.83184523809524,
+              "y0": 541.1821623895668,
+              "x1": 94.86279761904761,
+              "y1": 546.9394194362642
+            },
+            "cells": null,
+            "reading_order": 25,
+            "reading_zone_path": "root.col:0.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 669,
+              "y": 79,
+              "w": 375,
+              "h": 35
+            },
+            "content": "따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여",
+            "markdown": "따른 사후보정 가중치만 적용하고, 2개 이상의 시군구를 묶어서 분석할 경우 에는 묶은 지역의 가구 수를 모집단으로 재산출하여 최종 가중치를 부여",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 501.5964285714286,
+              "y0": 59.07446360959192,
+              "x1": 782.9309523809524,
+              "y1": 85.85822465292387
+            },
+            "cells": null,
+            "reading_order": 26,
+            "reading_zone_path": "root.col:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 642,
+              "y": 142,
+              "w": 104,
+              "h": 12
+            },
+            "content": "11. 지수 단계 구분",
+            "markdown": "11. 지수 단계 구분",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 481.8229166666667,
+              "y0": 106.63441312578881,
+              "x1": 559.4151785714286,
+              "y1": 115.39545645771982
+            },
+            "cells": null,
+            "reading_order": 27,
+            "reading_zone_path": "root.col:1.band:0.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 657,
+              "y": 167,
+              "w": 354,
+              "h": 16
+            },
+            "content": "지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류",
+            "markdown": "지수는 보합, 하강 및 상승 국면 등 3개 국면, 총 9개의 등급으로 분류",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 492.5857142857143,
+              "y0": 125.40807740849812,
+              "x1": 758.151488095238,
+              "y1": 137.1729070256626
+            },
+            "cells": null,
+            "reading_order": 28,
+            "reading_zone_path": "root.col:1.band:0.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "table",
+            "bbox": {
+              "x": 674,
+              "y": 199,
+              "w": 351,
+              "h": 171
+            },
+            "content": "구분 |  | 지수\n하강 국면 | 3단계 | 65 미만\n | 2단계 | 65 ~ 85 미만\n | 1단계 | 85 ~ 95 미만\n보합 국면 | 약보합 | 95 ~ 100 미만\n | 보합 | 100 ~ 105 미만\n | 강보합 | 105 ~ 115 미만\n상승 국면 | 1단계 | 115 ~ 135 미만\n | 2단계 | 135 ~ 175 미만\n | 3단계 | 175 이상",
+            "markdown": "| 구분 |  | 지수 |\n| --- | --- | --- |\n| 하강 국면 | 3단계 | 65 미만 |\n|  | 2단계 | 65 ~ 85 미만 |\n|  | 1단계 | 85 ~ 95 미만 |\n| 보합 국면 | 약보합 | 95 ~ 100 미만 |\n|  | 보합 | 100 ~ 105 미만 |\n|  | 강보합 | 105 ~ 115 미만 |\n| 상승 국면 | 1단계 | 115 ~ 135 미만 |\n|  | 2단계 | 135 ~ 175 미만 |\n|  | 3단계 | 175 이상 |",
+            "image_path": null,
+            "rows": [
+              [
+                "구분",
+                "",
+                "지수"
+              ],
+              [
+                "하강 국면",
+                "3단계",
+                "65 미만"
+              ],
+              [
+                "",
+                "2단계",
+                "65 ~ 85 미만"
+              ],
+              [
+                "",
+                "1단계",
+                "85 ~ 95 미만"
+              ],
+              [
+                "보합 국면",
+                "약보합",
+                "95 ~ 100 미만"
+              ],
+              [
+                "",
+                "보합",
+                "100 ~ 105 미만"
+              ],
+              [
+                "",
+                "강보합",
+                "105 ~ 115 미만"
+              ],
+              [
+                "상승 국면",
+                "1단계",
+                "115 ~ 135 미만"
+              ],
+              [
+                "",
+                "2단계",
+                "135 ~ 175 미만"
+              ],
+              [
+                "",
+                "3단계",
+                "175 이상"
+              ]
+            ],
+            "rect": {
+              "x0": 505.12701416015625,
+              "y0": 149.20001220703125,
+              "x1": 768.5989990234375,
+              "y1": 277.62429949757063
+            },
+            "cells": [
+              {
+                "row": 0,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 2,
+                "text": "구분",
+                "bbox": {
+                  "x0": 505.12701416015625,
+                  "y0": 149.20001220703125,
+                  "x1": 638.48453125,
+                  "y1": 164.4320068359375
+                }
+              },
+              {
+                "row": 0,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "지수",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 149.20001220703125,
+                  "x1": 768.5989990234375,
+                  "y1": 164.4320068359375
+                }
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "row_span": 3,
+                "column_span": 1,
+                "text": "하강 국면",
+                "bbox": {
+                  "x0": 505.12701416015625,
+                  "y0": 164.4320068359375,
+                  "x1": 583.44375,
+                  "y1": 201.83745583038868
+                }
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "3단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 164.4320068359375,
+                  "x1": 638.48453125,
+                  "y1": 176.60777385159008
+                }
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "65 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 164.4320068359375,
+                  "x1": 768.5989990234375,
+                  "y1": 176.60777385159008
+                }
+              },
+              {
+                "row": 2,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "2단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 176.60777385159008,
+                  "x1": 638.48453125,
+                  "y1": 189.2226148409894
+                }
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "65 ~ 85 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 176.60777385159008,
+                  "x1": 768.5989990234375,
+                  "y1": 189.2226148409894
+                }
+              },
+              {
+                "row": 3,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "1단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 189.2226148409894,
+                  "x1": 638.48453125,
+                  "y1": 201.83745583038868
+                }
+              },
+              {
+                "row": 3,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "85 ~ 95 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 189.2226148409894,
+                  "x1": 768.5989990234375,
+                  "y1": 201.83745583038868
+                }
+              },
+              {
+                "row": 4,
+                "column": 0,
+                "row_span": 3,
+                "column_span": 1,
+                "text": "보합 국면",
+                "bbox": {
+                  "x0": 505.12701416015625,
+                  "y0": 201.83745583038868,
+                  "x1": 583.44375,
+                  "y1": 239.68197879858656
+                }
+              },
+              {
+                "row": 4,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "약보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 201.83745583038868,
+                  "x1": 638.48453125,
+                  "y1": 214.45229681978796
+                }
+              },
+              {
+                "row": 4,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "95 ~ 100 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 201.83745583038868,
+                  "x1": 768.5989990234375,
+                  "y1": 214.45229681978796
+                }
+              },
+              {
+                "row": 5,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 214.45229681978796,
+                  "x1": 638.48453125,
+                  "y1": 227.06713780918727
+                }
+              },
+              {
+                "row": 5,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "100 ~ 105 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 214.45229681978796,
+                  "x1": 768.5989990234375,
+                  "y1": 227.06713780918727
+                }
+              },
+              {
+                "row": 6,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "강보합",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 227.06713780918727,
+                  "x1": 638.48453125,
+                  "y1": 239.68197879858656
+                }
+              },
+              {
+                "row": 6,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "105 ~ 115 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 227.06713780918727,
+                  "x1": 768.5989990234375,
+                  "y1": 239.68197879858656
+                }
+              },
+              {
+                "row": 7,
+                "column": 0,
+                "row_span": 3,
+                "column_span": 1,
+                "text": "상승 국면",
+                "bbox": {
+                  "x0": 505.12701416015625,
+                  "y0": 239.68197879858656,
+                  "x1": 583.44375,
+                  "y1": 277.62429949757063
+                }
+              },
+              {
+                "row": 7,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "1단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 239.68197879858656,
+                  "x1": 638.48453125,
+                  "y1": 252.29681978798584
+                }
+              },
+              {
+                "row": 7,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "115 ~ 135 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 239.68197879858656,
+                  "x1": 768.5989990234375,
+                  "y1": 252.29681978798584
+                }
+              },
+              {
+                "row": 8,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "2단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 252.29681978798584,
+                  "x1": 638.48453125,
+                  "y1": 264.9116607773851
+                }
+              },
+              {
+                "row": 8,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "135 ~ 175 미만",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 252.29681978798584,
+                  "x1": 768.5989990234375,
+                  "y1": 264.9116607773851
+                }
+              },
+              {
+                "row": 9,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "3단계",
+                "bbox": {
+                  "x0": 583.44375,
+                  "y0": 264.9116607773851,
+                  "x1": 638.48453125,
+                  "y1": 277.62429949757063
+                }
+              },
+              {
+                "row": 9,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "175 이상",
+                "bbox": {
+                  "x0": 638.48453125,
+                  "y0": 264.9116607773851,
+                  "x1": 768.5989990234375,
+                  "y1": 277.62429949757063
+                }
+              }
+            ],
+            "reading_order": 29,
+            "reading_zone_path": "root.col:1.band:0.band:1.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 642,
+              "y": 412,
+              "w": 140,
+              "h": 11
+            },
+            "content": "12. 통계 이용시 유의사항",
+            "markdown": "12. 통계 이용시 유의사항",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 481.8229166666667,
+              "y0": 308.63904080774086,
+              "x1": 586.4473214285714,
+              "y1": 317.4000841396719
+            },
+            "cells": null,
+            "reading_order": 30,
+            "reading_zone_path": "root.col:1.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 662,
+              "y": 436,
+              "w": 381,
+              "h": 16
+            },
+            "content": "- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면",
+            "markdown": "- 소비자심리지수는0~200사이의 값으로 BAS, 지수가 100을 넘으면",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 496.5904761904762,
+              "y0": 326.6617585191418,
+              "x1": 782.1800595238095,
+              "y1": 338.9272191838452
+            },
+            "cells": null,
+            "reading_order": 31,
+            "reading_zone_path": "root.col:1.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 675,
+              "y": 458,
+              "w": 218,
+              "h": 11
+            },
+            "content": "가격상승이나 거래증가 응답이 많음을 의미",
+            "markdown": "가격상승이나 거래증가 응답이 많음을 의미",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 506.60238095238094,
+              "y0": 343.6832141354649,
+              "x1": 670.0467261904762,
+              "y1": 351.69331089608755
+            },
+            "cells": null,
+            "reading_order": 32,
+            "reading_zone_path": "root.col:1.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 662,
+              "y": 486,
+              "w": 316,
+              "h": 11
+            },
+            "content": "- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
+            "markdown": "- 결과표 및 상대표본오차 수준은 해당 월 공표자료 부록 참고",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 496.5904761904762,
+              "y0": 364.7097181320993,
+              "x1": 733.3720238095239,
+              "y1": 372.4694993689525
+            },
+            "cells": null,
+            "reading_order": 33,
+            "reading_zone_path": "root.col:1.band:1.band:1.leaf",
+            "source": "ocr"
+          }
+        ],
+        "diagnostics": {
+          "kind": "ocr",
+          "confidence": 0.9072711831356893,
+          "split_x": null,
+          "warnings": [
+            "ocr_applied",
+            "ocr_script_refined",
+            "ocr_region_refined",
             "ocr_tables_reconstructed"
           ],
           "reading_order_strategy": "thr-hierarchical-1"
@@ -13778,8 +15176,8 @@
               "w": 625,
               "h": 192
             },
-            "content": "The opening section is an attempt to identify some of the torces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equatio: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
-            "markdown": "The opening section is an attempt to identify some of the torces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equatio: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
+            "content": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
+            "markdown": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
             "image_path": null,
             "rows": null,
             "rect": {
@@ -13892,6 +15290,255 @@
           "split_x": null,
           "warnings": [
             "ocr_applied",
+            "ocr_region_refined",
+            "ocr_low_resolution"
+          ],
+          "reading_order_strategy": "thr-hierarchical-1"
+        },
+        "image_path": null
+      }
+    },
+    {
+      "id": "archive-typewriter",
+      "source": "nist",
+      "page": 7,
+      "ocr": "force",
+      "languages": "eng",
+      "crop": [
+        15,
+        145,
+        495,
+        310
+      ],
+      "source_sha256": "1dee528935308ddc14de8a6232335b42d8d3bce803aa970d917a664df4e29e37",
+      "render_dpi": 200,
+      "displayed_markdown": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass\n\nmedia.",
+      "displayed_text": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass\n\nmedia.",
+      "path_groups": [],
+      "page_result": {
+        "number": 7,
+        "width": 510.0,
+        "height": 700.0,
+        "width_px": 680,
+        "height_px": 934,
+        "rotation": 0,
+        "title": "1.0 INTRODUCTION",
+        "blocks": [
+          {
+            "type": "text",
+            "bbox": {
+              "x": 214,
+              "y": 33,
+              "w": 162,
+              "h": 11
+            },
+            "content": "1.0 INTRODUCTION",
+            "markdown": "1.0 INTRODUCTION",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 160.33857315598547,
+              "y0": 24.64788732394366,
+              "x1": 281.825876662636,
+              "y1": 33.274647887323944
+            },
+            "cells": null,
+            "reading_order": 1,
+            "reading_zone_path": "root.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 79,
+              "y": 72,
+              "w": 518,
+              "h": 16
+            },
+            "content": "The purpose of this paper is threefold: (1) to trace",
+            "markdown": "The purpose of this paper is threefold: (1) to trace",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 59.201934703748485,
+              "y0": 54.22535211267605,
+              "x1": 447.7146311970979,
+              "y1": 65.9330985915493
+            },
+            "cells": null,
+            "reading_order": 2,
+            "reading_zone_path": "root.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 30,
+              "y": 90,
+              "w": 605,
+              "h": 79
+            },
+            "content": "a few of the critical events which led up to the environmental crusade of the past few years; (2) to review the Federal Government's response to public pressure on behalf of the environment, particularly from mid-1968 to mid-1970; and (3) to examine the environmental movement today -- what the critics",
+            "markdown": "a few of the critical events which led up to the environmental crusade of the past few years; (2) to review the Federal Government's response to public pressure on behalf of the environment, particularly from mid-1968 to mid-1970; and (3) to examine the environmental movement today -- what the critics",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 22.817412333736396,
+              "y0": 67.78169014084507,
+              "x1": 476.08222490931075,
+              "y1": 126.93661971830986
+            },
+            "cells": null,
+            "reading_order": 3,
+            "reading_zone_path": "root.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 30,
+              "y": 172,
+              "w": 527,
+              "h": 11
+            },
+            "content": "think of it and some of the obstacles it must overcome.",
+            "markdown": "think of it and some of the obstacles it must overcome.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 22.817412333736396,
+              "y0": 128.78521126760563,
+              "x1": 417.49697702539294,
+              "y1": 137.41197183098592
+            },
+            "cells": null,
+            "reading_order": 4,
+            "reading_zone_path": "root.band:1.band:0.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 29,
+              "y": 204,
+              "w": 625,
+              "h": 192
+            },
+            "content": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
+            "markdown": "The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 21.58403869407497,
+              "y0": 152.8169014084507,
+              "x1": 490.2660217654171,
+              "y1": 297.0070422535211
+            },
+            "cells": null,
+            "reading_order": 5,
+            "reading_zone_path": "root.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 29,
+              "y": 398,
+              "w": 54,
+              "h": 10
+            },
+            "content": "media.",
+            "markdown": "media.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 21.58403869407497,
+              "y0": 298.2394366197183,
+              "x1": 62.28536880290205,
+              "y1": 306.25
+            },
+            "cells": null,
+            "reading_order": 6,
+            "reading_zone_path": "root.band:1.band:0.band:1.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 28,
+              "y": 431,
+              "w": 588,
+              "h": 43
+            },
+            "content": "In many ways the second section is a continuation of the opening theme. It charts the activities of Congress and the Administration from the 1968 Presidential election until the",
+            "markdown": "In many ways the second section is a continuation of the opening theme. It charts the activities of Congress and the Administration from the 1968 Presidential election until the",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 20.967351874244255,
+              "y0": 322.88732394366195,
+              "x1": 461.8984280532043,
+              "y1": 355.5457746478873
+            },
+            "cells": null,
+            "reading_order": 7,
+            "reading_zone_path": "root.band:1.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 29,
+              "y": 478,
+              "w": 616,
+              "h": 128
+            },
+            "content": "1970 Congressional elections, a critical period in the develop-ment of environmental policy. As this section suggests, many of the laws now on the books are as much the result of political image-building and jurisdictional disputes as they are of more altruistic motives. The primary focus of attention -- here, and in the final section -- is the National Environmental Policy Act (NEPA), surely one of the most controversial pieces of legislation passed in recent years.",
+            "markdown": "1970 Congressional elections, a critical period in the develop-ment of environmental policy. As this section suggests, many of the laws now on the books are as much the result of political image-building and jurisdictional disputes as they are of more altruistic motives. The primary focus of attention -- here, and in the final section -- is the National Environmental Policy Act (NEPA), surely one of the most controversial pieces of legislation passed in recent years.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 21.58403869407497,
+              "y0": 358.62676056338023,
+              "x1": 484.09915356711,
+              "y1": 454.7535211267605
+            },
+            "cells": null,
+            "reading_order": 8,
+            "reading_zone_path": "root.band:1.band:1.band:0.leaf",
+            "source": "ocr"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 30,
+              "y": 624,
+              "w": 587,
+              "h": 78
+            },
+            "content": "The paper concludes with a critique of NEPA's first one thousand days. In particular it examines the requirement for environmental impact statements which has created a furor in the courts, and some of the challenges facing the environmental movement today.",
+            "markdown": "The paper concludes with a critique of NEPA's first one thousand days. In particular it examines the requirement for environmental impact statements which has created a furor in the courts, and some of the challenges facing the environmental movement today.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 22.20072551390568,
+              "y0": 467.693661971831,
+              "x1": 462.51511487303503,
+              "y1": 526.8485915492957
+            },
+            "cells": null,
+            "reading_order": 9,
+            "reading_zone_path": "root.band:1.band:1.band:1.leaf",
+            "source": "ocr"
+          }
+        ],
+        "diagnostics": {
+          "kind": "ocr",
+          "confidence": 0.9547517614097423,
+          "split_x": null,
+          "warnings": [
+            "ocr_applied",
+            "ocr_region_refined",
             "ocr_low_resolution"
           ],
           "reading_order_strategy": "thr-hierarchical-1"
@@ -13908,5 +15555,12 @@
     "first_parenthesized_english_restored": false,
     "ocr_table_atomic_before_following_heading": false,
     "form_tin_prose_precedes_field_labels": false
+  },
+  "residual_ocr_checks_before": {
+    "korean_ocr_table_exact": false,
+    "korean_ocr_header_span": false,
+    "typewriter_opening_section_exact": false,
+    "typewriter_forces_restored": false,
+    "typewriter_equation_restored": false
   }
 }

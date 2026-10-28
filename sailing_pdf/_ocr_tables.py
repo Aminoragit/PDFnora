@@ -52,9 +52,17 @@ def raster_rules(image, dimensions, *, faint=False):
     if faint:
         # Filled header rectangles are broad bands, not many parallel rules.
         def thin(edges, resolution):
-            return [e for group in tables._cluster(edges, lambda e: e[0], resolution * 1.1)
-                    if max(e[0] for e in group) - min(e[0] for e in group) <= resolution * 3
-                    for e in group]
+            result = []
+            for group in tables._cluster(edges, lambda e: e[0], resolution * 1.1):
+                # Short letter stems can touch a long dotted rule's position
+                # cluster. Compare like lengths before testing band thickness;
+                # otherwise the text wrongly hides the entire thin rule.
+                longest = max(e[2] - e[1] for e in group)
+                long = [e for e in group if e[2] - e[1] >= longest * .8]
+                for band in tables._cluster(long, lambda e: e[0], resolution * 1.1):
+                    if max(e[0] for e in band) - min(e[0] for e in band) <= resolution * 3:
+                        result.extend(band)
+            return result
         horizontal = thin(horizontal, dimensions[1] / size[1])
         vertical = thin(vertical, dimensions[0] / size[0])
     return horizontal, vertical
@@ -70,10 +78,24 @@ def _faint_cells(cells, hints):
           if box.y0 - 2 <= y <= box.y1 + 2 and box.x0 - 2 <= left < right <= box.x1 + 2
           and right - left >= box.width * .45
           and min(abs(left - box.x0), abs(right - box.x1)) <= 2]
-    v += [(x, top, bottom) for x, top, bottom in vertical
-          if box.x0 - 2 <= x <= box.x1 + 2 and box.y0 - 2 <= top < bottom <= box.y1 + 2
-          and bottom - top >= box.height * .45
-          and min(abs(top - box.y0), abs(bottom - box.y1)) <= 2]
+    for x, top, bottom in vertical:
+        if not (box.x0 - 2 <= x <= box.x1 + 2 and box.y0 - 2 <= top < bottom <= box.y1 + 2
+                and bottom - top >= box.height * .45
+                and min(abs(top - box.y0), abs(bottom - box.y1)) <= 2):
+            continue
+        if not any(abs(x - old_x) < 2 for old_x, _a, _b in v):
+            ends = [y for y, left, right in horizontal
+                    if min(abs(left - x), abs(right - x)) < 2
+                    and box.y0 < y < box.y1 and right - left < box.width * .9]
+            if len(ends) >= 3:
+                # A body divider can appear to reach into the merged header
+                # through the header's letters. Repeated partial row endpoints
+                # identify its first real boundary below that header.
+                boundaries = [y for _left, y0, _right, y1 in cells for y in (y0, y1)
+                              if box.y0 + 2 < y < min(ends)]
+                if boundaries:
+                    top = max(top, max(boundaries))
+        v.append((x, top, bottom))
     groups = tables.find_cell_groups(h, v)
     return max(groups, key=len) if groups else cells
 

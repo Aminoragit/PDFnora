@@ -482,10 +482,14 @@ def recover(page, layout, glyphs, settings, memo):
             lines, refinement_warnings = refine_words(refinement_source, lines, (width, height), command,
                 run=run_bounded, settings=settings, env=env, deadline=deadline,
                 low_resolution=memo.get("ocr_source_dpi", 300) < 120)
+            from ._ocr_regions import refine_regions
+            lines, region_warnings = refine_regions(image, lines, (width, height), grids, command,
+                run=run_bounded, settings=settings, env=env, deadline=deadline,
+                low_resolution=memo.get("ocr_source_dpi", 300) < 120)
             lines, punctuation_count = refine_punctuation(image, lines, (width, height),
                 low_resolution=memo.get("ocr_source_dpi", 300) < 120)
             lines = refine_spacing(image, lines, (width, height))
-            memo["ocr_refinement_warnings"] = (*refinement_warnings,
+            memo["ocr_refinement_warnings"] = (*refinement_warnings, *region_warnings,
                 *(("ocr_punctuation_refined",) if punctuation_count else ()))
     except TimeoutError:
         return failed("ocr_timeout")

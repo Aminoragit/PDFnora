@@ -93,6 +93,20 @@ def issue_checks(examples, manifest):
         "form_tin_prose_precedes_field_labels": 0 <= note < label}
 
 
+def residual_checks(examples, manifest):
+    cases = {e['id']: e['page_result'] for e in examples}
+    tables = [b for b in cases['korean-thr']['blocks'] if b['type'] == 'table']
+    text = ' '.join(' '.join(b['content'] for b in cases['archive-scan']['blocks']).split())
+    start, end = text.find('The opening section'), text.find('In many ways')
+    reference = manifest['checks']['archive_opening_section']
+    return {'korean_ocr_table_exact': len(tables) == 1 and tables[0]['rows'] == manifest['checks']['korean_ocr_table_rows'],
+        'korean_ocr_header_span': len(tables) == 1 and any(
+            c['row'] == 0 and c['column'] == 0 and c['column_span'] == 2 for c in tables[0]['cells']),
+        'typewriter_opening_section_exact': 0 <= start < end and text[start:end].strip() == reference,
+        'typewriter_forces_restored': 'forces at work' in text and 'torces' not in text,
+        'typewriter_equation_restored': 'elements in the equation: some highly' in text and 'equatio:' not in text}
+
+
 def path_groups(page, case):
     """Coalesce consecutive output blocks for legible labels; never reorder them."""
     groups = []
@@ -266,13 +280,17 @@ def run(args, manifest):
             for lang in ("eng", "kor") if args.tessdata_dir and (args.tessdata_dir / (lang + ".traineddata")).is_file()},
         "settings": {"ocr_threads": 1, "max_ocr_pixels": 8_000_000, "ocr_refine": True},
         "source_sha256": {n: hashlib.sha256((ROOT / "sailing_pdf" / n).read_bytes()).hexdigest()
-            for n in ("_ocr.py", "_ocr_refine.py", "_ocr_tables.py", "_human_order.py",
+            for n in ("_ocr.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py", "_human_order.py",
                       "tables.py", "document.py", "extraction.py")},
         "measurements": measurements, "manual_reference_checks": checks,
-        "observed_issue_checks": issue_checks(examples, manifest), "examples": examples}
+        "observed_issue_checks": issue_checks(examples, manifest),
+        "residual_ocr_checks": residual_checks(examples, manifest), "examples": examples}
     before = args.output / "results-before-0.4.1.json"
     if before.exists():
         report["observed_issue_checks_before"] = issue_checks(load(before)["examples"], manifest)
+    before = args.output / "results-before-0.4.2.json"
+    if before.exists():
+        report['residual_ocr_checks_before'] = residual_checks(load(before)['examples'], manifest)
     (args.output / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for example in examples:
         (args.output / (example["id"] + ".md")).write_text(

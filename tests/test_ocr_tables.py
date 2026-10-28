@@ -88,3 +88,30 @@ def test_ocr_cell_budget_does_not_remove_text(monkeypatch):
                                   (0, 30, 50, 60), (50, 30, 100, 60)]]}
     found, remaining, warnings = _ocr_tables.extract_tables(None, [line], memo, [], force=True)
     assert not found and remaining == [line] and warnings == ("ocr_tables_too_complex",)
+
+
+def test_dotted_body_divider_does_not_split_merged_header():
+    # Solid outer/header grid, dotted partial row rules and an inner divider
+    # whose raster projection overlaps the header text's horizontal position.
+    cells = [(0, 0, 120, 15), (120, 0, 240, 15),
+             (0, 15, 120, 60), (120, 15, 240, 60)]
+    horizontal = [(y, 70, 240) for y in (25, 30, 45)]
+    refined = _ocr_tables._faint_cells(cells, (horizontal, [(70, 0, 60)]))
+    assert (0, 0, 120, 15) in refined
+    assert (0, 15, 70, 60) in refined
+    assert (70, 15, 120, 25) in refined
+    assert (70, 30, 120, 45) in refined
+
+
+def test_letter_stems_near_long_dotted_rule_do_not_hide_it():
+    with Image.new('L', (800, 600), 255) as image:
+        draw = ImageDraw.Draw(image)
+        for y in (80, 200, 320, 440):
+            draw.line((50, y, 750, y), fill=0)
+        for y in range(80, 441, 3):
+            draw.line((400, y, 400, min(440, y + 1)), fill=0)
+        # Neighboring glyph stems are much shorter than the actual rule.
+        for x in range(392, 409, 2):
+            draw.line((x, 110, x, 118), fill=0)
+        _h, vertical = _ocr_tables.raster_rules(image, (800, 600), faint=True)
+    assert any(abs(x - 400) <= 1 and bottom - top > 300 for x, top, bottom in vertical)

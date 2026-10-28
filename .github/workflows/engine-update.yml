@@ -1,11 +1,9 @@
 name: Engine update check
 
-# Weekly: is there a PDFium build newer than the engine's, does the sailing patch apply to
-# it, and what changed in PDFium's public API (which the bundled bindings follow)? A newer
-# build opens an issue once; updating is described in pdfium/README.md.
+# Manual check: is there a newer PDFium build, does the sailing patch apply to it,
+# and what changed in its public API? A newer build opens an issue once;
+# updating is described in pdfium/README.md.
 on:
-  schedule:
-    - cron: "17 3 * * 1"
   workflow_dispatch:
 
 permissions:

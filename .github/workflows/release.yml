@@ -2,24 +2,15 @@ name: Engine and wheels
 
 # Builds the sailing engine (PDFium chromium/8076 + pdfium/sailing-text-extraction.patch)
 # for each platform with pdfium-binaries' build steps, then wheels that bundle it for
-# CPython 3.10-3.15. A push to main that touches the build validates everything; a version
+# CPython 3.10-3.15. Run manually when release artifacts are needed. Selecting a version
 # tag also attaches the wheels, the sdist and the engines to a pre-release.
 on:
-  push:
-    branches: [main]
-    paths:
-      - pdfium/**
-      - .github/**
-      - setup.py
-      - pyproject.toml
-      - tools/vendor_pdfium.py
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A newer push to main supersedes a run in progress; tag runs always finish.
+# A newer manual branch run supersedes an earlier one; tag runs always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}

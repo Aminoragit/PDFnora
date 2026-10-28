@@ -223,7 +223,7 @@ python tools/vendor_pdfium.py   # エンジンのバインディングを再生�
 
 - テストは合成 PDF だけを使います。韓国語テストは Windows では Malgun Gothic を自動で使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します（未指定ならそのテストだけスキップ）。
 - `tests/test_native.py` はネイティブコアと純 Python の結果が同一であることを確認します。
-- `.github/workflows/release.yml` が各プラットフォームのエンジンと wheel をビルド・テストし、`v*` タグを push するとリリースに添付します。
+- テストは上のコマンドでローカル実行します。GitHub Actions は手動実行のみで、push・PR・定期実行では起動しません。各環境のエンジン・wheel が必要なときに `release.yml` を実行し、`v*` タグを指定して手動実行するとリリースに添付します。
 
 ## ライセンス
 

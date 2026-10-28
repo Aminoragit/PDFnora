@@ -223,7 +223,7 @@ python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2
 
 - Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise).
 - `tests/test_native.py` checks that the native core and pure Python give identical results.
-- `.github/workflows/release.yml` builds and tests the engine and wheels for every platform, and attaches them to a release when a `v*` tag is pushed.
+- Run tests locally using the commands above. GitHub Actions runs manually only, with no push, PR or scheduled triggers. Start `release.yml` when platform engines/wheels are needed; manually selecting a `v*` tag attaches them to a release.
 
 ## License
 

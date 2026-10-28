@@ -223,7 +223,7 @@ python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 �
 
 - 테스트는 합성 PDF만 사용합니다. 한글 테스트용 폰트는 Windows의 맑은 고딕을 자동으로 찾고, 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다(없으면 해당 테스트만 건너뜀).
 - `tests/test_native.py`는 네이티브 코어와 순수 파이썬의 결과가 같은지 비교합니다.
-- 플랫폼별 엔진과 wheel은 `.github/workflows/release.yml`이 빌드하고 테스트하며, `v*` 태그를 올리면 릴리스에 첨부합니다.
+- 테스트는 위 명령으로 로컬에서 실행합니다. GitHub Actions는 push·PR·예약 실행 없이 수동 실행만 지원합니다. 플랫폼별 엔진·wheel이 필요할 때 `release.yml`을 직접 실행하며, `v*` 태그를 지정해 수동 실행하면 릴리스에 첨부합니다.
 
 ## 라이선스
 

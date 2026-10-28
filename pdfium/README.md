@@ -133,21 +133,23 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   pypdfium2 wheel and records the platform in `_raw/version.json`, and `setup.py` refuses
   an engine whose bindings are for another platform. The repository keeps the Windows x64
   bindings. Without a matching engine a build depends on pypdfium2 instead.
-- `.github/workflows/release.yml` does this for every platform. The `engine` job builds
+- Manually run `.github/workflows/release.yml` to do this for every platform. It has no
+  push or tag triggers. The `engine` job builds
   PDFium chromium/8076 with pdfium-binaries' steps (revision `5b4d6b2e`), applies this
   patch after theirs with no fuzz, and packages the library under its own name
   (`.github/scripts/package-engine.sh`: `sailing_pdfium.dll`, `libsailing_pdfium.so`
   with that soname, `libsailing_pdfium.dylib` with that install name, ad hoc signed), with
   its licenses and `args.gn`. Engines are cached by patch and build-script hash
-  (recorded in the engine's `key.txt`), so a tag reuses what main built; once a cache has
+  (recorded in the engine's `key.txt`), so a manual tag run reuses earlier builds; once a cache has
   expired, an engine attached to an earlier release with the same key is used instead of
   a rebuild. The `wheels` job regenerates the bindings for each target
   (`.github/scripts/prepare-wheel.sh`), builds CPython 3.10–3.15 wheels with
   cibuildwheel (manylinux_2_28; the macOS deployment target follows the engine's), runs
   the test suite against each installed wheel, and checks that every wheel carries the
   engine and does not require pypdfium2. Targets: Windows x64, Linux x86_64 and aarch64,
-  macOS arm64 and x86_64. A `v*` tag attaches wheels, sdist and engine archives to a
-  pre-release. Build logs are kept as workflow artifacts.
+  macOS arm64 and x86_64. Manually running on a `v*` tag attaches wheels, sdist and
+  engine archives to a pre-release (`gh workflow run release.yml --ref vX.Y.Z`).
+  Build logs are kept as workflow artifacts.
 - At run time `sailing_pdf._engine` picks the bundled engine when its binary is present,
   else pypdfium2; `SAILING_PDF_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
 
@@ -158,9 +160,9 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
 ## Updating the engine
 
 The engine parses untrusted files, so it should follow PDFium's branches.
-`.github/workflows/engine-update.yml` checks every week; when pdfium-binaries publishes a
-newer build it opens an issue that says whether this patch still applies without fuzz and
-shows what changed in PDFium's public API. To update:
+Manually run `.github/workflows/engine-update.yml` when an update check is needed. If
+pdfium-binaries has a newer build, it opens an issue that says whether this patch still
+applies without fuzz and shows changes to PDFium's public API. It has no schedule. To update:
 
 1. Rebase the patch: apply it to the new branch (`patch -p1 --fuzz=0`), resolve rejected
    hunks, and regenerate `sailing-text-extraction.patch` from the result.
@@ -172,8 +174,8 @@ shows what changed in PDFium's public API. To update:
    bindings stay usable while the public API only gains functions; changed signatures or
    structs need bindings generated from the new headers.
 4. Verify on a local build as above (identical output and renders, conservation, tests),
-   then push main. The branch and patch are part of the engine key, so CI builds every
-   engine afresh, and a tag pushed afterwards reuses them.
+   then push main and manually run `release.yml`. The branch and patch are part of the
+   engine key, so changed engines are rebuilt. A later manual tag run reuses them.
 
 ## License
 

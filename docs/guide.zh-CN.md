@@ -223,7 +223,7 @@ python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.
 
 - 测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。
 - `tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。
-- `.github/workflows/release.yml` 为各平台构建并测试引擎和 wheel，推送 `v*` 标签时附加到发布版。
+- 使用上述命令在本地运行测试。GitHub Actions 仅手动运行，不在 push、PR 或定时计划时触发。需要各平台引擎和 wheel 时手动运行 `release.yml`；手动指定 `v*` 标签运行时附加到发布版。
 
 ## 许可
 

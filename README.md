@@ -12,7 +12,7 @@
 
 **한국어** · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[설치](#설치) · [사용법](#빠른-시작) · [실제 결과](#실제-pdf-부분-이미지와-추출-결과) · [성능](#성능) · [라이브러리 비교](#다른-라이브러리와의-차이)
+[빠른 시작](#빠른-시작) · [속도 비교](#속도-비교) · [읽기 순서](#true-human-reading-실제-문서의-읽기-순서) · [실제 결과](#실제-pdf-부분-이미지와-추출-결과) · [API](#주요-api)
 
 </div>
 
@@ -20,14 +20,15 @@
 
 sailing_pdf는 보고서·논문·업무 양식의 내용을 **검색·RAG·문서 분석에 사용할 Markdown과 JSON**으로 변환합니다. 본문과 표의 읽기 순서, 원본 좌표, 셀 병합 정보를 함께 제공해 추출한 내용의 위치를 확인할 수 있습니다.
 
-| 기능 | 제공하는 것 |
-| --- | --- |
-| **읽기 순서** | 다단 본문·전폭 제목·패널·각주를 좌표와 구역으로 분석. OCR 결과에는 True Human Reading의 계층 구역화 적용 |
-| **한글·영문 OCR** | 필요한 스캔 영역을 로컬 Tesseract로 인식. 낮은 신뢰도의 단어·표 셀을 원본 픽셀로 재검사 |
-| **표와 이미지** | 괘선·무괘선 표, 셀 본문·병합 범위, 페이지 렌더링, 임베디드 이미지 |
-| **구조화된 출력** | 텍스트·Markdown·JSON, 단어·블록 좌표, 읽기 순번·구역 경로·진단 정보 |
-| **CPU 기반 처리** | PDFium과 선택적 C 레이아웃 코어, 쪽 단위 캐시, 프로세스 병렬 추출. GPU·LLM·외부 API 불필요 |
-| **처리 한도** | PDF 열기부터 프로세스 격리 선택 가능. 시간·메모리·픽셀 한도 설정 |
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="#true-human-reading-실제-문서의-읽기-순서"><img src="docs/assets/readme-reading.webp" width="300" alt="읽기 순서 개념도: 왼쪽 열을 완료한 뒤 오른쪽 열로 이어지는 경로"></a><br><strong>읽기 순서</strong><br>다단 본문 · 제목<br>각주 · 표</td>
+<td width="33%" align="center" valign="top"><a href="#실제-pdf-부분-이미지와-추출-결과"><img src="docs/assets/readme-ocr.webp" width="300" alt="로컬 OCR 개념도: 스캔의 원래 픽셀을 살펴 글자를 인식"></a><br><strong>로컬 OCR</strong><br>한글 · 영문<br>단어 · 셀 재인식</td>
+<td width="33%" align="center" valign="top"><a href="#주요-api"><img src="docs/assets/readme-data.webp" width="300" alt="구조화 출력 개념도: PDF 본문과 병합 표를 데이터로 변환"></a><br><strong>구조화 출력</strong><br>Markdown · JSON<br>셀 · 좌표 · 이미지</td>
+</tr>
+</table>
+
+**CPU 기반 · 외부 API·LLM 불필요 · Apache-2.0.** PDFium과 선택적 C 코어, 쪽 단위 캐시와 프로세스 병렬 처리를 사용합니다. `isolated=True`로 PDF 열기부터 시간·메모리 한도를 적용할 수 있습니다.
 
 ## 설치
 
@@ -41,14 +42,15 @@ python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
 
 ## 빠른 시작
 
-### 문서 전체를 Markdown으로
-
 ```python
 import sailing_pdf
 
 result = sailing_pdf.extract("report.pdf")
 print(result.markdown)
 ```
+
+<details>
+<summary><strong>한글 OCR·서버 격리·표·좌표·파일 내보내기</strong></summary>
 
 ### 한글 스캔과 서버 처리
 
@@ -86,6 +88,54 @@ sailing-pdf report.pdf --format json
 sailing-pdf scan.pdf --ocr-languages kor+eng --isolated -o output
 ```
 
+파일 내보내기는 새 디렉터리에 다음 결과를 만듭니다.
+
+```text
+output/
+├── document.md          # 본문·표·이미지 링크
+├── document.json        # 블록·좌표·셀·진단
+├── page-0001.png        # 페이지 렌더링
+└── image-<sha256>.*     # 임베디드 이미지
+```
+
+</details>
+
+## 속도 비교
+
+실제 공공 문서 **9건·1,987쪽**을 처리한 내장 엔진 벤치마크입니다. 아래 값은 전체 문서의 합계 초이며, 낮을수록 빠릅니다.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
+  <img src="docs/assets/benchmark-light.svg" width="680" alt="실문서 9건 속도 비교: 텍스트 sailing_pdf 2.80초 대 PyMuPDF 5.06초, 텍스트와 표 18.4초 대 197.5초, 이미지 포함 내보내기 79.0초 대 288.8초">
+</picture>
+</p>
+
+| 작업 | 시간 기준 | PyMuPDF | sailing_pdf | sailing_pdf · 8 workers |
+| --- | --- | ---: | ---: | ---: |
+| 텍스트 추출·읽기 순서 | CPU 시간 | 5.06초 | **2.80초** | — |
+| 텍스트 + 표 | 경과 시간 | 197.5초 | **18.4초** | **8.5초** |
+| 텍스트·표 + 페이지 PNG·이미지 내보내기 | 경과 시간 | 288.8초 | **79.0초** | **27.5초** |
+
+Windows 11·Python 3.15·16 논리 코어·내장 PDFium 엔진과 C 코어, PyMuPDF 1.28.2에서 측정했습니다. 텍스트는 새 프로세스 5회 중 최소 CPU 시간, 표·내보내기는 경과 시간입니다. OCR 속도 비교가 아니며, 소스 설치의 pypdfium2 대체 엔진은 성능이 다릅니다. [측정 방법·전체 결과](docs/benchmarks.md)
+
+<details>
+<summary><strong>문서별 속도 비교: 텍스트 + 표</strong></summary>
+
+| 문서 | PyMuPDF | sailing_pdf | sailing_pdf · 8 workers |
+| --- | ---: | ---: | ---: |
+| 940쪽 · 회전 페이지 | 34.98초 | 3.00초 | **1.08초** |
+| 651쪽 · 점선 괘선 | 100.13초 | 7.96초 | **2.40초** |
+| 213쪽 | 4.23초 | **0.59초** | 0.60초 |
+| 87쪽 · 2단·표 | 40.87초 | 3.56초 | **1.30초** |
+| 29쪽 · 벡터 그래픽 | 9.83초 | 1.89초 | **1.82초** |
+| 22쪽 · HWP에서 만든 PDF | 6.34초 | 0.97초 | **0.94초** |
+| 19쪽 | 0.40초 | 0.15초 | **0.13초** |
+| 17쪽 · 슬라이드 | 0.51초 | **0.20초** | 0.22초 |
+| 9쪽 | 0.18초 | 0.10초 | **0.05초** |
+
+</details>
+
 ## True Human Reading: 실제 문서의 읽기 순서
 
 먼저 큰 구역을 나누고 **한 구역의 본문·표를 읽은 뒤 다음 구역으로 이동**합니다. 아래 한글 보고서는 왼쪽 본문과 각주를 완료하고 오른쪽 문장·표·유의사항으로 이어집니다.
@@ -96,16 +146,21 @@ sailing-pdf scan.pdf --ocr-languages kor+eng --isolated -o output
 
 ## 실제 PDF 부분 이미지와 추출 결과
 
+이미지를 누르면 원본 크기로 볼 수 있습니다. 각 예시는 같은 쪽에서 추출한 본문·표·라벨과 함께 제공합니다.
+
 <table>
 <thead><tr><th width="50%">원본 PDF의 부분 이미지</th><th width="50%">sailing_pdf 출력</th></tr></thead>
 <tbody>
 <tr><td width="50%"><strong>한글 보고서 본문</strong><br>PDF 7쪽 · 기본 추출 1쪽 <strong>0.023초</strong><br><a href="docs/assets/real/korean-native.png"><img src="docs/assets/real/korean-native.png" width="470" alt="국토연구원 보고서의 조사 방법과 표본수 원문"></a></td><td width="50%"><code>6. 조사 방법</code><br>훈련된 조사원을 통한 전화조사<br><br><code>7. 표본수</code><br>전국 152개 기초자치단체의 지역거주가구 6,680인, 중개업소 2,338개소<br><br><a href="docs/assets/real/korean-native.md">전체 출력</a></td></tr>
+<tr><td width="50%"><strong>한글 음영 표</strong><br>PDF 1쪽 · 기본 추출 1쪽 <strong>0.046초</strong><br><a href="docs/assets/real/korean-open-table.png"><img src="docs/assets/real/korean-open-table.png" width="470" alt="전국·수도권·비수도권의 전월과 당월 지수, 오른쪽 변화폭이 있는 실제 음영 표"></a></td><td width="50%"><code>전 국: 102.7 → 104.7 · +2.0p</code><br><code>수 도 권: 105.9 → 108.5 · +2.6p</code><br><code>비수도권: 99.1 → 100.3 · +1.2p</code><br><br>지역·월별 지수·국면·변화폭을 셀로 반환합니다. 위 표시는 값의 요약이며 <a href="docs/assets/real/korean-open-table.md">전체 행렬과 본문</a>도 확인할 수 있습니다.</td></tr>
+<tr><td width="50%"><strong>병합 머리글과 숫자 열</strong><br>PDF 1쪽 · 기본 추출 1쪽 <strong>0.045초</strong><br><a href="docs/assets/real/korean-table.png"><img src="docs/assets/real/korean-table.png" width="470" alt="주요 상승지역·하락지역의 두 열 병합 머리글과 지역별 변화폭"></a></td><td width="50%"><code>서울 &#124; +5.2p &#124; 세종 &#124; -11.4p</code><br><code>부산 &#124; +3.9p &#124; 인천 &#124; -3.4p</code><br><code>경북 &#124; +3.9p &#124; 충북 &#124; -2.4p</code><br><br>4행 × 4열의 본문과 머리글의 <code>column_span=2</code>를 제공합니다. <a href="docs/assets/real/korean-table.md">전체 출력</a></td></tr>
 <tr><td width="50%"><strong>한글 점선·병합 표</strong><br>PDF 7쪽 · 강제 OCR 1쪽 <strong>2.651초</strong><br><a href="docs/assets/real/korean-ocr-table.png"><img src="docs/assets/real/korean-ocr-table.png" width="470" alt="구분·지수 머리글, 국면별 등급과 수치가 있는 한글 점선 표"></a></td><td width="50%"><code>구분 / 지수</code><br>하강 국면: <code>3단계 → 2단계 → 1단계</code><br>보합 국면: <code>약보합 → 보합 → 강보합</code><br>상승 국면: <code>1단계 → 2단계 → 3단계</code><br><br>10행 × 3열과 머리글 병합 정보를 반환합니다. <a href="docs/assets/real/korean-ocr-table.md">숫자 범위를 포함한 전체 출력</a></td></tr>
+<tr><td width="50%"><strong>IRS W-9: 설명문과 입력 칸</strong><br>PDF 1쪽 · 기본 추출 1쪽 <strong>0.030초</strong><br><a href="docs/assets/real/w9-form.png"><img src="docs/assets/real/w9-form.png" width="470" alt="왼쪽 TIN 설명·주석과 오른쪽 SSN·EIN 입력 칸이 함께 있는 W-9 양식"></a></td><td width="50%"><code>Part I Taxpayer Identification Number (TIN)</code><br>본문 설명 → 주석 → <code>Social security number</code> → <code>Employer identification number</code><br><br>설명문을 완료한 뒤 옆 입력 칸의 라벨을 읽습니다. <a href="docs/assets/real/w9-form.md">전체 출력</a> · <a href="docs/assets/real/w9-thr-path.png">2쪽 OCR 읽기 경로</a></td></tr>
 <tr><td width="50%"><strong>1973년 타자기 스캔</strong><br>PDF 7쪽 · 강제 OCR 1쪽 <strong>1.600초</strong><br><a href="docs/assets/real/archive-typewriter.png"><img src="docs/assets/real/archive-typewriter.png" width="470" alt="누런 종이의 타자기 문단: forces at work와 elements in the equation 문장"></a></td><td width="50%"><code>forces at work during the 60's</code><br><br><code>three key elements in the equation: some highly visible environmental mishaps</code><br><br>문장부호와 문장 내 순서를 유지한 텍스트를 반환합니다. <a href="docs/assets/real/archive-typewriter.md">전체 출력</a></td></tr>
 </tbody>
 </table>
 
-시간은 보이는 부분만이 아닌 **해당 PDF 한 쪽 전체의 추출 시간**입니다. 한글 자료는 국토연구원 보고서, 타자기 자료는 NBSIR 73-218입니다. Republished courtesy of the National Institute of Standards and Technology. [출처·이용 조건·예시 범위](docs/real-document-examples.md)
+시간은 보이는 부분만이 아닌 **해당 PDF 한 쪽 전체의 추출 시간**입니다. 한글 자료는 국토연구원 보고서, 양식은 미국 IRS W-9, 타자기 자료는 NBSIR 73-218입니다. Republished courtesy of the National Institute of Standards and Technology. [출처·이용 조건·예시 범위](docs/real-document-examples.md)
 
 ## 성능
 

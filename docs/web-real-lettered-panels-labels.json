@@ -1,0 +1,18 @@
+{
+  "method": "Five complete panel headings independently read from the unchanged official IPCC page 38 Poppler image. Ordered anchors verify panel-heading order only; not every within-panel word or complete figure semantics.",
+  "cases": [
+    {
+      "id": "ipcc-lettered-panels-heading-sequence",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "anchors": [
+        "a) Net global greenhouse gas (GHG) emissions",
+        "b) Net global CO2 emissions",
+        "c) Global methane (CH4) emissions",
+        "d) Net zero CO2 will be reached before net zero GHG emissions",
+        "e) Greenhouse gas emissions by sector at the time of net zero CO2, compared to 2019"
+      ]
+    }
+  ]
+}

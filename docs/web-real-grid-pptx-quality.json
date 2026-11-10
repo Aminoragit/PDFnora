@@ -1,0 +1,362 @@
+{
+  "method": "Compare an actual published PowerPoint/PDF pair without generating inputs.\n\nThe visible grid on slide 7 ends above its final unbordered note; that note is\nchecked in page text. Other tables follow the original OOXML cell matrices.\nShape-text presence is diagnostic: hidden/off-slide shapes require visual review.\n",
+  "ocr": "auto",
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "622f7f1be33ec11a8d1062783d2ff20a709a43efd7e64bae23f4c66c9b36bb96",
+    "sailing_pdf\\paper_columnfix.py": "1320bf07c88f569c29d18167de3b8754f4f04b6d5f57413c0fc8c0e9a4f78998",
+    "sailing_pdf\\tables.py": "2eb5361869fb989a5e6ded33b90540b8f0654f89ff2d6f3b6eab329bd9ac5fd1",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "dba809c2e02a9a41eacbd34660323f6888f26496db6492504886e2a6592fd9af",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "fa79256f52383c05256e785d8bfe0ca5caa8b20bf048d73af24c0afc4df5695b",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "shapes": [
+    {
+      "page": 1,
+      "paragraphs": 4,
+      "found": 4,
+      "missing": []
+    },
+    {
+      "page": 2,
+      "paragraphs": 18,
+      "found": 17,
+      "missing": [
+        {
+          "chars": 84,
+          "sha256": "bd20c687caa72732bde1415f545cee0d8708b0b160e08f85c3f5ec7cbe02709f"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "page": 4,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "page": 5,
+      "paragraphs": 6,
+      "found": 6,
+      "missing": []
+    },
+    {
+      "page": 6,
+      "paragraphs": 2,
+      "found": 1,
+      "missing": [
+        {
+          "chars": 22,
+          "sha256": "0d3a70099e7fbc61825756fe98b7e4f40330d49b40506cfb5ac82f3183e5ef6f"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "paragraphs": 3,
+      "found": 3,
+      "missing": []
+    },
+    {
+      "page": 8,
+      "paragraphs": 4,
+      "found": 4,
+      "missing": []
+    },
+    {
+      "page": 9,
+      "paragraphs": 8,
+      "found": 7,
+      "missing": [
+        {
+          "chars": 122,
+          "sha256": "b6c74a864a936653a85000d113cf1233e1ef19210aea7a65fee5a89d3ebbbdc4"
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "paragraphs": 3,
+      "found": 2,
+      "missing": [
+        {
+          "chars": 20,
+          "sha256": "325791db1065e8cac1923500a9f862b80212d954ec084935d07b5ca3510fe963"
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "paragraphs": 3,
+      "found": 2,
+      "missing": [
+        {
+          "chars": 8,
+          "sha256": "c36fa9934e8e31f25f8a48c3b8640f9a968536df8a3921d598dae686ee87a431"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "paragraphs": 3,
+      "found": 2,
+      "missing": [
+        {
+          "chars": 11,
+          "sha256": "49350e7db1cc4a4c8d8b9fc04b58afd4914ec53800760f9df4b19f06a25e3598"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "paragraphs": 3,
+      "found": 3,
+      "missing": []
+    },
+    {
+      "page": 14,
+      "paragraphs": 13,
+      "found": 13,
+      "missing": []
+    },
+    {
+      "page": 15,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "page": 16,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "page": 17,
+      "paragraphs": 19,
+      "found": 18,
+      "missing": [
+        {
+          "chars": 104,
+          "sha256": "34a32ad607b1757bcd616c73bc8fe718e6b4f8438c4cd01f22ed46bc63cc1db7"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    },
+    {
+      "page": 19,
+      "paragraphs": 2,
+      "found": 1,
+      "missing": [
+        {
+          "chars": 7,
+          "sha256": "d79edf9be86f22a21cab99378c27f704a2c453884d16512354eb2c77a7d5a2f9"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "paragraphs": 10,
+      "found": 8,
+      "missing": [
+        {
+          "chars": 44,
+          "sha256": "2a26fbdaa0f0dd0e0b14d54926756d3e905ffba6e181b7e12fd91660faab4228"
+        },
+        {
+          "chars": 4,
+          "sha256": "017e0449cad5f8b6ef1a5f819e91f6c713b56509605875f7e5a44e7f096a086d"
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "paragraphs": 16,
+      "found": 15,
+      "missing": [
+        {
+          "chars": 7,
+          "sha256": "d79edf9be86f22a21cab99378c27f704a2c453884d16512354eb2c77a7d5a2f9"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "paragraphs": 14,
+      "found": 12,
+      "missing": [
+        {
+          "chars": 63,
+          "sha256": "b87eb26743295c8a007f904f9e8b1f9212f95f86512943d84f079ff3918decff"
+        },
+        {
+          "chars": 42,
+          "sha256": "508cfeecd0e165b5b07982f020c399c42c507ad28a12aad41d179f22ebfd5f6e"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "paragraphs": 4,
+      "found": 2,
+      "missing": [
+        {
+          "chars": 383,
+          "sha256": "3615f9600d4db229f645fb202d5f2453e72769f873fb5ded7ec6fb1c5c1fb733"
+        },
+        {
+          "chars": 94,
+          "sha256": "beaade4b9f93778a14cf3844707d2197645acf5c485e782b04ddfe1aa7eec8cd"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "paragraphs": 2,
+      "found": 2,
+      "missing": []
+    }
+  ],
+  "tables": [
+    {
+      "page": 7,
+      "expected_grid": [
+        9,
+        4
+      ],
+      "parsed_grids": [
+        [
+          9,
+          4
+        ]
+      ],
+      "grid_exact": true,
+      "structure_exact": true,
+      "matching_cells": 36,
+      "expected_cells": 36,
+      "warnings": [],
+      "unbordered_note_retained": true
+    },
+    {
+      "page": 17,
+      "expected_grid": [
+        9,
+        3
+      ],
+      "parsed_grids": [
+        [
+          9,
+          3
+        ]
+      ],
+      "grid_exact": true,
+      "structure_exact": true,
+      "matching_cells": 27,
+      "expected_cells": 27,
+      "warnings": []
+    },
+    {
+      "page": 19,
+      "expected_grid": [
+        30,
+        4
+      ],
+      "parsed_grids": [
+        [
+          30,
+          4
+        ]
+      ],
+      "grid_exact": true,
+      "structure_exact": true,
+      "matching_cells": 120,
+      "expected_cells": 120,
+      "warnings": [],
+      "slide_title_outside_table": true
+    },
+    {
+      "page": 22,
+      "expected_grid": [
+        9,
+        3
+      ],
+      "parsed_grids": [
+        [
+          9,
+          3
+        ]
+      ],
+      "grid_exact": true,
+      "structure_exact": true,
+      "matching_cells": 27,
+      "expected_cells": 27,
+      "warnings": []
+    },
+    {
+      "page": 23,
+      "expected_grid": [
+        5,
+        4
+      ],
+      "parsed_grids": [
+        [
+          5,
+          4
+        ]
+      ],
+      "grid_exact": true,
+      "structure_exact": true,
+      "matching_cells": 20,
+      "expected_cells": 20,
+      "warnings": []
+    }
+  ],
+  "summary": {
+    "shape_paragraphs": 147,
+    "shape_paragraphs_found": 132,
+    "tables": 5,
+    "exact_tables": 5,
+    "exact_structures": 5,
+    "matching_cells": 230,
+    "expected_cells": 230
+  }
+}

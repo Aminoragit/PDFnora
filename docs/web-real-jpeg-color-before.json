@@ -1,0 +1,44 @@
+{
+  "source": "eci-altona-visual",
+  "page": 1,
+  "selected_key": "/Im7",
+  "source_size": [
+    358,
+    444
+  ],
+  "source_mode": "CMYK",
+  "rendered_size": [
+    359,
+    444
+  ],
+  "rendered_alpha": [
+    0,
+    255
+  ],
+  "colorspace": 3,
+  "parent": null,
+  "matrix": [
+    93.95210266113281,
+    0.0,
+    0.0,
+    116.521484375,
+    134.87997436523438,
+    105.74855041503906
+  ],
+  "raw_vs_render_mae": [
+    139.31581720996763,
+    89.39617681748601,
+    143.1210381690883
+  ],
+  "output_dir": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-before-gusik8e4",
+  "box": [
+    134.87997436523438,
+    679.6199188232422,
+    228.8320770263672,
+    796.1414031982422
+  ],
+  "page_size": [
+    1250.551025390625,
+    901.8899536132812
+  ]
+}

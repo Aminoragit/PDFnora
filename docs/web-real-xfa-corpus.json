@@ -1,0 +1,20 @@
+{
+  "method": "One untouched official IRCC dynamic XFA form found through the official download page; separate small extension, not added to whole-corpus reruns.",
+  "sources": [
+    {
+      "id": "ircc-imm5257e",
+      "title": "Application for visitor visa (temporary resident visa), IMM 5257 E",
+      "publisher": "Immigration, Refugees and Citizenship Canada",
+      "landing": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5257.html",
+      "url": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-09-2023/imm5257e.pdf",
+      "filename": "ircc-imm5257e.pdf",
+      "pages": 1,
+      "pages_note": "Static PDF fallback page count; not the rendered XFA form page count.",
+      "bytes": 1365471,
+      "sha256": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e",
+      "status": "downloaded",
+      "observed_form_type": 2,
+      "observed_xfa_packets": 10
+    }
+  ]
+}

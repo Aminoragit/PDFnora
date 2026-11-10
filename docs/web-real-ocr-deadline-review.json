@@ -1,0 +1,40 @@
+{
+  "method": "Static source review and in-memory patch-context/AST checks only; no runtime change or test execution.",
+  "runtime_matches_last_verified_state": true,
+  "checks": [
+    {
+      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_refine.py",
+      "hunks": 4,
+      "current_sha256": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+      "proposed_utf8_sha256": "174b27fc415cdb706ad055f8d9e7286582bf28cc146e75ee45d99aa36ac0b0ee",
+      "context_matches": true,
+      "proposed_ast_parses": true
+    },
+    {
+      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_regions.py",
+      "hunks": 2,
+      "current_sha256": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+      "proposed_utf8_sha256": "fe767c7de5a4c7b392b757a5195393319962b4d853bf99adfe8d5d954f203c06",
+      "context_matches": true,
+      "proposed_ast_parses": true
+    },
+    {
+      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_axes.py",
+      "hunks": 1,
+      "current_sha256": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+      "proposed_utf8_sha256": "05c84448d9da31fff2fe604b01546cfcef3eb42d9f2805b83ec98fd407004c8c",
+      "context_matches": true,
+      "proposed_ast_parses": true
+    }
+  ],
+  "proposal_sha256": "8c9a29ad577d90885a00c264937cab7ece2ab90ce1ba1bac742fd9a85ce1dab1",
+  "additional_test_executions": 0,
+  "additional_pdf_page_executions": 0,
+  "additional_ocr_frame_executions": 0,
+  "existing_conservative_execution_total": 300,
+  "proposed_additional_unit_cases": 7,
+  "proposed_conditional_recheck_reserve": 1,
+  "proposed_new_cap": 308,
+  "requires_explicit_user_scope_change": true,
+  "proposal_applied": false
+}

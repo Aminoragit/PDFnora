@@ -1,0 +1,20 @@
+{
+  "method": "Seven complete labels transcribed from the unmodified official IRS Form 1040 first page, visually checked against the original rendering. The regions are not complete-form ground truth, and blank fields are not filled with generated values.",
+  "cases": [
+    {
+      "id": "irs-complete-field-labels",
+      "source": "irs-1040-2025",
+      "page": 1,
+      "ocr": "auto",
+      "contains": [
+        "For the year Jan. 1–Dec. 31, 2025, or other tax year beginning",
+        "Filed pursuant to section 301.9100-2",
+        "Your first name and middle initial",
+        "If joint return, spouse’s first name and middle initial",
+        "Home address (number and street). If you have a P.O. box, see instructions.",
+        "City, town, or post office. If you have a foreign address, also complete spaces below.",
+        "Foreign country name"
+      ]
+    }
+  ]
+}

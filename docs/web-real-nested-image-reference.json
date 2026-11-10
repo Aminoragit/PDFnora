@@ -1,0 +1,532 @@
+{
+  "source": "dinov2-v2",
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "page": 4,
+  "page_size": [
+    612.0,
+    792.0
+  ],
+  "images": [
+    {
+      "path": [
+        "/Im3",
+        "/Im0"
+      ],
+      "box": [
+        106.8716818,
+        146.77695460000007,
+        124.20585840000001,
+        164.11113120000005
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im1"
+      ],
+      "box": [
+        135.3051992,
+        136.36855309999999,
+        152.5851987,
+        153.64855260000002
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "source_rgb_sha256": "7d5d47898a5b1abb086dec4ea9b591ebc2b81313e18de5b3c76b062c30be5e7d",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im2"
+      ],
+      "box": [
+        138.1381231,
+        112.7428969,
+        155.4566557,
+        130.06142950000003
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "source_rgb_sha256": "acbd38e2684ee5918d729ac0f079c5cad08d10d670550343196f2a49495233cc",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im3"
+      ],
+      "box": [
+        108.41125160000001,
+        112.78862759999993,
+        125.75615190000002,
+        130.07982849999996
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "source_rgb_sha256": "b65d4fd9c1bcb6dce6779e3a0c53c4b66078275ae0f54a24c2509e02c4e1b91b",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im4"
+      ],
+      "box": [
+        82.46416430000001,
+        127.46470639999995,
+        99.7441641,
+        144.7447062
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im5"
+      ],
+      "box": [
+        112.80697310000001,
+        181.14347829999997,
+        130.0869729,
+        198.4234781
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im6"
+      ],
+      "box": [
+        480.2955862,
+        181.66566839999996,
+        497.575586,
+        198.9456682
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im7"
+      ],
+      "box": [
+        466.0788503,
+        155.4440383,
+        483.4130269,
+        172.77821489999997
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im8"
+      ],
+      "box": [
+        494.5123525,
+        149.99888599999997,
+        511.792352,
+        167.2788855
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "source_rgb_sha256": "7d5d47898a5b1abb086dec4ea9b591ebc2b81313e18de5b3c76b062c30be5e7d",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im9"
+      ],
+      "box": [
+        204.7212759,
+        179.20966709999993,
+        222.0012757,
+        196.48966689999997
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im10"
+      ],
+      "box": [
+        204.69419150000002,
+        143.8976897,
+        222.02836810000002,
+        161.23186629999998
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im11"
+      ],
+      "box": [
+        228.8898397,
+        133.5098112999999,
+        246.1698392,
+        150.78981079999994
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "source_rgb_sha256": "7d5d47898a5b1abb086dec4ea9b591ebc2b81313e18de5b3c76b062c30be5e7d",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im12"
+      ],
+      "box": [
+        228.8705831,
+        112.73527519999993,
+        246.1891157,
+        130.05380779999996
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "source_rgb_sha256": "acbd38e2684ee5918d729ac0f079c5cad08d10d670550343196f2a49495233cc",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im13"
+      ],
+      "box": [
+        204.7212759,
+        123.1616896999999,
+        222.0012757,
+        140.44168949999994
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im14"
+      ],
+      "box": [
+        204.6888357,
+        102.42008969999995,
+        222.033736,
+        119.71129059999998
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "source_rgb_sha256": "b65d4fd9c1bcb6dce6779e3a0c53c4b66078275ae0f54a24c2509e02c4e1b91b",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im15"
+      ],
+      "box": [
+        292.1100851,
+        143.8976897,
+        309.44426169999997,
+        161.23186629999998
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im16"
+      ],
+      "box": [
+        316.30573330000004,
+        133.5098112999999,
+        333.5857328,
+        150.78981079999994
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "source_rgb_sha256": "7d5d47898a5b1abb086dec4ea9b591ebc2b81313e18de5b3c76b062c30be5e7d",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im17"
+      ],
+      "box": [
+        316.2864614,
+        112.73527519999993,
+        333.60499400000003,
+        130.05380779999996
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "source_rgb_sha256": "acbd38e2684ee5918d729ac0f079c5cad08d10d670550343196f2a49495233cc",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im18"
+      ],
+      "box": [
+        292.1371694,
+        123.1616896999999,
+        309.4171692,
+        140.44168949999994
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im19"
+      ],
+      "box": [
+        292.104714,
+        102.42008969999995,
+        309.4496143,
+        119.71129059999998
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "source_rgb_sha256": "b65d4fd9c1bcb6dce6779e3a0c53c4b66078275ae0f54a24c2509e02c4e1b91b",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im20"
+      ],
+      "box": [
+        380.87276510000004,
+        179.20966709999993,
+        398.1527649,
+        196.48966689999997
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im21"
+      ],
+      "box": [
+        379.5259634,
+        143.8976897,
+        396.86014,
+        161.23186629999998
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im22"
+      ],
+      "box": [
+        403.72161159999996,
+        133.5098112999999,
+        421.00161109999993,
+        150.78981079999994
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "source_rgb_sha256": "7d5d47898a5b1abb086dec4ea9b591ebc2b81313e18de5b3c76b062c30be5e7d",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im23"
+      ],
+      "box": [
+        403.702355,
+        112.73527519999993,
+        421.02088760000004,
+        130.05380779999996
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "source_rgb_sha256": "acbd38e2684ee5918d729ac0f079c5cad08d10d670550343196f2a49495233cc",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im24"
+      ],
+      "box": [
+        379.55306299999995,
+        123.1616896999999,
+        396.83306279999994,
+        140.44168949999994
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "source_rgb_sha256": "4bed3f0ab43b53aaa2ca00135ddf440b2f1dd647218768221f682bcad0124080",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im25"
+      ],
+      "box": [
+        379.5205923,
+        102.42008969999995,
+        396.8654926,
+        119.71129059999998
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "source_rgb_sha256": "b65d4fd9c1bcb6dce6779e3a0c53c4b66078275ae0f54a24c2509e02c4e1b91b",
+      "color_space": "/DeviceRGB",
+      "bits": 8,
+      "has_mask": false
+    }
+  ],
+  "content_operations": 1147
+}

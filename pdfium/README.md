@@ -23,9 +23,15 @@ detects this patch in a pypdfium2 whose library was replaced by such a build.
    Text, image objects, Form XObjects, marked content and the graphics state otherwise
    are parsed as usual. Type3 glyph procedures are always parsed in full, because glyph
    boxes and widths come from their paths. sailing_pdf turns the switch on only around
-   page loads for text-only work: `analyze_pdf`, `Page.get_text("words")`, and
+   page loads for text-only work: `analyze_pdf` and
    `extract(tables=False)` without renders or images. Pages loaded this way must not
    be rendered or searched for table rules.
+   The development version reloads sparse text, overpaint and repeated-panel
+   candidates with text-only parsing off before visibility renders or panel recovery.
+   Ordinary prose keeps the text-only path. Native analysis never starts OCR.
+   The development version's `Page.get_text("words")` shares the final block and
+   table extraction pipeline, so its first call may require a full page load.
+   Earlier measurements of its text-only path do not describe that behavior.
 2. **Font caches**, active everywhere. CID fonts now cache glyph boxes for codes from 256
    up, and widths; CID and simple fonts cache code-to-Unicode lookups and the code of
    the space character. Each is a pure function of the code for a loaded font. Before,

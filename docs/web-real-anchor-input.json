@@ -1,0 +1,847 @@
+{
+  "source": "irs-1040-2025",
+  "page": 1,
+  "input_sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+  "calls": [
+    {
+      "entries": [
+        {
+          "key": 0,
+          "box": [
+            43.20000076293945,
+            20.6099853515625,
+            90.84000396728516,
+            49.4580078125
+          ],
+          "text": "1040",
+          "kind": "text"
+        },
+        {
+          "key": 1,
+          "box": [
+            36.0,
+            24.0009765625,
+            576.0,
+            204.13305257161457
+          ],
+          "text": " |  |  | Department of the Treasury\u2014Internal Revenue Service U.S. Individual Income Tax Return | 2025 | OMB No. 1545-0074 |  |  |  |  |  |  | \nFor the year Jan. 1\u2013Dec. 31, 2025, or other tax year beginning | , 2025, ending | , 20 | See separate instructions.\n |  | \n | Filed pursuant to section 301.9100-2 |  | Combat zone |  |  | Deceased M | M / DD / YYYY | Spouse | MM / DD / YYYY\n | Other |  |  | \nYour first name and middle initial | Last name | Your social security number\nIf joint return, spouse\u2019s first name and middle initial | Last name | Spouse\u2019s social security number\nHome address (number and street). If you have a P.O. box, see instructions. | Apt. no. | Check here if your main home, and your spouse\u2019s if filing a joint return, was in the U.S. for more than half of 2025.\n\nCity, town, or post office. If you have a foreign address, also complete spaces below. | State | ZIP code |  |  |  |  | \nForeign country name | Foreign province/state/county | Foreign postal code |  |  |  |  | ",
+          "kind": "table"
+        },
+        {
+          "key": 2,
+          "box": [
+            110.0,
+            206.095947265625,
+            132.07200622558594,
+            215.4239501953125
+          ],
+          "text": "Single",
+          "kind": "text"
+        },
+        {
+          "key": 3,
+          "box": [
+            36.000003814697266,
+            205.67095947265625,
+            85.59001159667969,
+            217.52099609375
+          ],
+          "text": "Filing Status",
+          "kind": "text"
+        },
+        {
+          "key": 4,
+          "box": [
+            36.000003814697266,
+            218.094970703125,
+            318.90399169921875,
+            250.4239501953125
+          ],
+          "text": "Married filing jointly (even if only one had income) Check only one box. Married filing separately (MFS). Enter spouse\u2019s SSN above and full name here:",
+          "kind": "text"
+        },
+        {
+          "key": 5,
+          "box": [
+            432.17205810546875,
+            38.57098388671875,
+            568.6300659179688,
+            45.56695556640625
+          ],
+          "text": "IRS Use Only\u2014Do not write or staple in this space.",
+          "kind": "text"
+        },
+        {
+          "key": 6,
+          "box": [
+            362.0,
+            156.12298583984375,
+            576.3230590820312,
+            246.01495361328125
+          ],
+          "text": "Presidential Election Campaign Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund. You Spouse Head of household (HOH) Qualifying surviving spouse (QSS) If you checked the HOH or QSS box, enter the child\u2019s name if the qualifying person is a child but not your dependent:",
+          "kind": "text"
+        },
+        {
+          "key": 7,
+          "box": [
+            110.0,
+            257.845947265625,
+            565.6318359375,
+            267.1739501953125
+          ],
+          "text": "If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their",
+          "kind": "text"
+        },
+        {
+          "key": 8,
+          "box": [
+            110.0,
+            268.09393310546875,
+            308.99993896484375,
+            277.42193603515625
+          ],
+          "text": "name (see instructions and attach statement if required):",
+          "kind": "text"
+        },
+        {
+          "key": 9,
+          "box": [
+            36.000003814697266,
+            278.89599609375,
+            507.0159912109375,
+            292.3799743652344
+          ],
+          "text": "Digital Assets At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,",
+          "kind": "text"
+        },
+        {
+          "key": 10,
+          "box": [
+            97.6159896850586,
+            286.89599609375,
+            506.239990234375,
+            296.2239990234375
+          ],
+          "text": "exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.)..",
+          "kind": "text"
+        },
+        {
+          "key": 11,
+          "box": [
+            529.135986328125,
+            286.4120178222656,
+            543.4240112304688,
+            295.95599365234375
+          ],
+          "text": "Yes",
+          "kind": "text"
+        },
+        {
+          "key": 12,
+          "box": [
+            565.2000122070312,
+            286.4120178222656,
+            576.0159912109375,
+            295.95599365234375
+          ],
+          "text": "No",
+          "kind": "text"
+        },
+        {
+          "key": 13,
+          "box": [
+            36.000003814697266,
+            298.530029296875,
+            83.02999877929688,
+            310.3800048828125
+          ],
+          "text": "Dependents",
+          "kind": "text"
+        },
+        {
+          "key": 14,
+          "box": [
+            36.000003814697266,
+            312.4539489746094,
+            88.89201354980469,
+            320.615966796875
+          ],
+          "text": "(see instructions)",
+          "kind": "text"
+        },
+        {
+          "key": 15,
+          "box": [
+            36.0,
+            328.2149963378906,
+            87.88499450683594,
+            378.2099914550781
+          ],
+          "text": "If more than four dependents, see instructions and check here..",
+          "kind": "text"
+        },
+        {
+          "key": 16,
+          "box": [
+            92.4744987487793,
+            295.85714285714283,
+            576.0,
+            423.27009721235794
+          ],
+          "text": " | Dependent 1 | Dependent 2 | Dependent 3 | Dependent 4\n(1) First name |  |  |  | \n(2) Last name |  |  |  | \n(3) SSN |  |  |  |  |  |  |  |  |  |  |  | \n(4) Relationship |  |  |  | \n(5) Check if lived with you more than half of 2025 | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S.\n(6) Check if | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled\n(7) Credits | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents",
+          "kind": "table"
+        },
+        {
+          "key": 17,
+          "box": [
+            108.0,
+            423.52099609375,
+            560.239990234375,
+            432.8489990234375
+          ],
+          "text": "Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally",
+          "kind": "text"
+        },
+        {
+          "key": 18,
+          "box": [
+            108.0,
+            431.76898193359375,
+            571.183837890625,
+            441.09698486328125
+          ],
+          "text": "separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not",
+          "kind": "text"
+        },
+        {
+          "key": 19,
+          "box": [
+            108.0,
+            440.0169982910156,
+            329.40802001953125,
+            449.3450012207031
+          ],
+          "text": "live in the same household as your spouse at the end of 2025.",
+          "kind": "text"
+        },
+        {
+          "key": 20,
+          "box": [
+            36.000003814697266,
+            451.2829895019531,
+            68.14200592041016,
+            464.3179931640625
+          ],
+          "text": "Income",
+          "kind": "text"
+        },
+        {
+          "key": 21,
+          "box": [
+            96.35199737548828,
+            451.9110107421875,
+            497.7200012207031,
+            461.4549865722656
+          ],
+          "text": "1 a Total amount from Form(s) W-2, box 1 (see instructions)............. 1a",
+          "kind": "text"
+        },
+        {
+          "key": 22,
+          "box": [
+            35.95800018310547,
+            468.1729736328125,
+            85.25199890136719,
+            476.52398681640625
+          ],
+          "text": "Attach Form(s)",
+          "kind": "text"
+        },
+        {
+          "key": 23,
+          "box": [
+            100.80000305175781,
+            463.9100036621094,
+            497.8680114746094,
+            473.4539794921875
+          ],
+          "text": "b Household employee wages not reported on Form(s) W-2............. 1b",
+          "kind": "text"
+        },
+        {
+          "key": 24,
+          "box": [
+            36.000003814697266,
+            475.9120178222656,
+            497.7200012207031,
+            485.45599365234375
+          ],
+          "text": "W-2 here. Also c Tip income not reported on line 1a (see instructions).............. 1c",
+          "kind": "text"
+        },
+        {
+          "key": 25,
+          "box": [
+            36.000003814697266,
+            483.67095947265625,
+            80.33100128173828,
+            492.02197265625
+          ],
+          "text": "attach Forms",
+          "kind": "text"
+        },
+        {
+          "key": 26,
+          "box": [
+            36.000003814697266,
+            491.41998291015625,
+            69.05400085449219,
+            499.77099609375
+          ],
+          "text": "W-2G and",
+          "kind": "text"
+        },
+        {
+          "key": 27,
+          "box": [
+            100.80000305175781,
+            487.9110107421875,
+            497.8680114746094,
+            497.4549865722656
+          ],
+          "text": "d Medicaid waiver payments not reported on Form(s) W-2 (see instructions)........ 1d",
+          "kind": "text"
+        },
+        {
+          "key": 28,
+          "box": [
+            36.000003814697266,
+            499.1689758300781,
+            319.9999694824219,
+            515.2689819335938
+          ],
+          "text": "1099-R if tax e Taxable dependent care benefits from Form 2441, line 26 was withheld.",
+          "kind": "text"
+        },
+        {
+          "key": 29,
+          "box": [
+            336.0,
+            499.9100036621094,
+            497.7200012207031,
+            509.4539794921875
+          ],
+          "text": "............ 1e",
+          "kind": "text"
+        },
+        {
+          "key": 30,
+          "box": [
+            100.80000305175781,
+            511.9120178222656,
+            496.7560119628906,
+            521.4559936523438
+          ],
+          "text": "f Employer-provided adoption benefits from Form 8839, line 31........... 1f",
+          "kind": "text"
+        },
+        {
+          "key": 31,
+          "box": [
+            36.000003814697266,
+            516.8299865722656,
+            77.10400390625,
+            524.9919738769531
+          ],
+          "text": "If you did not",
+          "kind": "text"
+        },
+        {
+          "key": 32,
+          "box": [
+            36.000003814697266,
+            524.5789794921875,
+            69.97100830078125,
+            532.740966796875
+          ],
+          "text": "get a Form",
+          "kind": "text"
+        },
+        {
+          "key": 33,
+          "box": [
+            100.80000305175781,
+            523.9110107421875,
+            497.8680114746094,
+            533.4549865722656
+          ],
+          "text": "g Wages from Form 8919, line 6..................... 1g",
+          "kind": "text"
+        },
+        {
+          "key": 34,
+          "box": [
+            36.000003814697266,
+            532.3279724121094,
+            64.00700378417969,
+            540.4899597167969
+          ],
+          "text": "W-2, see",
+          "kind": "text"
+        },
+        {
+          "key": 35,
+          "box": [
+            36.000003814697266,
+            540.0769653320312,
+            74.24800109863281,
+            548.2389678955078
+          ],
+          "text": "instructions.",
+          "kind": "text"
+        },
+        {
+          "key": 36,
+          "box": [
+            100.80000305175781,
+            535.9100036621094,
+            341.6400146484375,
+            545.5220031738281
+          ],
+          "text": "h Other earned income (see instructions). Enter type and amount:",
+          "kind": "text"
+        },
+        {
+          "key": 37,
+          "box": [
+            488.60400390625,
+            535.9100036621094,
+            497.7959899902344,
+            545.4540100097656
+          ],
+          "text": "1h",
+          "kind": "text"
+        },
+        {
+          "key": 38,
+          "box": [
+            100.80000305175781,
+            547.9120025634766,
+            374.2239990234375,
+            557.4560089111328
+          ],
+          "text": "i Nontaxable combat pay election (see instructions).......",
+          "kind": "text"
+        },
+        {
+          "key": 39,
+          "box": [
+            396.343994140625,
+            547.9120025634766,
+            402.8559875488281,
+            557.4560089111328
+          ],
+          "text": "1i",
+          "kind": "text"
+        },
+        {
+          "key": 40,
+          "box": [
+            100.80000305175781,
+            559.9109954833984,
+            497.5,
+            569.4550018310547
+          ],
+          "text": "z Add lines 1a through 1h...................... 1z",
+          "kind": "text"
+        },
+        {
+          "key": 41,
+          "box": [
+            35.95800018310547,
+            571.9100036621094,
+            325.3769836425781,
+            665.4560089111328
+          ],
+          "text": "Attach Sch. B 2a Tax-exempt interest... 2a if required. 3a Qualified dividends... 3a c Check if your child\u2019s dividends are included in 1 Line 3a 4a IRA distributions.... 4a c Check if (see instructions)..... 1 Rollover 5a Pensions and annuities.. 5a c Check if (see instructions)..... 1 Rollover 6a Social security benefits.. 6a",
+          "kind": "text"
+        },
+        {
+          "key": 42,
+          "box": [
+            338.3999938964844,
+            571.9100036621094,
+            497.8680114746094,
+            593.4560089111328
+          ],
+          "text": "b Taxable interest..... 2b b Ordinary dividends..... 3b",
+          "kind": "text"
+        },
+        {
+          "key": 43,
+          "box": [
+            338.3999938964844,
+            595.9109954833984,
+            497.8680114746094,
+            617.4540100097656
+          ],
+          "text": "2 Line 3b b Taxable amount...... 4b",
+          "kind": "text"
+        },
+        {
+          "key": 44,
+          "box": [
+            338.3999938964844,
+            619.9120025634766,
+            497.8680114746094,
+            641.4550018310547
+          ],
+          "text": "2 QCD 3 b Taxable amount...... 5b",
+          "kind": "text"
+        },
+        {
+          "key": 45,
+          "box": [
+            338.3999938964844,
+            643.9100036621094,
+            497.8680114746094,
+            665.4560089111328
+          ],
+          "text": "2 PSO 3 b Taxable amount...... 6b",
+          "kind": "text"
+        },
+        {
+          "key": 46,
+          "box": [
+            100.80000305175781,
+            667.9109954833984,
+            458.2239990234375,
+            677.4550018310547
+          ],
+          "text": "c If you elect to use the lump-sum election method, check here (see instructions).....",
+          "kind": "text"
+        },
+        {
+          "key": 47,
+          "box": [
+            100.80000305175781,
+            679.9099960327148,
+            462.7506408691406,
+            689.4540023803711
+          ],
+          "text": "d If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here",
+          "kind": "text"
+        },
+        {
+          "key": 48,
+          "box": [
+            96.35199737548828,
+            691.911994934082,
+            497.7200012207031,
+            701.4560012817383
+          ],
+          "text": "7a Capital gain or (loss). Attach Schedule D if required.............. 7a",
+          "kind": "text"
+        },
+        {
+          "key": 49,
+          "box": [
+            100.80000305175781,
+            703.9109954833984,
+            251.80799865722656,
+            713.4550018310547
+          ],
+          "text": "b Check if: Schedule D not required",
+          "kind": "text"
+        },
+        {
+          "key": 50,
+          "box": [
+            272.9989929199219,
+            704.0950012207031,
+            401.4389953613281,
+            713.4229965209961
+          ],
+          "text": "Includes child\u2019s capital gain or (loss)",
+          "kind": "text"
+        },
+        {
+          "key": 51,
+          "box": [
+            96.35199737548828,
+            715.9099960327148,
+            470.2239990234375,
+            725.4540023803711
+          ],
+          "text": "8 Additional income from Schedule 1, line 10.................",
+          "kind": "text"
+        },
+        {
+          "key": 52,
+          "box": [
+            490.97601318359375,
+            715.9099960327148,
+            495.42401123046875,
+            725.4540023803711
+          ],
+          "text": "8",
+          "kind": "text"
+        },
+        {
+          "key": 53,
+          "box": [
+            96.35199737548828,
+            727.9120025634766,
+            470.2239685058594,
+            737.4560012817383
+          ],
+          "text": "9 Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income.........",
+          "kind": "text"
+        },
+        {
+          "key": 54,
+          "box": [
+            490.97601318359375,
+            727.9120025634766,
+            495.42401123046875,
+            737.4560012817383
+          ],
+          "text": "9",
+          "kind": "text"
+        },
+        {
+          "key": 55,
+          "box": [
+            91.90399932861328,
+            739.9109992980957,
+            497.64801025390625,
+            749.4549980163574
+          ],
+          "text": "10 Adjustments to income from Schedule 1, line 26............... 10",
+          "kind": "text"
+        },
+        {
+          "key": 56,
+          "box": [
+            91.90399932861328,
+            751.4099998474121,
+            499.9440002441406,
+            761.4539985656738
+          ],
+          "text": "11a Subtract line 10 from line 9. This is your adjusted gross income.......... 11a",
+          "kind": "text"
+        },
+        {
+          "key": 57,
+          "box": [
+            36.0,
+            764.5424995422363,
+            366.4049987792969,
+            773.4899997711182
+          ],
+          "text": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.",
+          "kind": "text"
+        },
+        {
+          "key": 58,
+          "box": [
+            387.93603515625,
+            765.3339996337891,
+            440.06500244140625,
+            773.4959983825684
+          ],
+          "text": "Cat. No. 11320B",
+          "kind": "text"
+        },
+        {
+          "key": 59,
+          "box": [
+            465.1970520019531,
+            762.3899993896484,
+            576.0009765625,
+            774.3199996948242
+          ],
+          "text": "Form 1040 (2025) Created 9/5/25",
+          "kind": "text"
+        },
+        {
+          "key": 60,
+          "box": [
+            34.9340934753418,
+            27.66107177734375,
+            43.095977783203125,
+            43.99908447265625
+          ],
+          "text": "Form",
+          "kind": "text"
+        }
+      ],
+      "width": 612.0,
+      "height": 792.0,
+      "kwargs": {
+        "horizontal": [
+          24.0009765625,
+          47.998992919921875,
+          54.0,
+          60.50023396809896,
+          71.65208899456522,
+          83.66569010416667,
+          108.0,
+          132.00099182128906,
+          155.77256636186078,
+          204.13305257161457,
+          279.0,
+          295.85714285714283,
+          308.9989929199219,
+          320.9979952298678,
+          332.99700927734375,
+          344.9960021972656,
+          357.9390007467831,
+          381.3374947940602,
+          403.2779858398437,
+          423.27009721235794,
+          450.0,
+          762.0004994074503,
+          774.0
+        ],
+        "vertical": [],
+        "containers": [],
+        "row_containers": []
+      },
+      "keys": [
+        60,
+        0,
+        5,
+        1,
+        6,
+        3,
+        2,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        20,
+        23,
+        22,
+        24,
+        25,
+        27,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        35,
+        38,
+        39,
+        40,
+        42,
+        43,
+        41,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "paths": [
+        "root.zone:0.col:0.leaf",
+        "root.zone:0.col:0.leaf",
+        "root.zone:0.col:1.leaf",
+        "root.zone:1.leaf",
+        "root.zone:2.leaf",
+        "root.zone:3.band:0.leaf",
+        "root.zone:3.band:0.leaf",
+        "root.zone:3.band:0.leaf",
+        "root.zone:3.header",
+        "root.zone:3.band:1.leaf",
+        "root.zone:4.col:0.leaf",
+        "root.zone:4.col:0.leaf",
+        "root.zone:4.col:1.leaf",
+        "root.zone:4.col:1.leaf",
+        "root.zone:5.leaf",
+        "root.zone:6.leaf",
+        "root.zone:7.leaf",
+        "root.zone:8.leaf",
+        "root.zone:9.leaf",
+        "root.zone:9.leaf",
+        "root.zone:9.leaf",
+        "root.zone:10.header",
+        "root.zone:10.band:1.band:0.leaf",
+        "root.zone:10.band:1.header",
+        "root.zone:10.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.header",
+        "root.zone:10.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.header",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:0.col:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:0.col:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:0.col:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.header",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.header",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:0.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.header",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:10.band:1.band:1.band:1.band:1.band:1.band:1.band:1.leaf",
+        "root.zone:11.col:0.leaf",
+        "root.zone:11.col:0.leaf",
+        "root.zone:11.col:1.leaf"
+      ],
+      "warnings": [],
+      "anchors": []
+    }
+  ],
+  "original_page_executions": 1,
+  "postcapture_anchor_queries": 1,
+  "actual_ocr_invocations": 0,
+  "before_runtime_source": "# SPDX-License-Identifier: Apache-2.0\n\"\"\"Small deterministic THR adaptation for PDF/OCR elements.\n\nProvenance: the project owner's True Human Reading manuscript, sections 4.2-4.6\nand Appendix A, and experiments/run_eval.py at e1cd329, used at their request.\nThis implementation consumes boxes and original payload IDs only. It imports\nnone of the evaluation harness's PDF, array, OCR-server or VLM dependencies.\n\"\"\"\nfrom __future__ import annotations\n\nimport re\nfrom bisect import bisect_right\nfrom dataclasses import dataclass\n\nfrom .paper_columnfix import Box, median, union_box\n\nSTRATEGY = \"thr-hierarchical-1\"\nMAX_ELEMENTS = 10_000\nMAX_DEPTH = 8\n_NUMBER = re.compile(r\"^\\s*(?:([1-9])(?:[.)]|\\s|$)|([\u2460-\u2473]))\")\n\n\n@dataclass(frozen=True)\nclass Element:\n    key: int\n    bbox: Box\n    text: str = \"\"\n    kind: str = \"text\"\n\n\n@dataclass(frozen=True)\nclass HumanOrder:\n    keys: tuple[int, ...]\n    paths: tuple[str, ...]\n    warnings: tuple[str, ...]\n\n\ndef _number(text):\n    match = _NUMBER.match(text)\n    if match:\n        return int(match[1]) if match[1] else ord(match[2]) - ord(\"\u2460\") + 1\n    return 1000\n\n\ndef _rows(entries, *, top_aligned=False):\n    \"\"\"THR visual rows, with a height-ratio guard and position before numbering.\"\"\"\n    rows = []\n    for entry in sorted(entries, key=lambda e: (e.bbox.center_y, e.bbox.x0, e.key)):\n        if rows:\n            anchor = rows[-1][0].bbox\n            small = max(1, min(anchor.height, entry.bbox.height))\n            large = max(anchor.height, entry.bbox.height)\n            same_top = (top_aligned and large <= small * 3\n                        and abs(entry.bbox.y0 - anchor.y0) <= max(1, small * .2))\n            if (same_top or large <= small * 1.8\n                    and abs(entry.bbox.center_y - anchor.center_y) <= max(4, 0.6 * small)):\n                rows[-1].append(entry)\n                continue\n        rows.append([entry])\n    return [entry for row in rows for entry in\n            sorted(row, key=lambda e: (e.bbox.x0, _number(e.text), e.key))]\n\n\ndef _gap(entries, axis):\n    start, end = (\"x0\", \"x1\") if axis == \"x\" else (\"y0\", \"y1\")\n    ordered = sorted(entries, key=lambda e: getattr(e.bbox, start))\n    reach = getattr(ordered[0].bbox, end)\n    best, position = 0.0, 0\n    for i, entry in enumerate(ordered[1:], 1):\n        distance = getattr(entry.bbox, start) - reach\n        if distance > best:\n            best, position = distance, i\n        reach = max(reach, getattr(entry.bbox, end))\n    return best, ordered[:position], ordered[position:]\n\n\ndef _center_columns(entries, bounds):\n    # Center clusters remain useful when OCR boxes spill over a clean gutter.\n    narrow = [e for e in entries if e.bbox.width < bounds.width * 0.68]\n    if len(narrow) < 4:\n        return None\n    ordered = sorted(narrow, key=lambda e: (e.bbox.x0 + e.bbox.x1) / 2)\n    clusters = [[ordered[0]]]\n    threshold = max(24, bounds.width * 0.065)\n    for entry in ordered[1:]:\n        previous = clusters[-1][-1]\n        if (entry.bbox.x0 + entry.bbox.x1 - previous.bbox.x0 - previous.bbox.x1) / 2 > threshold:\n            clusters.append([])\n        clusters[-1].append(entry)\n    if not 2 <= len(clusters) <= 4 or sum(len(c) >= 2 for c in clusters) < 2:\n        return None\n    starts = [median([e.bbox.x0 for e in group]) for group in clusters]\n    if any(right - left < max(12, bounds.width * 0.10) for left, right in zip(starts, starts[1:])):\n        return None  # Ragged line lengths in one column are not new columns.\n    centers = [median([(e.bbox.x0 + e.bbox.x1) / 2 for e in group]) for group in clusters]\n    groups = [[] for _ in centers]\n    for entry in entries:\n        cx = (entry.bbox.x0 + entry.bbox.x1) / 2\n        group = min(range(len(centers)), key=lambda i: abs(cx - centers[i]))\n        groups[group].append(entry)\n    return groups\n\n\ndef _supported_starts(entries):\n    \"\"\"Outer starts supported by two boxes each, in one scan.\n\n    A single centered footer or a short indented tail is not a second column.\n    Repeated equal starts count separately, just as in the header side guard.\n    \"\"\"\n    left = second_left = float('inf')\n    right = second_right = float('-inf')\n    for entry in entries:\n        start = entry.bbox.x0\n        if start <= left:\n            second_left, left = left, start\n        elif start < second_left:\n            second_left = start\n        if start >= right:\n            second_right, right = right, start\n        elif start > second_right:\n            second_right = start\n    return second_left, second_right\n\n\ndef _anchor_numbers(entries):\n    \"\"\"Tie isolated number fragments to a nearby title without changing text.\"\"\"\n    anchors = {}\n    if len(entries) > 512:\n        return anchors  # Bound this optional nearest-neighbor step.\n    for entry in entries:\n        if (entry.kind != \"text\" or len(entry.text.strip()) > 2 or _number(entry.text) == 1000\n                or entry.bbox.width > 35 or entry.bbox.height > 32):\n            continue\n        candidates = [other for other in entries if other.key != entry.key and other.kind == \"text\"\n                      and len(other.text.strip()) > 2\n                      and abs(other.bbox.center_y - entry.bbox.center_y)\n                      <= max(4, min(entry.bbox.height, other.bbox.height) * 0.6)\n                      and 0 <= other.bbox.x0 - entry.bbox.x1 <= max(18, entry.bbox.height * 2)]\n        if candidates:\n            anchors[entry.key] = min(candidates, key=lambda e: e.bbox.x0).key\n    return anchors\n\n\ndef order_elements(elements, width, height, *, horizontal=(), vertical=(), containers=(), row_containers=()):\n    \"\"\"Return an exact permutation and contiguous zone paths; never create text.\n\n    Hierarchy: divider zones -> spanning headers -> columns -> leaf visual rows.\n    Explicit container borders override incidental whitespace inside a panel.\n    Depth and optional pairwise work are bounded; normal sorting is O(n log n).\n    \"\"\"\n    elements = list(elements)\n    if len({e.key for e in elements}) != len(elements):\n        raise ValueError(\"reading_order_duplicate_id\")\n    if not elements:\n        return HumanOrder((), (), ())\n    if len(elements) > MAX_ELEMENTS:\n        ordered = sorted(elements, key=lambda e: (e.bbox.y0, e.bbox.x0, e.key))\n        return HumanOrder(tuple(e.key for e in ordered), (\"root.budget\",) * len(ordered),\n                          (\"reading_order_budget_exceeded\",))\n    output, paths, warnings = [], [], []\n    number_anchors = _anchor_numbers(elements)\n    attached = {target: [] for target in number_anchors.values()}\n    for key, target in number_anchors.items():\n        attached[target].append(next(e for e in elements if e.key == key))\n    entries = [e for e in elements if e.key not in number_anchors]\n\n    def emit(region, path, *, top_aligned=False):\n        if top_aligned:\n            labels = [entry for entry in region if entry.kind == 'axis_label']\n            # A plot's heading precedes its vertical unit label; numerical\n            # ticks above the label's top are still part of the plot body.\n            top = min((entry.bbox.y0 for entry in labels), default=-1)\n            headings = [entry for entry in region if entry.kind != 'axis_label'\n                        and entry.bbox.y1 < top and entry.bbox.width >= entry.bbox.height * 3\n                        and sum(char.isalpha() for char in entry.text) >= 2]\n            leading = {entry.key for entry in (*headings, *labels)}\n            ordered = [*_rows(headings), *sorted(labels, key=lambda entry: entry.bbox.x0),\n                       *_rows([entry for entry in region if entry.key not in leading], top_aligned=True)]\n        else:\n            ordered = _rows(region)\n        for entry in ordered:\n            for fragment in sorted(attached.get(entry.key, ()), key=lambda e: _number(e.text)):\n                output.append(fragment.key)\n                paths.append(path)\n            output.append(entry.key)\n            paths.append(path)\n\n    def visit(region, path, depth=0):\n        if not region:\n            return\n        if len(region) <= 2 or depth >= MAX_DEPTH:\n            emit(region, path + \".leaf\")\n            return\n        bounds = union_box([e.bbox for e in region])\n        # Strong horizontal rules split major zones even when an OCR box crosses.\n        dividers = [y for y in horizontal if bounds.y0 < y < bounds.y1\n                    and sum(e.bbox.y0 < y < e.bbox.y1 for e in region) <= len(region) * 0.20]\n        if dividers:\n            # Many form sections must not consume the nesting budget one rule\n            # at a time, leaving later sections in raw row order.\n            cuts = sorted(set(dividers))\n            zones = [[] for _ in range(len(cuts) + 1)]\n            for entry in region:\n                zones[bisect_right(cuts, entry.bbox.center_y)].append(entry)\n            populated = [zone for zone in zones if zone]\n            if len(populated) >= 2:\n                for i, zone in enumerate(populated):\n                    visit(zone, path + f\".zone:{i}\", depth + 1)\n                return\n        # A spanning header separates the independent column flows above/below.\n        narrow = [e for e in region if e.bbox.width < bounds.width * 0.62]\n        start_left, start_right = _supported_starts(narrow)\n        # Ragged ends of one prose column supply many short boxes too. Require\n        # separated starts with two supporting boxes on each side before a wide\n        # line can split independent column flows. Use the same minimum start\n        # separation as the center-column fallback.\n        column_starts = (len(narrow) >= 4\n                         and start_right - start_left >= max(12, bounds.width * .10))\n        headers = [e for e in region if e.kind == \"text\"\n                   and e.bbox.width >= bounds.width * 0.68\n                   and e.bbox.height <= max(44, height * 0.12)] if column_starts else []\n        if len(headers) == 1:\n            # Keep the single-candidate path to one scan.\n            edge = headers[0].bbox.x1 + max(5, width * .008)\n            if sum(other.bbox.x0 > edge for other in narrow) >= 2:\n                headers = []\n        elif headers:\n            # A wide instruction beside two right-hand starts is not a header.\n            # Count < 2 is equivalent to the cut reaching the second-rightmost\n            # start. Compute it once instead of rescanning for every candidate.\n            margin = max(5, width * .008)\n            # NaN starts do not count in the original comparison; the scan above\n            # ignores them too. A NaN cut keeps the original zero-count result.\n            headers = [e for e in headers if not e.bbox.x1 + margin < start_right]\n        if headers:\n            header = min(headers, key=lambda e: e.bbox.y0)\n            above = [e for e in region if e.key != header.key and e.bbox.center_y < header.bbox.center_y]\n            below = [e for e in region if e.key != header.key and e.bbox.center_y >= header.bbox.center_y]\n            visit(above, path + \".band:0\", depth + 1)\n            emit([header], path + \".header\")\n            visit(below, path + \".band:1\", depth + 1)\n            return\n        # Visible vertical rules take precedence over a weak center estimate.\n        for x in vertical:\n            left = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 < x]\n            right = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 >= x]\n            if len(left) >= 2 and len(right) >= 2 and bounds.x0 < x < bounds.x1:\n                visit(left, path + \".col:0\", depth + 1)\n                visit(right, path + \".col:1\", depth + 1)\n                return\n        xgap, left, right = _gap(region, \"x\")\n        ygap, above, below = _gap(region, \"y\")\n        if (xgap >= max(5, width * 0.008)\n                and all(any(e.kind != \"text\" or any(c.isalnum() for c in e.text)\n                            for e in group) for group in (left, right))):\n            visit(left, path + \".col:0\", depth + 1)\n            visit(right, path + \".col:1\", depth + 1)\n            return\n        columns = _center_columns(region, bounds)\n        if columns:\n            warnings.append(\"reading_order_center_split\")\n            for column, group in enumerate(columns):\n                visit(group, path + f\".col:{column}\", depth + 1)\n            return\n        if ygap >= max(4, height * 0.006):\n            visit(above, path + \".band:0\", depth + 1)\n            visit(below, path + \".band:1\", depth + 1)\n            return\n        # A final relaxed cut may cross at most 20% of boxes (THR Appendix A).\n        centers = sorted((e.bbox.x0 + e.bbox.x1) / 2 for e in region)\n        gaps = sorted(((b - a, (a + b) / 2) for a, b in zip(centers, centers[1:])), reverse=True)\n        if gaps and gaps[0][0] >= max(24, width * 0.065):\n            _distance, cut = gaps[0]\n            crossing = sum(e.bbox.x0 < cut < e.bbox.x1 for e in region)\n            left = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 < cut]\n            right = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 >= cut]\n            if crossing <= len(region) * 0.20 and left and right:\n                warnings.append(\"reading_order_relaxed_split\")\n                visit(left, path + \".col:0\", depth + 1)\n                visit(right, path + \".col:1\", depth + 1)\n                return\n        emit(region, path + \".leaf\")\n\n    # Container assignment is bounded and never absorbs/discards meaningful text.\n    panels = []\n    if 2 <= len(containers) <= 32 and len(entries) <= 1000:\n        groups, remaining = [[] for _ in containers], []\n        for entry in entries:\n            cx, cy = (entry.bbox.x0 + entry.bbox.x1) / 2, entry.bbox.center_y\n            owners = [i for i, box in enumerate(containers)\n                      if box.x0 <= cx <= box.x1 and box.y0 <= cy <= box.y1]\n            if len(owners) == 1:\n                groups[owners[0]].append(entry)\n            else:\n                remaining.append(entry)\n        if sum(len(group) >= 2 for group in groups) >= 2:\n            panels = [(box, group) for box, group in zip(containers, groups) if group]\n            # Full-width titles outside panels are emitted before the panel body.\n            top = min(box.y0 for box, _group in panels)\n            visit([e for e in remaining if e.bbox.center_y < top], \"root.header\")\n            # Major zones apply to panels too: x-first sorting would visit the\n            # bottom-left panel before the top-right panel across a strong rule.\n            panel_order = order_elements(\n                [Element(i, box, kind=\"panel\") for i, (box, _group) in enumerate(panels)],\n                width, height, horizontal=horizontal, vertical=vertical)\n            for i in panel_order.keys:\n                if panels[i][0] in row_containers:\n                    # Axis tick labels form rows inside a verified plot. Their\n                    # repeated x starts must not create cross-plot prose columns.\n                    emit(panels[i][1], f\"root.panel:{i}.rows\", top_aligned=True)\n                else:\n                    visit(panels[i][1], f\"root.panel:{i}\")\n            visit([e for e in remaining if e.bbox.center_y >= top], \"root.notes\")\n    if not panels:\n        visit(entries, \"root\")\n    # Output contract: a permutation, and no re-entry into an already completed leaf.\n    if len(output) != len(elements) or set(output) != {e.key for e in elements}:\n        raise RuntimeError(\"reading_order_invalid\")\n    completed, previous = set(), None\n    for path in paths:\n        if path != previous:\n            if path in completed:\n                raise RuntimeError(\"reading_order_zone_reentered\")\n            if previous is not None:\n                completed.add(previous)\n            previous = path\n    return HumanOrder(tuple(output), tuple(paths), tuple(dict.fromkeys(warnings)))\n",
+  "before_runtime_sha256": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0"
+}

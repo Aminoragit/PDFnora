@@ -1,0 +1,35 @@
+{
+  "method": "Live page/Form transformations on unchanged pinned originals, independent decoded-pixel references and a bounded real-handle probe. No new PDF, full suite/corpus or OCR. Fault cases are not claims about actual unmodified source transform prevalence.",
+  "input_sha256": {
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "dinov2-v2": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+  },
+  "runtime_sha256": {
+    "sailing_pdf/extraction.py": "746782652a02c4b42fa985623c9c14929057ae88a4aff20bdb4392c82128da3c",
+    "sailing_pdf/_image_orientation.py": "a24737bc25c508a2e1038cba9227e44c0b6d7c2d1921831746ce83620b423c2f"
+  },
+  "pytest_execution_counts": {
+    "web-real-external-image-initial.xml": 2,
+    "web-real-external-image-guards.xml": 3,
+    "web-real-external-image-alternate.xml": 1
+  },
+  "pytest_executions": 6,
+  "pytest_failures": 0,
+  "pytest_skipped": 0,
+  "distinct_bundled_cases": 5,
+  "alternate_cases": 1,
+  "standalone_probes": {"before_selected_original_pages": 2, "after_selected_original_pages": 1, "after_selected_transforms": 2},
+  "independent_source_rgb_matches": {"page90": true, "form_reflection": true},
+  "parent_and_page_rotation_cancellation_checked": true,
+  "opaque_jpeg_bytes_control": true,
+  "general_transform_warning_reaches_extraction": true,
+  "warning": "image_external_transform_not_applied",
+  "new_decode_pass_added": false,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "observed_seconds": {"reflection": 0.03615379997063428, "shear_warning": 0.010149999987334013},
+  "general_speedup_claimed": false,
+  "report": "web-real-external-image-orientation-2026-10-31.md",
+  "remaining": ["General affine shape and aspect", "Parent clipping, transparency groups and background blending", "Actual multiple-level Form transform coverage", "Complex Decode/ICC and EXIF", "General full-document accuracy and resource peaks"]
+}

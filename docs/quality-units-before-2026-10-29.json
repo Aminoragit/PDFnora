@@ -1,0 +1,1040 @@
+{
+  "date": "2026-10-29",
+  "python": "3.15.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model_sha256": {
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+  },
+  "runtime_versions": {
+    "Pillow": "12.3.0",
+    "reportlab": "5.1.0",
+    "pypdf": "6.21.2",
+    "psutil": "7.2.2",
+    "tesserocr": "2.12.0"
+  },
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "single_core": true,
+  "engine": {
+    "version": "0.5.0",
+    "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+    "bundled_engine": true,
+    "native_core": true,
+    "text_only_parsing": true
+  },
+  "repeats": 1,
+  "source_sha256": {
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "fe89f74b59c1a44ac6a1da8f81298860eea29a9846a8cdd1454be9c64f6de0f7",
+    "sailing_pdf\\_engine.py": "ec9d9e8574c60928d472019e8ec1ee29098068336d04de9d3d3f05599e23bd8e",
+    "sailing_pdf\\_human_order.py": "3eb3fec4139fa930761705d32ee4b7847e73b1519dc7f6172ec0f24164ed7053",
+    "sailing_pdf\\_isolated.py": "28e1b27b6aa2f3d7039a86b7cd9b90e46404b9a8645b34663975999f37b28849",
+    "sailing_pdf\\_lock.py": "dfb211ae230c03af194bb9cfff634e5c17139b9ecaddc3549a3998a7dc258f68",
+    "sailing_pdf\\_native.c": "37bdbdc2a5f71b898f52cd6ffb70094be87086475fda707d5ef2d5eb981ac910",
+    "sailing_pdf\\_ocr.py": "da0f198373411befda0f146fb712d4562538e24ac42f95885e6cc6afbff27f56",
+    "sailing_pdf\\_ocr_refine.py": "2df5f8a0b86848c40efc3c8796bd310c7e93a7fa6aae0869818730b550293126",
+    "sailing_pdf\\_ocr_regions.py": "26ec43902c89e45f78029cf0c061c1e1cc50ceaee1f975db10f1f96b1b27d18b",
+    "sailing_pdf\\_ocr_runtime.py": "009813eb00fb48d643e05bc47268e569c2de9773c0099faac7cfceb661a91735",
+    "sailing_pdf\\_ocr_tables.py": "d290cd0fb08e33009231c5140023e04d86ed0ec6b40bc726228ead53d2095565",
+    "sailing_pdf\\_process.py": "cea911347309e04c9da1b5765ae2c32f40e70c680ca01f2ab76f7d6470e82a9a",
+    "sailing_pdf\\_reading_order.py": "102fe8d333d6e276dcee0855cf48d71e333852605904d2e081d1282d8a58b898",
+    "sailing_pdf\\_tesseract.py": "7405f4d8d61dd840310f69da0600a3533b0c28bff9562238826dfa2d51ed378c",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\document.py": "d7c152ae7897e01a3f68d27b8ccbdcd8a79ea68f5929b3b090746f126362e882",
+    "sailing_pdf\\extraction.py": "32de57f13a42b0119105ef78457bb1de453788c0a19d7561aa42e0bff64fff7a",
+    "sailing_pdf\\paper_columnfix.py": "6a8a93d48af853f0546d9c722e1e90187546ce880089da4ebb1844a3fd2b1703",
+    "sailing_pdf\\tables.py": "7a002a8f28f0da926f160d6daab9c5b5df4de09b0933d2e0a8e1d8f8cd09eb6a"
+  },
+  "case_prefix": "geometry_",
+  "method": "Cold child per run; isolated extraction 384MiB/15s; outer process tree 512MiB/25s. 10ms RSS/CPU sampling includes wrapper, parser and OCR processes; shared RSS may be counted twice. Text exact collapses whitespace but preserves case and punctuation; CER ignores whitespace and case. A case passes only when every repeat satisfies its contract. Mutation pass means bounded completion or explicit rejection, not successful recovery. Native rotation requires exact text in logical reading order. Synthetic corpus, no universal accuracy claim.",
+  "queue_comparison": {},
+  "median_comparison": {},
+  "sweep_comparison": {},
+  "cases": [
+    {
+      "name": "geometry_units_0.001_0",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "2619ad83454663ab918d897f3ce8fbad262eb70ca02f84510efb026e426dfc2a",
+      "text_exact": false,
+      "line_recall": 0.04,
+      "cer_ignore_whitespace_case": 0.9387931034482758,
+      "median_seconds": 0.192,
+      "max_tree_rss_mib": 77.24,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Prcl 01234567892. KpppppppppppphhhhhhhhhhhhoooooooooooouuuuuuuuuuuummmmmmmmmmmmoooooooooooowwwwwwwwwwwwddddddddddddggggggggggggqqqqqqqqqqqquuuuuuuuuuuuManifest222223456789234pppppppppppphhhhhhhhhhhhcoooooooooooolllllllllllluuuuuuuuuuuummmmmmmmmmmmoooooooooooowwwwwwwwwwwwrrrrrrrrrrrrddddddddddddggggggggggggqqqqqqqqqqqquuuuuuuuuuuuc.",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.19200999999884516,
+          "peak_tree_rss_mib": 77.24,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.001_90",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "a32dd061f59292aa9fb1ea27a6ffd58547cedc477984148de5e52a4401d14934",
+      "text_exact": false,
+      "line_recall": 0.04,
+      "cer_ignore_whitespace_case": 0.7362068965517241,
+      "median_seconds": 0.1912,
+      "max_tree_rss_mib": 76.61,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\n\nPrcl 013. Kp h oum\n\now dg qu\n\nKp h oum\n\now dg qu\n\n4 Kp h oum\n\now dg qu\n\n2 Kp h oum\n\now dg qu\n\n5 Kp h oum\n\now dg qu\n\nKp h oum\n\now dg qu\n\n6 Kp h oum\n\now dg qu\n\n4 Kp h oum\n\now dg qu\n\n7 Kp h oum\n\now dg qu\n\n5 Kp h oum\n\now dg qu\n\n8 Kp h oum\n\now dg qu\n\n6 Kp h oum\n\now dg qu\n\n9 Kp h oum\n\now dg qu\n\n7 Kp h oum\n\now dg qu\n\n2 Kp h oum\n\now dg qu\n\n8 Kp h oum\n\now dg qu\n\n2 Kp h oum\n\now dg qu\n\n9 Kp h oum\n\now dg qu\n\n22 Kp h oum\n\now dg qu\n\nKp h oum\n\now dg qu\n\n2 Kp h oum\n\now dg qu\n\nKp h oum\n\now dg qu\n\n24 Kp h oum\n\now dg qu\n\n2 Kp h oum\n\now dg qu",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.19117230002302676,
+          "peak_tree_rss_mib": 76.61,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.001_180",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "d896d5955695dc0aabb3ca20926e0bb4383aca9f739d6c704e4d0ccbf70ab489",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.9482758620689655,
+      "median_seconds": 0.1994,
+      "max_tree_rss_mib": 79.67,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "uuuuuuuuuuuuqqqqqqqqqqqqggggggggggggddddddddddddwwwwwwwwwwwwoooooooooooouuuuuuuuuuuuoooooooooooohhhhhhhhhhhhpK.345678910tls ce rPfinauuuuuuuuuuuuqqqqqqqqqqqqggggggggggggddddddddddddwwwwwwwwwwwwoooooooooooouuuuuuuuuuuuoooooooooooohhhhhhhhhhhhpK2456789\n\nM\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.19942409999202937,
+          "peak_tree_rss_mib": 79.67,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.001_270",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "ca5917ec0b563fc1c4ddea0ae01fbc0a97c0d6a77570de6378cf70774e51689c",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.7801724137931034,
+      "median_seconds": 0.2368,
+      "max_tree_rss_mib": 77.15,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "t P\n\nManifes rcl 013. Kp h oum\n\now dg qu\n\nKp h oum\n\now dg qu\n\n4\n\nh oum\n\now dg qu\n\n2\n\nh oum\n\now dg qu\n\n5\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\n6\n\nh oum\n\now dg qu\n\n4\n\nh oum\n\now dg qu\n\n7\n\nh oum\n\now dg qu\n\n5\n\nh oum\n\now dg qu\n\n8\n\nh oum\n\now dg qu\n\n6\n\nh oum\n\now dg qu\n\n9\n\nh oum\n\now dg qu\n\n7\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\n8\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\n9\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu\n\nh oum\n\now dg qu",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.23679719999199733,
+          "peak_tree_rss_mib": 77.15,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.01_0",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "307faf3e4c8daed95b3898b3063f36868297986a05c172e6b986c1bfb34ced31",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8767241379310344,
+      "median_seconds": 0.1958,
+      "max_tree_rss_mib": 78.96,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "PPPPPPaaaaaarrrrrrcccccceeeeeelllllllll000000000000001112345678902.........KKKKKKKKKeeeeeeeeeeeeeeepppppppppttttttttthhhhhhhhhiiiiiiiiissssssssscccccccccooooooooollllllllluuuuuuuuummmmmmmmmnnnnnnnnnnnniiiiiiiiiiiinnnnnnnnniiiiiiiiiiiittttttttttttsssssssssooooooooowwwwwwwwwnnnnnnnnnrrrrrrrrreeeeeeeeeaaaaaaaaadddddddddiiiiiiiiinnnnnngggggggggssssssssseeeeeeeeeqqqqqqqqquuuuuuuuueeeeeennnnnnnnnccccccccceeeeee............ManifPPPPPPPeaaaaaaarrrrrrrcccccccseeeeeeeeelllllllllt000000000111112222345678901234.........KKKKKKKKKeeeeeeeeeeeeeeepppppppppttttttttthhhhhhhhhiiiiiiiiissssssssscccccccccooooooooollllllllluuuuuuuuummmmmmmmmnnnnnnnnniiiiiiiiinnnnnniiiiiitttttttttsssssssssooooooooowwwwwwwwwwwwnnnnnnnnnrrrrrrreeeeeeeaaaaaaaaadddddddddiiiiiiiiinnnnnnnnngggggggggssssssssseeeeeeeeeqqqqqqqqquuuuuuuuueeeeeennnnnnnnnccccccccceeeeee.........",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.19578700000420213,
+          "peak_tree_rss_mib": 78.96,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.01_90",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "5a00105442fce475b30964f9c6441dbf52d1480236fd746170cc6693b648e5ba",
+      "text_exact": false,
+      "line_recall": 0.32,
+      "cer_ignore_whitespace_case": 0.30258620689655175,
+      "median_seconds": 0.2015,
+      "max_tree_rss_mib": 78.64,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\n\nParcel 013. Kep this column i ts own reading sequnc.\n\nParcel 01. Kep this column in its own readig sequnc.\n\n4\n\nw\n\n2\n\nn i it\n\n.\n\nParcel 015. Keep this column in its own reading sequence.\n\nParcel 003. Keep this column in its own reading sequence.\n\nel 016. Keep this column in its own ading sequence.\n\nl 004. Keep this column in its own reading sequence.\n\nParcel 017. Kep this column i ts own reading sequnc.\n\nParcel 05. Kep this column in its own readig sequnc.\n\n8\n\nw\n\n6\n\nn i it\n\n.\n\nParcel 019. Keep this column in its own reading sequence.\n\nParcel 007. Keep this column in its own reading sequence.\n\nel 020. Keep this column in its own ading sequence.\n\nl 008. Keep this column in its own reading sequence.\n\nParcel 021. Keep this column in its own reading sequence.\n\nParcel 009. Keep this column in its own reading sequence.\n\nParcel 022. Keep this column in its own reading sequence.\n\nl 010. Keep this column in its own reading sequence.\n\nParcel 023. Kep this column i ts own reading sequnc.\n\nParcel 01. Kep this column in its own readig sequnc.\n\n4\n\nw\n\n2\n\nn i it\n\n.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.20152800000505522,
+          "peak_tree_rss_mib": 78.64,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.01_180",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "c6d865ca563680f80f078d1f3c30afcace2ec01f41cb6228c4a8a0a530c13c3f",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8767241379310344,
+      "median_seconds": 0.2107,
+      "max_tree_rss_mib": 79.86,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": ".........eeeeeecccccccccnnnnnnnnneeeeeeuuuuuuuuuqqqqqqqqqeeeeeeeeesssssssssgggggggggnnnnnnnnniiiiiiiiidddddddddaaaaaaaaaeeeeeeerrrrrrrnnnnnnnnnwwwwwwwwwwwwoooooooooooossssssssstttttttttiiiiiinnnnnniiiiiiiiinnnnnnnnnuuuuuuuuulllllllllooooooooocccccccccsssssssssiiiiiiiiihhhhhhhhhtttttttttpppppppppeeeeeeeeeeeeeeeKKKKKKKKK.........345678901234111112222000000000tlllllllllseeeeeeeccccccce rrrrrrraaaaaaaPPPPPPfina............eeeeeeccccccccccccnnnnnnnnneeeeeeuuuuuuuuuqqqqqqqqqeeeeeeeeesssssssssgggggggggnnnnnniiiiiiiiidddddddddaaaaaaaaaeeeeeeeeerrrrrrrrrnnnnnnnnnwwwwwwwwwooooooooossssssssstttttttttiiiiiiiiiiiinnnnnnnnniiiiiiiiiiiinnnnnnnnnnnnuuuuuuuuulllllllllooooooooocccccccccsssssssssiiiiiiiiihhhhhhhhhtttttttttpppppppppeeeeeeeeeeeeeeeKKKKKKKKK.........123456789020000011000000000llllllllleeeeeeeeeccccccrrrrrraaaaaaPPPPPP\n\nM\n\nP\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm\n\nm",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.2106756999855861,
+          "peak_tree_rss_mib": 79.86,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.01_270",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "3822063b4e810d5c6c2c0e6a75dee7c91df203e326554c50c156e4b9ca46e601",
+      "text_exact": false,
+      "line_recall": 0.32,
+      "cer_ignore_whitespace_case": 0.296551724137931,
+      "median_seconds": 0.1987,
+      "max_tree_rss_mib": 79.82,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\n\nParcel 013. Kep this column i ts own reading sequnc.\n\nParcel 01. Kep this column in its own readig sequnc.\n\n4\n\now\n\n2\n\nmn i i\n\nc.\n\nParcel 015. Keep this column in its own reading sequence.\n\nParcel 003. Keep this column in its own reading sequence.\n\nl 016. Keep this column in its own ading sequence.\n\nel 004. Keep this column in its own reading sequence.\n\nParcel 017. Keep this column in its own reading sequence.\n\nParcel 005. Keep this column in its own reading sequence.\n\nParcel 018. Kep this column i ts own reading sequnc.\n\nel 06. Kep this column in its own readig sequnc.\n\n9\n\now\n\nParc 7\n\nmn i i\n\nc.\n\nParcel 020. Keep this column in its own reading sequence.\n\nel 008. Keep this column in its own reading sequence.\n\nl 021. Keep this column in its own ading sequence.\n\nParcel 009. Keep this column in its own reading sequence.\n\nParcel 022. Keep this column in its own reading sequence.\n\nel 010. Keep this column in its own reading sequence.\n\nParcel 023. Kep this column i ts own reading sequnc.\n\nParcel 01. Kep this column in its own readig sequnc.\n\n4\n\now\n\n2\n\nmn i i\n\nc.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.1987381000071764,
+          "peak_tree_rss_mib": 79.82,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.1_0",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "2fc76ddfa18cea9c48ed03d66619138bf0ac3005ffa542328018e1fe5f89531b",
+      "text_exact": false,
+      "line_recall": 0.04,
+      "cer_ignore_whitespace_case": 0.878448275862069,
+      "median_seconds": 0.1785,
+      "max_tree_rss_mib": 77.32,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\n\nPPPaaarrrccceeelll000000123...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000111345...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000000456...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000111678...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000000789...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000122901...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000111012...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee... PPPaaarrrccceeelll000222234...KKKeeeeeepppttthhhiiissscccooollluuummmnnniiinnniiitttsssooowwwnnnrrreeeaaadddiiinnngggssseeeqqquuueeennnccceee...",
+          "pages": 1,
+          "warnings": [
+            "overlapping_text"
+          ],
+          "seconds": 0.178531399986241,
+          "peak_tree_rss_mib": 77.32,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.1_90",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "1b74c9f8ba73df3066514206f707bcbb19e3eaf762591c316ea98e26332b28c5",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.1856,
+      "max_tree_rss_mib": 77.56,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest Parcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence. Parcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence. Parcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence. Parcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence. Parcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence. Parcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence. Parcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence. Parcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence. Parcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence. Parcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence. Parcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence. Parcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18555899994680658,
+          "peak_tree_rss_mib": 77.56,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.1_180",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "0953233318e4cfa5d93feb404e21cabdb3e1ef585bcd7d5ab3254f021857ca0b",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.182,
+      "max_tree_rss_mib": 75.9,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest Parcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence. Parcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence. Parcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence. Parcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence. Parcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence. Parcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence. Parcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence. Parcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence. Parcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence. Parcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence. Parcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence. Parcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.1820088000386022,
+          "peak_tree_rss_mib": 75.9,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_0.1_270",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "520ca3cbfe67eef1a09660cda340fb8118cb588bd4d4f4b85ba28b7230f1fc26",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.1789,
+      "max_tree_rss_mib": 77.32,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest Parcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence. Parcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence. Parcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence. Parcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence. Parcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence. Parcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence. Parcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence. Parcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence. Parcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence. Parcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence. Parcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence. Parcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.17889639997156337,
+          "peak_tree_rss_mib": 77.32,
+          "sampled_tree_cpu_seconds": 0.3281
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_1000.0_0",
+      "category": "native",
+      "passed": true,
+      "all_runs_passed": true,
+      "run_passes": [
+        true
+      ],
+      "fixture_sha256": "dfa65aaf9a3213562c5a7ee174c2a5b1b759fa8f464f0b07aeed5c96f9dadb52",
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2028,
+      "max_tree_rss_mib": 79.04,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\n\nParcel 001. Keep this column in its own reading sequence.\n\nParcel 002. Keep this column in its own reading sequence.\n\nParcel 003. Keep this column in its own reading sequence.\n\nParcel 004. Keep this column in its own reading sequence.\n\nParcel 005. Keep this column in its own reading sequence.\n\nParcel 006. Keep this column in its own reading sequence.\n\nParcel 007. Keep this column in its own reading sequence.\n\nParcel 008. Keep this column in its own reading sequence.\n\nParcel 009. Keep this column in its own reading sequence.\n\nParcel 010. Keep this column in its own reading sequence.\n\nParcel 011. Keep this column in its own reading sequence.\n\nParcel 012. Keep this column in its own reading sequence.\n\nParcel 013. Keep this column in its own reading sequence.\n\nParcel 014. Keep this column in its own reading sequence.\n\nParcel 015. Keep this column in its own reading sequence.\n\nParcel 016. Keep this column in its own reading sequence.\n\nParcel 017. Keep this column in its own reading sequence.\n\nParcel 018. Keep this column in its own reading sequence.\n\nParcel 019. Keep this column in its own reading sequence.\n\nParcel 020. Keep this column in its own reading sequence.\n\nParcel 021. Keep this column in its own reading sequence.\n\nParcel 022. Keep this column in its own reading sequence.\n\nParcel 023. Keep this column in its own reading sequence.\n\nParcel 024. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.20276939996983856,
+          "peak_tree_rss_mib": 79.04,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_1000.0_90",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "71e088f931b4bbb7bce8389c05b7c7bf3ee7329b3af5c548abb835739a4284b2",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.2047,
+      "max_tree_rss_mib": 76.94,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\nParcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence.\nParcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence.\nParcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence.\nParcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence.\nParcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence.\nParcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence.\nParcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence.\nParcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence.\nParcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence.\nParcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence.\nParcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence.\nParcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.20467499998630956,
+          "peak_tree_rss_mib": 76.94,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_1000.0_180",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "d3b95bcb1b6be9ceef03c4cd7ca0502399f8c9dc30f13f068d6800b1f3f62029",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.1927,
+      "max_tree_rss_mib": 79.16,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\nParcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence.\nParcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence.\nParcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence.\nParcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence.\nParcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence.\nParcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence.\nParcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence.\nParcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence.\nParcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence.\nParcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence.\nParcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence.\nParcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19269950001034886,
+          "peak_tree_rss_mib": 79.16,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "geometry_units_1000.0_270",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "69af9acd9c813c806af62d1c06e639256a35d33afc7ff0efa236f168a177c6d5",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.032758620689655175,
+      "median_seconds": 0.1812,
+      "max_tree_rss_mib": 76.49,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Manifest\nParcel 013. Keep this column in its own reading sequence. Parcel 001. Keep this column in its own reading sequence.\nParcel 014. Keep this column in its own reading sequence. Parcel 002. Keep this column in its own reading sequence.\nParcel 015. Keep this column in its own reading sequence. Parcel 003. Keep this column in its own reading sequence.\nParcel 016. Keep this column in its own reading sequence. Parcel 004. Keep this column in its own reading sequence.\nParcel 017. Keep this column in its own reading sequence. Parcel 005. Keep this column in its own reading sequence.\nParcel 018. Keep this column in its own reading sequence. Parcel 006. Keep this column in its own reading sequence.\nParcel 019. Keep this column in its own reading sequence. Parcel 007. Keep this column in its own reading sequence.\nParcel 020. Keep this column in its own reading sequence. Parcel 008. Keep this column in its own reading sequence.\nParcel 021. Keep this column in its own reading sequence. Parcel 009. Keep this column in its own reading sequence.\nParcel 022. Keep this column in its own reading sequence. Parcel 010. Keep this column in its own reading sequence.\nParcel 023. Keep this column in its own reading sequence. Parcel 011. Keep this column in its own reading sequence.\nParcel 024. Keep this column in its own reading sequence. Parcel 012. Keep this column in its own reading sequence.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18123170000035316,
+          "peak_tree_rss_mib": 76.49,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_0_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "34e726f665ab83652c65b4a1212c9d5a4bfc099c9adcf819857abf337ab40896",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8428571428571429,
+      "median_seconds": 0.1715,
+      "max_tree_rss_mib": 76.99,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "IAnpvIDEFetre654omtvoeryd fotralsilngA456723m00o..89unt",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.17154239997034892,
+          "peak_tree_rss_mib": 76.99,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_0_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "0011bd4ec77d375a793e76b688fa5a00913c8558ab98e7983340f6e5dc76e0f0",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8428571428571429,
+      "median_seconds": 0.1742,
+      "max_tree_rss_mib": 76.78,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "IAnpvIDEFetre654omtvoeryd fotralsilngA456723m00o..89unt",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.1742069000029005,
+          "peak_tree_rss_mib": 76.78,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_90_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "767031d8ed3fbf929726f1d9fd6dc33814daaaa3401eee7cf0159871ff3145ff",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.22857142857142856,
+      "median_seconds": 0.1809,
+      "max_tree_rss_mib": 77.09,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Invetory tals\n\nItem\n\nAmount\n\nD4\n\n470.8\n\nE5\n\n52\n\nF6\n\n630.9\n\nAproved for ilng",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.18085960001917556,
+          "peak_tree_rss_mib": 77.09,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_90_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "8c297b3e64a53f7e6ba8778e737d6d6dab81e189e1b897b04d8a7954f0504e2e",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.22857142857142856,
+      "median_seconds": 0.1727,
+      "max_tree_rss_mib": 75.62,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Invetory tals\n\nItem\n\nAmount\n\nD4\n\n470.8\n\nE5\n\n52\n\nF6\n\n630.9\n\nAproved for ilng",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.17269169999053702,
+          "peak_tree_rss_mib": 75.62,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_180_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "b0b9b3095a9876ef9a90ac1f34f17af6a0e33ca6086c70d8f5d424658c6bb1e3",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8857142857142857,
+      "median_seconds": 0.2031,
+      "max_tree_rss_mib": 77.86,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "tnu89o..00723456gnslilartofdyerovto456erDEeFtIvpnI\n\nAm\n\nm\n\nA",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.20311410003341734,
+          "peak_tree_rss_mib": 77.86,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_180_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "b9ab5c553af5d25647e2ce18c8d4104eeb432492af6bb8ed521d53d68a88da92",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8857142857142857,
+      "median_seconds": 0.2057,
+      "max_tree_rss_mib": 75.57,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "tnu89o..00723456gnslilartofdyerovto456erDEeFtIvpnI\n\nAm\n\nm\n\nA",
+          "pages": 1,
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ],
+          "seconds": 0.2057137000374496,
+          "peak_tree_rss_mib": 75.57,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_270_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "d78c3b2f8359fca05ee1f9b8eaf9d1f289a31ce05915f562757ef6b16547de4d",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.22857142857142856,
+      "median_seconds": 0.2001,
+      "max_tree_rss_mib": 77.21,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Invetory tals\n\nItem\n\nAmount\n\nD4\n\n470.8\n\nE5\n\n52\n\nF6\n\n630.9\n\nAproved for ilng",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.2001478000311181,
+          "peak_tree_rss_mib": 77.21,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_0.01_270_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "396a023c4968b1055f6c66fdcf87fdc128e016a28f40f8e3a4e6c33d2067d3a9",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.22857142857142856,
+      "median_seconds": 0.1962,
+      "max_tree_rss_mib": 76.39,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Invetory tals\n\nItem\n\nAmount\n\nD4\n\n470.8\n\nE5\n\n52\n\nF6\n\n630.9\n\nAproved for ilng",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.19620240002404898,
+          "peak_tree_rss_mib": 76.39,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_0_full",
+      "category": "native",
+      "passed": true,
+      "all_runs_passed": true,
+      "run_passes": [
+        true
+      ],
+      "fixture_sha256": "d5806284fc106e880114c4627b1af04b3cbc4b54d0c44d2378e49a0a4b1402a5",
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2001,
+      "max_tree_rss_mib": 76.94,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\n\nItem | Amount\nD4 | 470.80\nE5 | 520.40\nF6 | 630.90\n\nApproved for filing",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.20008709997637197,
+          "peak_tree_rss_mib": 76.94,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_0_crop",
+      "category": "native",
+      "passed": true,
+      "all_runs_passed": true,
+      "run_passes": [
+        true
+      ],
+      "fixture_sha256": "dc2a714de98db532bad01949841ba4178072bd1e4c50f0bb53ce5d7554262a7e",
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.1818,
+      "max_tree_rss_mib": 76.77,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\n\nItem | Amount\nD4 | 470.80\nE5 | 520.40\nF6 | 630.90\n\nApproved for filing",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.18177540000760928,
+          "peak_tree_rss_mib": 76.77,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_90_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "710ee95d001608720681721a2644d8c27e69c40b12e7d4cf77baab7cbd491b8c",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.05714285714285714,
+      "median_seconds": 0.1929,
+      "max_tree_rss_mib": 75.48,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nItem Amount\nD4 470.80\nE5 520.40\nF6 630.90\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19294979999540374,
+          "peak_tree_rss_mib": 75.48,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_90_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "da690abfdd486df7fd21f3eeffb7b66fcf987b51ca0e465bdcd2f9e75b85f248",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.05714285714285714,
+      "median_seconds": 0.1823,
+      "max_tree_rss_mib": 75.86,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nItem Amount\nD4 470.80\nE5 520.40\nF6 630.90\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18225479999091476,
+          "peak_tree_rss_mib": 75.86,
+          "sampled_tree_cpu_seconds": 0.3125
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_180_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "479b9581dfcf43f8bf2966a79b2ed444a4b438e8fac288e43113c35fd4267d26",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.24285714285714285,
+      "median_seconds": 0.1922,
+      "max_tree_rss_mib": 75.57,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nAmount Item\n470.80 D4\n520.40 E5\n630.90 F6\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.1921748000313528,
+          "peak_tree_rss_mib": 75.57,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_180_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "394ad1310656527d52dd62bb1747557cd72e0b235a8a9fce9d5ff13c1fa8be95",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.24285714285714285,
+      "median_seconds": 0.1902,
+      "max_tree_rss_mib": 76.91,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nAmount Item\n470.80 D4\n520.40 E5\n630.90 F6\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19017230003373697,
+          "peak_tree_rss_mib": 76.91,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_270_full",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "5e11d14346d29e8457dad3267abc10c69033493f0c2f50dab3e763f0ad92e1c1",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.05714285714285714,
+      "median_seconds": 0.174,
+      "max_tree_rss_mib": 76.38,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nItem Amount\nD4 470.80\nE5 520.40\nF6 630.90\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.1739732000278309,
+          "peak_tree_rss_mib": 76.38,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "geometry_table_1.0_270_crop",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "0052c478871f21bf29465c76ab25b2690d31f1c1fa91f1e8efa9a41b3ee09993",
+      "text_exact": false,
+      "line_recall": 0.3333333333333333,
+      "cer_ignore_whitespace_case": 0.05714285714285714,
+      "median_seconds": 0.1785,
+      "max_tree_rss_mib": 79.1,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Inventory totals\nItem Amount\nD4 470.80\nE5 520.40\nF6 630.90\nApproved for filing",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.1784713999950327,
+          "peak_tree_rss_mib": 79.1,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "geometry_wide_10000000",
+      "category": "native",
+      "passed": true,
+      "all_runs_passed": true,
+      "run_passes": [
+        true
+      ],
+      "fixture_sha256": "11c5f98cd9dfe208bbb5b10489037c7877ce5ddda4e828ba9d00302237a32d28",
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 1.2838,
+      "max_tree_rss_mib": 307.11,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Entry 001. Native words stay in their own column.\n\nEntry 002. Native words stay in their own column.\n\nEntry 003. Native words stay in their own column.\n\nEntry 004. Native words stay in their own column.\n\nEntry 005. Native words stay in their own column.\n\nEntry 006. Native words stay in their own column.\n\nEntry 007. Native words stay in their own column.\n\nEntry 008. Native words stay in their own column.\n\nEntry 009. Native words stay in their own column.\n\nEntry 010. Native words stay in their own column.\n\nEntry 011. Native words stay in their own column.\n\nEntry 012. Native words stay in their own column.\n\nEntry 013. Native words stay in their own column.\n\nEntry 014. Native words stay in their own column.\n\nEntry 015. Native words stay in their own column.\n\nEntry 016. Native words stay in their own column.\n\nEntry 017. Native words stay in their own column.\n\nEntry 018. Native words stay in their own column.\n\nEntry 019. Native words stay in their own column.\n\nEntry 020. Native words stay in their own column.\n\nEntry 021. Native words stay in their own column.\n\nEntry 022. Native words stay in their own column.\n\nEntry 023. Native words stay in their own column.\n\nEntry 024. Native words stay in their own column.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 1.283828999963589,
+          "peak_tree_rss_mib": 307.11,
+          "sampled_tree_cpu_seconds": 1.4531
+        }
+      ]
+    },
+    {
+      "name": "geometry_wide_1000000000",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "4b1f0d7a5a8fe0673c5e1b3cd1530d79ab09b2c5f81fc7b249edca65e01119cc",
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 1.0,
+      "median_seconds": 3.9671,
+      "max_tree_rss_mib": 197.55,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "error": "pdf_extraction_failed",
+          "error_type": "MemoryError",
+          "seconds": 3.967120099987369,
+          "peak_tree_rss_mib": 197.55,
+          "sampled_tree_cpu_seconds": 4.125
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 34,
+    "passed": 4,
+    "failed": [
+      "geometry_units_0.001_0",
+      "geometry_units_0.001_90",
+      "geometry_units_0.001_180",
+      "geometry_units_0.001_270",
+      "geometry_units_0.01_0",
+      "geometry_units_0.01_90",
+      "geometry_units_0.01_180",
+      "geometry_units_0.01_270",
+      "geometry_units_0.1_0",
+      "geometry_units_0.1_90",
+      "geometry_units_0.1_180",
+      "geometry_units_0.1_270",
+      "geometry_units_1000.0_90",
+      "geometry_units_1000.0_180",
+      "geometry_units_1000.0_270",
+      "geometry_table_0.01_0_full",
+      "geometry_table_0.01_0_crop",
+      "geometry_table_0.01_90_full",
+      "geometry_table_0.01_90_crop",
+      "geometry_table_0.01_180_full",
+      "geometry_table_0.01_180_crop",
+      "geometry_table_0.01_270_full",
+      "geometry_table_0.01_270_crop",
+      "geometry_table_1.0_90_full",
+      "geometry_table_1.0_90_crop",
+      "geometry_table_1.0_180_full",
+      "geometry_table_1.0_180_crop",
+      "geometry_table_1.0_270_full",
+      "geometry_table_1.0_270_crop",
+      "geometry_wide_1000000000"
+    ]
+  }
+}

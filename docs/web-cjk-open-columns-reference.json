@@ -1,0 +1,13 @@
+{
+  "method": "Cell strings transcribed from the independently rendered unchanged Bunka page 3. Two physical dividers define three columns; category labels remain within the first column. Selected matrix only, not complete-document ground truth.",
+  "source": "jp-romanization",
+  "page": 3,
+  "rows": [
+    ["長音で発音される 語の例", "（1）符号を付けて 表す場合", "（2）母音字を並べて 書く場合"],
+    ["ア列 母（かあ）さん まあ", "kāsan mā", "kaasan maa"],
+    ["イ列 かわいい しいたけ 兄（にい）さん", "〈kawaī〉 〈shītake〉 〈nīsan〉", "kawaii shiitake niisan"],
+    ["ウ列 十五夜（じゅうごや） 風流（ふうりゅう）", "jūgoya fūryū", "juugoya fuuryuu"],
+    ["エ列 ええ 姉（ねえ）さん やじろべえ 庭園（ていえん） 時計台（とけいだい） 平成（へいせい）", "ē nēsan yajirobē 〈tēen〉 〈tokēdai〉 〈Hēsē〉", "ee neesan yajirobee teien tokeidai Heisei"],
+    ["オ列 おおかみ ほおずき", "ōkami hōzuki", "ookami hoozuki"]
+  ]
+}

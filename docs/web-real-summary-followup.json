@@ -1,0 +1,140 @@
+{
+  "documents": 9,
+  "original_pages": 706,
+  "page_runs": 1412,
+  "completed": 9,
+  "all_text_hashes_stable": true,
+  "runtime_hashes_current": true,
+  "source_report": "web-real-benchmark-followup.json",
+  "sources": [
+    {
+      "id": "ipcc-synthesis",
+      "pages": 186,
+      "median_seconds": 5.68687915004557,
+      "max_tree_rss_mib": 117.77,
+      "sampled_tree_cpu_seconds": [
+        5.0781,
+        4.3281
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "samsung-korean",
+      "pages": 83,
+      "median_seconds": 22.289931749925017,
+      "max_tree_rss_mib": 200.46,
+      "sampled_tree_cpu_seconds": [
+        18.7969,
+        17.8594
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "boe-stability",
+      "pages": 100,
+      "median_seconds": 13.574356750003062,
+      "max_tree_rss_mib": 178.92,
+      "sampled_tree_cpu_seconds": [
+        11.5938,
+        12.2812
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "pages": 24,
+      "median_seconds": 41.299997100024484,
+      "max_tree_rss_mib": 218.4,
+      "sampled_tree_cpu_seconds": [
+        31.5938,
+        33.9375
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "nasa-geos",
+      "pages": 10,
+      "median_seconds": 18.936608949967194,
+      "max_tree_rss_mib": 203.95,
+      "sampled_tree_cpu_seconds": [
+        12.7812,
+        13.4531
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "nasa-eclipse",
+      "pages": 47,
+      "median_seconds": 34.59064429998398,
+      "max_tree_rss_mib": 167.27,
+      "sampled_tree_cpu_seconds": [
+        22.9844,
+        24.7656
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "cern-poster",
+      "pages": 1,
+      "median_seconds": 0.05729229998541996,
+      "max_tree_rss_mib": 52.93,
+      "sampled_tree_cpu_seconds": [
+        0.375,
+        0.2812
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "nist-handbook",
+      "pages": 74,
+      "median_seconds": 80.61977860005572,
+      "max_tree_rss_mib": 149.26,
+      "sampled_tree_cpu_seconds": [
+        58.4688,
+        56.2969
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    },
+    {
+      "id": "kdi-outlook",
+      "pages": 181,
+      "median_seconds": 8.014042449940462,
+      "max_tree_rss_mib": 210.7,
+      "sampled_tree_cpu_seconds": [
+        5.2188,
+        4.6875
+      ],
+      "invalid_boxes": 0,
+      "outside_boxes": 0,
+      "stable_text_hashes": true
+    }
+  ],
+  "additional_kdi_rerun": {
+    "source_report": "web-real-kdi-rerun.json",
+    "reason": "Short diagnostic probe overlapped the original KDI run; preserve original measurements and show both additional runs, without replacing them.",
+    "seconds": [
+      4.10519460006617,
+      3.8588115000166
+    ],
+    "median_seconds": 3.982003050041385,
+    "max_tree_rss_mib": 212.12,
+    "page_runs": 362,
+    "same_page_hashes_as_original": true
+  }
+}

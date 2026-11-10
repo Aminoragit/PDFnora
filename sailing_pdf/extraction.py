@@ -12,6 +12,8 @@ import re
 import subprocess
 import sys
 import threading
+import time
+import tempfile
 from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, fields, is_dataclass, replace
 from pathlib import Path
@@ -23,7 +25,7 @@ from ._engine import pdfium_raw as raw
 from ._lock import serialized
 from .paper_columnfix import (
     DEFAULT_PAGE_BOX, LAYOUT_VERSION, Box, PdfSource, Settings, _analyze, _characters, _get_lines,
-    _reads_left_to_right, _split_upright, _text_rows, apply_rect, page_objects, page_size,
+    _ObjectTraversalLimit, _reads_left_to_right, _split_upright, _text_rows, apply_rect, page_objects, page_size,
     visible_matrix,
 )
 from . import tables as _tables
@@ -219,13 +221,70 @@ def bbox_pixels(box: Box, dpi: int, size: tuple[int, int]) -> PixelBox:
     return PixelBox(left, top, right - left, bottom - top)
 
 
-def _table_strings(rows: list) -> tuple[tuple[tuple[str, ...], ...], str, str]:
+def _merged_table_strings(rows, spans):
+    """Render actual merged cells; keep genuine empty cells and uncovered holes.
+
+    Ambiguous overlapping ownership keeps the rectangular representation.
+    Coverage needs one column-sized array, not a second dense grid.
+    """
+    from html import escape
+    height, width = len(rows), len(rows[0])
+    if not any(rs > 1 or cs > 1 for _r, _c, rs, cs in spans):
+        return None
+    anchors = {}
+    checks = 0
+    for r, c, rs, cs in spans:
+        if (rs < 1 or cs < 1 or r < 0 or c < 0 or r + rs > height or c + cs > width
+                or (r, c) in anchors):
+            return None
+        checks += len(anchors)
+        if checks > 200000:
+            return None
+        enclosing = [(rr, cc, rrspan, ccspan) for (rr, cc), (rrspan, ccspan) in anchors.items()
+                     if rr <= r and cc <= c and r + rs <= rr + rrspan and c + cs <= cc + ccspan]
+        if enclosing:
+            if rows[r][c]:
+                return None
+            continue  # An already covered empty rectangle has no unique slot.
+        anchors[r, c] = rs, cs
+    covered, seen, plain, markup = [0] * width, 0, [], ['<table>']
+    for r, row in enumerate(rows):
+        entries, elements, c = [], [], 0
+        while c < width:
+            if covered[c] > r:
+                if (r, c) in anchors or row[c]:
+                    return None
+                c += 1
+                continue
+            rs, cs = anchors.get((r, c), (1, 1))
+            if any(covered[k] > r or k != c and ((r, k) in anchors or row[k]) for k in range(c, c + cs)):
+                return None
+            if (r, c) in anchors:
+                seen += 1
+            for k in range(c, c + cs):
+                covered[k] = r + rs
+            attributes = (f' rowspan="{rs}"' if rs > 1 else '') + (f' colspan="{cs}"' if cs > 1 else '')
+            entries.append(row[c])
+            elements.append(f'<td{attributes}>{escape(row[c])}</td>')
+            c += cs
+        plain.append(' | '.join(entries))
+        markup.append('<tr>' + ''.join(elements) + '</tr>')
+    if seen != len(anchors):
+        return None
+    markup.append('</table>')
+    return '\n'.join(plain), '\n'.join(markup)
+
+
+def _table_strings(rows: list, *, spans=()) -> tuple[tuple[tuple[str, ...], ...], str, str]:
     cells = [[str(cell if cell is not None else "").replace("\n", " ").strip()
               for cell in row] for row in rows]
     width = max((len(row) for row in cells), default=0)
     if not width:
         return (), "", ""
     cells = [row + [""] * (width - len(row)) for row in cells]
+    merged = _merged_table_strings(cells, spans) if spans else None
+    if merged is not None:
+        return tuple(tuple(row) for row in cells), *merged
     plain = "\n".join(" | ".join(row) for row in cells)
     escaped = [[cell.replace("\\", "\\\\").replace("|", "\\|") for cell in row] for row in cells]
     lines = ["| " + " | ".join(escaped[0]) + " |", "| " + " | ".join(["---"] * width) + " |"]
@@ -298,9 +357,44 @@ def _not_a_grid(vertical: Sequence) -> Callable[[Box, tuple], bool]:
     return rejected
 
 
+def _table_body_cells(cells, glyphs, budget):
+    """A large decorative title band above a fine grid is page text, not row zero."""
+    from .paper_columnfix import median
+    if len(cells) < 10:
+        return cells
+    top = min(cell[1] for cell in cells)
+    first = [cell for cell in cells if abs(cell[1] - top) < .01]
+    if len(first) != 1:
+        return cells
+    title = first[0]
+    body = [cell for cell in cells if cell is not title]
+    heights = [cell[3] - cell[1] for cell in body]
+    if (len({cell[1] for cell in body}) < 3 or len({cell[0] for cell in body}) < 2
+            or title[3] - title[1] < 2.5 * median(heights)
+            or title[0] > min(cell[0] for cell in body) + 1
+            or title[2] < max(cell[2] for cell in body) - 1):
+        return cells
+    budget[0] -= len(glyphs)
+    if budget[0] < 0:
+        raise TooComplex
+    heading_sizes, body_sizes = [], []
+    bottom = max(cell[3] for cell in body)
+    for glyph in glyphs:
+        if not title[0] <= (glyph.x0 + glyph.x1) / 2 <= title[2]:
+            continue
+        if title[1] <= glyph.cy < title[3]:
+            heading_sizes.append(glyph.y1 - glyph.y0)
+        elif title[3] <= glyph.cy < bottom:
+            body_sizes.append(glyph.y1 - glyph.y0)
+    if (len(heading_sizes) >= 5 and len(body_sizes) >= 20
+            and median(heading_sizes) >= 1.8 * median(body_sizes)):
+        return body
+    return cells
+
+
 def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budget: list[int],
             size: tuple[float, float], warnings: list[str],
-            rejected: Callable[[Box, tuple], bool] | None = None) -> list[Table]:
+            rejected: Callable[[Box, tuple], bool] | None = None, *, native_rejected=None) -> list[Table]:
     """The groups that are tables; their glyphs join ``taken``. Raises TooComplex.
 
     A group for whose box and rows ``rejected`` returns True is not a table.
@@ -309,7 +403,10 @@ def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budge
     width, height = size
     result: list[Table] = []
     for cells in groups:
-        extracted, used = cell_rows(cells, glyphs, raw, taken, budget)
+        if not borderless:
+            cells = _table_body_cells(cells, glyphs, budget)
+        owners = {} if native_rejected is not None else None
+        extracted, used = cell_rows(cells, glyphs, raw, taken, budget, owners=owners)
         if borderless:
             filled = [row for row in extracted if any((cell or "").strip() for cell in row)]
             # Long or sentence-like cells mean multi-column prose, not a table.
@@ -320,7 +417,10 @@ def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budge
         # A decorative slide frame or one-cell paragraph box is not a table.
         if len(populated) < 2:
             continue
-        rows, plain, markdown = _table_strings(extracted)
+        if native_rejected is not None and native_rejected(owners):
+            continue
+        spans = cell_spans(cells)
+        rows, plain, markdown = _table_strings(extracted, spans=spans)
         if not plain.strip():
             continue
         box = Box(*cells_bbox(cells))
@@ -332,7 +432,6 @@ def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budge
         if box.x0 < -1 or box.y0 < -1 or box.x1 > width + 1 or box.y1 > height + 1:
             warnings.append("partially_clipped_table_not_extracted")
             continue
-        spans = cell_spans(cells)
         table_cells = tuple(sorted(
             (TableCell(row, column, row_span, column_span, rows[row][column], Box(*cell))
              for cell, (row, column, row_span, column_span) in zip(cells, spans)),
@@ -342,7 +441,7 @@ def _accept(groups: Sequence, borderless: bool, prepared, taken: set[int], budge
     return result
 
 
-def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
+def find_tables(page, prepared, lines, *, size=None, transform=None, rule_memo=None) -> tuple[list[Table], list[str], set[int]]:
     """Ruled tables from vector rules, and borderless ones from aligned short cells in
     the bands that ruled cells leave free.
 
@@ -352,17 +451,54 @@ def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]
     Rules over a work limit (see tables.MAX_TABLE_STEPS) give a warning instead of
     ruled tables; cells over it give no tables of that kind, so the text stays running text.
     """
-    size = page_size(page)
-    horizontal, vertical, too_complex = ruling_edges(page)
+    size = page_size(page) if size is None else size
+    horizontal, vertical, too_complex = (ruling_edges(page) if transform is None
+                                         else ruling_edges(page, transform=transform))
+    if rule_memo is not None and transform is None and not too_complex:
+        from ._native_math_structure import MAX_RULES
+        if len(horizontal) <= MAX_RULES:
+            # Keep complete source-coordinate rules before table-only filtering.
+            # No page/native handles or vertical path lists enter the math cache.
+            rule_memo['native_math_structure_rules'] = tuple(horizontal)
+    background_edges_ignored = False
+    if not too_complex and prepared is not None:
+        from ._table_backgrounds import filter_edges
+        from .paper_columnfix import multiply, visible_matrix
+        visible = visible_matrix(page)
+        if transform is not None:
+            visible = multiply(visible, transform)
+        original_counts = len(horizontal), len(vertical)
+        horizontal, vertical = filter_edges(page, prepared[0], horizontal, vertical, visible, size)
+        background_edges_ignored = original_counts != (len(horizontal), len(vertical))
     try:
-        groups = [] if too_complex else find_cell_groups(horizontal, vertical)
+        from ._native_table_sides import support
+        groups = [] if too_complex else find_cell_groups(horizontal, vertical, side_support=support(prepared))
     except TooComplex:
         groups, too_complex = [], True
     warnings = ["vector_graphics_too_complex_for_tables"] if too_complex else []
+    if background_edges_ignored:
+        warnings.append('table_background_edges_ignored')
     taken: set[int] = set()
     budget = [_tables.MAX_TABLE_STEPS]  # glyph assignment steps shared by the page's tables
     try:
-        ruled = _accept(groups, False, prepared, taken, budget, size, warnings)
+        from ._native_grid_words import rejector
+        native_rejected = rejector(prepared, lines, vertical, warnings, horizontal=horizontal) if groups else None
+        ruled = _accept(groups, False, prepared, taken, budget, size, warnings, native_rejected=native_rejected)
+        if not too_complex:
+            from ._horizontal_tables import cell_groups
+            inferred = cell_groups(_tables.merge_edges(horizontal), *prepared, taken, size, budget)
+            ruled += _accept(inferred, False, prepared, taken, budget, size, warnings, native_rejected=native_rejected)
+            groups = [*groups, *inferred]
+            from ._vertical_rule_tables import cell_groups as vertical_groups
+            paired = vertical_groups(_tables.merge_edges(vertical), *prepared, taken, size, budget)
+            paired_rejected = (native_rejected or rejector(prepared, lines, vertical, warnings,
+                                                          horizontal=horizontal)) if paired else None
+            paired_tables = _accept(paired, False, prepared, taken, budget, size, warnings,
+                                    native_rejected=paired_rejected)
+            if paired_tables:
+                warnings.append('native_vertical_rule_table')
+            ruled += paired_tables
+            groups = [*groups, *paired]
     except TooComplex:  # Tables are all or nothing, so no glyph is placed twice or lost.
         warnings.append("vector_graphics_too_complex_for_tables")
         return [], list(dict.fromkeys(warnings)), set()
@@ -387,7 +523,7 @@ def find_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]
     return result, list(dict.fromkeys(warnings)), taken
 
 
-def detect_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[int]]:
+def detect_tables(page, prepared, lines, *, size=None, transform=None, rule_memo=None) -> tuple[list[Table], list[str], set[int]]:
     """Table detection never fails text extraction; problems become page warnings.
 
     ``prepared`` is None when the page's text does not read left to right.
@@ -396,7 +532,9 @@ def detect_tables(page, prepared, lines) -> tuple[list[Table], list[str], set[in
         return [], ["rotated_tables_not_extracted" if page.get_rotation()
                     else "text_direction_tables_not_extracted"], set()
     try:
-        return find_tables(page, prepared, lines)
+        if transform is None and rule_memo is None:
+            return find_tables(page, prepared, lines)
+        return find_tables(page, prepared, lines, size=size, transform=transform, rule_memo=rule_memo)
     except MemoryError:
         raise
     except Exception:
@@ -439,12 +577,15 @@ class _Assets:
     """
 
     MAX_IN_FLIGHT = 8
+    MAX_IN_FLIGHT_BYTES = 64 * 1024 * 1024
 
-    def __init__(self, directory: Path, settings: Settings, *, shared: bool = False):
+    def __init__(self, directory: Path, settings: Settings, *, shared: bool = False,
+                 budget=None):
         self.directory = directory
         self.settings = settings
         # Worker processes share one directory; equal content hashes mean equal files.
         self.shared = shared
+        self._budget = budget
         self.created: list[Path] = []
         self.saved: set[str] = set()
         self.pixels = 0
@@ -452,11 +593,30 @@ class _Assets:
         self._lock = threading.Lock()
         self._pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="sailing-pdf-assets")
         self._pending: list = []
+        self._pending_bytes = 0
 
     def reserve_pixels(self, count: int) -> None:
+        if type(count) is not int or count < 0:
+            raise ValueError("invalid_asset_reservation")
         if self.pixels + count > self.settings.max_total_pixels:
             raise ValueError("total_pixel_limit_exceeded")
+        if self._budget is not None:
+            self._budget.reserve("pixels", count)
         self.pixels += count
+
+    def release_pixels(self, count: int) -> None:
+        if type(count) is not int or not 0 <= count <= self.pixels:
+            raise ValueError("invalid_asset_reservation")
+        if self._budget is not None:
+            self._budget.reserve("pixels", -count)
+        self.pixels -= count
+
+    def reserve_image(self) -> None:
+        if self.images + 1 > self.settings.max_images:
+            raise ValueError("image_limit_exceeded")
+        if self._budget is not None:
+            self._budget.reserve("images", 1)
+        self.images += 1
 
     def write(self, name: str, data: bytes) -> None:
         target = self.directory / name
@@ -485,18 +645,26 @@ class _Assets:
             for piece in pieces:
                 stream.write(piece.encode("utf-8"))
 
-    def _submit(self, function, *args) -> None:
-        while len(self._pending) >= self.MAX_IN_FLIGHT:
-            self._pending.pop(0).result()  # Bound memory held by queued images.
-        self._pending.append(self._pool.submit(function, *args))
+    def _wait_for_slot(self, weight: int) -> None:
+        while self._pending and (len(self._pending) >= self.MAX_IN_FLIGHT
+                                or self._pending_bytes + weight > self.MAX_IN_FLIGHT_BYTES):
+            future, held = self._pending.pop(0)
+            self._pending_bytes -= held
+            future.result()
+
+    def _submit(self, function, *args, weight: int = 0) -> None:
+        self._wait_for_slot(weight)
+        self._pending.append((self._pool.submit(function, *args), weight))
+        self._pending_bytes += weight
 
     def _encode_png(self, image, name: str) -> None:
         try:
-            buffer = io.BytesIO()
-            image.save(buffer, format="PNG", compress_level=PNG_COMPRESS_LEVEL)
+            with io.BytesIO() as buffer:
+                image.save(buffer, format="PNG", compress_level=PNG_COMPRESS_LEVEL)
+                data = buffer.getvalue()
         finally:
             image.close()
-        self.write(name, buffer.getvalue())
+        self.write(name, data)
 
     def png(self, image, name: str) -> str:
         """Queue ``image`` (ownership passes here) as the PNG ``name``; returns the name."""
@@ -504,16 +672,25 @@ class _Assets:
             image.close()
             return name
         self.saved.add(name)
-        self._submit(self._encode_png, image, name)
+        try:
+            self._submit(self._encode_png, image, name,
+                         weight=image.width * image.height * max(4, len(image.getbands())))
+        except BaseException:
+            image.close()
+            raise
         return name
 
-    def bitmap_png(self, bitmap) -> str:
+    def bitmap_png(self, bitmap, *, transpose=None, affine=None) -> str:
         """Queue a PDFium bitmap as a PNG named after its pixels; returns the file name.
 
         The name is hashed from PDFium's buffer, so an image repeated on many pages (a
         logo) is recognised before any copy or conversion is made.
         """
         digest = hashlib.sha256(f"{bitmap.mode}{bitmap.width}x{bitmap.height}".encode())
+        if transpose is not None:
+            digest.update(f":transpose={int(transpose)}:".encode())
+        if affine is not None:
+            digest.update(f":affine={affine!r}:".encode())
         pixels = memoryview(bitmap.buffer)
         row = bitmap.width * bitmap.n_channels
         if bitmap.stride == row:
@@ -524,7 +701,34 @@ class _Assets:
         name = f"image-{digest.hexdigest()}.png"
         if name not in self.saved:
             self.saved.add(name)
-            self._submit(self._encode_png, _detached_image(bitmap), name)
+            target_pixels = math.prod(affine[0]) if affine is not None else bitmap.width * bitmap.height
+            weight = target_pixels * max(4, bitmap.n_channels)
+            self._wait_for_slot(weight)  # Drain before copying a large native bitmap.
+            if affine is not None:
+                from PIL import Image
+                view = bitmap.to_pil()
+                try:
+                    if view.mode != "RGBA":
+                        converted = view.convert("RGBA")
+                        view.close()
+                        view = converted
+                    image = view.transform(affine[0], Image.Transform.AFFINE, affine[1],
+                                           Image.Resampling.BICUBIC, fillcolor=(0, 0, 0, 0))
+                finally:
+                    view.close()
+            elif transpose is None:
+                image = _detached_image(bitmap)
+            else:
+                view = bitmap.to_pil()
+                try:
+                    image = view.transpose(transpose)
+                finally:
+                    view.close()
+            try:
+                self._submit(self._encode_png, image, name, weight=weight)
+            except BaseException:
+                image.close()
+                raise
         return name
 
     def original(self, data: bytes, extension: str) -> str:
@@ -532,81 +736,238 @@ class _Assets:
         name = f"image-{hashlib.sha256(data).hexdigest()}.{extension}"
         if name not in self.saved:
             self.saved.add(name)
-            self._submit(self.write, name, data)
+            self._submit(self.write, name, data, weight=len(data))
         return name
 
     def finish(self, *, raise_errors: bool = True) -> None:
         """Wait for queued files; the first failure is raised unless cleaning up."""
         try:
-            for future in self._pending:
+            for future, _weight in self._pending:
                 error = future.exception()
                 if error is not None and raise_errors:
                     raise error
         finally:
             self._pending.clear()
+            self._pending_bytes = 0
             self._pool.shutdown(wait=True)
+            if self._budget is not None:
+                self._budget.close()
 
 
-def _embedded_jpeg(image_object) -> bytes | None:
+def _embedded_jpeg(image_object, rendered=None) -> bytes | None:
     """The original JPEG stream of a DCT-encoded image, kept without re-encoding."""
     try:
         if image_object.get_filters(skip_simple=True) != ["DCTDecode"]:
             return None
+        if rendered is not None:
+            # A standalone CMYK/ICC/Lab JPEG can be interpreted differently
+            # from its PDF color space. Keep PDFium's already-rendered colors.
+            if image_object.get_metadata().colorspace not in (
+                    raw.FPDF_COLORSPACE_DEVICERGB, raw.FPDF_COLORSPACE_DEVICEGRAY):
+                return None
+            a, b, c, d, e, f = image_object.get_matrix().get()
+            if (not all(math.isfinite(v) for v in (a, b, c, d, e, f))
+                    or a <= 0 or d <= 0 or b != 0 or c != 0
+                    or not _bitmap_is_opaque(rendered)):
+                return None
         data = bytes(image_object.get_data(decode_simple=True))
     except Exception:
         return None
     return data if data.startswith(b"\xff\xd8") else None
 
 
+def _original_size_matrix(image_object, width: int, height: int):
+    """Exact pixel extent for an upright image whose aspect ratio is unchanged.
+
+    Subtracting float page bounds can turn 298 pixels into 298.0001; PDFium
+    rounds that up and resamples the image. Its renderer cancels translation
+    and maps clipping from the original image matrix, so use integer extents
+    at the origin. Keep stretched, mirrored, rotated and skewed images on the
+    existing rendering path. The tolerance covers float32 matrix rounding.
+    """
+    # Every integer up to 2**24 is exact in PDFium's float32 matrix. Larger
+    # extents stay on the existing path rather than promising exact pixels.
+    if not (0 < width <= 2**24 and 0 < height <= 2**24):
+        return None
+    original = image_object.get_matrix()
+    a, b, c, d, e, f = original.get()
+    if (not all(math.isfinite(v) for v in (a, b, c, d, e, f))
+            or a <= 0 or d <= 0 or b != 0 or c != 0
+            or not math.isclose(a * height, d * width, rel_tol=2e-7, abs_tol=0)):
+        return None
+    return original, type(original)(width, 0, 0, height, 0, 0)
+
+
+def _image_bitmap(image_object, original_size):
+    if original_size is None:
+        return image_object.get_bitmap(render=True)
+    original, target = original_size
+    bitmap = None
+    try:
+        try:
+            image_object.set_matrix(target)
+            bitmap = image_object.get_bitmap(render=True, scale_to_original=False)
+        finally:
+            try:
+                image_object.set_matrix(original)
+            except PdfiumError as error:
+                # Continuing would render the rest of the page with a changed
+                # object matrix. Abort, and release any bitmap already made.
+                raise RuntimeError("image_matrix_restore_failed") from error
+    except BaseException:
+        if bitmap is not None:
+            bitmap.warn_on_close = False
+            bitmap.close()
+        raise
+    return bitmap
+
+
+def _bitmap_is_opaque(bitmap):
+    """Inspect rendered alpha, including image SMask ignored by HasTransparency.
+
+    Pillow's extrema loop runs in C. BGRA can be viewed as RGBA without copying:
+    the red/blue interpretation does not matter when reading alpha only.
+    Close the temporary alpha plane before queuing a PNG or retaining a JPEG.
+    """
+    if bitmap.mode in ("BGRA", "RGBA"):
+        from PIL import Image
+        view = Image.frombuffer("RGBA", (bitmap.width, bitmap.height), bitmap.buffer,
+                                "raw", "RGBA", bitmap.stride, 1)
+    else:
+        view = bitmap.to_pil()
+    try:
+        if "A" not in view.getbands():
+            return True
+        with view.getchannel("A") as alpha:
+            return alpha.getextrema() == (255, 255)
+    finally:
+        view.close()
+
+
 def _image_blocks(page, number: int, dpi: int, size: tuple[int, int], assets: _Assets,
                   warnings: list[str]) -> list[Block]:
-    """Embedded images as blocks. One unreadable or oversized image is skipped with a
-    warning; only the document-wide image count and pixel budgets fail the call."""
+    """Embedded images as blocks. Unreadable or oversized images get a warning.
+
+    Document-wide image/pixel budgets and a failed native matrix restoration
+    abort the call rather than continuing with incomplete or changed state.
+    """
     blocks = []
     width, height = page_size(page)
     visible = visible_matrix(page)
     # Logos, headers and imported pages often sit inside Form XObjects, whose
     # bounds PDFium reports in the form's own space.
-    for image_object, form in page_objects(page, (raw.FPDF_PAGEOBJ_IMAGE,)):
-        bounds = image_object.get_bounds()
+    objects = iter(page_objects(page, (raw.FPDF_PAGEOBJ_IMAGE,)))
+    while True:
+        try:
+            image_object, form = next(objects)
+        except StopIteration:
+            break
+        except _ObjectTraversalLimit:
+            warnings.append("image_object_limit_exceeded")
+            break
+        except PdfiumError:
+            warnings.append("image_extraction_failed")
+            break
+        bounds = local_bounds = image_object.get_bounds()
         if form is not None:
             bounds = apply_rect(form, bounds)
         box = Box(*apply_rect(visible, bounds))
+        if not all(math.isfinite(v) for v in (box.x0, box.y0, box.x1, box.y1)):
+            warnings.append("image_extraction_failed")
+            continue
         if box.width <= 0 or box.height <= 0:
             continue
         if box.x1 <= 0 or box.y1 <= 0 or box.x0 >= width or box.y0 >= height:
             continue
-        assets.images += 1
-        if assets.images > assets.settings.max_images:
-            raise ValueError("image_limit_exceeded")
+        from ._image_orientation import affine_plan, orientation
+        transpose, incomplete_transform = orientation(form, visible)
+        assets.reserve_image()
         try:
             image_width, image_height = image_object.get_px_size()
         except PdfiumError:
             warnings.append("image_extraction_failed")
             continue
-        jpeg = _embedded_jpeg(image_object)
-        if jpeg is not None:
-            # Copied without decoding, so the per-image decode budget does not apply.
-            assets.reserve_pixels(image_width * image_height)
-            name = assets.original(jpeg, "jpg")
+        if image_width * image_height > assets.settings.max_image_pixels:
+            warnings.append("image_skipped_pixel_limit")
+            continue
+        # Every format must be rendered before retaining an encoded JPEG:
+        # FPDFPageObj_HasTransparency does not inspect image dictionary SMask.
+        # Rendering also applies clipping and the object's alpha state.
+        left, bottom, right, top = local_bounds
+        content_width, content_height = abs(right - left), abs(top - bottom)
+        if not all(math.isfinite(v) and v > 0 for v in
+                   (content_width, content_height, image_width, image_height)):
+            warnings.append("image_extraction_failed")
+            continue
+        try:
+            original_size = _original_size_matrix(image_object, image_width, image_height)
+        except PdfiumError:
+            warnings.append("image_extraction_failed")
+            continue
+        if original_size is not None:
+            rendered_width, rendered_height = image_width, image_height
         else:
-            if image_width * image_height > assets.settings.max_image_pixels:
+            # pypdfium2 preserves the displayed aspect ratio using one uniform
+            # scale. A small but stretched source can produce a huge bitmap.
+            px, py = image_width, image_height
+            if (px < py) != (content_width < content_height):
+                px, py = py, px
+            factor = max(px / content_width, py / content_height)
+            rendered_width = math.ceil(content_width * factor)
+            rendered_height = math.ceil(content_height * factor)
+        rendered_pixels = rendered_width * rendered_height
+        if rendered_pixels > assets.settings.max_image_pixels:
+            warnings.append("image_skipped_pixel_limit")
+            continue
+        affine = None
+        if incomplete_transform:
+            try:
+                affine = affine_plan(form, visible, rendered_width, rendered_height,
+                                     assets.settings.max_image_pixels)
+            except ValueError as error:
+                warnings.append(str(error))
+                continue
+        target_pixels = math.prod(affine[0]) if affine is not None else rendered_pixels
+        # Reserve from the whole worker group before decoding, not just from
+        # this worker's local total after a bitmap has already been allocated.
+        assets.reserve_pixels(target_pixels)
+        reserved = target_pixels
+        try:
+            bitmap = _image_bitmap(image_object, original_size)
+        except PdfiumError:
+            assets.release_pixels(reserved)
+            warnings.append("image_extraction_failed")
+            continue
+        completed_image = False
+        try:
+            if bitmap.width * bitmap.height > assets.settings.max_image_pixels:
                 warnings.append("image_skipped_pixel_limit")
                 continue
-            try:
-                bitmap = image_object.get_bitmap(render=True)
-            except PdfiumError:
-                warnings.append("image_extraction_failed")
-                continue
-            try:
-                if bitmap.width * bitmap.height > assets.settings.max_image_pixels:
-                    warnings.append("image_skipped_pixel_limit")
+            if affine is not None:
+                try:
+                    affine = affine_plan(form, visible, bitmap.width, bitmap.height,
+                                         assets.settings.max_image_pixels)
+                except ValueError as error:
+                    warnings.append(str(error))
                     continue
-                assets.reserve_pixels(bitmap.width * bitmap.height)
-                name = assets.bitmap_png(bitmap)
-            finally:
-                bitmap.warn_on_close = False
-                bitmap.close()
+            actual_pixels = math.prod(affine[0]) if affine is not None else bitmap.width * bitmap.height
+            if actual_pixels > reserved:
+                assets.reserve_pixels(actual_pixels - reserved)
+            elif actual_pixels < reserved:
+                assets.release_pixels(reserved - actual_pixels)
+            reserved = actual_pixels
+            # Keep JPEG bytes only after proving that transparency is absent.
+            jpeg = _embedded_jpeg(image_object, bitmap) if transpose is None and affine is None else None
+            if jpeg is not None:
+                name = assets.original(jpeg, "jpg")
+            else:
+                name = assets.bitmap_png(bitmap, transpose=transpose, affine=affine)
+            completed_image = True
+        finally:
+            bitmap.warn_on_close = False
+            bitmap.close()
+            if not completed_image:
+                assets.release_pixels(reserved)
         content = f"page-{number}-image"
         blocks.append(Block("image", bbox_pixels(box, dpi, size), content,
                             f"![{content}]({name})", name, rect=box))
@@ -650,7 +1011,23 @@ def page_glyphs(page, settings: Settings, memo: dict):
     """The page's glyphs and characters, read once per ``memo`` (one per page)."""
     prepared = memo.get("prepared")
     if prepared is None:
-        prepared = memo["prepared"] = _characters(page, settings)
+        prepared = _characters(page, settings)
+        font_info = getattr(prepared, 'font_mapping_info', None)
+        if font_info:
+            memo['native_font_mapping_work'] = {k: v for k, v in font_info.items() if k != 'warnings'}
+            memo['native_font_mapping_warnings'] = font_info['warnings']
+        if settings.ocr == 'auto' and settings.ocr_refine:
+            from ._native_mapping import repair
+            prepared = repair(page, prepared, settings, memo)
+        memo["prepared"] = prepared
+    if hasattr(page, 'render') and not memo.get('native_visibility_checked'):
+        from ._native_visibility import filter_glyphs
+        memo['native_visibility_checked'] = True
+        visible = filter_glyphs(page, prepared, settings, memo)
+        if visible is not prepared:
+            memo['prepared'] = prepared = visible
+            for key in ('lines', 'lines_prepared', 'native_geometry', 'tables', 'extracted_tables', 'words'):
+                memo.pop(key, None)
     return prepared
 
 
@@ -660,13 +1037,14 @@ def upright_lines(prepared, settings: Settings, memo: dict) -> tuple:
     Layout over the same glyphs starts from these rows and lines instead of
     building them again; with any glyph left out (table text) it builds its own.
     """
-    shared = memo.get("lines")
+    shared = memo.get("lines") if memo.get("lines_prepared") is prepared else None
     if shared is None:
         upright = _split_upright(prepared[0])[0]
         rows = _text_rows(upright) if upright else []
         line_memo: dict = {}
         lines = _get_lines(upright, prepared[1], settings, rows=rows, memo=line_memo)
         shared = memo["lines"] = (rows, line_memo, lines)
+        memo["lines_prepared"] = prepared
     return shared
 
 
@@ -674,9 +1052,29 @@ def page_tables(page, settings: Settings, memo: dict) -> tuple[list[Table], list
     """``detect_tables`` on a loaded page, once per ``memo``; do not change the result."""
     detected = memo.get("tables")
     if detected is None:
+        from ._form_diagnostics import page_full_xfa, WARNING
+        if page_full_xfa(page):
+            detected = memo['tables'] = ([], [WARNING], set())
+            return detected
         prepared = page_glyphs(page, settings, memo)
-        if _reads_left_to_right(prepared[0]):
-            detected = detect_tables(page, prepared, upright_lines(prepared, settings, memo)[2])
+        from ._native_geometry import coordinate_scale, geometry_candidate, native_frame, normalized_glyphs
+        scale = coordinate_scale(prepared[0])
+        upright = _reads_left_to_right(prepared[0])
+        frame = native_frame(page, prepared[0], scale=scale) if geometry_candidate(page, prepared[0], scale, upright) else None
+        if frame is not None:
+            normalized = normalized_glyphs(prepared[0], frame)
+            if _reads_left_to_right(normalized):
+                memo['native_geometry'] = frame
+                lines = _get_lines(normalized, prepared[1], settings)
+                found, warnings, used = detect_tables(page, (normalized, prepared[1]), lines,
+                                                     size=frame.size, transform=frame.forward)
+                found = [replace(table, bbox=frame.to_source(table.bbox), cells=tuple(
+                    replace(cell, bbox=frame.to_source(cell.bbox)) for cell in table.cells)) for table in found]
+                detected = found, warnings, used
+            else:
+                detected = detect_tables(page, None, [])
+        elif upright:
+            detected = detect_tables(page, prepared, upright_lines(prepared, settings, memo)[2], rule_memo=memo)
         else:
             detected = detect_tables(page, None, [])
         memo["tables"] = detected
@@ -701,15 +1099,30 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         return _unreadable_page(document, index, dpi)
     try:
         width, height = page_size(page)
+        from ._form_diagnostics import full_xfa, layout_result
+        dynamic_xfa = full_xfa(document._pdf)
+        if dynamic_xfa:
+            # OCR can only re-read the same static fallback page. It cannot
+            # materialize XFA's template/data/script layout, even in force mode.
+            settings = replace(settings, ocr='off')
         rendering = assets is not None and render_pages
         size = pixel_size((width, height), dpi, settings, enforce_limit=False)
         prepared = page_glyphs(page, settings, memo)
+        if text_only:
+            from ._native_visibility import needs_geometry
+            if needs_geometry(page, prepared[0], prepared=prepared):
+                page.close()
+                page = document._load(index, False)
+                prepared = page_glyphs(page, settings, memo)
+                text_only = False
         if text_only and settings.ocr != "off":
             from ._ocr import needs_full_page
             if needs_full_page(page, settings, memo, prepared[0]):
                 # Reload only raster-bearing pages; text-only pages stay cheap.
                 page.close()
                 page = document._load(index, False)
+                prepared = page_glyphs(page, settings, memo)
+                text_only = False
         if tables:
             found, warnings, in_tables = page_tables(page, settings, memo)
             warnings = list(warnings)  # this result's own list: image warnings follow
@@ -717,7 +1130,34 @@ def extract_page(document: Document, index: int, dpi: int = 96,
             found, warnings, in_tables = [], [], set()
         # Without table text the layout sees the very glyphs the table search lined up.
         layout = _analyze(page, index + 1, settings, prepared=prepared, excluded_glyphs=in_tables,
-                          shared=None if in_tables else memo.get("lines"))
+                          shared=None if in_tables else memo.get("lines"), geometry=memo.get('native_geometry'))
+        if text_only:
+            from ._native_visibility import needs_geometry
+            if needs_geometry(page, prepared[0], layout, prepared=prepared):
+                page.close()
+                page = document._load(index, False)
+                prepared = page_glyphs(page, settings, memo)
+                layout = _analyze(page, index + 1, settings, prepared=prepared,
+                                  shared=memo.get('lines'), geometry=memo.get('native_geometry'))
+                text_only = False
+        from ._native_inline_scripts import repair as repair_scripts
+        layout = repair_scripts(layout, memo, chars=prepared[1])
+        from ._native_math_overlays import repair as repair_overlays
+        layout = repair_overlays(layout, memo.get('native_font_mapping_work', {}).get('overlays', ()), memo)
+        from ._native_math_structure import repair as repair_math
+        layout = repair_math(page, layout, chars=prepared[1], overlays=memo.get('native_font_mapping_work', {}).get('overlays', ()), memo=memo)
+        if text_only and 'native_math_geometry_needed' in layout.warnings:
+            page.close()
+            page = document._load(index, False)
+            prepared = page_glyphs(page, settings, memo)
+            layout = _analyze(page, index + 1, settings, prepared=prepared,
+                              shared=memo.get('lines'), geometry=memo.get('native_geometry'))
+            layout = repair_scripts(layout, memo, chars=prepared[1])
+            layout = repair_overlays(layout, memo.get('native_font_mapping_work', {}).get('overlays', ()), memo)
+            layout = repair_math(page, layout, chars=prepared[1], overlays=memo.get('native_font_mapping_work', {}).get('overlays', ()), memo=memo)
+            text_only = False
+        if layout.kind == 'native_panels':
+            memo['native_panel_lines'] = layout.lines
         native_layout = layout
         if settings.ocr != "off":
             from ._ocr import recover
@@ -733,22 +1173,47 @@ def extract_page(document: Document, index: int, dpi: int = 96,
             if ocr_tables:
                 layout = _compose(page, native_layout, settings, memo, remainder, confidence)
             warnings.extend(table_warnings)
+        layout = layout_result(page, layout)
+        from ._native_code import preserve, paragraph_markdown
+        layout = preserve(layout, memo)
+        from ._native_paragraphs import repair as repair_paragraphs
+        layout = repair_paragraphs(layout, (width, height), chars=prepared[1], memo=memo)
         if tables:
             memo["extracted_tables"] = found
             memo["extracted_table_warnings"] = tuple(w for w in warnings if w != "ocr_tables_reconstructed")
+        memo['text_block_lines'] = {(paragraph.text, paragraph.bbox): paragraph.lines
+                                    for paragraph in layout.paragraphs}
+        memo['word_source_lines'] = (tuple(native_layout.lines if settings.ocr != 'force' else ())
+                                     + tuple(memo.get('ocr_lines', ((), 0))[0]))
         order_size = pixel_size((width, height), ORDER_DPI, settings, enforce_limit=False)
-        blocks = [Block("text", bbox_pixels(p.bbox, ORDER_DPI, order_size), p.text, p.text,
+        corrected = memo.get('native_mapping_indices', ())
+        def prose_source(paragraph):
+            source = memo.get('human_sources', {}).get(id(paragraph), 'native')
+            if source == 'native' and corrected and any(
+                    glyph.index in corrected for line in paragraph.lines for group in line._groups for glyph in group):
+                return 'hybrid'
+            return source
+        blocks = [Block("text", bbox_pixels(p.bbox, ORDER_DPI, order_size), p.text, paragraph_markdown(p),
                         rect=p.bbox, reading_zone_path=memo.get("human_paths", {}).get(id(p)),
-                        source=memo.get("human_sources", {}).get(id(p), "native"))
+                        source=prose_source(p))
                   for p in layout.paragraphs]
         ocr_ids = {id(t) for t in ocr_tables}
+        def table_source(table):
+            if id(table) in ocr_ids:
+                return 'ocr'
+            if any(table.bbox.x0 <= (box.x0 + box.x1) / 2 <= table.bbox.x1
+                   and table.bbox.y0 <= box.center_y <= table.bbox.y1
+                   for box in memo.get('native_mapping_boxes', ())):
+                return 'hybrid'
+            return 'native'
         visuals = [Block("table", bbox_pixels(t.bbox, ORDER_DPI, order_size), t.content,
                          t.markdown, rows=t.rows, rect=t.bbox, cells=t.cells,
-                         source="ocr" if id(t) in ocr_ids else "native") for t in found]
+                         source=table_source(t)) for t in found]
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, ORDER_DPI, order_size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
-        human_strategy = layout.kind in ("ocr", "hybrid_ocr", "regional")
+        native_frame = memo.get('native_geometry') if 'ocr_lines' not in memo else None
+        human_strategy = layout.kind in ("ocr", "hybrid_ocr", "regional") or bool(native_frame and found)
         if (not human_strategy and tables and layout.kind == "two_column"
                 and sum(b.type == "text" and b.rect.width > width * .58 for b in blocks) >= 3):
             horizontal, _vertical, too_complex = ruling_edges(page)
@@ -766,9 +1231,24 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                           and b.rect.width * b.rect.height >= width * height * 0.80]
             foreground = [b for b in blocks if b not in background]
             horizontal, vertical, containers = memo.get("human_hints", ((), (), ()))
-            ordered = order_elements([Element(i, b.rect, b.content, b.type)
-                                      for i, b in enumerate(foreground)], width, height,
-                                     horizontal=horizontal, vertical=vertical, containers=containers)
+            frame = memo.get('ocr_frame') or native_frame
+            bounds = memo.get('human_block_boxes', {})
+            def reading_bounds(block):
+                if frame is None:
+                    return block.rect
+                known = bounds.get((block.content, block.rect))
+                if known is not None:
+                    return known
+                if 'ocr_source_body' in memo:
+                    exterior = frame.exterior(block.rect, memo['ocr_source_body'], memo['ocr_reading_body'])
+                    if exterior is not None:
+                        return exterior
+                return frame.to_reading(block.rect)
+            reading_size = frame.size if frame else (width, height)
+            ordered = order_elements([Element(i, reading_bounds(b), b.content, b.type)
+                                      for i, b in enumerate(foreground)], *reading_size,
+                                     horizontal=horizontal, vertical=vertical, containers=containers,
+                                     row_containers=memo.get('human_row_containers', ()))
             blocks = [replace(foreground[key], reading_zone_path=path)
                       for key, path in zip(ordered.keys, ordered.paths)]
             blocks.extend(replace(b, reading_zone_path="root.background") for b in background)
@@ -787,7 +1267,7 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                 try:
                     image = render_page(page, dpi, document.settings)
                 except PdfiumError:
-                    assets.pixels -= pixels
+                    assets.release_pixels(pixels)
                     raise ValueError("page_render_failed") from None
             except ValueError as error:
                 if str(error) not in ("page_pixel_limit_exceeded", "invalid_page_size",
@@ -804,50 +1284,64 @@ def extract_page(document: Document, index: int, dpi: int = 96,
             title = text_blocks[0].content.split("\n")[0].strip()
         return PageResult(index + 1, width, height, *size, page.get_rotation(), title,
                           tuple(blocks), Diagnostics(layout.kind, layout.confidence, layout.split_x,
-                                                     tuple(dict.fromkeys((*layout.warnings, *warnings))),
+                                                     tuple(dict.fromkeys((*layout.warnings, *warnings,
+                                                                          *memo.get('native_mapping_warnings', ()),
+                                                     *(['ocr_runtime_fallback'] if memo.get('ocr_runtime_fallback') else ()),
+                                                     *memo.get('native_visibility_warnings', ()),
+                                                     *memo.get('native_font_mapping_warnings', ())))),
                                                      "thr-hierarchical-1" if human_strategy else
                                                      "paper-columnfix"), image_path)
     finally:
         page.close()
 
 
-# A worker result is plain data plus these classes. It is read with nothing else
-# importable, so a worker whose parser was subverted cannot run code in this process.
-_RESULT_CLASSES = {(cls.__module__, cls.__qualname__): cls
-                   for cls in (PageResult, Block, PixelBox, Diagnostics, Box, TableCell)}
 _WORKER_ERRORS = {cls.__name__: cls for cls in (MemoryError, KeyboardInterrupt, ValueError,
                                                  TypeError, OSError, RuntimeError)}
 
 
-class _ResultUnpickler(pickle.Unpickler):
-    def find_class(self, module: str, name: str):
-        cls = _RESULT_CLASSES.get((module, name))
-        if cls is None:
-            raise pickle.UnpicklingError("worker_result_invalid")
-        return cls
-
-
-def _worker_result(output: bytes):
+def _worker_result(output: bytes, settings=None, *, dpi=96, expected_pages=None):
     """``("ok", value)``, or ``("error", exception)`` rebuilt from the worker's plain report."""
-    status, value = _ResultUnpickler(io.BytesIO(output)).load()
-    if status == "ok":
-        pages, created, pixels, images = value
-        if not (all(isinstance(page, PageResult) for page in pages)
-                and all(isinstance(name, str) and _ASSET_NAME.fullmatch(name) for name in created)
-                and type(pixels) is int and type(images) is int):
+    from ._isolated import _CODE, _decode_result
+    from ._result_validation import load_message
+
+    settings = settings or Settings()
+    try:
+        message = load_message(output)
+        if type(message) is not dict:
             raise ValueError("worker_result_invalid")
-        return status, value
-    kind, message = value
-    if not (isinstance(kind, str) and isinstance(message, str)):
+        status = message["status"]
+        if status == "ok":
+            if set(message) != {"status", "result", "created", "pixels", "images"}:
+                raise ValueError("worker_result_invalid")
+            created, pixels, images = (message[k] for k in ("created", "pixels", "images"))
+            if (type(created) is not list or any(type(name) is not str or not _ASSET_NAME.fullmatch(name) for name in created)
+                    or len(set(created)) != len(created)
+                    or type(pixels) is not int or pixels < 0
+                    or type(images) is not int or images < 0):
+                raise ValueError("worker_result_invalid")
+            if pixels > settings.max_total_pixels:
+                raise ValueError("total_pixel_limit_exceeded")
+            if images > settings.max_images:
+                raise ValueError("image_limit_exceeded")
+            result = _decode_result(message["result"], settings, expected_dpi=dpi, expected_pages=expected_pages)
+            for _piece in _json_pieces(result, None, settings.max_json_bytes):
+                pass
+            return status, (list(result.pages), created, pixels, images)
+        if status != "error" or set(message) != {"status", "kind", "code"}:
+            raise ValueError("worker_result_invalid")
+        kind, code = message["kind"], message["code"]
+        if type(kind) is not str or type(code) is not str or not _CODE.fullmatch(code):
+            raise ValueError("worker_result_invalid")
+        return status, _WORKER_ERRORS.get(kind, RuntimeError)(code)
+    except (KeyError, TypeError, UnicodeError, json.JSONDecodeError, RecursionError):
         raise ValueError("worker_result_invalid")
-    return status, _WORKER_ERRORS.get(kind, RuntimeError)(message)
 
 
 class _WorkerOutputs:
     """Reads the workers' results side by side against one byte budget for all of them.
 
-    A result travels at about half the size of its JSON, so the budget is the JSON
-    limit; past it every worker is stopped instead of buffering without bound.
+    The shared budget bounds JSON result bytes and small per-worker envelopes;
+    past it every worker is stopped instead of buffering without bound.
     """
 
     def __init__(self, processes: list, limit: int):
@@ -855,42 +1349,53 @@ class _WorkerOutputs:
         self.size = 0
         self.exceeded = False
         self._lock = threading.Lock()
+        self._stop_lock = threading.Lock()
+        self.jobs = []
+        self.own_groups = set()
 
     def exchange(self, process, job: bytes) -> bytes:
         """Send ``job`` to one worker and return all it writes back (empty once stopped)."""
-        try:
-            with process.stdin:
-                process.stdin.write(job)
-        except OSError:
-            pass  # The worker stopped reading; its output, if any, tells why.
-        chunks = []
-        while chunk := process.stdout.read1(1 << 20):
-            with self._lock:
-                first = not self.exceeded and self.size + len(chunk) > self.limit
-                self.size += len(chunk)
-                self.exceeded = self.exceeded or first
-                exceeded = self.exceeded
-            if first:
-                self.stop()
-            if exceeded:
-                return b""
-            chunks.append(chunk)
-        return b"".join(chunks)
+        def send():
+            try:
+                with process.stdin:
+                    process.stdin.write(job)
+            except OSError:
+                pass  # A closed input pipe is reported by the worker's output.
+
+        with ThreadPoolExecutor(max_workers=1) as writer:
+            sent = writer.submit(send)
+            try:
+                chunks = []
+                while chunk := process.stdout.read1(min(1 << 20, self.limit + 1)):
+                    with self._lock:
+                        first = not self.exceeded and self.size + len(chunk) > self.limit
+                        self.size += len(chunk)
+                        self.exceeded = self.exceeded or first
+                        exceeded = self.exceeded
+                    if first:
+                        self.stop()
+                    if exceeded:
+                        return b""
+                    chunks.append(chunk)
+                sent.result()
+                return b"".join(chunks)
+            except BaseException:
+                self.stop()  # Unblock a writer before joining its executor.
+                raise
 
     def stop(self) -> None:
-        for process in self.processes:
-            if process.poll() is None:
-                if os.name == "nt":
-                    process.kill()
-                else:
+        with self._stop_lock:
+            for job in self.jobs:
+                job.close()  # Descendants may outlive an already-exited worker.
+            for process in self.processes:
+                if process.pid in self.own_groups:
                     import signal
                     try:
-                        if os.getpgid(process.pid) == process.pid:
-                            os.killpg(process.pid, signal.SIGKILL)
-                        else:
-                            process.kill()  # Whole tree belongs to the outer isolated group.
+                        os.killpg(process.pid, signal.SIGKILL)
                     except ProcessLookupError:
                         pass
+                elif process.poll() is None:
+                    process.kill()  # Nested POSIX trees belong to the outer isolated group.
 
 
 def _adopt_unreported(assets: _Assets) -> None:
@@ -910,6 +1415,25 @@ def _adopt_unreported(assets: _Assets) -> None:
 
 def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | None,
                  render_pages: bool, extract_images: bool, tables: bool) -> list[PageResult]:
+    """Share cumulative export reservations for the whole worker lifetime."""
+    deadline = (time.monotonic() + document.settings.worker_timeout
+                if document.settings.worker_timeout is not None else None)
+    if assets is None:
+        return _run_worker_group(document, workers, dpi, assets, render_pages, extract_images,
+                                 tables, deadline=deadline)
+    from ._asset_budget import SharedAssetBudget
+
+    with tempfile.TemporaryDirectory(prefix="sailing-pdf-budget-") as directory:
+        budget_path = Path(directory) / "assets.sqlite"
+        SharedAssetBudget.create(budget_path, pixels=assets.settings.max_total_pixels - assets.pixels,
+                                 images=assets.settings.max_images - assets.images)
+        return _run_worker_group(document, workers, dpi, assets, render_pages, extract_images,
+                                 tables, deadline=deadline, budget_path=budget_path)
+
+
+def _run_worker_group(document: Document, workers: int, dpi: int, assets: _Assets | None,
+                      render_pages: bool, extract_images: bool, tables: bool, *,
+                      deadline=None, budget_path=None) -> list[PageResult]:
     """Extract pages in ``workers`` processes, each with its own PDFium instance.
 
     Pages are dealt round-robin for balance. Workers write assets straight into
@@ -918,6 +1442,14 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
     interrupted or send more than ``max_json_bytes`` are stopped and their files removed.
     """
     count = len(document)
+
+    def remaining():
+        if deadline is None:
+            return None
+        value = deadline - time.monotonic()
+        if value <= 0:
+            raise TimeoutError("worker_timeout")
+        return value
     # Import this very copy of the package (also when run from a source tree),
     # without moving an installed site-packages ahead of the standard library.
     launcher = ("import sys\nroot = {!r}\nif root not in sys.path:\n    sys.path.insert(0, root)\n"
@@ -927,33 +1459,50 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
                           "settings": document.settings, "pages": list(range(k, count, workers)),
                           "dpi": dpi, "render_pages": render_pages,
                           "extract_images": extract_images, "tables": tables,
+                          "asset_budget": budget_path, "deadline": deadline,
                           "directory": assets.directory if assets is not None else None})
             for k in range(workers)]
-    processes = [subprocess.Popen([sys.executable, "-c", launcher],
-                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.DEVNULL,
-                                  start_new_session=os.name != "nt" and
-                                  os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp()),
-                                  creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
-                 for _ in jobs]
-    reader = _WorkerOutputs(processes, document.settings.max_json_bytes)
-    pool = ThreadPoolExecutor(max_workers=workers)
-    stopped = True
+    processes = []
+    reader = _WorkerOutputs(processes, document.settings.max_json_bytes + 4096 * workers)
+    pool = None
+    completed = False
     try:
+        own_group = os.name != "nt" and os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp())
+        for _ in jobs:
+            remaining()
+            process = subprocess.Popen([sys.executable, "-c", launcher],
+                                       stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL, start_new_session=own_group,
+                                       creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+            processes.append(process)
+            if own_group:
+                reader.own_groups.add(process.pid)
+            if os.name == "nt":
+                from ._process import _WindowsJob
+                reader.jobs.append(_WindowsJob(process, None))
+        pool = ThreadPoolExecutor(max_workers=workers)
         futures = [pool.submit(reader.exchange, process, job)
                    for process, job in zip(processes, jobs)]
         # All workers start together: one deadline.
-        if wait(futures, timeout=document.settings.worker_timeout).not_done:
+        if wait(futures, timeout=remaining()).not_done:
             raise TimeoutError("worker_timeout")
         outputs = [future.result() for future in futures]
-        stopped = reader.exceeded
+        for process in processes:
+            try:
+                process.wait(timeout=remaining())
+            except subprocess.TimeoutExpired:
+                raise TimeoutError("worker_timeout") from None
+        completed = not reader.exceeded
     finally:
-        if stopped:  # A timeout, an interrupt or a result over the budget.
-            reader.stop()  # Stopped workers end their pipes, so the readers finish.
-        pool.shutdown(wait=True)
+        # Also close descendant lifetime boundaries on normal worker exit.
+        reader.stop()
+        if pool is not None:
+            pool.shutdown(wait=True)
         for process in processes:
             process.wait()
-        if stopped and assets is not None:
+            process.stdin.close()
+            process.stdout.close()
+        if not completed and assets is not None:
             _adopt_unreported(assets)
     if reader.exceeded:
         raise ValueError("output_limit_exceeded")
@@ -961,9 +1510,12 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
     failure: BaseException | None = None
     crashed = False
     pixels = images = 0
-    for process, output in zip(processes, outputs):
+    for worker_number, (process, output) in enumerate(zip(processes, outputs)):
         try:
-            status, value = _worker_result(output)
+            if process.returncode:
+                raise ValueError("worker_process_failed")
+            status, value = _worker_result(output, document.settings, dpi=dpi,
+                                          expected_pages=list(range(worker_number + 1, count + 1, workers)))
         except Exception:
             status, value = "error", RuntimeError("worker_process_failed")
             crashed = True
@@ -984,7 +1536,11 @@ def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | N
         if images > assets.settings.max_images:
             raise ValueError("image_limit_exceeded")
         assets.reserve_pixels(pixels)
-    return sorted(pages, key=lambda page: page.number)
+    pages.sort(key=lambda page: page.number)
+    for _piece in _json_pieces(DocumentResult(dpi, tuple(pages), ENGINE_VERSION), None,
+                               document.settings.max_json_bytes):
+        pass
+    return pages
 
 
 @serialized

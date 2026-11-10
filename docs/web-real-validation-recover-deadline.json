@@ -1,0 +1,79 @@
+{
+  "method": "One bounded real mixed-page automatic OCR observation, then real original image preparation with controlled deadlines and frozen actual TSV. No new model during fixes; optional retries retain initial OCR.",
+  "report": "web-real-recover-deadline-2026-11-01.md",
+  "image_accuracy_reference": "web-real-tempo-mixed-reference.json",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "page": 2,
+  "runtime_source": "sailing_pdf/_ocr.py",
+  "runtime_source_sha256": "453df378914b81f3625939455e29904f03b6dc4c5d7245ac9342ac1af1d46131",
+  "test_source": "tests/test_real_recover_deadline.py",
+  "test_source_sha256": "87ed801cfa327ca9a59ea32f8672a7bb762fb164939e9d6efa478844c122de50",
+  "junit_files": [
+    "web-real-recover-deadline-before.xml",
+    "web-real-recover-deadline-entry.xml",
+    "web-real-recover-deadline-stages.xml",
+    "web-real-recover-deadline-replay.xml",
+    "web-real-recover-deadline-optional.xml"
+  ],
+  "junit_counts": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 11,
+  "passed_executions": 10,
+  "historical_actual_failures_resolved": 1,
+  "unique_selected_cases": 10,
+  "expired_preparation_stages": [
+    "entry",
+    "runtime",
+    "scale",
+    "render",
+    "skew",
+    "hints",
+    "encode"
+  ],
+  "native_paragraph_line_and_text_identity_preserved_on_initial_timeout": true,
+  "controlled_preparation_seconds": 0.6,
+  "controlled_total_budget_seconds": 10,
+  "controlled_remaining_model_seconds": 9.4,
+  "optional_preparation_timeouts": [
+    "rotation",
+    "despeckle"
+  ],
+  "optional_preparation_preserves_completed_ocr": true,
+  "post_timeout_word_refinement_not_started": true,
+  "normal_frozen_output_text_blocks_preserved": 19,
+  "native_bitmap_closed_once_and_pil_owners_closed": true,
+  "actual_new_model_batches": 1,
+  "postfix_actual_model_batches": 0,
+  "initial_actual_probe": "web-real-tempo-mixed-before.json",
+  "initial_model_start_seconds": 0.26333700004033744,
+  "initial_model_timeout_seconds": 10,
+  "initial_total_seconds": 0.5992163000628352,
+  "initial_actual_probe_cpu_affinity_count": 1,
+  "initial_actual_probe_memory_limit_mb": 512,
+  "initial_actual_probe_parent_timeout_seconds": 25,
+  "actual_probe_is_pre_fix_measurement": true,
+  "pytest_native_page_load_and_analysis_calls": 5,
+  "selected_pytest_ocr_page_bitmap_renders": 7,
+  "initial_actual_probe_ocr_page_bitmap_renders": 1,
+  "other_internal_rasters_instrumented": false,
+  "new_poppler_page_renders": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "apply_patch_context_mismatch_attempts": 1,
+  "general_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Small image labels absent and spurious backslash in actual OCR remain",
+    "No general accuracy, peak process-tree memory or tail latency evidence",
+    "Individual PDFium/Pillow operations are not preempted",
+    "Broader reading order, math, XFA and language coverage remain incomplete"
+  ]
+}

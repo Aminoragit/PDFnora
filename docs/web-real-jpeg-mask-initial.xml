@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.579" timestamp="2026-10-31T23:08:46.097450+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_jpeg_masks" name="test_original_jpeg_mask_matches_independent_alpha[0-/Image4]" time="0.024"><failure message="assert None is not None&#10; +  where None = &lt;function _original_size_matrix at 0x0000015E09C966C0&gt;(&lt;PdfImage 0x15e09e99e80&gt;, *(325, 325))&#10; +    where &lt;function _original_size_matrix at 0x0000015E09C966C0&gt; = extraction._original_size_matrix&#10; +    and   (325, 325) = get_px_size()&#10; +      where get_px_size = &lt;PdfImage 0x15e09e99e80&gt;.get_px_size">tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1266/test_original_jpeg_mask_matche0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000015E09C829E0&gt;
+image_index = 0, key = '/Image4'
+
+    @pytest.mark.parametrize("image_index,key", [(0, "/Image4"), (5, "/Image11")])
+    def test_original_jpeg_mask_matches_independent_alpha(tmp_path, monkeypatch, image_index, key):
+        path = real_pdf("cern-poster")
+        logging.getLogger("pypdf").setLevel(logging.ERROR)
+        source = PdfReader(path).pages[0]["/Resources"]["/XObject"][key]
+        mask = source["/SMask"]
+        expected_alpha = mask.get_data()
+        references = json.loads((ROOT / "docs/web-real-jpeg-mask-reference.json").read_text())
+        reference = next(r for r in references if r["source"] == "cern-poster" and r["key"] == key)
+        assert hashlib.sha256(expected_alpha).hexdigest() == reference["mask_sha256"]
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+            page = document._load(0)
+            assets = extraction._Assets(tmp_path, document.settings)
+            try:
+                obj, parent = next(
+                    pair
+                    for index, pair in enumerate(
+                        core.page_objects(page, (core.pdfium_raw.FPDF_PAGEOBJ_IMAGE,))
+                    )
+                    if index == image_index
+                )
+                assert not core.pdfium_raw.FPDFPageObj_HasTransparency(obj.raw)
+                assert extraction._embedded_jpeg(obj) is not None
+&gt;               assert extraction._original_size_matrix(obj, *obj.get_px_size()) is not None
+E               assert None is not None
+E                +  where None = &lt;function _original_size_matrix at 0x0000015E09C966C0&gt;(&lt;PdfImage 0x15e09e99e80&gt;, *(325, 325))
+E                +    where &lt;function _original_size_matrix at 0x0000015E09C966C0&gt; = extraction._original_size_matrix
+E                +    and   (325, 325) = get_px_size()
+E                +      where get_px_size = &lt;PdfImage 0x15e09e99e80&gt;.get_px_size
+
+tests\test_jpeg_masks.py:45: AssertionError</failure></testcase><testcase classname="tests.test_jpeg_masks" name="test_oversized_real_jpeg_rejects_before_decode_and_stream_copy" time="0.014" /></testsuite></testsuites>

@@ -1,0 +1,2078 @@
+{
+  "date": "2026-10-28",
+  "python": "3.15.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model_sha256": {
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+  },
+  "runtime_versions": {
+    "Pillow": "12.3.0",
+    "reportlab": "5.1.0",
+    "pypdf": "6.21.2",
+    "psutil": "7.2.2",
+    "tesserocr": "2.12.0"
+  },
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "single_core": true,
+  "engine": {
+    "version": "0.5.0",
+    "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+    "bundled_engine": true,
+    "native_core": true,
+    "text_only_parsing": true
+  },
+  "repeats": 3,
+  "source_sha256": {
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_ocr.py": "8e949898918b4aa8c7e86217625351606dc342a9566fcbf9d4e551bdf781f189",
+    "sailing_pdf\\_ocr_refine.py": "a895ccb3b361e6afffaf28f1cd5a30ee99d46eef89f3173b0d0e455e6b9dd7c0",
+    "sailing_pdf\\_ocr_regions.py": "13392b8706e9e5dcdfd82fa18155581a82d40405eb0888d03c452943c42d9058",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "0360bc50fafadfd8e1439fc8da2d2f337d21f5465b688528079575ebeee3a362",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\document.py": "d7c152ae7897e01a3f68d27b8ccbdcd8a79ea68f5929b3b090746f126362e882",
+    "sailing_pdf\\extraction.py": "6f59070582c691b0eb2dfbe38db2f3d1a7c3cb467eb0f815a33abf62671810d0",
+    "sailing_pdf\\paper_columnfix.py": "7444b5ce99f80bb216727eb2fcde1ed79d4645fe2c283a1f9e96f47a8994921d",
+    "sailing_pdf\\tables.py": "7a002a8f28f0da926f160d6daab9c5b5df4de09b0933d2e0a8e1d8f8cd09eb6a"
+  },
+  "method": "Cold child per run; isolated extraction 384MiB/15s; outer process tree 512MiB/25s. 10ms RSS/CPU sampling includes wrapper, parser and OCR processes; shared RSS may be counted twice. Text exact collapses whitespace but preserves case and punctuation; CER ignores whitespace and case. Mutation pass means bounded completion or explicit rejection, not successful recovery. Native rotation compares word multisets. Synthetic corpus, no universal accuracy claim.",
+  "queue_comparison": {
+    "head": [
+      {
+        "seconds": 1.220837400003802,
+        "queue_probe": "head",
+        "peak_tree_rss_mib": 241.51,
+        "sampled_tree_cpu_seconds": 0.3594
+      },
+      {
+        "seconds": 1.221263000043109,
+        "queue_probe": "head",
+        "peak_tree_rss_mib": 241.98,
+        "sampled_tree_cpu_seconds": 0.3594
+      },
+      {
+        "seconds": 1.2240114000160247,
+        "queue_probe": "head",
+        "peak_tree_rss_mib": 241.46,
+        "sampled_tree_cpu_seconds": 0.2969
+      }
+    ],
+    "current": [
+      {
+        "seconds": 1.2384473999845795,
+        "queue_probe": "current",
+        "peak_tree_rss_mib": 107.36,
+        "sampled_tree_cpu_seconds": 0.3281
+      },
+      {
+        "seconds": 1.2446173999924213,
+        "queue_probe": "current",
+        "peak_tree_rss_mib": 107.44,
+        "sampled_tree_cpu_seconds": 0.3125
+      },
+      {
+        "seconds": 1.23735949996626,
+        "queue_probe": "current",
+        "peak_tree_rss_mib": 107.66,
+        "sampled_tree_cpu_seconds": 0.3125
+      }
+    ]
+  },
+  "median_comparison": {
+    "head": [
+      {
+        "seconds": 6.347413100011181,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\.venv\\adversarial-head\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 65.85,
+        "sampled_tree_cpu_seconds": 6.4375
+      },
+      {
+        "seconds": 6.1975611000088975,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\.venv\\adversarial-head\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 65.57,
+        "sampled_tree_cpu_seconds": 6.3438
+      },
+      {
+        "seconds": 6.203551800048444,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\.venv\\adversarial-head\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 65.05,
+        "sampled_tree_cpu_seconds": 6.4219
+      }
+    ],
+    "current": [
+      {
+        "seconds": 0.01806960004614666,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 65.12,
+        "sampled_tree_cpu_seconds": 0.3281
+      },
+      {
+        "seconds": 0.01375690003624186,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 58.47,
+        "sampled_tree_cpu_seconds": 0.2969
+      },
+      {
+        "seconds": 0.015961999946739525,
+        "glyphs": 200000,
+        "rows": 2000,
+        "native_core": true,
+        "package_file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+        "peak_tree_rss_mib": 56.55,
+        "sampled_tree_cpu_seconds": 0.3125
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "scan_clean",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7182,
+      "max_tree_rss_mib": 145.84,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7182263999711722,
+          "peak_tree_rss_mib": 145.84,
+          "sampled_tree_cpu_seconds": 0.9531
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7174191999947652,
+          "peak_tree_rss_mib": 145.66,
+          "sampled_tree_cpu_seconds": 0.875
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7183090999606065,
+          "peak_tree_rss_mib": 145.55,
+          "sampled_tree_cpu_seconds": 0.9062
+        }
+      ]
+    },
+    {
+      "name": "scan_tiled_6",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7132,
+      "max_tree_rss_mib": 146.15,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7082713000127114,
+          "peak_tree_rss_mib": 146.15,
+          "sampled_tree_cpu_seconds": 0.875
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7296163000282831,
+          "peak_tree_rss_mib": 145.84,
+          "sampled_tree_cpu_seconds": 0.8438
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7132040999713354,
+          "peak_tree_rss_mib": 145.46,
+          "sampled_tree_cpu_seconds": 0.875
+        }
+      ]
+    },
+    {
+      "name": "scan_tiled_12",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.714,
+      "max_tree_rss_mib": 145.7,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7069660000270233,
+          "peak_tree_rss_mib": 145.2,
+          "sampled_tree_cpu_seconds": 0.8594
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7268596999929287,
+          "peak_tree_rss_mib": 145.55,
+          "sampled_tree_cpu_seconds": 0.9219
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7139620999805629,
+          "peak_tree_rss_mib": 145.7,
+          "sampled_tree_cpu_seconds": 0.8594
+        }
+      ]
+    },
+    {
+      "name": "scan_tiled_24",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7392,
+      "max_tree_rss_mib": 145.66,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.734197799989488,
+          "peak_tree_rss_mib": 145.49,
+          "sampled_tree_cpu_seconds": 0.875
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7527544000186026,
+          "peak_tree_rss_mib": 145.66,
+          "sampled_tree_cpu_seconds": 0.9062
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7392023000284098,
+          "peak_tree_rss_mib": 145.52,
+          "sampled_tree_cpu_seconds": 0.9219
+        }
+      ]
+    },
+    {
+      "name": "scan_nested_10",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7418,
+      "max_tree_rss_mib": 146.12,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7417540000169538,
+          "peak_tree_rss_mib": 146.12,
+          "sampled_tree_cpu_seconds": 0.9219
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7612347000394948,
+          "peak_tree_rss_mib": 145.66,
+          "sampled_tree_cpu_seconds": 0.8906
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7384180000517517,
+          "peak_tree_rss_mib": 145.29,
+          "sampled_tree_cpu_seconds": 0.9219
+        }
+      ]
+    },
+    {
+      "name": "scan_hybrid",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.8115,
+      "max_tree_rss_mib": 146.38,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native heading for a scanned document\n\nRecord 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.8115171999670565,
+          "peak_tree_rss_mib": 145.89,
+          "sampled_tree_cpu_seconds": 1.0312
+        },
+        {
+          "text": "Native heading for a scanned document\n\nRecord 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.835207000025548,
+          "peak_tree_rss_mib": 146.04,
+          "sampled_tree_cpu_seconds": 0.9688
+        },
+        {
+          "text": "Native heading for a scanned document\n\nRecord 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7656357999658212,
+          "peak_tree_rss_mib": 146.38,
+          "sampled_tree_cpu_seconds": 1.0
+        }
+      ]
+    },
+    {
+      "name": "scan_sideways_90",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8513119533527697,
+      "median_seconds": 0.694,
+      "max_tree_rss_mib": 144.96,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "“syjun gz\"Z| aourjeq “syjun gz'pe aoueleq “sylun GZ\" Lg aouejeq “sylun ¢Z\"gg aoue|eq “sylun z\"Gg aourjeq “syn z'ZO| aouejeq “‘syun GZ\"6LL aouejeq “sylun z\"ge| aourjeq “‘sylun Gz\"Eg| aouejeq “syn GZ‘OZ | aouejeq “‘sylun Gz\"2g| aouejeq “sun ¢z\"p0z aouRjeq",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.7090233999770135,
+          "peak_tree_rss_mib": 144.77,
+          "sampled_tree_cpu_seconds": 0.8594
+        },
+        {
+          "text": "“syjun gz\"Z| aourjeq “syjun gz'pe aoueleq “sylun GZ\" Lg aouejeq “sylun ¢Z\"gg aoue|eq “sylun z\"Gg aourjeq “syn z'ZO| aouejeq “‘syun GZ\"6LL aouejeq “sylun z\"ge| aourjeq “‘sylun Gz\"Eg| aouejeq “syn GZ‘OZ | aouejeq “‘sylun Gz\"2g| aouejeq “sun ¢z\"p0z aouRjeq",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.6939662999939173,
+          "peak_tree_rss_mib": 144.96,
+          "sampled_tree_cpu_seconds": 0.8438
+        },
+        {
+          "text": "“syjun gz\"Z| aourjeq “syjun gz'pe aoueleq “sylun GZ\" Lg aouejeq “sylun ¢Z\"gg aoue|eq “sylun z\"Gg aourjeq “syn z'ZO| aouejeq “‘syun GZ\"6LL aouejeq “sylun z\"ge| aourjeq “‘sylun Gz\"Eg| aouejeq “syn GZ‘OZ | aouejeq “‘sylun Gz\"2g| aouejeq “sun ¢z\"p0z aouRjeq",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.6786962999613024,
+          "peak_tree_rss_mib": 144.5,
+          "sampled_tree_cpu_seconds": 0.8594
+        }
+      ]
+    },
+    {
+      "name": "scan_upside_down",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.8688046647230321,
+      "median_seconds": 0.7365,
+      "max_tree_rss_mib": 145.17,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "“syJun GZ'yOZ Boueeq :Z,.0 plcoay\n\n“syJun GZ\" 2g] aoue|eq :, LO plcoay\n\n“sun GZ'OL) Boue|eq ‘0,0 plcoay\n\n“syJun GZ\"EG} aoue|eq :600 picoay\n\n“syJun GZ\"9E] Boue|eq :g00 Plcoay\n\n“sun GZ'6L | aoue|eq :00 plcoay\n\n“syJuN GZ'ZOL Boue|eq :900 picoay\n\n\"syJun gZ\"Gg aoue|eq :G00 picosy\n\n‘syJun ¢Z\"gg aoUue|eq 700 plcosy\n\n\"syJun GZ\" Lg eoue|eq :¢00 plcoay\n\n‘syJun gz\"pe BouR|eq :Z700 picoay\n\n‘syJun gz\") eoueleq :,00 picoay",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.7275002000387758,
+          "peak_tree_rss_mib": 145.17,
+          "sampled_tree_cpu_seconds": 0.875
+        },
+        {
+          "text": "“syJun GZ'yOZ Boueeq :Z,.0 plcoay\n\n“syJun GZ\" 2g] aoue|eq :, LO plcoay\n\n“sun GZ'OL) Boue|eq ‘0,0 plcoay\n\n“syJun GZ\"EG} aoue|eq :600 picoay\n\n“syJun GZ\"9E] Boue|eq :g00 Plcoay\n\n“sun GZ'6L | aoue|eq :00 plcoay\n\n“syJuN GZ'ZOL Boue|eq :900 picoay\n\n\"syJun gZ\"Gg aoue|eq :G00 picosy\n\n‘syJun ¢Z\"gg aoUue|eq 700 plcosy\n\n\"syJun GZ\" Lg eoue|eq :¢00 plcoay\n\n‘syJun gz\"pe BouR|eq :Z700 picoay\n\n‘syJun gz\") eoueleq :,00 picoay",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.7471400999929756,
+          "peak_tree_rss_mib": 144.85,
+          "sampled_tree_cpu_seconds": 0.8906
+        },
+        {
+          "text": "“syJun GZ'yOZ Boueeq :Z,.0 plcoay\n\n“syJun GZ\" 2g] aoue|eq :, LO plcoay\n\n“sun GZ'OL) Boue|eq ‘0,0 plcoay\n\n“syJun GZ\"EG} aoue|eq :600 picoay\n\n“syJun GZ\"9E] Boue|eq :g00 Plcoay\n\n“sun GZ'6L | aoue|eq :00 plcoay\n\n“syJuN GZ'ZOL Boue|eq :900 picoay\n\n\"syJun gZ\"Gg aoue|eq :G00 picosy\n\n‘syJun ¢Z\"gg aoUue|eq 700 plcosy\n\n\"syJun GZ\" Lg eoue|eq :¢00 plcoay\n\n‘syJun gz\"pe BouR|eq :Z700 picoay\n\n‘syJun gz\") eoueleq :,00 picoay",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.7365417000255547,
+          "peak_tree_rss_mib": 144.75,
+          "sampled_tree_cpu_seconds": 0.9688
+        }
+      ]
+    },
+    {
+      "name": "scan_sideways_270",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.5714285714285714,
+      "median_seconds": 0.7334,
+      "max_tree_rss_mib": 145.14,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 012: Record 011: Record 010: Record 009: Record 008: Record 007: Record 006: Record 005: Record 004: Record 003: Record 002: Record 001:\n\nbalance 204.25 units. balance 187.25 units. balance 170.25 units. balance 153.25 units. balance 136.25 units. balance 119.25 units. balance 102.25 units. balance 85.25 units. balance 68.25 units. balance 51.25 units. balance 34.25 units. balance 17.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.7299296999699436,
+          "peak_tree_rss_mib": 145.14,
+          "sampled_tree_cpu_seconds": 0.9375
+        },
+        {
+          "text": "Record 012: Record 011: Record 010: Record 009: Record 008: Record 007: Record 006: Record 005: Record 004: Record 003: Record 002: Record 001:\n\nbalance 204.25 units. balance 187.25 units. balance 170.25 units. balance 153.25 units. balance 136.25 units. balance 119.25 units. balance 102.25 units. balance 85.25 units. balance 68.25 units. balance 51.25 units. balance 34.25 units. balance 17.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.7333832000149414,
+          "peak_tree_rss_mib": 144.8,
+          "sampled_tree_cpu_seconds": 0.9375
+        },
+        {
+          "text": "Record 012: Record 011: Record 010: Record 009: Record 008: Record 007: Record 006: Record 005: Record 004: Record 003: Record 002: Record 001:\n\nbalance 204.25 units. balance 187.25 units. balance 170.25 units. balance 153.25 units. balance 136.25 units. balance 119.25 units. balance 102.25 units. balance 85.25 units. balance 68.25 units. balance 51.25 units. balance 34.25 units. balance 17.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_orientation_uncertain"
+          ],
+          "seconds": 0.7635287999873981,
+          "peak_tree_rss_mib": 144.8,
+          "sampled_tree_cpu_seconds": 0.9531
+        }
+      ]
+    },
+    {
+      "name": "scan_skew_7",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.16666666666666666,
+      "cer_ignore_whitespace_case": 0.04956268221574344,
+      "median_seconds": 0.6943,
+      "max_tree_rss_mib": 144.61,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 901; balance 47.25 units.\n\nRecord 902: balance 34.25 units. Record 903: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 35.25 units.\n\nRecord 906: balance 402.25 units.\n\nRecord 907: balance 419.25 units. Record 908: balance 436.25 units.\n\nRecord 909: balance 453.25 units. Record 010: balance 470.25 units.\n\nRecord 011; balance 487.25 units. Record 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.6858269000076689,
+          "peak_tree_rss_mib": 144.48,
+          "sampled_tree_cpu_seconds": 0.8281
+        },
+        {
+          "text": "Record 901; balance 47.25 units.\n\nRecord 902: balance 34.25 units. Record 903: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 35.25 units.\n\nRecord 906: balance 402.25 units.\n\nRecord 907: balance 419.25 units. Record 908: balance 436.25 units.\n\nRecord 909: balance 453.25 units. Record 010: balance 470.25 units.\n\nRecord 011; balance 487.25 units. Record 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7132801999687217,
+          "peak_tree_rss_mib": 144.61,
+          "sampled_tree_cpu_seconds": 0.8125
+        },
+        {
+          "text": "Record 901; balance 47.25 units.\n\nRecord 902: balance 34.25 units. Record 903: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 35.25 units.\n\nRecord 906: balance 402.25 units.\n\nRecord 907: balance 419.25 units. Record 908: balance 436.25 units.\n\nRecord 909: balance 453.25 units. Record 010: balance 470.25 units.\n\nRecord 011; balance 487.25 units. Record 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.6942738999496214,
+          "peak_tree_rss_mib": 144.57,
+          "sampled_tree_cpu_seconds": 0.875
+        }
+      ]
+    },
+    {
+      "name": "scan_skew_15",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": 0.40233236151603496,
+      "median_seconds": 0.7308,
+      "max_tree_rss_mib": 144.43,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "pecots oot: paranc® 41.28 units: Record 902: paianc® oA 2 units-pects 903: paranc® 51 73) units-pecos 04: parane® 68.25 units: Record 909: paranc® 965.29 units: reco? 90S: paranc® 402 26 units: gecos got: paranc® put) 28 units- Recor? Q08- paranc® 436 258 ynits- Record Qo? paranc® 463 25 units: aeons oo: paranc® 410.28 units- Recns ott: paianc® et 28 units: Record or2- patanc® 204 28 units:",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.7307942999759689,
+          "peak_tree_rss_mib": 144.12,
+          "sampled_tree_cpu_seconds": 0.8281
+        },
+        {
+          "text": "pecots oot: paranc® 41.28 units: Record 902: paianc® oA 2 units-pects 903: paranc® 51 73) units-pecos 04: parane® 68.25 units: Record 909: paranc® 965.29 units: reco? 90S: paranc® 402 26 units: gecos got: paranc® put) 28 units- Recor? Q08- paranc® 436 258 ynits- Record Qo? paranc® 463 25 units: aeons oo: paranc® 410.28 units- Recns ott: paianc® et 28 units: Record or2- patanc® 204 28 units:",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.712669399974402,
+          "peak_tree_rss_mib": 144.09,
+          "sampled_tree_cpu_seconds": 0.9062
+        },
+        {
+          "text": "pecots oot: paranc® 41.28 units: Record 902: paianc® oA 2 units-pects 903: paranc® 51 73) units-pecos 04: parane® 68.25 units: Record 909: paranc® 965.29 units: reco? 90S: paranc® 402 26 units: gecos got: paranc® put) 28 units- Recor? Q08- paranc® 436 258 ynits- Record Qo? paranc® 463 25 units: aeons oo: paranc® 410.28 units- Recns ott: paianc® et 28 units: Record or2- patanc® 204 28 units:",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_confidence"
+          ],
+          "seconds": 0.7327873000176623,
+          "peak_tree_rss_mib": 144.43,
+          "sampled_tree_cpu_seconds": 0.9375
+        }
+      ]
+    },
+    {
+      "name": "scan_inverted",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.9654,
+      "max_tree_rss_mib": 146.15,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 1.0044618000392802,
+          "peak_tree_rss_mib": 146.14,
+          "sampled_tree_cpu_seconds": 1.125
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.9604078999836929,
+          "peak_tree_rss_mib": 146.15,
+          "sampled_tree_cpu_seconds": 1.0938
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.9653844000422396,
+          "peak_tree_rss_mib": 146.11,
+          "sampled_tree_cpu_seconds": 1.1406
+        }
+      ]
+    },
+    {
+      "name": "scan_low_contrast",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7109,
+      "max_tree_rss_mib": 145.7,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7035442999913357,
+          "peak_tree_rss_mib": 145.7,
+          "sampled_tree_cpu_seconds": 0.8594
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7178998999879695,
+          "peak_tree_rss_mib": 145.25,
+          "sampled_tree_cpu_seconds": 0.7812
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.710913699993398,
+          "peak_tree_rss_mib": 145.36,
+          "sampled_tree_cpu_seconds": 0.875
+        }
+      ]
+    },
+    {
+      "name": "scan_blurred",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7401,
+      "max_tree_rss_mib": 146.08,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7539452000055462,
+          "peak_tree_rss_mib": 145.59,
+          "sampled_tree_cpu_seconds": 0.9219
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7174167000339366,
+          "peak_tree_rss_mib": 146.08,
+          "sampled_tree_cpu_seconds": 0.9062
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7401036999654025,
+          "peak_tree_rss_mib": 145.88,
+          "sampled_tree_cpu_seconds": 0.9062
+        }
+      ]
+    },
+    {
+      "name": "scan_54dpi",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 1.0507,
+      "max_tree_rss_mib": 134.14,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution"
+          ],
+          "seconds": 1.0507244000327773,
+          "peak_tree_rss_mib": 133.79,
+          "sampled_tree_cpu_seconds": 1.1562
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution"
+          ],
+          "seconds": 1.04440459999023,
+          "peak_tree_rss_mib": 133.95,
+          "sampled_tree_cpu_seconds": 1.1875
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51.25 units.\n\nRecord 004: balance 68.25 units.\n\nRecord 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 009: balance 153.25 units.\n\nRecord 010: balance 170.25 units.\n\nRecord 011: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied",
+            "ocr_low_resolution"
+          ],
+          "seconds": 1.0742947999970056,
+          "peak_tree_rss_mib": 134.14,
+          "sampled_tree_cpu_seconds": 1.1875
+        }
+      ]
+    },
+    {
+      "name": "scan_speckled",
+      "category": "ocr",
+      "passed": false,
+      "text_exact": false,
+      "line_recall": 0.75,
+      "cer_ignore_whitespace_case": 0.014577259475218658,
+      "median_seconds": 0.7461,
+      "max_tree_rss_mib": 154.25,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51 25 units.\n\nRecord 004: balance 68.25 units.\n\n~ Record 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 008: balance 153.25 units. -\n\nRecord 010: balance 170.25 units.\n\n. Record 01 1: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7584106000140309,
+          "peak_tree_rss_mib": 146.38,
+          "sampled_tree_cpu_seconds": 0.9062
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51 25 units.\n\nRecord 004: balance 68.25 units.\n\n~ Record 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 008: balance 153.25 units. -\n\nRecord 010: balance 170.25 units.\n\n. Record 01 1: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7380859000259079,
+          "peak_tree_rss_mib": 154.25,
+          "sampled_tree_cpu_seconds": 0.8594
+        },
+        {
+          "text": "Record 001: balance 17.25 units.\n\nRecord 002: balance 34.25 units.\n\nRecord 003: balance 51 25 units.\n\nRecord 004: balance 68.25 units.\n\n~ Record 005: balance 85.25 units.\n\nRecord 006: balance 102.25 units.\n\nRecord 007: balance 119.25 units.\n\nRecord 008: balance 136.25 units.\n\nRecord 008: balance 153.25 units. -\n\nRecord 010: balance 170.25 units.\n\n. Record 01 1: balance 187.25 units.\n\nRecord 012: balance 204.25 units.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7460811999626458,
+          "peak_tree_rss_mib": 146.23,
+          "sampled_tree_cpu_seconds": 0.9531
+        }
+      ]
+    },
+    {
+      "name": "scan_blank",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2447,
+      "max_tree_rss_mib": 88.96,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer",
+            "ocr_no_text"
+          ],
+          "seconds": 0.2446705999900587,
+          "peak_tree_rss_mib": 88.96,
+          "sampled_tree_cpu_seconds": 0.4531
+        },
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer",
+            "ocr_no_text"
+          ],
+          "seconds": 0.24970580002991483,
+          "peak_tree_rss_mib": 88.89,
+          "sampled_tree_cpu_seconds": 0.4375
+        },
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer",
+            "ocr_no_text"
+          ],
+          "seconds": 0.24340079998364672,
+          "peak_tree_rss_mib": 88.76,
+          "sampled_tree_cpu_seconds": 0.4375
+        }
+      ]
+    },
+    {
+      "name": "scan_korean_unseen",
+      "category": "ocr",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.7863,
+      "max_tree_rss_mib": 160.45,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "문서 001: 정확한 금액 17.25원 확인.\n\n문서 002: 정확한 금액 34.25원 확인.\n\n문서 003: 정확한 금액 51.25원 확인.\n\n문서 004: 정확한 금액 68.25원 확인.\n\n문서 005: 정확한 금액 85.25원 확인.\n\n문서 006: 정확한 금액 102.25원 확인.\n\n문서 007: 정확한 금액 119.25원 확인.\n\n문서 008: 정확한 금액 136.25원 확인.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7862722999998368,
+          "peak_tree_rss_mib": 160.45,
+          "sampled_tree_cpu_seconds": 0.9375
+        },
+        {
+          "text": "문서 001: 정확한 금액 17.25원 확인.\n\n문서 002: 정확한 금액 34.25원 확인.\n\n문서 003: 정확한 금액 51.25원 확인.\n\n문서 004: 정확한 금액 68.25원 확인.\n\n문서 005: 정확한 금액 85.25원 확인.\n\n문서 006: 정확한 금액 102.25원 확인.\n\n문서 007: 정확한 금액 119.25원 확인.\n\n문서 008: 정확한 금액 136.25원 확인.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.7715180999948643,
+          "peak_tree_rss_mib": 160.36,
+          "sampled_tree_cpu_seconds": 0.9531
+        },
+        {
+          "text": "문서 001: 정확한 금액 17.25원 확인.\n\n문서 002: 정확한 금액 34.25원 확인.\n\n문서 003: 정확한 금액 51.25원 확인.\n\n문서 004: 정확한 금액 68.25원 확인.\n\n문서 005: 정확한 금액 85.25원 확인.\n\n문서 006: 정확한 금액 102.25원 확인.\n\n문서 007: 정확한 금액 119.25원 확인.\n\n문서 008: 정확한 금액 136.25원 확인.",
+          "pages": 1,
+          "warnings": [
+            "ocr_applied"
+          ],
+          "seconds": 0.787507499975618,
+          "peak_tree_rss_mib": 160.45,
+          "sampled_tree_cpu_seconds": 1.0469
+        }
+      ]
+    },
+    {
+      "name": "native_200_pages",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.5063,
+      "max_tree_rss_mib": 85.36,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "pages": 200,
+          "warnings": [],
+          "seconds": 0.5028319000266492,
+          "peak_tree_rss_mib": 84.72,
+          "sampled_tree_cpu_seconds": 0.6562,
+          "text_chars": 408198,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.",
+          "text_sha256": "c542767c2a2dac209ed34d5e9afd689af543a1ddcdbb3746f3fcf4acbfd2e4ed"
+        },
+        {
+          "pages": 200,
+          "warnings": [],
+          "seconds": 0.5063399000209756,
+          "peak_tree_rss_mib": 84.31,
+          "sampled_tree_cpu_seconds": 0.625,
+          "text_chars": 408198,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.",
+          "text_sha256": "c542767c2a2dac209ed34d5e9afd689af543a1ddcdbb3746f3fcf4acbfd2e4ed"
+        },
+        {
+          "pages": 200,
+          "warnings": [],
+          "seconds": 0.5215210999595001,
+          "peak_tree_rss_mib": 85.36,
+          "sampled_tree_cpu_seconds": 0.6875,
+          "text_chars": 408198,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.",
+          "text_sha256": "c542767c2a2dac209ed34d5e9afd689af543a1ddcdbb3746f3fcf4acbfd2e4ed"
+        }
+      ]
+    },
+    {
+      "name": "native_dense",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2845,
+      "max_tree_rss_mib": 81.57,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "pages": 1,
+          "warnings": [
+            "more_than_two_columns",
+            "overlapping_text"
+          ],
+          "seconds": 0.28449340001679957,
+          "peak_tree_rss_mib": 81.45,
+          "sampled_tree_cpu_seconds": 0.5156,
+          "text_chars": 20798,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation.\n\nPage 000 row 001 preserves 123.45 and punctuation.\n\nPage 000 row 002 preserves 123.45 and punctuation.\n\nPage 000 row 003 preserves 123.45 and punctuation.\n\nPage 000 row 004 preserves 123.45 and punctuation.\n\nPage 000 row 005 preserves 123.45 and punctuation.\n\nPage 000 row 006 preserves 123.45 and punctuation.\n\nPage 000 row 007 preserves 123.45 and punctuation.\n\nPage 000 row 008 preserves 123.45 and punctuation.\n\nPage 000 row 009 preserves 123.45 and punctuation.\n\nPage 000 row 010 preserves 123.45 and punctuation.\n\nPage 000 row 011 preserves 123.45 and punctuation.\n\nPage 000 row 012 preserves 123.45 and punctuation.\n\nPage 000 row 013 preserves 123.45 and punctuation.\n\nPage 000 row 014 preserves 123.45 and punctuation.\n\nPage 000 row 015 preserves 123.45 and punctuation.\n\nPage 000 row 016 preserves 123.45 and punctuation.\n\nPage 000 row 017 preserves 123.45 and punctuation.\n\nPage 000 row 018 preserves 123.45 and punctuation.\n\nPage 000 row",
+          "text_sha256": "3286724b7e6fdf14aea1c874f802dc270f879c7bdc61f6e88320b04a6c23f0d8"
+        },
+        {
+          "pages": 1,
+          "warnings": [
+            "more_than_two_columns",
+            "overlapping_text"
+          ],
+          "seconds": 0.2874380999710411,
+          "peak_tree_rss_mib": 81.12,
+          "sampled_tree_cpu_seconds": 0.4531,
+          "text_chars": 20798,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation.\n\nPage 000 row 001 preserves 123.45 and punctuation.\n\nPage 000 row 002 preserves 123.45 and punctuation.\n\nPage 000 row 003 preserves 123.45 and punctuation.\n\nPage 000 row 004 preserves 123.45 and punctuation.\n\nPage 000 row 005 preserves 123.45 and punctuation.\n\nPage 000 row 006 preserves 123.45 and punctuation.\n\nPage 000 row 007 preserves 123.45 and punctuation.\n\nPage 000 row 008 preserves 123.45 and punctuation.\n\nPage 000 row 009 preserves 123.45 and punctuation.\n\nPage 000 row 010 preserves 123.45 and punctuation.\n\nPage 000 row 011 preserves 123.45 and punctuation.\n\nPage 000 row 012 preserves 123.45 and punctuation.\n\nPage 000 row 013 preserves 123.45 and punctuation.\n\nPage 000 row 014 preserves 123.45 and punctuation.\n\nPage 000 row 015 preserves 123.45 and punctuation.\n\nPage 000 row 016 preserves 123.45 and punctuation.\n\nPage 000 row 017 preserves 123.45 and punctuation.\n\nPage 000 row 018 preserves 123.45 and punctuation.\n\nPage 000 row",
+          "text_sha256": "3286724b7e6fdf14aea1c874f802dc270f879c7bdc61f6e88320b04a6c23f0d8"
+        },
+        {
+          "pages": 1,
+          "warnings": [
+            "more_than_two_columns",
+            "overlapping_text"
+          ],
+          "seconds": 0.27311139996163547,
+          "peak_tree_rss_mib": 81.57,
+          "sampled_tree_cpu_seconds": 0.4844,
+          "text_chars": 20798,
+          "text_preview": "Page 000 row 000 preserves 123.45 and punctuation.\n\nPage 000 row 001 preserves 123.45 and punctuation.\n\nPage 000 row 002 preserves 123.45 and punctuation.\n\nPage 000 row 003 preserves 123.45 and punctuation.\n\nPage 000 row 004 preserves 123.45 and punctuation.\n\nPage 000 row 005 preserves 123.45 and punctuation.\n\nPage 000 row 006 preserves 123.45 and punctuation.\n\nPage 000 row 007 preserves 123.45 and punctuation.\n\nPage 000 row 008 preserves 123.45 and punctuation.\n\nPage 000 row 009 preserves 123.45 and punctuation.\n\nPage 000 row 010 preserves 123.45 and punctuation.\n\nPage 000 row 011 preserves 123.45 and punctuation.\n\nPage 000 row 012 preserves 123.45 and punctuation.\n\nPage 000 row 013 preserves 123.45 and punctuation.\n\nPage 000 row 014 preserves 123.45 and punctuation.\n\nPage 000 row 015 preserves 123.45 and punctuation.\n\nPage 000 row 016 preserves 123.45 and punctuation.\n\nPage 000 row 017 preserves 123.45 and punctuation.\n\nPage 000 row 018 preserves 123.45 and punctuation.\n\nPage 000 row",
+          "text_sha256": "3286724b7e6fdf14aea1c874f802dc270f879c7bdc61f6e88320b04a6c23f0d8"
+        }
+      ]
+    },
+    {
+      "name": "native_30000_paths",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2168,
+      "max_tree_rss_mib": 77.61,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.2167650999617763,
+          "peak_tree_rss_mib": 76.9,
+          "sampled_tree_cpu_seconds": 0.4062
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.21119699999690056,
+          "peak_tree_rss_mib": 77.61,
+          "sampled_tree_cpu_seconds": 0.4062
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.21886319998884574,
+          "peak_tree_rss_mib": 76.31,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "native_rotate_90",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.046511627906976744,
+      "median_seconds": 0.2113,
+      "max_tree_rss_mib": 76.85,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Page 000 row 039 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 000 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.21498529997188598,
+          "peak_tree_rss_mib": 76.54,
+          "sampled_tree_cpu_seconds": 0.375
+        },
+        {
+          "text": "Page 000 row 039 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 000 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.20283670001663268,
+          "peak_tree_rss_mib": 76.85,
+          "sampled_tree_cpu_seconds": 0.4375
+        },
+        {
+          "text": "Page 000 row 039 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 000 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.21132200001738966,
+          "peak_tree_rss_mib": 76.29,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "native_rotate_180",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2049,
+      "max_tree_rss_mib": 78.09,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.21547009999630973,
+          "peak_tree_rss_mib": 78.09,
+          "sampled_tree_cpu_seconds": 0.3906
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19606659997953102,
+          "peak_tree_rss_mib": 76.69,
+          "sampled_tree_cpu_seconds": 0.3906
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.20488719997229055,
+          "peak_tree_rss_mib": 76.59,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_rotate_270",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2147,
+      "max_tree_rss_mib": 77.14,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.2041062000207603,
+          "peak_tree_rss_mib": 77.14,
+          "sampled_tree_cpu_seconds": 0.4375
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.2146566000301391,
+          "peak_tree_rss_mib": 76.86,
+          "sampled_tree_cpu_seconds": 0.4062
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation.\nPage 000 row 001 preserves 123.45 and punctuation.\nPage 000 row 002 preserves 123.45 and punctuation.\nPage 000 row 003 preserves 123.45 and punctuation.\nPage 000 row 004 preserves 123.45 and punctuation.\nPage 000 row 005 preserves 123.45 and punctuation.\nPage 000 row 006 preserves 123.45 and punctuation.\nPage 000 row 007 preserves 123.45 and punctuation.\nPage 000 row 008 preserves 123.45 and punctuation.\nPage 000 row 009 preserves 123.45 and punctuation.\nPage 000 row 010 preserves 123.45 and punctuation.\nPage 000 row 011 preserves 123.45 and punctuation.\nPage 000 row 012 preserves 123.45 and punctuation.\nPage 000 row 013 preserves 123.45 and punctuation.\nPage 000 row 014 preserves 123.45 and punctuation.\nPage 000 row 015 preserves 123.45 and punctuation.\nPage 000 row 016 preserves 123.45 and punctuation.\nPage 000 row 017 preserves 123.45 and punctuation.\nPage 000 row 018 preserves 123.45 and punctuation.\nPage 000 row 019 preserves 123.45 and punctuation.\nPage 000 row 020 preserves 123.45 and punctuation.\nPage 000 row 021 preserves 123.45 and punctuation.\nPage 000 row 022 preserves 123.45 and punctuation.\nPage 000 row 023 preserves 123.45 and punctuation.\nPage 000 row 024 preserves 123.45 and punctuation.\nPage 000 row 025 preserves 123.45 and punctuation.\nPage 000 row 026 preserves 123.45 and punctuation.\nPage 000 row 027 preserves 123.45 and punctuation.\nPage 000 row 028 preserves 123.45 and punctuation.\nPage 000 row 029 preserves 123.45 and punctuation.\nPage 000 row 030 preserves 123.45 and punctuation.\nPage 000 row 031 preserves 123.45 and punctuation.\nPage 000 row 032 preserves 123.45 and punctuation.\nPage 000 row 033 preserves 123.45 and punctuation.\nPage 000 row 034 preserves 123.45 and punctuation.\nPage 000 row 035 preserves 123.45 and punctuation.\nPage 000 row 036 preserves 123.45 and punctuation.\nPage 000 row 037 preserves 123.45 and punctuation.\nPage 000 row 038 preserves 123.45 and punctuation.\nPage 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [
+            "rotated_tables_not_extracted",
+            "rotation_not_supported"
+          ],
+          "seconds": 0.2156358999782242,
+          "peak_tree_rss_mib": 77.08,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "encrypted_correct",
+      "category": "native",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.0,
+      "median_seconds": 0.2166,
+      "max_tree_rss_mib": 77.25,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation. Page 000 row 020 preserves 123.45 and punctuation. Page 000 row 021 preserves 123.45 and punctuation. Page 000 row 022 preserves 123.45 and punctuation. Page 000 row 023 preserves 123.45 and punctuation. Page 000 row 024 preserves 123.45 and punctuation. Page 000 row 025 preserves 123.45 and punctuation. Page 000 row 026 preserves 123.45 and punctuation. Page 000 row 027 preserves 123.45 and punctuation. Page 000 row 028 preserves 123.45 and punctuation. Page 000 row 029 preserves 123.45 and punctuation. Page 000 row 030 preserves 123.45 and punctuation. Page 000 row 031 preserves 123.45 and punctuation. Page 000 row 032 preserves 123.45 and punctuation. Page 000 row 033 preserves 123.45 and punctuation. Page 000 row 034 preserves 123.45 and punctuation. Page 000 row 035 preserves 123.45 and punctuation. Page 000 row 036 preserves 123.45 and punctuation. Page 000 row 037 preserves 123.45 and punctuation. Page 000 row 038 preserves 123.45 and punctuation. Page 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.21739000000525266,
+          "peak_tree_rss_mib": 76.3,
+          "sampled_tree_cpu_seconds": 0.4375
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation. Page 000 row 020 preserves 123.45 and punctuation. Page 000 row 021 preserves 123.45 and punctuation. Page 000 row 022 preserves 123.45 and punctuation. Page 000 row 023 preserves 123.45 and punctuation. Page 000 row 024 preserves 123.45 and punctuation. Page 000 row 025 preserves 123.45 and punctuation. Page 000 row 026 preserves 123.45 and punctuation. Page 000 row 027 preserves 123.45 and punctuation. Page 000 row 028 preserves 123.45 and punctuation. Page 000 row 029 preserves 123.45 and punctuation. Page 000 row 030 preserves 123.45 and punctuation. Page 000 row 031 preserves 123.45 and punctuation. Page 000 row 032 preserves 123.45 and punctuation. Page 000 row 033 preserves 123.45 and punctuation. Page 000 row 034 preserves 123.45 and punctuation. Page 000 row 035 preserves 123.45 and punctuation. Page 000 row 036 preserves 123.45 and punctuation. Page 000 row 037 preserves 123.45 and punctuation. Page 000 row 038 preserves 123.45 and punctuation. Page 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.21429249999346212,
+          "peak_tree_rss_mib": 76.45,
+          "sampled_tree_cpu_seconds": 0.4375
+        },
+        {
+          "text": "Page 000 row 000 preserves 123.45 and punctuation. Page 000 row 001 preserves 123.45 and punctuation. Page 000 row 002 preserves 123.45 and punctuation. Page 000 row 003 preserves 123.45 and punctuation. Page 000 row 004 preserves 123.45 and punctuation. Page 000 row 005 preserves 123.45 and punctuation. Page 000 row 006 preserves 123.45 and punctuation. Page 000 row 007 preserves 123.45 and punctuation. Page 000 row 008 preserves 123.45 and punctuation. Page 000 row 009 preserves 123.45 and punctuation. Page 000 row 010 preserves 123.45 and punctuation. Page 000 row 011 preserves 123.45 and punctuation. Page 000 row 012 preserves 123.45 and punctuation. Page 000 row 013 preserves 123.45 and punctuation. Page 000 row 014 preserves 123.45 and punctuation. Page 000 row 015 preserves 123.45 and punctuation. Page 000 row 016 preserves 123.45 and punctuation. Page 000 row 017 preserves 123.45 and punctuation. Page 000 row 018 preserves 123.45 and punctuation. Page 000 row 019 preserves 123.45 and punctuation. Page 000 row 020 preserves 123.45 and punctuation. Page 000 row 021 preserves 123.45 and punctuation. Page 000 row 022 preserves 123.45 and punctuation. Page 000 row 023 preserves 123.45 and punctuation. Page 000 row 024 preserves 123.45 and punctuation. Page 000 row 025 preserves 123.45 and punctuation. Page 000 row 026 preserves 123.45 and punctuation. Page 000 row 027 preserves 123.45 and punctuation. Page 000 row 028 preserves 123.45 and punctuation. Page 000 row 029 preserves 123.45 and punctuation. Page 000 row 030 preserves 123.45 and punctuation. Page 000 row 031 preserves 123.45 and punctuation. Page 000 row 032 preserves 123.45 and punctuation. Page 000 row 033 preserves 123.45 and punctuation. Page 000 row 034 preserves 123.45 and punctuation. Page 000 row 035 preserves 123.45 and punctuation. Page 000 row 036 preserves 123.45 and punctuation. Page 000 row 037 preserves 123.45 and punctuation. Page 000 row 038 preserves 123.45 and punctuation. Page 000 row 039 preserves 123.45 and punctuation.",
+          "pages": 1,
+          "warnings": [],
+          "seconds": 0.21663149999221787,
+          "peak_tree_rss_mib": 77.25,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "encrypted_wrong",
+      "category": "rejection",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2038,
+      "max_tree_rss_mib": 75.76,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_password_invalid",
+          "error_type": "ValueError",
+          "seconds": 0.20383430004585534,
+          "peak_tree_rss_mib": 75.76,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "page_limit",
+      "category": "rejection",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.202,
+      "max_tree_rss_mib": 75.2,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "page_limit_exceeded",
+          "error_type": "ValueError",
+          "seconds": 0.20200729998759925,
+          "peak_tree_rss_mib": 75.2,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "character_limit",
+      "category": "rejection",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2092,
+      "max_tree_rss_mib": 76.47,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "char_limit_exceeded",
+          "error_type": "ValueError",
+          "seconds": 0.20923679997213185,
+          "peak_tree_rss_mib": 76.47,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "output_limit",
+      "category": "rejection",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2127,
+      "max_tree_rss_mib": 76.98,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "output_limit_exceeded",
+          "error_type": "ValueError",
+          "seconds": 0.21272860001772642,
+          "peak_tree_rss_mib": 76.98,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "ocr_pixel_limit",
+      "category": "rejection",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2182,
+      "max_tree_rss_mib": 77.69,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer",
+            "ocr_pixel_limit_exceeded"
+          ],
+          "seconds": 0.21821429999545217,
+          "peak_tree_rss_mib": 77.69,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "mutation_00",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1927,
+      "max_tree_rss_mib": 74.84,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.1927006000187248,
+          "peak_tree_rss_mib": 74.84,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "mutation_01",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1887,
+      "max_tree_rss_mib": 75.49,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.18873970001004636,
+          "peak_tree_rss_mib": 75.49,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "mutation_02",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1989,
+      "max_tree_rss_mib": 75.08,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.19890099996700883,
+          "peak_tree_rss_mib": 75.08,
+          "sampled_tree_cpu_seconds": 0.4531
+        }
+      ]
+    },
+    {
+      "name": "mutation_03",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2078,
+      "max_tree_rss_mib": 75.47,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.20778459997382015,
+          "peak_tree_rss_mib": 75.47,
+          "sampled_tree_cpu_seconds": 0.4375
+        }
+      ]
+    },
+    {
+      "name": "mutation_04",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2079,
+      "max_tree_rss_mib": 75.01,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.20785529998829588,
+          "peak_tree_rss_mib": 75.01,
+          "sampled_tree_cpu_seconds": 0.4375
+        }
+      ]
+    },
+    {
+      "name": "mutation_05",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2076,
+      "max_tree_rss_mib": 75.52,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.2076177999842912,
+          "peak_tree_rss_mib": 75.52,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_06",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2026,
+      "max_tree_rss_mib": 75.43,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.202583699952811,
+          "peak_tree_rss_mib": 75.43,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "mutation_07",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.198,
+      "max_tree_rss_mib": 74.82,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.19796409999253228,
+          "peak_tree_rss_mib": 74.82,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "mutation_08",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2088,
+      "max_tree_rss_mib": 75.59,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20875240000896156,
+          "peak_tree_rss_mib": 75.59,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_09",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2165,
+      "max_tree_rss_mib": 75.91,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21648210001876578,
+          "peak_tree_rss_mib": 75.91,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_10",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2,
+      "max_tree_rss_mib": 74.69,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20001980004599318,
+          "peak_tree_rss_mib": 74.69,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "mutation_11",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2092,
+      "max_tree_rss_mib": 76.35,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20919120003236458,
+          "peak_tree_rss_mib": 76.35,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "mutation_12",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2138,
+      "max_tree_rss_mib": 76.46,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.2137774999719113,
+          "peak_tree_rss_mib": 76.46,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "mutation_13",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.211,
+      "max_tree_rss_mib": 75.9,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21097070001997054,
+          "peak_tree_rss_mib": 75.9,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_14",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1904,
+      "max_tree_rss_mib": 75.4,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.190429599955678,
+          "peak_tree_rss_mib": 75.4,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_15",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1934,
+      "max_tree_rss_mib": 74.71,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.19339109997963533,
+          "peak_tree_rss_mib": 74.71,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_16",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1901,
+      "max_tree_rss_mib": 75.81,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.19010310003068298,
+          "peak_tree_rss_mib": 75.81,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "mutation_17",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.203,
+      "max_tree_rss_mib": 74.77,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20299390004947782,
+          "peak_tree_rss_mib": 74.77,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_18",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2102,
+      "max_tree_rss_mib": 75.98,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21016810002038255,
+          "peak_tree_rss_mib": 75.98,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_19",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2178,
+      "max_tree_rss_mib": 76.04,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.217792899988126,
+          "peak_tree_rss_mib": 76.04,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_20",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2167,
+      "max_tree_rss_mib": 76.28,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21669819997623563,
+          "peak_tree_rss_mib": 76.28,
+          "sampled_tree_cpu_seconds": 0.4688
+        }
+      ]
+    },
+    {
+      "name": "mutation_21",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2187,
+      "max_tree_rss_mib": 76.35,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21865310001885518,
+          "peak_tree_rss_mib": 76.35,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "mutation_22",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2072,
+      "max_tree_rss_mib": 76.25,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20716380001977086,
+          "peak_tree_rss_mib": 76.25,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "mutation_23",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2077,
+      "max_tree_rss_mib": 76.47,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.2076666000066325,
+          "peak_tree_rss_mib": 76.47,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_24",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2032,
+      "max_tree_rss_mib": 76.46,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20319069997640327,
+          "peak_tree_rss_mib": 76.46,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "mutation_25",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": false,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2014,
+      "max_tree_rss_mib": 74.92,
+      "recognition_stable": false,
+      "runs": [
+        {
+          "error": "pdf_open_failed",
+          "error_type": "ValueError",
+          "seconds": 0.20137299998896196,
+          "peak_tree_rss_mib": 74.92,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "mutation_26",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.1986,
+      "max_tree_rss_mib": 75.2,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.1985901999869384,
+          "peak_tree_rss_mib": 75.2,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_27",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2252,
+      "max_tree_rss_mib": 76.52,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.22518790001049638,
+          "peak_tree_rss_mib": 76.52,
+          "sampled_tree_cpu_seconds": 0.4844
+        }
+      ]
+    },
+    {
+      "name": "mutation_28",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2203,
+      "max_tree_rss_mib": 76.43,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.22031299996888265,
+          "peak_tree_rss_mib": 76.43,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "mutation_29",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.211,
+      "max_tree_rss_mib": 76.6,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.2110236000153236,
+          "peak_tree_rss_mib": 76.6,
+          "sampled_tree_cpu_seconds": 0.4375
+        }
+      ]
+    },
+    {
+      "name": "mutation_30",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2095,
+      "max_tree_rss_mib": 77.18,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.20945610001217574,
+          "peak_tree_rss_mib": 77.18,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "mutation_31",
+      "category": "mutation",
+      "passed": true,
+      "text_exact": true,
+      "line_recall": 0.0,
+      "cer_ignore_whitespace_case": null,
+      "median_seconds": 0.2169,
+      "max_tree_rss_mib": 76.48,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "",
+          "pages": 1,
+          "warnings": [
+            "no_text_layer"
+          ],
+          "seconds": 0.21688010002253577,
+          "peak_tree_rss_mib": 76.48,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 62,
+    "passed": 56,
+    "failed": [
+      "scan_sideways_90",
+      "scan_upside_down",
+      "scan_sideways_270",
+      "scan_skew_7",
+      "scan_skew_15",
+      "scan_speckled"
+    ]
+  }
+}

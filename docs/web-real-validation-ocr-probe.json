@@ -1,0 +1,110 @@
+{
+  "method": "Four pinned original pages, no OCR recognition; real original Form handles with metadata faults; only relevant tests.",
+  "source_sha256": {
+    "sailing_pdf\\document.py": "bb091fa59ecd6864fb0e979db04c3b807b7cf888bf959fd7f6a4a9570fdddb67",
+    "sailing_pdf\\extraction.py": "1e8a4eb314e05f88220818aa307de0baab7bd516a770660025075da643ea49b9",
+    "sailing_pdf\\paper_columnfix.py": "50e7b7f6c55dc0f6d97b735e048e83b0e372447ebeb31a03632d56579ac73a29",
+    "sailing_pdf\\tables.py": "b71a4bd88f782a5120daa0d294beffeb039df8a7a346f1ef1db1f9fb65e9a743",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_form_diagnostics.py": "2b0bd7d040eeafe717267148cbcbd066eeda44b17310121a2321c5cf1f1527c2",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+    "sailing_pdf\\_native.pyd": "1b5e8146d628651e76885581e94c72c58bb3980ab0b206561c64cc3f5f3f9c86",
+    "sailing_pdf\\_native_curved_lines.py": "aee94da9e8c0d56e3f0ef592db27a9ee184f1e313e56e271d657a8b48a8e85e4",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "ea093216adb97d4b4d013cff5d6e91762a2022bb5501db475a83a7ede19c87c0",
+    "sailing_pdf\\_native_mapping.py": "d7b33df522368df3d143abefdf4bd5749497357615e3f4d55fd4865360b27ccd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_panel_zones.py": "f7682ffbbc3f7876d633f59e4ec9e7548d711365cec46d0af6298fb3470024e4",
+    "sailing_pdf\\_native_plot_panels.py": "2ced44fe75cc9895916fb1f8511cbb494c7e4d802695c14a5def1a8284b025e2",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "b3145f848ef62b0a0db958105678bdb16c3997385f70f022faf7e2885a53a86a",
+    "sailing_pdf\\_ocr.py": "7f1139e4d1c37813d78a3533362ea4ddfc8040583a98d1a46a63d0e6df8a0bd7",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_objects.py": "4a79291b90db0c41b747e0ff730cff7e767863578cb40981e3cb5c475539f519",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "e0b945599c4b8a5cf79464a16b3c31e8912127bed1e05c6c50b74ae5b78d9782",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "selected_checks": [
+    {
+      "source": "nist-handbook",
+      "page": 23,
+      "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+      "detected_equal": true,
+      "scale_equal": true,
+      "memo_equal": true,
+      "probe_seconds": 0.0006476999260485172,
+      "scale_seconds": 4.740001168102026e-05
+    },
+    {
+      "source": "kdi-outlook",
+      "page": 113,
+      "input_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+      "detected_equal": true,
+      "scale_equal": true,
+      "memo_equal": true,
+      "probe_seconds": 0.003115000086836517,
+      "scale_seconds": 0.0027685000095516443
+    },
+    {
+      "source": "irs-1040-2025",
+      "page": 1,
+      "input_sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+      "detected_equal": true,
+      "scale_equal": true,
+      "memo_equal": true,
+      "probe_seconds": 0.003455400001257658,
+      "scale_seconds": 0.0019426000071689487
+    },
+    {
+      "source": "tempo-paired-pdf",
+      "page": 17,
+      "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+      "detected_equal": true,
+      "scale_equal": true,
+      "memo_equal": true,
+      "probe_seconds": 0.0008807000704109669,
+      "scale_seconds": 0.0002549999626353383
+    }
+  ],
+  "related_unique_cases_with_passing_evidence": 14,
+  "initial_failures": 4,
+  "intermediate_test_expectation_failure": 1,
+  "execution_ledger": {
+    "pytest_executions_including_failures_and_retries": 19,
+    "original_page_executions_in_pytest": 18,
+    "before_after_original_page_executions": 8
+  },
+  "conservative_total": 45,
+  "preceding_ocr_admission_total": 254,
+  "combined_ocr_checks_conservative_total": 299,
+  "ocr_recognition_executions": 0,
+  "limits": {
+    "cpu_affinity": 1,
+    "worker_memory_mb": 512,
+    "worker_timeout_seconds": 15
+  },
+  "limitations": [
+    "No full OCR accuracy or end-to-end reading-order claim.",
+    "No full corpus/suite/backend rerun.",
+    "Native tesserocr DLL host-policy limitation from prior phase remains."
+  ],
+  "raw_report_sha256": {
+    "web-real-ocr-probe-before.json": "65870d9b03a31bcb9e58bf91ee6a161455c0220d1c9698bd1636ad046f38fb11",
+    "web-real-ocr-probe-after.json": "7a8de50a40680fb16d2d3485c38454b33a20e7e90e4f98dddec2c8c63ef370e0"
+  }
+}

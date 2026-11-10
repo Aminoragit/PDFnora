@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "page": 2,
+  "images": [
+    {
+      "size": [
+        578,
+        771
+      ],
+      "pptx_pixels_equal": true,
+      "rgb_pixels_sha256": "97a7a1a72b290834f8fe10e5bad7546e34cc78926d0c3c0ad756ebd8bcc08076",
+      "png_sha256": "0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b",
+      "source_pptx_member": "ppt/media/image9.png"
+    }
+  ]
+}

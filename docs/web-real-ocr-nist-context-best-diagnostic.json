@@ -1,0 +1,48 @@
+{
+  "source_crop_sha256": "263f6a7ed53eb01f75796a0ccb565b6db08f441c3a933d6b70ab59189eb1d70e",
+  "model_sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+  "model_bytes": 15400601,
+  "code": 0,
+  "seconds": 0.5091772000305355,
+  "rows": [
+    {
+      "text": "Access",
+      "confidence": 93.340454
+    },
+    {
+      "text": "to",
+      "confidence": 94.46859
+    },
+    {
+      "text": "the",
+      "confidence": 94.46859
+    },
+    {
+      "text": "journals",
+      "confidence": 95.031273
+    },
+    {
+      "text": "in",
+      "confidence": 95.995552
+    },
+    {
+      "text": "the",
+      "confidence": 94.786789
+    },
+    {
+      "text": "collections",
+      "confidence": 93.291206
+    },
+    {
+      "text": "of",
+      "confidence": 96.283211
+    },
+    {
+      "text": "the",
+      "confidence": 96.283211
+    }
+  ],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 256,
+  "timeout_seconds": 5
+}

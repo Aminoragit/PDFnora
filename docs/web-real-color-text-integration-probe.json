@@ -1,0 +1,31 @@
+{
+  "seconds": 0.5700459000654519,
+  "texts": [
+    "TEMPO \\",
+    "Tropospheric Emissions:",
+    "Monitoring of Pollution"
+  ],
+  "warnings": [
+    "ocr_color_text_restored"
+  ],
+  "work": {
+    "ocr_color_text_work": {
+      "render_pixels": 675943,
+      "frame_pixels": 74448,
+      "frames": 2,
+      "images": 2,
+      "accepted": 2
+    }
+  },
+  "usage": {
+    "frames": 2,
+    "pixels": 750391
+  },
+  "calls": [
+    {
+      "code": 0,
+      "bytes": 42416,
+      "tsv": "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n1\t1\t0\t0\t0\t0\t0\t0\t396\t94\t-1\t\n2\t1\t1\t0\t0\t0\t16\t16\t364\t62\t-1\t\n3\t1\t1\t1\t0\t0\t16\t16\t364\t62\t-1\t\n4\t1\t1\t1\t1\t0\t16\t16\t364\t27\t-1\t\n5\t1\t1\t1\t1\t1\t16\t16\t192\t27\t91.733215\tTropospheric\n5\t1\t1\t1\t1\t2\t222\t16\t158\t22\t96.299751\tEmissions:\n4\t1\t1\t1\t2\t0\t17\t50\t333\t28\t-1\t\n5\t1\t1\t1\t2\t1\t17\t50\t154\t28\t96.083900\tMonitoring\n5\t1\t1\t1\t2\t2\t183\t50\t27\t22\t96.561371\tof\n5\t1\t1\t1\t2\t3\t222\t50\t128\t22\t96.417450\tPollution\n1\t2\t0\t0\t0\t0\t0\t0\t396\t94\t-1\t\n2\t2\t1\t0\t0\t0\t16\t16\t364\t62\t-1\t\n3\t2\t1\t1\t0\t0\t16\t16\t364\t62\t-1\t\n4\t2\t1\t1\t1\t0\t16\t16\t364\t27\t-1\t\n5\t2\t1\t1\t1\t1\t16\t16\t192\t27\t92.324287\tTropospheric\n5\t2\t1\t1\t1\t2\t221\t16\t159\t22\t96.104927\tEmissions:\n4\t2\t1\t1\t2\t0\t17\t50\t333\t28\t-1\t\n5\t2\t1\t1\t2\t1\t17\t50\t154\t28\t96.102516\tMonitoring\n5\t2\t1\t1\t2\t2\t183\t50\t27\t22\t96.102516\tof\n5\t2\t1\t1\t2\t3\t222\t50\t128\t22\t95.166489\tPollution\n"
+    }
+  ]
+}

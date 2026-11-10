@@ -1,0 +1,16 @@
+{
+  "method": "Ordered visible headers and row labels transcribed from the unmodified official IRS Form 1040 first-page dependents table. Selected anchors are not complete-document ground truth and do not infer blank field values.",
+  "cases": [
+    {
+      "id": "irs-dependents-four-columns-row-labels",
+      "source": "irs-1040-2025",
+      "page": 1,
+      "ocr": "auto",
+      "anchors": [
+        "Dependent 1", "Dependent 2", "Dependent 3", "Dependent 4",
+        "(1) First name", "(2) Last name", "(3) SSN", "(4) Relationship",
+        "(5) Check if lived with you more than half of 2025", "(6) Check if", "(7) Credits"
+      ]
+    }
+  ]
+}

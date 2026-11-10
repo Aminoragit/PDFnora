@@ -1,0 +1,15 @@
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+..................................................                       [100%]
+============================= slowest 5 durations =============================
+6.78s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[samsung-korean-70-text]
+5.60s call     tests/test_web_real.py::test_published_visible_slide_footer_is_preserved[7]
+4.84s call     tests/test_native_geometry.py::test_enormous_native_page_with_stretched_type_stays_bounded_and_intact[1000000000-384]
+4.70s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[nist-handbook-13-words]
+4.39s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[tempo-paired-pdf-7-text]
+554 passed in 178.32s (0:02:58)

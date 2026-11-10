@@ -100,12 +100,14 @@ def run_bounded(command: list[str], data: bytes, *, timeout: float, max_bytes: i
         elif process.poll() is None:
             process.kill()
 
-    def exchange():
+    def send():
         try:
             with process.stdin:
                 process.stdin.write(data)
         except OSError:
             pass
+
+    def receive():
         chunks, size = [], 0
         while chunk := process.stdout.read1(min(65536, max_bytes + 1)):
             size += len(chunk)
@@ -119,10 +121,14 @@ def run_bounded(command: list[str], data: bytes, *, timeout: float, max_bytes: i
     try:
         if os.name == "nt":
             job = _WindowsJob(process, memory_mb)
-        pool = ThreadPoolExecutor(max_workers=1)
-        future = pool.submit(exchange)
+        # Drain stdout while writing stdin: either pipe can fill before the
+        # child consumes its input, especially on short error/progress paths.
+        pool = ThreadPoolExecutor(max_workers=2)
+        writer = pool.submit(send)
+        future = pool.submit(receive)
         try:
             output = future.result(timeout=max(0.001, deadline - time.monotonic()))
+            writer.result(timeout=max(0.001, deadline - time.monotonic()))
         except FutureTimeout:
             raise TimeoutError("process_timeout") from None
         # EOF alone is insufficient: a process can close stdout and keep running.

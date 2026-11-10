@@ -1,0 +1,33 @@
+{
+  "method": "Repair demonstrated float-bound image upsampling on one unchanged published Form diagram page. Three diverse pixel cases first, related failures/clip/stretched/backend checks only; cached references reused.",
+  "source": "dinov2-v2",
+  "selected_page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "runtime_sha256": {"sailing_pdf/extraction.py": "cbb4de75d0c5b29bc5e7cfdc02f0dd53766f1b877a146d710266fae0c5247466"},
+  "runtime_note": "After passing executions, only explanatory text and rejection of extents above 2**24 were added. All exercised non-JPEG dimensions are below that bound (DINOv2 axes <=323), so existing evidence is reused. Probe artifacts retain actual execution-time hashes.",
+  "pytest_execution_counts": {
+    "web-real-image-pixel-initial.xml": 3,
+    "web-real-image-pixel-guards.xml": 3,
+    "web-real-image-pixel-clip-recheck.xml": 1,
+    "web-real-image-pixel-stretched-control.xml": 1,
+    "web-real-image-pixel-alternate.xml": 1
+  },
+  "pytest_executions": 9,
+  "passed_executions": 8,
+  "historical_precondition_failures": 1,
+  "historical_failure_reason": "Exact containment assumption between float32 image bounds and rounded clip bounds failed by about 0.00013pt. Only the setup containment margin changed to 0.001pt; alpha-side assertions stayed unchanged.",
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_bundled_cases_passed": 7,
+  "alternate_engine_cases_passed": 1,
+  "standalone_probes": {"native_clip_metadata": 1, "three_representative_images": 1, "whole_selected_page_image_export": 1},
+  "before": {"rgb_matches": 7, "image_placements": 26, "png_files": 9, "png_bytes": 1392888},
+  "after": {"rgb_matches": 26, "image_placements": 26, "png_files": 5, "png_bytes": 758706, "all_output_alpha_255": true},
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "single_page_seconds": 0.20708349999040365,
+  "general_speedup_claimed": false,
+  "report": "web-real-original-image-pixels-2026-10-30.md",
+  "remaining": ["General pixel preservation for rotated, mirrored, stretched, skewed, complex-color and real soft-mask images", "Multiple consecutive Forms", "Full vector/raster diagram semantics", "Text duplicate/overlap diagnostics and reading order on this new original"]
+}

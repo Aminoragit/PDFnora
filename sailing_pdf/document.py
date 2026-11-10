@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+from dataclasses import replace
 from pathlib import Path
 from typing import Iterable, Iterator
 
@@ -11,10 +12,10 @@ from ._engine import PdfiumError
 from ._lock import serialized
 from .extraction import (
     PNG_COMPRESS_LEVEL, DocumentResult, PageResult, Table, extract_document, extract_page,
-    page_glyphs, page_tables, render_page, upright_lines,
+    page_glyphs, page_tables, render_page, pixel_size, bbox_pixels,
 )
 from .paper_columnfix import (
-    Box, PdfSource, Settings, _analyze, _get_lines, _reads_left_to_right, PageLoader, open_pdf,
+    Box, PdfSource, Settings, PageLoader, open_pdf,
     page_size, read_source,
 )
 
@@ -45,9 +46,9 @@ class Pixmap:
             raise ValueError("pixmap_closed")
         image_format = _image_format(output)
         options = {"compress_level": PNG_COMPRESS_LEVEL} if image_format == "PNG" else {}
-        buffer = io.BytesIO()
-        self._image.save(buffer, format=image_format, **options)
-        return buffer.getvalue()
+        with io.BytesIO() as buffer:
+            self._image.save(buffer, format=image_format, **options)
+            return buffer.getvalue()
 
     def save(self, filename: str | Path) -> None:
         """Save in the format of the file extension; an existing target is never overwritten."""
@@ -107,8 +108,13 @@ class Page:
 
     def __init__(self, document: Document, number: int):
         self._document = document
-        self.number = number
+        self._number = number
         self._memo: dict = {}  # see extraction.extract_page; a document never changes
+
+    @property
+    def number(self) -> int:
+        """Read-only zero-based index; load another Page to select a new index."""
+        return self._number
 
     def _size_and_rotation(self) -> tuple[Box, int]:
         self._document._ensure_open()
@@ -135,10 +141,25 @@ class Page:
     @serialized
     def extract(self, *, dpi: int = 96) -> PageResult:
         self._document._ensure_open()
+        # Validate before dictionary lookup: 96.0 must not alias a cached 96.
+        pixel_size((1.0, 1.0), dpi, self._document.settings, enforce_limit=False)
         results = self._memo.setdefault("results", {})
         if dpi not in results:
-            results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
-        return results[dpi]
+            if results:
+                # This API never renders/exports assets. Its DPI affects only
+                # pixel boxes; all source points, content and diagnostics stay.
+                source = next(iter(results.values()))
+                size = pixel_size((source.width, source.height), dpi, self._document.settings,
+                                  enforce_limit=False)
+                results[dpi] = replace(source, width_px=size[0], height_px=size[1],
+                    blocks=tuple(replace(block, bbox=bbox_pixels(block.rect, dpi, size))
+                                 for block in source.blocks))
+            else:
+                results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
+        result = results[dpi]
+        if result.diagnostics.kind != 'unreadable':
+            self._memo.setdefault('geometry', (Box(0, 0, result.width, result.height), result.rotation))
+        return result
 
     def get_text(self, option: str = "text") -> str | dict | list[tuple]:
         """Text in reading order.
@@ -166,49 +187,14 @@ class Page:
         self._document._ensure_open()
         words = self._memo.get("words")
         if words is None:
-            settings = self._document.settings
-            if settings.ocr == "force":
-                from ._ocr_tables import ordered_words
-                result = self.extract()
-                words = self._memo["words"] = ordered_words(result, self._memo["ocr_lines"][0])
-                return list(words)
-            page = self._document._load(self.number, text_only=True)
-            try:
-                prepared = page_glyphs(page, settings, self._memo)
-                if settings.ocr != "off":
-                    from ._ocr import needs_full_page
-                    if needs_full_page(page, settings, self._memo, prepared[0]):
-                        page.close()
-                        page = self._document._load(self.number, text_only=False)
-                if _reads_left_to_right(prepared[0]) or settings.ocr == "force":
-                    layout = _analyze(page, self.number + 1, settings, (), prepared,
-                                      shared=upright_lines(prepared, settings, self._memo))
-                    if settings.ocr != "off":
-                        from ._ocr import recover
-                        layout = recover(page, layout, prepared[0], settings, self._memo)
-                        if layout.kind == "ocr":
-                            from ._ocr_tables import ordered_words
-                            result = self.extract()
-                            words = self._memo["words"] = ordered_words(result, self._memo["ocr_lines"][0])
-                            return list(words)
-                    if (layout.kind == "two_column" and sum(
-                            p.bbox.width > page_size(page)[0] * .58 for p in layout.paragraphs) >= 3):
-                        result = self.extract()
-                        if result.diagnostics.reading_order_strategy == "thr-hierarchical-1":
-                            from ._ocr_tables import ordered_words
-                            words = self._memo["words"] = ordered_words(result, layout.lines)
-                            return list(words)
-                    blocks = [paragraph.lines for paragraph in layout.paragraphs]
-                else:
-                    blocks = [(line,) for line in _get_lines(*prepared, settings)]
-            finally:
-                page.close()
-            words = self._memo["words"] = tuple(
-                (word.bbox.x0, word.bbox.y0, word.bbox.x1, word.bbox.y1, word.text,
-                 block_no, line_no, word_no)
-                for block_no, lines in enumerate(blocks)
-                for line_no, line in enumerate(lines)
-                for word_no, word in enumerate(line.words))
+            from ._ocr_tables import ordered_words
+            # Resolve the same block/cell ownership once, regardless of which
+            # API is requested first. A separate text-only layout can neither
+            # see table rules nor know which overlapping glyphs were excluded.
+            result = self.extract()
+            if result.diagnostics.kind == 'unreadable':
+                raise ValueError('page_load_failed')
+            words = self._memo['words'] = ordered_words(result, self._memo.get('word_source_lines', ()), self._memo)
         return list(words)
 
     @serialized
@@ -225,7 +211,9 @@ class Page:
             page = self._document._load(self.number)
             try:
                 detected = page_tables(page, self._document.settings, self._memo)
-                if self._document.settings.ocr != "off" and not needs_ocr:
+                from ._form_diagnostics import full_xfa
+                if (self._document.settings.ocr != "off" and not needs_ocr
+                        and not full_xfa(self._document._pdf)):
                     from ._ocr import needs_full_page
                     needs_ocr = needs_full_page(page, self._document.settings, self._memo,
                                                 page_glyphs(page, self._document.settings, self._memo)[0])
@@ -237,6 +225,9 @@ class Page:
             tables = self._memo.get("extracted_tables", tables)
             warnings = (*self._memo.get("extracted_table_warnings", warnings), *(w for w in
                 result.diagnostics.warnings if w in ("ocr_failed", "ocr_unavailable", "ocr_timeout")))
+        probe_warning = self._memo.get('ocr_probe_warning')
+        if probe_warning and probe_warning not in warnings:
+            warnings = (*warnings, probe_warning)
         if strict and warnings:
             raise ValueError(warnings[0])
         return TableList(tables, warnings)
@@ -261,7 +252,7 @@ class Document:
     @serialized
     def __init__(self, source: PdfSource, *, password: str = "", settings: Settings | None = None):
         self._closed = True
-        self.settings = settings or Settings()
+        self._settings = settings or Settings()
         source = read_source(source, self.settings)
         if isinstance(source, Path):
             source = source.resolve()
@@ -271,6 +262,15 @@ class Document:
         self._source, self._password = source, password
         self._loader = PageLoader(self._pdf, source, password, self.settings)
         self._closed = False
+
+    @property
+    def settings(self) -> Settings:
+        """Read-only configuration; open another Document to change it.
+
+        Page analysis and annotation loading share these settings for the full
+        document lifetime. Replacing them would mix cached and fresh results.
+        """
+        return self._settings
 
     def _ensure_open(self) -> None:
         if self._closed:
@@ -349,9 +349,13 @@ class Document:
         if self._closed:
             return
         self._closed = True
-        self._loader.close()
-        self._pdf.close()
-        self._source, self._password = None, ""
+        try:
+            self._loader.close()
+        finally:
+            try:
+                self._pdf.close()
+            finally:
+                self._source, self._password = None, ""
 
     def __enter__(self) -> Document:
         self._ensure_open()

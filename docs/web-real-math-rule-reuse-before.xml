@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.346" timestamp="2026-11-01T16:36:47.345280+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_rule_reuse" name="test_original_table_and_equation_rules_are_read_once" time="0.138"><failure message="assert 2 == 1&#10; +  where 2 = len([([(681.625, 139.7239990234375, 240.90599822998047), (72.39898681640625, 308.86199951171875, 545.1119995117188), (86.0....1119995117188), (744.0, 270.0, 342.0), (730.0, 270.0, 342.0)], [(342.0, 730.0, 744.0), (270.0, 730.0, 744.0)], False)])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000191C1893A80&gt;
+
+    def test_original_table_and_equation_rules_are_read_once(monkeypatch):
+        reference = json.loads(
+            (ROOT / "docs/web-real-two-column-structure-final.json").read_text()
+        )
+        path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == reference["input_sha256"]
+        native_rules, reads = tables.ruling_edges, []
+    
+        def counted(page, **kwargs):
+            result = native_rules(page, **kwargs)
+            reads.append(result)
+            return result
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("rule reuse started OCR")
+    
+        monkeypatch.setattr(extraction, "ruling_edges", counted)
+        monkeypatch.setattr(tables, "ruling_edges", counted)
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(
+            path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+        ) as document:
+            page = document[2]
+            result = page.extract()
+            assert result.text == reference["text"]
+            assert result.markdown == reference["markdown"]
+            assert [list(word) for word in page.get_text("words")] == reference["words"]
+            assert list(result.diagnostics.warnings) == reference["warnings"]
+&gt;           assert len(reads) == 1
+E           assert 2 == 1
+E            +  where 2 = len([([(681.625, 139.7239990234375, 240.90599822998047), (72.39898681640625, 308.86199951171875, 545.1119995117188), (86.0....1119995117188), (744.0, 270.0, 342.0), (730.0, 270.0, 342.0)], [(342.0, 730.0, 744.0), (270.0, 730.0, 744.0)], False)])
+
+tests\test_real_math_rule_reuse.py:43: AssertionError</failure></testcase></testsuite></testsuites>

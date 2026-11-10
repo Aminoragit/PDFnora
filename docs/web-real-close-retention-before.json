@@ -1,0 +1,11 @@
+{
+  "source": ".venv\\web-real-corpus\\tempo-paired.pdf",
+  "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "selected_pages": [
+    1
+  ],
+  "source_bytes_retained_after_close": 11982988,
+  "flat_entries_after_close": 1,
+  "traced_retained_bytes": 11989716,
+  "seconds": 0.011366500053554773
+}

@@ -1,0 +1,80 @@
+{
+  "method": "Unchanged official TEMPO page2 and paired slide XML, independently rendered/transcribed before implementation; one actual native structure failure; selected source-metadata refusals, pure Python analysis and frozen original-code preservation. No corpus suite or dummy PDF.",
+  "report": "web-real-native-paragraphs-2026-11-01.md",
+  "reference": "web-real-paragraph-reference.json",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "runtime_sha256": {
+    "sailing_pdf/_native_paragraphs.py": "0dd396c548a1553653cd002869244ae3b5a786a742460f8e0a5a087efe27e03f",
+    "sailing_pdf/paper_columnfix.py": "3c4d1b56f548276878cf820afee7a6b793e28aebd073f3de1d819ebc8454f1c9",
+    "sailing_pdf/extraction.py": "dbe74ef4d04f4aadea15d676f21afdf72247894a8323bef0fbcfadedd53457c8"
+  },
+  "test_source": "tests/test_real_native_paragraphs.py",
+  "test_source_sha256": "2498e6d6e31306ba30673ea4e144d68c53a0208ebd2e0cabeb396e1871e9a3e8",
+  "junit_files": [
+    "web-real-native-paragraphs-before.xml",
+    "web-real-native-paragraphs-reproduction.xml",
+    "web-real-native-paragraphs-public.xml",
+    "web-real-native-paragraphs-guards.xml",
+    "web-real-native-paragraphs-pure-api.xml",
+    "web-real-native-paragraphs-code.xml"
+  ],
+  "junit_counts": {
+    "tests": 11,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 11,
+  "passed_executions": 9,
+  "historical_actual_structure_failures_resolved": 1,
+  "historical_test_configuration_failures_resolved": 1,
+  "unique_selected_cases": 9,
+  "selected_pdf_page": 2,
+  "paragraphs_before": 6,
+  "independent_expected_paragraphs_after": 18,
+  "work": {
+    "split_blocks": 5,
+    "bullet_starts": 7,
+    "label_starts": 5,
+    "date_footers": 1,
+    "source_wrap_joins": 1,
+    "glyphs": 1026,
+    "paragraphs_before": 6,
+    "paragraphs_after": 18
+  },
+  "source_glyph_characters_indices_geometry_orientation_preserved": 1079,
+  "raw_character_slots_preserved": 1293,
+  "word_geometry_text_global_order_preserved": 165,
+  "block_line_word_numbering_may_change": true,
+  "word_fragment_groups_not_merged_across_lines": true,
+  "native_and_python_analysis_reference_matched": true,
+  "idempotence_preserves_layout_identity": true,
+  "selected_original_page_pytest_extractions": 4,
+  "standalone_cpu_page_attempts": 3,
+  "cpu_probe_configuration_failures": 1,
+  "final_single_cpu_seconds": 0.028259600047022104,
+  "initial_single_cpu_seconds": 0.022577099967747927,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "actual_new_model_batches": 0,
+  "initial_auto_image_ocr_preparation_attempts": 1,
+  "new_poppler_page_renders": 1,
+  "other_internal_rasters_instrumented": false,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "candidate_line_limit": 512,
+  "candidate_glyph_limit": 20000,
+  "general_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Nested/unaligned lists, other bullets and languages, implicit lists",
+    "Center/right dates and general header/footer semantics",
+    "Image-internal text and broad reading-order correctness",
+    "Existing OCR/math/XFA and full peak resource/tail latency evidence"
+  ]
+}

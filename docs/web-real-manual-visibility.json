@@ -1,0 +1,319 @@
+{
+  "method": "Rendered real-page anchors and visible cell references; one bounded subprocess per selected original page; not complete-document accuracy.",
+  "cases": [
+    {
+      "id": "ipcc-multimap-order",
+      "source": "ipcc-synthesis",
+      "page": 30,
+      "ocr": "auto",
+      "seconds": 0.16772649995982647,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        22,
+        355,
+        594,
+        714,
+        1077,
+        2090
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "overlapping_text"
+      ],
+      "text_chars": 3205
+    },
+    {
+      "id": "samsung-emissions-table",
+      "source": "samsung-korean",
+      "page": 62,
+      "ocr": "auto",
+      "seconds": 0.03185060003306717,
+      "checks": {
+        "specified_text_present": true,
+        "table_row_exact": true
+      },
+      "passed": true,
+      "anchor_positions": [],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [],
+      "text_chars": 2344
+    },
+    {
+      "id": "boe-linked-bullets",
+      "source": "boe-stability",
+      "page": 50,
+      "ocr": "auto",
+      "seconds": 0.01680689991917461,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        532,
+        854,
+        917,
+        1175,
+        1333,
+        1570
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [],
+      "text_chars": 2615
+    },
+    {
+      "id": "tempo-team-table-order",
+      "source": "tempo-paired-pdf",
+      "page": 19,
+      "ocr": "auto",
+      "seconds": 0.061376400059089065,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true,
+        "table_shape": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        0,
+        16,
+        58,
+        119,
+        196,
+        246
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "native_occluded_text_removed"
+      ],
+      "text_chars": 2396
+    },
+    {
+      "id": "tempo-photo-negative-control",
+      "source": "tempo-paired-pdf",
+      "page": 3,
+      "ocr": "auto",
+      "seconds": 1.1035035999957472,
+      "checks": {
+        "specified_text_present": true,
+        "no_large_photo_texture_transcript": true
+      },
+      "passed": true,
+      "anchor_positions": [],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "ocr_applied"
+      ],
+      "text_chars": 75
+    },
+    {
+      "id": "geos-mixed-table-prose",
+      "source": "nasa-geos",
+      "page": 5,
+      "ocr": "auto",
+      "seconds": 0.019420299911871552,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true,
+        "table_shape": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        41,
+        92,
+        157,
+        198,
+        263,
+        274,
+        288,
+        346,
+        368,
+        393,
+        420
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [],
+      "text_chars": 2267
+    },
+    {
+      "id": "eclipse-contact-panels",
+      "source": "nasa-eclipse",
+      "page": 17,
+      "ocr": "auto",
+      "seconds": 0.015972699970006943,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        226,
+        246,
+        321,
+        335,
+        452,
+        464,
+        590,
+        602,
+        709,
+        727
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "native_panel_order",
+        "duplicate_text_removed",
+        "overlapping_text"
+      ],
+      "text_chars": 984
+    },
+    {
+      "id": "cern-poster-sections",
+      "source": "cern-poster",
+      "page": 1,
+      "ocr": "auto",
+      "seconds": 0.10644810006488115,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        242,
+        1451,
+        1469,
+        3315,
+        3344,
+        5204,
+        5219
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [],
+      "text_chars": 7445
+    },
+    {
+      "id": "nist-original-scan-ocr",
+      "source": "nist-handbook",
+      "page": 41,
+      "ocr": "force",
+      "seconds": 2.413489800062962,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        77,
+        170,
+        696,
+        962,
+        1126
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "ocr_applied",
+        "ocr_region_refined",
+        "ocr_low_resolution"
+      ],
+      "text_chars": 1911
+    },
+    {
+      "id": "kdi-small-korean-bullets",
+      "source": "kdi-outlook",
+      "page": 113,
+      "ocr": "auto",
+      "seconds": 0.023359699989669025,
+      "checks": {
+        "anchors_present": true,
+        "anchors_ordered": true
+      },
+      "passed": true,
+      "anchor_positions": [
+        10,
+        14,
+        44,
+        117,
+        335,
+        413
+      ],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [],
+      "text_chars": 824
+    },
+    {
+      "id": "tempo-covered-footer",
+      "source": "tempo-paired-pdf",
+      "page": 19,
+      "ocr": "auto",
+      "seconds": 0.058553499984554946,
+      "checks": {
+        "specified_text_present": true,
+        "covered_text_excluded": true
+      },
+      "passed": true,
+      "anchor_positions": [],
+      "missing_anchor_indices": [],
+      "present_anchors_ordered": true,
+      "warnings": [
+        "native_occluded_text_removed"
+      ],
+      "text_chars": 2396
+    }
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "8c58720055231da83902f90080f33b932d9959872dea31fe4f8a0e6c0238f9b7",
+    "sailing_pdf\\paper_columnfix.py": "4bc4455d6357795955d9e49506becc29064a212be00b621d6f1bac611a8fc7e3",
+    "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_visibility.py": "9014a6eb18aff0340a2b663f1b33e3161bc3c88a295012777c6643f69bb3ad6d",
+    "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+    "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+    "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+    "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "reference_sha256": "ed2ea68790b88a9a3059e2b5a762a42d80736fa0ae665bcaf4a4508ab5759a54",
+  "input_sha256": {
+    "ipcc-synthesis": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+    "samsung-korean": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+    "boe-stability": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92",
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+    "nasa-eclipse": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691",
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "nist-handbook": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+    "kdi-outlook": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05"
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11
+  }
+}

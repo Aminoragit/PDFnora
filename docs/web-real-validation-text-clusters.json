@@ -1,0 +1,36 @@
+{
+  "method": "Fix real native ligature deletion without OCR, using one unchanged original page, an independent pypdf name reference, and diverse ownership/resource faults on real native handles. No full suite/corpus.",
+  "source": "dinov2-v2",
+  "page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "runtime_sha256": {
+    "sailing_pdf/_native_text_clusters.py": "b762d68cbe1e10550136484b0b64085a94b5cd0451e8fa756629048067b152f5",
+    "sailing_pdf/_reading_order.py": "908ea6ccd02a9453714906e5bbc6712a73b69fc9b521193acfcafc08996bb259",
+    "sailing_pdf/paper_columnfix.py": "8b0781479d5e129f134ed74695a110de736e66f5827ba922b519435c0f1a117c"
+  },
+  "pytest_execution_counts": {
+    "web-real-text-clusters-initial.xml": 3,
+    "web-real-text-clusters-guards.xml": 3,
+    "web-real-text-clusters-alternate.xml": 1
+  },
+  "pytest_executions": 7,
+  "pytest_failures": 0,
+  "pytest_skipped": 0,
+  "standalone_selected_page_probes": 3,
+  "fixed": {"before_name": "Hénaf", "after_name": "Hénaff", "false_duplicate_characters": 1, "false_distinct_overlap_pairs": 7},
+  "source_glyphs": 2943,
+  "preserved_unique_source_indices": 2943,
+  "native_metadata_characters_queried": 16,
+  "native_metadata_character_budget": 512,
+  "ordinary_path_additional_metadata_queries": 0,
+  "tables": 0,
+  "after_warnings": [],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "single_page_seconds": 0.03297639999072999,
+  "general_speedup_claimed": false,
+  "ocr_executed": false,
+  "report": "web-real-native-text-clusters-2026-10-31.md",
+  "remaining": ["Line-end word/hyphen joining", "Semantic diagram reading order", "Arbitrary fonts and Unicode clusters", "General full-document accuracy and peak-resource performance"]
+}

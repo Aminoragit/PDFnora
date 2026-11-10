@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.686" timestamp="2026-11-02T10:49:52.702771+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_light_text" name="test_original_poster_white_body_is_recovered_with_native_records_preserved" time="0.974"><failure message="AssertionError: assert '40cf51beec50...8016a5e8e047a' == '9b0c8470d949...8b1fdc47d4c4a'&#10;  &#10;  - 9b0c8470d949caf5c174f391eae3a759926d0cefacd44acd9a28b1fdc47d4c4a&#10;  + 40cf51beec50c08d749099852952736c5120fe0dda16fff60e08016a5e8e047a">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000220C5D98050&gt;
+
+    def test_original_poster_white_body_is_recovered_with_native_records_preserved(monkeypatch):
+        import psutil
+    
+        before = _read("web-real-tempo-bullets-before.json")
+        reference = _read("web-real-poster-white-reference.json")
+        path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
+        prefix = external_command()
+        assert prefix, "existing external OCR runtime required for actual inference"
+        batches = []
+        replay_path = os.environ.get("SAILING_PDF_LIGHT_TEXT_REPLAY")
+        replay = json.loads(Path(replay_path).read_text(encoding="utf-8"))["calls"] if replay_path else None
+        run = _ocr.run_bounded
+        aligned = light.render_aligned
+        aligned_pixels = []
+    
+        def checked_aligned(page, box, size):
+            bitmap = aligned(page, box, size)
+            try:
+                with closing(bitmap.to_pil()) as view:
+                    with closing(view.convert("RGB")) as pixels:
+                        digest = hashlib.sha256(pixels.tobytes()).hexdigest()
+                        assert digest == "97a7a1a72b290834f8fe10e5bad7546e34cc78926d0c3c0ad756ebd8bcc08076"
+                        aligned_pixels.append(digest)
+                return bitmap
+            except BaseException:
+                bitmap.close()
+                raise
+    
+        monkeypatch.setattr(light, "render_aligned", checked_aligned)
+    
+        def recognize(command, payload, **kwargs):
+            with closing(Image.open(io.BytesIO(payload))) as image:
+                count = image.n_frames
+                sizes = []
+                for index in range(count):
+                    image.seek(index)
+                    sizes.append(image.size)
+            assert sum(b["frames"] for b in batches) + count &lt;= 12
+            if replay is not None:
+                previous = replay[len(batches)]
+                assert hashlib.sha256(payload).hexdigest() == previous["payload_sha256"]
+                assert [list(size) for size in sizes] == previous["sizes"]
+                code, data = previous["code"], previous["tsv"].encode("utf-8")
+            else:
+                code, data = run(command, payload, **dict(kwargs, memory_mb=256))
+            batches.append(dict(frames=count, sizes=sizes, code=code, payload_sha256=hashlib.sha256(payload).hexdigest(),
+                                tsv=data.decode("utf-8-sig")))
+            return code, data
+    
+        monkeypatch.setattr(_ocr, "run_bounded", recognize)
+        process = psutil.Process()
+        affinity = process.cpu_affinity()
+        process.cpu_affinity(affinity[:1])
+        try:
+            with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+                ocr="auto", ocr_languages="eng", ocr_timeout=10,
+                tesseract_command=prefix[0],
+            )) as document:
+                page = document[1]
+&gt;               result = page.extract()
+                         ^^^^^^^^^^^^^^
+
+tests\test_real_light_text.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_lock.py:21: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+sailing_pdf\document.py:153: in extract
+    results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sailing_pdf\extraction.py:1129: in extract_page
+    layout = recover(page, layout, prepared[0], settings, memo)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sailing_pdf\_ocr.py:790: in recover
+    lines, light_warnings = refine_light_text(page, lines, dimensions, glyphs, scale, command,
+sailing_pdf\_ocr_light_text.py:160: in refine_light_text
+    return refine_color_text(*args, **kwargs, light=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sailing_pdf\_ocr_color_text.py:500: in refine_color_text
+    code, data = run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'stdin', 'stdout', '-l', 'eng', '--oem', ...]
+payload = b'II*\x00\x9c\xfe\x01\x00\x80?\xe0P8$\x16\r\x07\x84BaP\xb8d6\x1d\x0f\x88DbQ8\xa4V-\x17\x8cFcQ\xb8\xe4v=\x1f\x90HdR9$\x...x00\x00\x19\xaa\x00\x00\xd5\xa8\x00\x00\xe9x\x00\x00\xa8\xd0\x05\x00\xc1z\x06\x00\x96#\x07\x00\x00\x00\x00\x00\x00\x00'
+kwargs = {'timeout': 9.230382600100711, 'max_bytes': 4000000, 'env': {'ALLUSERSPROFILE': 'C:\\ProgramData', 'APPDATA': 'C:\\Use...r-plugin"]', 'BROWSER_USE_ACCESS_PIPE_PATH': '\\\\.\\pipe\\codex-app-tools-0a55d790-37ee-4e4e-842f-4aae325c6217', ...}}
+
+    def recognize(command, payload, **kwargs):
+        with closing(Image.open(io.BytesIO(payload))) as image:
+            count = image.n_frames
+            sizes = []
+            for index in range(count):
+                image.seek(index)
+                sizes.append(image.size)
+        assert sum(b["frames"] for b in batches) + count &lt;= 12
+        if replay is not None:
+            previous = replay[len(batches)]
+&gt;           assert hashlib.sha256(payload).hexdigest() == previous["payload_sha256"]
+E           AssertionError: assert '40cf51beec50...8016a5e8e047a' == '9b0c8470d949...8b1fdc47d4c4a'
+E             
+E             - 9b0c8470d949caf5c174f391eae3a759926d0cefacd44acd9a28b1fdc47d4c4a
+E             + 40cf51beec50c08d749099852952736c5120fe0dda16fff60e08016a5e8e047a
+
+tests\test_real_light_text.py:111: AssertionError</failure></testcase></testsuite></testsuites>

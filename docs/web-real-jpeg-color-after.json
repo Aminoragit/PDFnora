@@ -1,0 +1,26 @@
+{
+  "source": "eci-altona-visual",
+  "page": 1,
+  "image_index": 9,
+  "input_sha256": "6b73ff0186bbc19b8896eff545d4102216987bb34af62794fa0844b611031727",
+  "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-after-gefjgjjn\\image-b28218a61697792dc655f1c7a1ca249685a6c02db699e2d9045c2aaf788475bb.png",
+  "size": [
+    403,
+    503
+  ],
+  "rgba_sha256": "ed31b577aa2f2aed0802f4ead10db77bd767afd957ab313a0e46f34bb6504c87",
+  "matches_before_native_render_pixels": true,
+  "queries": {
+    "bitmap": 1,
+    "metadata": 1,
+    "stream_copy": 0
+  },
+  "seconds": 0.05104679998476058,
+  "warnings": [],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "runtime_sha256": {
+    "sailing_pdf/extraction.py": "fc3e4c73fed53a4bc7150fb34ff4e56de03f3f2a5a945278589eee5976cfeed2"
+  }
+}

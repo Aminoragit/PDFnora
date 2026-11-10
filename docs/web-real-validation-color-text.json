@@ -1,0 +1,103 @@
+{
+  "method": "Five small diagnostic input methods on original poster pixels, one automatic region integration, one actual public PDF/PPTX page and diverse frozen actual pixel/TSV controls. No dummy PDF or corpus suite.",
+  "report": "web-real-color-text-2026-11-02.md",
+  "independent_reference": "web-real-tempo-mixed-reference.json",
+  "image_evidence": "web-real-poster-image-evidence.json",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "selected_public_page": 2,
+  "photo_negative_control_page": 3,
+  "original_embedded_pptx_and_pdf_rgb_pixels_equal": true,
+  "runtime_sha256": {
+    "sailing_pdf/_ocr.py": "85ff38961ebd50956914d23533c3736ab6e0859f1b9705f0f80216bde0f48ab1",
+    "sailing_pdf/_ocr_color_text.py": "1dc7c23d44835621423dad79caa26317157cb886386eaaef302ad309d9cbabba",
+    "sailing_pdf/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66"
+  },
+  "test_source": "tests/test_real_color_text.py",
+  "test_source_sha256": "110a9a169c9d57cc3011e83b4265aa6e6683c1e5acb0d950aab65db7156a4572",
+  "junit_files": [
+    "web-real-color-text-public.xml",
+    "web-real-color-text-guards.xml",
+    "web-real-color-text-final-components.xml",
+    "web-real-color-text-pixel-budget.xml"
+  ],
+  "junit_counts": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 12,
+  "passed_executions": 12,
+  "unique_selected_cases": 12,
+  "selected_independent_blue_rows_before": 0,
+  "selected_independent_blue_rows_after": 2,
+  "native_source_glyphs_preserved": 1079,
+  "native_word_geometry_text_order_preserved": 165,
+  "native_independent_paragraphs_preserved": 18,
+  "existing_ocr_word_geometry_text_preserved": 2,
+  "new_ocr_words": 5,
+  "words_before": 167,
+  "words_after": 172,
+  "public_result": "web-real-color-text-after.json",
+  "public_warnings": [
+    "ocr_applied",
+    "ocr_color_text_restored",
+    "ocr_low_confidence",
+    "native_paragraph_boundaries_restored"
+  ],
+  "public_work": {
+    "render_pixels": 675943,
+    "frame_pixels": 74448,
+    "frames": 2,
+    "images": 2,
+    "accepted": 2
+  },
+  "public_model_batches": 2,
+  "public_single_cpu_observed_seconds": 1.3565929000033066,
+  "public_memory_limit_mb": 512,
+  "public_parent_timeout_seconds": 30,
+  "public_shared_ocr_timeout_seconds": 10,
+  "public_color_tiff_bytes": 42416,
+  "actual_model_batches": {
+    "manual_input_conditions": 5,
+    "automatic_region_integration": 1,
+    "public_page": 2
+  },
+  "actual_new_model_batches": 8,
+  "all_manual_probes_cpu_affinity_fixed": false,
+  "public_model_execution_precedes_final_resource_guards": true,
+  "final_normal_path_verified_with_frozen_actual_tsv": true,
+  "partial_frame_cancellation_reserves_pair_pixel_cost_and_closes_created_buffer": true,
+  "duplicate_confident_rows_do_not_start_second_model": true,
+  "native_glyph_and_ocr_overlap_rejected": true,
+  "maximum_rgb_render_pixels": 1000000,
+  "maximum_images": 4,
+  "maximum_regions_per_image": 8,
+  "maximum_region_pixels": 65536,
+  "maximum_row_runs": 50000,
+  "maximum_line_candidates": 128,
+  "maximum_words": 10000,
+  "maximum_compare_work": 250000,
+  "maximum_response_bytes": 4000000,
+  "shared_frame_budget_increased": false,
+  "shared_pixel_budget_increased": false,
+  "shared_deadline_increased": false,
+  "pytest_selected_native_page_loads": 4,
+  "new_photo_control_page_renders": 1,
+  "new_poppler_page_renders": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "other_internal_rasters_instrumented": false,
+  "general_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "White poster body, curved labels, chart text and existing false backslash remain",
+    "No general one-line, neutral-color, rotated or high-confidence-omission recovery",
+    "Two interpolations can share the same recognition error",
+    "Broader reading order, math, XFA and maximum resource/latency coverage incomplete"
+  ]
+}

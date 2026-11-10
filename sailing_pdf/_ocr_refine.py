@@ -7,9 +7,11 @@ import io
 import math
 import re
 import time
+from contextlib import closing
 from dataclasses import replace
 
 from .paper_columnfix import Word
+from ._ocr_frames import release_frames
 
 
 def _hangul(text):
@@ -41,11 +43,21 @@ def refine_spacing(image, lines, dimensions):
     sx, sy = image.width / dimensions[0], image.height / dimensions[1]
     replacements = {}
     for line_index, line in enumerate(lines):
+        if getattr(line, 'axis_label', False):
+            continue
         typical = median([word.bbox.height for word in line.words])
         for word_index, (previous, word) in enumerate(zip(line.words, line.words[1:]), 1):
-            if not (_hangul(previous.text[-1:]) and _hangul(word.text[:1])):
+            numeric = (re.fullmatch(r'\d+(?:[.,]\d*)?', previous.text)
+                       and re.fullmatch(r'\d+(?:[.,]\d+)?[:;.,]?', word.text))
+            numeric_hangul = previous.text[-1:].isdigit() and _hangul(word.text[:1])
+            if not numeric and not numeric_hangul and not (_hangul(previous.text[-1:]) and _hangul(word.text[:1])):
                 continue
             left, right = math.floor(previous.bbox.x1 * sx), math.ceil(word.bbox.x0 * sx)
+            if numeric:
+                # OCR/font bounds can include blank side bearings. Inspect the
+                # inner edges as well as the gap before joining number fragments.
+                padding = max(2, math.ceil(min(previous.bbox.height, word.bbox.height) * sx * .4))
+                left, right = max(0, left - padding), min(image.width, right + padding)
             top = max(0, math.floor(min(previous.bbox.y0, word.bbox.y0) * sy) - 1)
             bottom = min(image.height, math.ceil(max(previous.bbox.y1, word.bbox.y1) * sy) + 1)
             longest = 0
@@ -59,7 +71,10 @@ def refine_spacing(image, lines, dimensions):
                     longest = max(longest, run)
             refined = Word(word.text, word.bbox)
             refined.__dict__.update(word.__dict__)
-            refined.__dict__["space_before"] = longest + 1e-6 >= typical * sx * 0.50
+            trusted_words = (not numeric and not numeric_hangul and min(len(previous.text), len(word.text)) >= 2
+                             and min(getattr(previous, 'confidence', 100), getattr(word, 'confidence', 100)) >= 90)
+            threshold = .40 if trusted_words else .50
+            refined.__dict__["space_before"] = longest + 1e-6 >= typical * sx * threshold
             replacements[line_index, word_index] = refined
     return _replace_words(lines, replacements)
 
@@ -188,19 +203,28 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
     korean = "kor" in settings.ocr_languages.casefold().split("+")
     if not korean and not low_resolution:
         return lines, ()
+    if deadline <= time.monotonic():
+        return lines, ("ocr_refinement_timeout",)
     targets = []
     sx, sy = image.width / dimensions[0], image.height / dimensions[1]
     for line_index, line in enumerate(lines):
         words = line.words
         for word_index, word in enumerate(words):
+            if deadline <= time.monotonic():
+                return lines, ("ocr_refinement_timeout",)
             core = word.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
+            damaged_parenthetical = (korean and re.fullmatch(r'[0-9]+[《》][0-9]+', core)
+                and word_index + 1 < len(words)
+                and re.fullmatch(r'[A-Za-z]{3,24}\)', words[word_index + 1].text))
             candidate = (re.fullmatch(r"[A-Za-z0-9|]{2,16}", core) and
-                         (any(char.isalpha() for char in core) or len(core) >= 4 or "|" in core))
+                         (any(char.isalpha() for char in core) or len(core) >= 4 or "|" in core)) or damaged_parenthetical
             if (not candidate or getattr(word, "confidence", 100) >= (85 if korean else 80)):
                 continue
             before = any(_hangul(w.text) for w in words[max(0, word_index - 2):word_index])
             after = any(_hangul(w.text) for w in words[word_index + 1:word_index + 3])
-            if korean and word_index > 0 and (before or after):
+            if damaged_parenthetical and before:
+                targets.append((line_index, word_index, word, 'parenthetical'))
+            elif korean and word_index > 0 and (before or after):
                 targets.append((line_index, word_index, word, "script"))
             elif low_resolution:
                 targets.append((line_index, word_index, word, "small"))
@@ -213,6 +237,8 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
     crops, pixels = [], 0
     try:
         for _line, _word, word, kind in targets:
+            if deadline <= time.monotonic():
+                return lines, ("ocr_refinement_timeout",)
             box = word.bbox
             margin = 1 if kind == "small" else 2
             bounds = (max(0, math.floor(box.x0 * sx) - margin), max(0, math.floor(box.y0 * sy) - margin),
@@ -223,16 +249,19 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
             pixels += ((bounds[2] - bounds[0]) * factor + 20) * ((bounds[3] - bounds[1]) * factor + 20)
             if pixels > min(settings.max_ocr_pixels, settings.max_page_pixels):
                 return lines, ("ocr_refinement_limit_exceeded",)
-            with image.crop(bounds) as crop:
+            with closing(image.crop(bounds)) as crop:
                 if factor > 1:
-                    with crop.resize((crop.width * factor, crop.height * factor), Image.Resampling.BICUBIC) as high:
+                    with closing(crop.resize((crop.width * factor, crop.height * factor), Image.Resampling.BICUBIC)) as high:
                         crops.append(ImageOps.expand(high, border=10, fill=255))
                 else:
                     crops.append(ImageOps.expand(crop, border=10, fill=255))
+        if deadline <= time.monotonic():
+            return lines, ("ocr_refinement_timeout",)
         with io.BytesIO() as buffer:
             crops[0].save(buffer, format="TIFF", save_all=True, append_images=crops[1:],
                           compression="tiff_lzw")
             payload = buffer.getvalue()
+        release_frames(crops)
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return lines, ("ocr_refinement_timeout",)
@@ -274,7 +303,9 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
                             and score >= getattr(original, "confidence", 100) + 20)
             numeric_marks = (core.isdigit() and re.fullmatch(r"\d+(?:[.,]\d+)+", text)
                              and re.sub(r"[.,]", "", text) == core and score >= 90)
-            if ((valid_script or valid_word or numeric_word or numeric_marks) and score >= (85 if kind == "script" else 90)
+            parenthetical = (kind == 'parenthetical' and re.fullmatch(r'\([A-Za-z]{2,16}', text)
+                             and score >= 95 and score >= getattr(original, 'confidence', 100) + 30)
+            if ((valid_script or valid_word or numeric_word or numeric_marks or parenthetical) and score >= (85 if kind == "script" else 90)
                     and score >= getattr(original, "confidence", 100) + 10):
                 if text == original.text:
                     continue
@@ -287,6 +318,8 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
             warnings.append("ocr_script_refined")
         if "small" in changed:
             warnings.append("ocr_word_refined")
+        if 'parenthetical' in changed:
+            warnings.append('ocr_parenthetical_refined')
         return _replace_words(lines, replacements), tuple(warnings)
     except (OSError, ValueError, KeyError, csv.Error, UnicodeError):
         return lines, ("ocr_refinement_failed",)

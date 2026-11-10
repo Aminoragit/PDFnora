@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.304" timestamp="2026-11-01T00:50:22.302860+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_native_code" name="test_real_algorithm_preserves_grid_and_both_columns_without_changing_words" time="0.077"><failure message="assert 0 == 1&#10; +  where 0 = len([])">def test_real_algorithm_preserves_grid_and_both_columns_without_changing_words():
+        source = json.loads((ROOT / 'docs/web-real-two-column-corpus.json').read_text())['sources'][0]
+        path = ROOT / '.venv/web-real-corpus' / source['filename']
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source['sha256']
+        before = json.loads((ROOT / 'docs/web-real-two-column-before.json').read_text())
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+            page = document[2]
+            result = page.extract()
+            code = [block for block in result.blocks if block.markdown.startswith('```\n')]
+&gt;           assert len(code) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests\test_real_native_code.py:21: AssertionError</failure></testcase></testsuite></testsuites>

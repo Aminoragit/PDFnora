@@ -1,0 +1,81 @@
+{
+  "method": "Same actual native Korean page with different pixel DPI/formats, actual table source coordinates, frozen real hybrid OCR output and invalid cached/cold input checks. No generated PDFs or broad suite.",
+  "report": "web-real-dpi-cache-2026-11-02.md",
+  "source_sha256": {
+    "kdi-outlook": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
+  },
+  "selected_pages": {
+    "kdi-outlook": [
+      113
+    ],
+    "tempo-paired-pdf": [
+      23,
+      2
+    ]
+  },
+  "runtime_source": "sailing_pdf/document.py",
+  "runtime_source_sha256": "33d9b03d27dcca763ca1228a990cc2fc0d5dd4690e08b9cf5d2322dbcc72157f",
+  "test_source": "tests/test_real_page_dpi_cache.py",
+  "test_source_sha256": "b56c1ac050fc00cb1744dacdb4b27b5980e2bf6c6cc3b3a0e31b75c2c876330b",
+  "junit_files": [
+    "web-real-dpi-cache-before.xml",
+    "web-real-dpi-cache-native.xml",
+    "web-real-dpi-cache-controls.xml"
+  ],
+  "junit_counts": {
+    "tests": 5,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 5,
+  "passed_executions": 4,
+  "historical_actual_failures_resolved": 1,
+  "unique_selected_cases": 4,
+  "native_initial_analysis_calls": 2,
+  "native_final_analysis_calls": 1,
+  "native_final_document_page_loads": 1,
+  "native_full_word_records_preserved": 151,
+  "native_text_blocks_preserved": 15,
+  "requested_native_dpi": [
+    144,
+    96
+  ],
+  "requested_table_dpi": [
+    72,
+    300
+  ],
+  "table_cells_rows_and_source_rects_preserved": true,
+  "hybrid_original_ocr_tsv": "web-real-color-text-after.json",
+  "hybrid_requested_dpi": [
+    144,
+    96
+  ],
+  "hybrid_frozen_recognition_calls": 2,
+  "hybrid_analysis_calls": 1,
+  "invalid_dpi_inputs_rejected": [
+    96.0,
+    true,
+    35
+  ],
+  "invalid_cold_dpi_does_not_load_page": true,
+  "closed_document_validation_retained": true,
+  "all_nonpixel_block_fields_text_markdown_and_diagnostics_preserved": true,
+  "geometry_cached_only_for_readable_results": true,
+  "native_handles_cached": false,
+  "actual_new_model_batches": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "original_page_analysis_calls_including_initial_duplicate": 6,
+  "other_internal_rasters_instrumented": false,
+  "selected_pipeline_seconds_measured": false,
+  "peak_rss_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Separate Page objects and export/raster rendering are outside the cache scope",
+    "No general throughput or peak-resource benchmark",
+    "Existing character mapping/OCR errors are preserved by cache consistency checks, not accuracy passes",
+    "Full reading order, mathematical semantics and dynamic XFA remain incomplete"
+  ]
+}

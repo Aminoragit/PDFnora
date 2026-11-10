@@ -3,7 +3,7 @@
 
 Started as ``python -m sailing_pdf._worker`` rather than through
 multiprocessing, so callers need no ``if __name__ == "__main__":`` guard. The
-job (including any password) arrives on stdin and the pickled result leaves on
+job (including any password) arrives on stdin and the JSON result leaves on
 stdout; both pipes belong to the parent process only. The parent rebuilds only
 sailing_pdf's result classes from it, and errors travel as plain (kind, message)
 strings rather than exception objects.
@@ -11,6 +11,7 @@ strings rather than exception objects.
 from __future__ import annotations
 
 import pickle
+import json
 import os
 import sys
 
@@ -21,7 +22,11 @@ def run(job: dict) -> tuple:
 
     with Document(job["source"], password=job["password"], settings=job["settings"]) as document:
         directory = job["directory"]
-        assets = _Assets(directory, document.settings, shared=True) if directory else None
+        budget = None
+        if directory and job.get("asset_budget") is not None:
+            from ._asset_budget import SharedAssetBudget
+            budget = SharedAssetBudget(job["asset_budget"], deadline=job.get("deadline"))
+        assets = _Assets(directory, document.settings, shared=True, budget=budget) if directory else None
         pages = []
         try:
             for index in job["pages"]:
@@ -57,13 +62,23 @@ def main() -> None:
     if os.name != "nt":
         os.environ["_SAILING_PDF_GROUP"] = str(os.getpgrp())
     try:
-        payload = ("ok", run(pickle.load(sys.stdin.buffer)))
+        from .extraction import DocumentResult, ENGINE_VERSION
+
+        job = pickle.load(sys.stdin.buffer)  # Trusted parent input only.
+        pages, created, pixels, images = run(job)
+        result = DocumentResult(job["dpi"], tuple(pages), ENGINE_VERSION)
+        payload = ('{"status":"ok","result":' + result.to_json(
+            indent=None, max_bytes=job["settings"].max_json_bytes)
+            + ',"created":' + json.dumps(created) + ',"pixels":' + str(pixels)
+            + ',"images":' + str(images) + '}')
+        data = payload.encode("utf-8")
     except BaseException as error:  # Reported to the parent, which re-raises it.
-        payload = ("error", report(error))
-    try:
-        data = pickle.dumps(payload)
-    except Exception:
-        data = pickle.dumps(("error", ("RuntimeError", "worker_result_unpicklable")))
+        from ._isolated import _CODE
+
+        kind, message = report(error)
+        if not _CODE.fullmatch(message):
+            message = "pdf_extraction_failed"
+        data = json.dumps(dict(status="error", kind=kind, code=message)).encode("utf-8")
     sys.stdout.buffer.write(data)
     sys.stdout.buffer.flush()
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.464" timestamp="2026-11-02T16:03:55.133306+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_runtime_selection" name="test_auto_fallback_timeout_retains_attempt_provenance" time="0.047"><failure message="assert 0 == 2&#10; +  where 0 = len([])">scan = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/nist-handbook.pdf'), b"level\tpage_num\tblock_num\tpar_num\tline_nu...9\t984\t35\t13\t-1\t\n4\t1\t1\t7\t1\t0\t309\t984\t35\t13\t-1\t\n5\t1\t1\t7\t1\t1\t309\t984\t35\t13\t19.388184\t-33-\n")
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CE44FA5CD0&gt;
+
+    def test_auto_fallback_timeout_retains_attempt_provenance(scan, monkeypatch):
+        path, _tsv = scan
+        monkeypatch.setattr(_ocr_runtime, "_native_unavailable", False)
+        monkeypatch.setattr(_ocr_runtime.importlib.util, "find_spec", lambda _name: object())
+        monkeypatch.setattr(_ocr_runtime, "external_command", lambda *_args: ["existing-tesseract"])
+        calls = []
+    
+        def recognize(command, _payload, **_kwargs):
+            calls.append(command)
+            if len(calls) == 1:
+                return 77, b""
+            raise TimeoutError
+    
+        monkeypatch.setattr(_ocr, "run_bounded", recognize)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="auto", ocr_refine=False)) as document:
+            result = document[40].extract()
+&gt;       assert len(calls) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests\test_real_runtime_selection.py:129: AssertionError</failure></testcase><testcase classname="tests.test_real_runtime_selection" name="test_native_word_runtime_unavailable_is_not_an_ordinary_model_failure" time="0.117" /></testsuite></testsuites>

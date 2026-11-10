@@ -1,0 +1,63 @@
+{
+  "method": "One actual TEMPO table extraction frozen as worker JSON (page number 23->1 only), targeted invalid-field mutations and one actual IRCC isolated-page control. Reuse passed cases; no full suite.",
+  "report": "web-real-worker-validation-2026-11-02.md",
+  "task_ids": [
+    "ISO-02"
+  ],
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "ircc-imm5257e": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
+  },
+  "runtime_source_sha256": {
+    "sailing_pdf/_isolated.py": "8e7d15f0d86430ec7f0239ec6ac242f6895f42ed3d9463b82b1beef294096a3b",
+    "sailing_pdf/_result_validation.py": "19e7daff4d40c18a6b48bc2e101c8a6ad85b7e9d6499ad68a3041ad1c690323d"
+  },
+  "test_source": "tests/test_real_worker_result_validation.py",
+  "test_source_sha256": "d8b486834a6f6f7b449d9b148a30d101fc978fe70284b152628b738a63cfafa8",
+  "reference": "web-real-worker-result-reference.json",
+  "reference_sha256": "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab",
+  "junit_files": [
+    "web-real-worker-validation-before.xml",
+    "web-real-worker-validation-after.xml",
+    "web-real-worker-validation-public.xml",
+    "web-real-worker-validation-limits.xml",
+    "web-real-worker-parser-before.xml",
+    "web-real-worker-parser-after.xml"
+  ],
+  "junit_counts": {
+    "tests": 18,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 18,
+  "passed_executions": 16,
+  "resolved_actual_failures": 2,
+  "unique_final_cases": 15,
+  "actual_pdf_page_extractions": 2,
+  "actual_new_model_batches": 0,
+  "dummy_pdfs_created": 0,
+  "new_downloads": 0,
+  "static_checks": {
+    "ruff_E9_F": "passed",
+    "diff_check": "passed"
+  },
+  "preserved_actual_result_fields": true,
+  "actual_xfa_control_is_static_fallback_only": true,
+  "completion_proven": false,
+  "remaining": [
+    "OS-wide process-tree peak limits and cleanup are separate RES/ISO tasks",
+    "No arbitrary-document accuracy, throughput, peak-memory or exhaustive malformed-payload claim"
+  ],
+  "json_duplicate_keys_and_nonstandard_constants_rejected": true,
+  "invalid_utf8_normalized": true,
+  "surrogate_text_rejected": true,
+  "prior_runtime_source_sha256_before_shared_deadline": {
+    "sailing_pdf/_isolated.py": "27feea725ec673f4d56eb194c327416f14633667268d1635a6c250e0d9716f09",
+    "sailing_pdf/_result_validation.py": "c0e368aac6f28b219872ecf69d2587c58ac4ff05b1edf0d5fcad57117b797697"
+  },
+  "followup": "web-real-validation-isolated-publication.json",
+  "followup_dpi_consistency_checked": true,
+  "historical_counts_scope": "Existing 18 executions for type/parser validation; 6 DPI/public followup executions are listed separately, not silently added to these counts.",
+  "current_code_evidence_applicability": "Original shape/parser checks apply to unchanged validation branches; new DPI/size checks and current successful result restoration are verified by the followup. No unrelated old cases rerun."
+}

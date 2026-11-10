@@ -11,6 +11,40 @@ from pathlib import Path
 HEADER = 'level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n'
 
 
+def _frame_count(frames, pixel_limit):
+    """Inspect at most 65 headers, before decoding pixels or loading models.
+
+    TIFF's n_frames walks the entire directory chain. Admission must stop at
+    the first excess frame, and reject a late pixel overflow before any OCR.
+    """
+    if pixel_limit <= 0:
+        raise ValueError('ocr_pixel_limit')
+    pixels = 0
+    for index in range(65):
+        try:
+            frames.seek(index)
+        except EOFError:
+            if not index:
+                raise ValueError('ocr_frame_limit') from None
+            frames.seek(0)
+            return index
+        if index == 64:
+            raise ValueError('ocr_frame_limit')
+        pixels += frames.width * frames.height
+        if pixels > pixel_limit:
+            raise ValueError('ocr_pixel_limit')
+    raise ValueError('ocr_frame_limit')  # Defensive: never accept an unbounded chain.
+
+
+def _backend():
+    try:
+        import tesserocr
+        return tesserocr
+    except (ImportError, OSError):
+        sys.stderr.write('ocr_backend_unavailable\n')
+        return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('input', nargs='?', choices=('stdin',))
@@ -24,22 +58,22 @@ def main(argv=None):
     parser.add_argument('--version', action='store_true')
     args = parser.parse_args(argv)
     os.environ['OMP_THREAD_LIMIT'] = os.environ['OMP_NUM_THREADS'] = '1'
-    try:
-        import tesserocr
-    except (ImportError, OSError):
-        sys.stderr.write('ocr_backend_unavailable\n')
-        return 77
     if args.version:
-        print(tesserocr.tesseract_version())
+        backend = _backend()
+        if backend is None:
+            return 77
+        print(backend.tesseract_version())
         return 0
     from PIL import Image
     tessdata = Path(__file__).with_name('tessdata')
     try:
         limit = int(os.environ.get('SAILING_PDF_OCR_PIXEL_LIMIT', '8000000'))
         with Image.open(io.BytesIO(sys.stdin.buffer.read())) as frames:
-            if frames.n_frames > 64:
-                raise ValueError('ocr_frame_limit')
-            with tesserocr.PyTessBaseAPI(path=args.tessdata_dir or str(tessdata),
+            count = _frame_count(frames, limit)
+            backend = _backend()
+            if backend is None:
+                return 77
+            with backend.PyTessBaseAPI(path=args.tessdata_dir or str(tessdata),
                     lang=args.l, oem=args.oem, psm=args.psm) as api:
                 for value in args.c:
                     name, setting = value.split('=', 1)
@@ -47,7 +81,7 @@ def main(argv=None):
                         raise ValueError('ocr_variable_invalid')
                 sys.stdout.buffer.write(HEADER.encode())
                 pixels = 0
-                for index in range(frames.n_frames):
+                for index in range(count):
                     frames.seek(index)
                     pixels += frames.width * frames.height
                     if pixels > limit:

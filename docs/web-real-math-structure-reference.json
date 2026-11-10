@@ -1,0 +1,13 @@
+{
+  "method": "Manually transcribed from the unchanged official page and independent Poppler image before implementation. Unicode symbols and explicit script/fraction notation express structure; not a claim of verbatim source TeX.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "image": "assets/dino-iccv2021-page3-original.png",
+  "image_sha256": "ae78dbbcb9293d4eda694c521507c6bbb049ad9a2e43298bf7e4aef14d70988e",
+  "equations": {
+    "(1)": "P_{s}(x)^{(i)} = \\frac{exp(g_{\u03b8_{s}}(x)^{(i)}/\u03c4_{s})}{\u2211_{k=1}^{K}exp(g_{\u03b8_{s}}(x)^{(k)}/\u03c4_{s})}, (1)",
+    "(2)": "min_{\u03b8_{s}} H(P_{t}(x), P_{s}(x)), (2)",
+    "(3)": "min_{\u03b8_{s}} \u2211_{x\u2208{x_{1}^{g},x_{2}^{g}}} \u2211_{\\substack{x^{\u2032}\u2208V\\\\x^{\u2032}\u2260x}} H(P_{t}(x), P_{s}(x^{\u2032})). (3)"
+  }
+}

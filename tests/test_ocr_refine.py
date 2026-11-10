@@ -99,6 +99,39 @@ def test_native_abbreviations_and_high_confidence_text_are_preserved():
     assert result == lines and not warnings
 
 
+@pytest.mark.parametrize('recognized,score,expected', [
+    ('(Example', 97, '추출 (Example Reference)'),
+    ('(Example', 94, '추출 0《12345 Reference)'),
+    ('Example', 99, '추출 0《12345 Reference)'),
+    ('(012345', 99, '추출 0《12345 Reference)'),
+])
+def test_damaged_parenthetical_requires_crop_evidence_and_confidence(recognized, score, expected):
+    damaged = Word('0《12345', Box(50, 10, 100, 30))
+    damaged.__dict__['confidence'] = 32
+    line = _line([Word('추출', Box(5, 10, 40, 30)), damaged, Word('Reference)', Box(105, 10, 180, 30))])
+    def recognition(*_args, **_kwargs):
+        return 0, f'level\tpage_num\tconf\ttext\n5\t1\t{score}\t{recognized}\n'.encode()
+    with Image.new('L', (200, 100), 255) as image:
+        result, _warnings = refine_words(image, [line], (200, 100), ['tesseract', '--psm', '6'],
+            run=recognition, settings=Settings(ocr_languages='kor+eng'), env={}, deadline=time.monotonic() + 2)
+    assert result[0].text == expected
+    assert damaged.text == '0《12345'
+
+
+@pytest.mark.parametrize('font_size', [10, 25, 42])
+@pytest.mark.parametrize('separator', ['', ' '])
+def test_digit_fragment_spacing_uses_actual_pixels(font_size, separator):
+    with Image.new('L', (600, 180), 255) as image:
+        draw, font = ImageDraw.Draw(image), scan_font(font_size)
+        draw.text((20, 30), '01', font=font, fill=0)
+        second_x = 20 + draw.textlength('01' + separator, font=font)
+        draw.text((second_x, 30), '1:', font=font, fill=0)
+        first_box = Box(*draw.textbbox((20, 30), '01', font=font))
+        second_box = Box(*draw.textbbox((second_x, 30), '1:', font=font))
+        result = refine_spacing(image, [_line([Word('01', first_box), Word('1:', second_box)])], image.size)
+        assert result[0].text == '01' + separator + '1:'
+
+
 @pytest.mark.parametrize("reason", ["timeout", "pixels", "process"])
 def test_refinement_is_bounded_and_keeps_original_on_failure(reason):
     settings = Settings(ocr_languages="kor+eng", max_ocr_pixels=1 if reason == "pixels" else 8_000_000)

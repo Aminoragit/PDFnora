@@ -1,0 +1,40 @@
+[
+  {
+    "index": 2691,
+    "char": "P",
+    "object_text_bytes": 4,
+    "font_bbox": [
+      0,
+      50,
+      68,
+      114
+    ],
+    "font_mask_size": [
+      68,
+      64
+    ],
+    "source_ink_size": [
+      30,
+      31
+    ]
+  },
+  {
+    "index": 4476,
+    "char": "X",
+    "object_text_bytes": 4,
+    "font_bbox": [
+      0,
+      50,
+      92,
+      140
+    ],
+    "font_mask_size": [
+      92,
+      90
+    ],
+    "source_ink_size": [
+      41,
+      43
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "method": "Compiler-absent Linux build before/after wheel-tag fix. Compare actual package member bytes to reuse native OCR/runtime results without repeating recognition.",
+  "before_wheel": "sailing_pdf-0.5.0-cp310-abi3-linux_x86_64.whl",
+  "before_sha256": "ba1890b2b6d65d6ee83f266430bbd85ecb4aa7bdeea53d609891432b911a26c6",
+  "after_wheel": "sailing_pdf-0.5.0-py3-none-any.whl",
+  "after_sha256": "31a0d729c3986b48603d8b914754a2194f88e17855cb3344eca0f6a4014383d4",
+  "source_setup_sha256": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152",
+  "all_package_members_identical": true,
+  "package_members": 105,
+  "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+  "native_extensions": [],
+  "engine_libraries": [],
+  "new_actual_ocr_calls": 0
+}

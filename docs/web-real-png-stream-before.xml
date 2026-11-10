@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.661" timestamp="2026-11-02T09:38:35.428770+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_png_stream_lifetime" name="test_actual_png_queue_closes_stream_and_transferred_image[write]" time="0.102"><failure message="assert (1 == 1 and False)&#10; +  where 1 = len([&lt;test_real_png_stream_lifetime._streams.&lt;locals&gt;.Tracked object at 0x0000023FD6D75B20&gt;])&#10; +  and   False = &lt;test_real_png_stream_lifetime._streams.&lt;locals&gt;.Tracked object at 0x0000023FD6D75B20&gt;.closed">tests\test_real_png_stream_lifetime.py:80: in test_actual_png_queue_closes_stream_and_transferred_image
+    assert len(streams) == 1 and streams[0].closed
+E   assert (1 == 1 and False)
+E    +  where 1 = len([&lt;test_real_png_stream_lifetime._streams.&lt;locals&gt;.Tracked object at 0x0000023FD6D75B20&gt;])
+E    +  and   False = &lt;test_real_png_stream_lifetime._streams.&lt;locals&gt;.Tracked object at 0x0000023FD6D75B20&gt;.closed</failure></testcase></testsuite></testsuites>

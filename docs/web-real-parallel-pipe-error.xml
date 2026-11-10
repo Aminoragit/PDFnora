@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.174" timestamp="2026-11-02T16:46:54.228554+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_process_pipe_lifetime" name="test_worker_read_error_unblocks_large_input_writer" time="0.112" /></testsuite></testsuites>

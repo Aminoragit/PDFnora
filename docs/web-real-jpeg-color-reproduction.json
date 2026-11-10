@@ -1,0 +1,28 @@
+{
+  "source": "eci-altona-visual",
+  "page": 1,
+  "index": 9,
+  "pixels": [
+    403,
+    503
+  ],
+  "mode": "CMYK",
+  "colorspace": 3,
+  "export": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\image-7dd64a4c0ba499cd24eb5a08e93efaf58c35508b310c7d045e74d62c7d78a194.jpg",
+  "native_render": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\pdf-render.png",
+  "raw_vs_render_mae": [
+    141.64456930871347,
+    96.29873365267453,
+    145.40660256821354
+  ],
+  "box": [
+    341.6099548339844,
+    687.8799285888672,
+    417.7689514160156,
+    782.9369354248047
+  ],
+  "page_size": [
+    1250.551025390625,
+    901.8899536132812
+  ]
+}

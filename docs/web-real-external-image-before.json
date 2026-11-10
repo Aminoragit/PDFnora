@@ -1,0 +1,35 @@
+[
+  {
+    "source": "cern-poster",
+    "page": 1,
+    "case": "page90",
+    "form": null,
+    "rotation": 90,
+    "size": [
+      225,
+      225
+    ],
+    "format": "JPEG",
+    "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\external-orientation-before-zxnagv9d\\image-72683ddb3f656d759a263c6f7d5cc7303b04bad9e3be75b8002f3e65262fbdf7.jpg"
+  },
+  {
+    "source": "dinov2-v2",
+    "page": 4,
+    "case": "form_reflection",
+    "form": [
+      -1.0,
+      0.0,
+      0.0,
+      1.0,
+      472.0010070800781,
+      566.1389770507812
+    ],
+    "rotation": 0,
+    "size": [
+      298,
+      298
+    ],
+    "format": "PNG",
+    "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\external-orientation-before-8cp16i5l\\image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png"
+  }
+]

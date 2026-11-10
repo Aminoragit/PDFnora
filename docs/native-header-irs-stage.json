@@ -1,0 +1,116 @@
+{
+  "source": "irs-1040-2025",
+  "page": 1,
+  "input_sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+  "baseline_source_sha256": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+  "current_source_sha256": "a51ed2b2b810517ebde9516c09bd0bdb6e04854afa5f02a90fc902fed25d67da",
+  "original_page_executions": 1,
+  "root_calls_captured": 1,
+  "metadata_replays": 2,
+  "decisions": [
+    {
+      "narrow": 3,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    },
+    {
+      "narrow": 4,
+      "candidates": 1,
+      "old_start_comparisons": 4,
+      "new_start_comparison_upper_bound": 4
+    },
+    {
+      "narrow": 2,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    },
+    {
+      "narrow": 2,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    },
+    {
+      "narrow": 1,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    },
+    {
+      "narrow": 22,
+      "candidates": 14,
+      "old_start_comparisons": 308,
+      "new_start_comparison_upper_bound": 58
+    },
+    {
+      "narrow": 22,
+      "candidates": 13,
+      "old_start_comparisons": 286,
+      "new_start_comparison_upper_bound": 57
+    },
+    {
+      "narrow": 21,
+      "candidates": 12,
+      "old_start_comparisons": 252,
+      "new_start_comparison_upper_bound": 54
+    },
+    {
+      "narrow": 20,
+      "candidates": 11,
+      "old_start_comparisons": 220,
+      "new_start_comparison_upper_bound": 51
+    },
+    {
+      "narrow": 19,
+      "candidates": 10,
+      "old_start_comparisons": 190,
+      "new_start_comparison_upper_bound": 48
+    },
+    {
+      "narrow": 3,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    },
+    {
+      "narrow": 16,
+      "candidates": 9,
+      "old_start_comparisons": 144,
+      "new_start_comparison_upper_bound": 41
+    },
+    {
+      "narrow": 14,
+      "candidates": 8,
+      "old_start_comparisons": 112,
+      "new_start_comparison_upper_bound": 36
+    },
+    {
+      "narrow": 3,
+      "candidates": 0,
+      "old_start_comparisons": 0,
+      "new_start_comparison_upper_bound": 0
+    }
+  ],
+  "replays": [
+    {
+      "elements": 61,
+      "seconds": {
+        "before": 0.0008189999498426914,
+        "current": 0.000646800035610795
+      },
+      "keys_paths_warnings_equal": true
+    }
+  ],
+  "limits": {
+    "cpu_affinity": 1,
+    "memory_mb": 512,
+    "worker_timeout": 15
+  },
+  "note": "Trace used only during input capture; replay timings are untraced single calls in fixed old/new order. No general speedup or whole-page timing claim.",
+  "comparison_counts_are_derived_from_observed_regions": true,
+  "derived_total_old_start_comparisons": 1516,
+  "derived_total_new_start_comparison_upper_bound": 349,
+  "multi_candidate_regions": 7
+}

@@ -1,0 +1,30 @@
+{
+  "condition": "User global AGENTS rule 7 forbids exceeding 300 cases without an explicit scope change; no reply to the concrete maximum-8 request has arrived.",
+  "recurrence": "The same execution-budget condition has persisted for three consecutive goal turns: proposal review/request, authorized implementation and test preparation, current verification audit.",
+  "completed": [
+    "Reviewed deadline guards applied to three runtime files",
+    "Seven concrete unit cases written",
+    "AST/Ruff/diff static checks passed in prior turn",
+    "Current source and test hashes match the pending-verification manifest"
+  ],
+  "remaining": [
+    "Execute seven named deadline/resource cases",
+    "If a case fails, fix its cause and rerun within the separately requested one-case reserve",
+    "Do not claim overall PDF speed, accuracy, reading order or CPU readiness complete from static evidence"
+  ],
+  "additional_test_executions_this_turn": 0,
+  "current_conservative_total": 300,
+  "requested_maximum": 308,
+  "impasse": "Runtime validation is required for these code changes. Further unchecked edits or relabeling this continuous OCR validation as a new batch would not resolve it.",
+  "completion_proven": false,
+  "blocked_audit_passed": true,
+  "resolution": {
+    "date": "2026-10-30",
+    "explicit_scope_change": "추가 최대 8건 실행 허용",
+    "executed": 7,
+    "passed": 7,
+    "conservative_total": 307,
+    "prior_verification_blocker_resolved": true,
+    "completion_proven": false
+  }
+}

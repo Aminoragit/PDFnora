@@ -80,7 +80,7 @@ output/
   document.md          # 阅读顺序文本、表格、相对图片链接
   document.json        # 页面、块、坐标、表格单元格、诊断
   page-0001.png        # 页面预览（render_pages=False / --no-render 跳过）
-  image-<sha256>.jpg   # 内嵌 JPEG 原样保存
+  image-<sha256>.jpg   # 正向轴对齐且不透明的JPEG保留原始字节
   image-<sha256>.png   # 其他内嵌图片（extract_images=False / --no-images 跳过）
 ```
 
@@ -103,9 +103,13 @@ output/
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`：`text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | 仅文本布局分析（`LayoutResult`） |
 
-在同一个 `Page` 对象上调用的方法共享字形、行和表格的计算。结果与调用顺序无关；在每页依次调用 `words`、`text`、`find_tables()` 和 `markdown` 时，9 份文档的用时为 0.3.3 的 0.38 倍。
+同一个 `Page` 对象上的方法共享字形、行和表格计算。开发版 `words` 也复用最终正文和单元格的行，因此首次调用可能包含表格检测；后续 `text`、`find_tables()` 和 `markdown` 复用结果。无需表格检测的原生正文可使用 `analyze_pdf()` 或 `extract(..., tables=False)`。
 
-表格的 `rows` 和 Markdown 将合并单元格表示为含空位置的矩形矩阵（合并单元格的文字在首个位置），合并范围在 `Table.cells` 和 JSON `blocks[].cells` 的 `row_span`、`column_span` 中。
+开发版 `analyze_pdf()` 和 `analyze_page()` 也检查被覆盖的原生文字，并应用分区的最终阅读顺序。`analyze_pdf()` 和关闭表格的提取仅为文字稀少、覆盖或重复面板候选页面重新加载矢量几何；普通正文保留纯文本解析。原生分析 API 无论 `Settings.ocr` 取何值都不运行 OCR，扫描件和基于 OCR 的字符映射修复请使用 `extract()`。[原始文档 706 页验证](web-real-native-reading-2026-10-29.md)记录了范围和限制。
+
+遇到图表线或其他标签重叠的覆盖候选时，会在内存中临时停用源文本对象并比较像素。只有停用时该字符区域不变，且恢复后的渲染与初始渲染完全一致，才排除该字符。基础检查与差分检查共用每页 64 次渲染、100 万像素和 2 秒的预算；不执行 OCR，也不保存 PDF。API 不可用时保留不确定字符。参见[原始文档像素对照与故障恢复验证](web-real-differential-2026-10-29.md)。
+
+表格的 `rows` 保持矩形矩阵，合并单元格文字位于首格，合并范围保留在 `Table.cells` 和 JSON `blocks[].cells` 中。开发版文本输出不再重复被合并单元格覆盖的位置。合并关系明确时，Markdown 使用带 `rowspan`、`colspan` 的 HTML `table`。保留真正的空单元格；合并重叠且关系不明确时保留原来的矩形输出。
 
 ```python
 for table in page.find_tables():
@@ -166,7 +170,7 @@ sailing-pdf protected.pdf --ask-password
 
 - 由每个字形的 PDFium 坐标构建行、行片段和段落；根据栏距两侧重复出现的行判断双栏。通栏标题和行把页面分成若干区段，每个区段按**左栏自上而下、右栏自上而下、再到通栏行**的顺序阅读。段落在垂直间距、编号标题和字号变化（标题、图注、脚注）处分开。
 - 每页独立判断；后面的表单或表格页不会改变前面的论文页。
-- `/Rotate` 页面只要文字在屏幕上从左向右阅读，就按同样方式处理。以竖排、侧放或从右向左文字为主的页面保留 PDFium 的内容顺序。
+- `/Rotate` 页面只要文字在屏幕上从左向右阅读，就按同样方式处理。开发版可恢复直立 CJK 字形组成的重复竖列：先上方分段，再从右列向左逐列向下读（`native_vertical_cjk`）。短横排页眉和页码也保留。边界不明确或工作预算不足时保留原内容顺序。竖排表格、注音及任意混合排版仍未支持（[原件验证](web-real-cjk-vertical-2026-10-30.md)）。其他未支持方向保持 PDFium 内容顺序。
 - 横排页面中的旋转字形（arXiv 页边印记、图表的竖排坐标轴标题、示意图的竖排标签）不混入横排行，而是作为完整段落放在页面文本之后；若位于表格单元格内则归入该单元格。逐字旋转但基线水平的文字（如某些软件的斜体）保留在正文中。
 - 三栏及以上的正文页面（IRS 说明、统计报告等）判定为 `multi_column`：通栏标题下的每个区段按栏从左到右阅读。由短单元格排列成的表格页保持行顺序。
 - 已填写的表单值和文本注释在原位置读出（如 "Applicant name: Jane Q Example"）。PDFium 在同一文件的第二个副本中扁平化注释，只有原页面的字符全部保留时才使用扁平化结果。原文件不会改变。
@@ -174,17 +178,45 @@ sailing-pdf protected.pdf --ask-password
 
 ## 诊断与警告
 
-诊断 `kind`：`two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
+开发版可在竖直分隔线的上下端点反复对齐、至少三列都有短文本时，恢复横排比较表
+（`native_vertical_rule_table`）。纯数字刻度、长句多栏和跨越分隔线的文字被排除。
+这不是通用竖排表格支持（[原件验证](web-real-open-columns-2026-10-30.md)）。
 
-警告：`no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+开发版可在位置和原始字符槽同时确认时，把单个汉字上方的小假名保留在完整正文行之后
+（`native_ruby_reading_order`）。不会删除注音或添加原文没有的括号。对应关系不明确或
+预算耗尽时保持原结果。此功能不是 HTML ruby 标签或通用竖排注音恢复（[原件验证](web-real-cjk-ruby-2026-10-30.md)）。
+
+白色背景上连续的细图表线使用分散标签 OCR，并依据像素确认的重复坐标轴，将各图的刻度按行排列。短图例代码的字母→数字修复要求重复格式、两幅放大图识别一致且置信度提高；已有数字保持不变。与区域重读共享时间、64 帧和像素预算。[原始图表验证](web-real-chart-2026-10-29.md)也记录了未解决的纵轴标签。
+
+诊断 `kind`：`two_column`、`single_column`、`blank`、`multi_column`、`regional`、`native_panels`、`rotated_text`、`ocr`、`hybrid_ocr`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unsupported_xfa`、`unreadable`。`native_panels` 和 `native_panel_order` 表示将重复矢量面板内的标题与对应正文组合后的结果。`rotated_text` 根据字形角度和文字前进方向，无需 OCR 即可恢复统一旋转正文的阅读顺序。坐标仍以原始可见页面为准。
+
+完整 XFA 表单返回 `unsupported_xfa` 和 `xfa_dynamic_content_not_extracted`。
+文本、页数和图像可能仅为静态备用画面，不代表已提取动态表单正文。
+不执行 XML/脚本表单布局，即使 `ocr='force'` 也跳过备用画面的重复识别。
+保留静态文本，`find_tables(strict=True)` 会抛出上述警告。
+带静态 PDF 页面的 XFAF 仍可提取，但不验证动态计算或字段含义。
+请查看 JSON 的 `diagnostics`；纯文本输出本身不传递警告。
+
+图像导出按页共享100,000个对象和15层遍历预算，包含被过滤的文本、路径与Form对象。超限时记录`image_object_limit_exceeded`并停止该页剩余图像的遍历，保留已提取的正文和图像。
+
+保持原始宽高比的正向非JPEG图像按原始像素尺寸渲染，避免浮点误差导致的放大与重采样，同时保留蒙版和裁剪。[真实原件像素验证](web-real-original-image-pixels-2026-10-30.md)。
+
+已正确展开为Unicode字符的`ff`、`fi`等连字无需OCR即可保留。删除重叠字符前检查所属文本对象与原点；无法判断的共享字符组合会保留并提示重叠。[连字保留验证](web-real-native-text-clusters-2026-10-31.md)。
+
+警告：`no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`text_orientation_corrected`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_object_limit_exceeded`、`image_extraction_failed`。
+
+父Form及页面变换对轴旋转、镜像使用精确像素转置，对一般角度、斜切、不均匀缩放使用预算内逆变换，转换后的JPEG保存为PNG。解码前检查最终尺寸；超大输出以`image_skipped_pixel_limit`跳过，奇异或无法表示的变换以`image_external_transform_not_applied`跳过。[验证范围](web-real-image-affine-2026-10-31.md)。
+
+仅对已确认的DeviceRGB、DeviceGray保留原始JPEG字节。CMYK、ICC等复杂或无法读取的色空间使用现有PDF渲染结果保存为PNG。不保证特殊Decode、EXIF及所有配置文件的颜色完全一致。[真实色彩验证](web-real-jpeg-color-2026-10-31.md)。
 
 ## 局限与处理限制
 
+- `text_scale_normalized` 表示已规范化极小或大型文字的内部布局单位。正文、单词和表格单元格仍返回原始可见页面坐标。字形角度足以确认方向时，统一旋转 90、180 或 270 度的原生表格也可无需 OCR 恢复。
 - PDFium 无法打开的损坏文件以 `pdf_open_failed` 失败：pdf.js 回归语料 678 个文件中有 8 个。其中 PyMuPDF 能恢复内容的只有 1 个（Brotli 压缩，PDF 2.0 新滤镜）。
 - 默认内置韩语、英语 OCR 和 THR，处理无可用文本层的扫描及混合页面。pip 包含引擎和语言数据，运行时不下载模型（[配置](ocr-and-isolation.md)）。
 - 支持区域间栏数变化、重叠 OCR 框、面板和编号片段；模糊的自由布局和低质量扫描仍需检查。
-- 表格第一行作为 Markdown 表头。真正的空单元格是文字为 "" 的单元格；没有任何单元格覆盖的位置（如 L 形表格空出的角）没有单元格。绘制的框线重叠时，单元格也可能重叠。被 CropBox 截断的表格会跳过并给出警告。
-- 带 SMask 的 JPEG 原样导出，不含透明度（与 PyMuPDF 的 `extract_image()` 相同）。
+- 普通矩形表格的第一行作为 Markdown 表头。合并单元格的 HTML 表格不会擅自指定表头。真正的空单元格是文字为 "" 的单元格；没有任何单元格覆盖的位置（如 L 形表格空出的角）没有单元格。绘制的框线重叠时，单元格也可能重叠。被 CropBox 截断的表格会跳过并给出警告。
+- JPEG也会在像素预算内渲染以检查透明度。对象矩阵为正向轴对齐且不透明时保留原始JPEG字节；旋转、镜像、斜切或蒙版等产生透明度时保存渲染后的PNG。JPEG同样受`max_image_pixels`及解码前总像素上限约束，比之前不解码的直接复制增加了处理成本。[蒙版验证](web-real-jpeg-masks-2026-10-31.md)、[原件方向验证](web-real-jpeg-orientation-2026-10-31.md)。
 
 ### 默认限制
 
@@ -199,7 +231,7 @@ sailing-pdf protected.pdf --ask-password
 | DPI | 36–300 |
 
 - 超出文档级限制时失败而不截断。单个页面或单张图片的问题（无法加载、超出渲染或解码预算、没有可渲染区域）只跳过该项，并给出页面警告。
-- 表格检测每页限制为 25 万条路径线段、10 万个框线交点、每个阶段（交点检查、单元格搜索、字符分配）400 万步。超出时该页不再查找框线表格，给出 `vector_graphics_too_complex_for_tables`（无框线表格为 `text_too_complex_for_tables`）警告，文字保留在正文中。这样几 KB 的密集网格不会耗费数十秒和数 GB 内存；这些限制至少是实际文档所需的 8 倍。
+- 表格检测每页限制为遍历页面/Form 对象 10 万个、嵌套深度 15、路径线段 25 万条、交点 10 万个、各阶段（交点检查、单元格搜索、字符分配）400 万步。文字、图像、空 Form 和空句柄均计入共享对象预算，在获取子对象前扣除。超限或对象数为负时丢弃部分线条，给出 `vector_graphics_too_complex_for_tables`（无框线表格为 `text_too_complex_for_tables`）警告，文字保留在正文中。部分原本的观测余量不代表对所有 PDF 的保证。
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
@@ -221,7 +253,7 @@ python benchmarks/conservation.py your.pdf   # 检查文字有无丢失或重复
 python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.14.0）
 ```
 
-- 测试只使用合成 PDF。韩文测试在 Windows 上自动使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`（否则跳过该测试）。
+- 除现有合成 PDF 回归测试外，`tests/test_web_real.py` 会校验 SHA-256 并直接测试官方发布的未修改 PDF。运行 `python benchmarks/web_corpus.py --download` 准备原件缓存；缺少原件时跳过相应测试。新的真实文档精度和性能验证不生成 PDF 输入。韩文测试在 Windows 使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`。
 - `tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。
 - 使用上述命令在本地运行测试。GitHub Actions 仅手动运行，不在 push、PR 或定时计划时触发。需要各平台引擎和 wheel 时手动运行 `release.yml`；手动指定 `v*` 标签运行时附加到发布版。
 

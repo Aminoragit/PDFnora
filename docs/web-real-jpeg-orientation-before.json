@@ -1,0 +1,44 @@
+[
+  {
+    "index": 8,
+    "source_size": [
+      286,
+      395
+    ],
+    "matrix": [
+      0.0,
+      -212.53375244140625,
+      326.3695373535156,
+      0.0,
+      599.447998046875,
+      1200.4736328125
+    ],
+    "output_size": [
+      286,
+      395
+    ],
+    "format": "JPEG",
+    "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-orientation-pnwtn_a4\\image-e8bdc38517634a8589b33057692c2398ae71ff843568704b70811d191cdd889e.jpg"
+  },
+  {
+    "index": 19,
+    "source_size": [
+      1536,
+      2048
+    ],
+    "matrix": [
+      0.0,
+      193.73455810546875,
+      -276.2857666015625,
+      -0.0,
+      2378.846435546875,
+      969.36181640625
+    ],
+    "output_size": [
+      2191,
+      1536
+    ],
+    "format": "PNG",
+    "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-orientation-idgxyvzv\\image-6efdd936ad11d64fb3ec9ce30e6b1a29e36c3b19ab5fd36a58003d836a89d6b1.png"
+  }
+]

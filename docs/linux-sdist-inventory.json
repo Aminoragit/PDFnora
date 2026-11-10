@@ -1,0 +1,24 @@
+{
+  "method": "Actual source-distribution inventory against current source; no extraction or model execution.",
+  "archive": "sailing_pdf-0.5.0.tar.gz",
+  "archive_sha256": "5535f19e7d5405bdcf295e3d4ad11e449cc56908294606e5e6664b59828646ba",
+  "required_member_sha256": {
+    "sailing_pdf/_native.c": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+    "sailing_pdf/_isolated.py": "8e7d15f0d86430ec7f0239ec6ac242f6895f42ed3d9463b82b1beef294096a3b",
+    "sailing_pdf/_ocr_light_text.py": "e115575c27a04192e165711b405bf844a7bad7ea73f102b5df449c5ca84a940e",
+    "sailing_pdf/_result_validation.py": "19e7daff4d40c18a6b48bc2e101c8a6ad85b7e9d6499ad68a3041ad1c690323d",
+    "sailing_pdf/tessdata/eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "sailing_pdf/tessdata/kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+    "sailing_pdf/tessdata/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "sailing_pdf/tessdata/NOTICE": "ea58d81db787f6bb14cfb5a6541958f8690cb7d0f0d92686289a3a6b8366a2af",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "d075f5f518704561135d4355af1c08d7e2cbdd58398781da51df6f9559fa6081",
+    "THIRD_PARTY_NOTICES.md": "b2cbed10ee77ef92b04a3ff26d00f7a4033a7f287cb9ad715230863508150fa1",
+    "MANIFEST.in": "92f5d8324cea0ef420253fb17eb3e8bba747a0b24e084eb9c229e8186e6694f3",
+    "setup.py": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152"
+  },
+  "binaries_excluded": [],
+  "member_count": 244,
+  "archive_built_once": true,
+  "first_wheel_attempt": "tool setup failure: read-only /root/.cache; no-cache retry only"
+}

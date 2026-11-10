@@ -21,6 +21,7 @@ from pathlib import Path
 
 from setuptools import Extension, setup
 from setuptools.command.build_py import build_py
+from setuptools.command.bdist_wheel import bdist_wheel
 from setuptools.dist import Distribution
 
 ROOT = Path(__file__).resolve().parent
@@ -95,6 +96,29 @@ class EngineDistribution(Distribution):
         return ENGINE is not None or super().has_ext_modules()
 
 
+class WheelFromBuiltArtifacts(bdist_wheel):
+    """A failed optional C build must not require a CPython ABI or platform."""
+
+    def run(self):
+        if not self.skip_build:
+            self.run_command("build")
+        extension = self.get_finalized_command("build_ext")
+        built = [ext for ext in self.distribution.ext_modules or ()
+                 if Path(extension.get_ext_fullpath(ext.name)).is_file()]
+        self.distribution.ext_modules = built
+        self._built_extensions = bool(built)
+        self.root_is_pure = ENGINE is None and not built
+        self.skip_build = True
+        super().run()
+
+    def get_tag(self):
+        tag = super().get_tag()
+        if not self.root_is_pure and not getattr(self, "_built_extensions", True):
+            # A bundled PDFium library is platform-specific, but has no CPython ABI.
+            return self.python_tag, "none", tag[2]
+        return tag
+
+
 copy_engine(ROOT / ENGINE_DIR / ENGINE_NAME)  # in-place use of the checkout
 # Results must match the pure-Python path bit for bit, so no fused multiply-add.
 flags = ["/fp:precise"] if sys.platform == "win32" else ["-ffp-contract=off", "-fno-fast-math"]
@@ -107,4 +131,5 @@ setup(ext_modules=[Extension("sailing_pdf._native", ["sailing_pdf/_native.c"],
                              define_macros=[("Py_LIMITED_API", "0x030A0000")] if LIMITED_API else [])],
       options={"bdist_wheel": {"py_limited_api": "cp310"}} if LIMITED_API else {},
       install_requires=BASE_REQUIREMENTS + ([] if ENGINE is not None else [FALLBACK_ENGINE]),
-      cmdclass={"build_py": BuildPyWithEngine}, distclass=EngineDistribution)
+      cmdclass={"build_py": BuildPyWithEngine, "bdist_wheel": WheelFromBuiltArtifacts},
+      distclass=EngineDistribution)

@@ -1,0 +1,14 @@
+{
+  "method": "One full vertical axis title independently read from the preserved Poppler render of unchanged IPCC page 38. Exact normalized block text and original-coordinate region; not full-document scientific semantics.",
+  "cases": [
+    {
+      "id": "ipcc-vertical-co2-unit-complete",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "present_text_regions": [
+        {"text": "Gigatons of CO2-equivalent emissions (GtCO2-eq/yr)", "box": [65, 160, 85, 330]}
+      ]
+    }
+  ]
+}

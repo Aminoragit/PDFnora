@@ -1,0 +1,357 @@
+[
+  {
+    "source": "nasa-geos",
+    "page": 8,
+    "sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+    "images": [
+      {
+        "path": [
+          "/Im17"
+        ],
+        "filter": "/DCTDecode",
+        "mask": true,
+        "pixels": [
+          2278,
+          2030
+        ]
+      },
+      {
+        "path": [
+          "/Im18"
+        ],
+        "filter": "/DCTDecode",
+        "mask": true,
+        "pixels": [
+          850,
+          750
+        ]
+      },
+      {
+        "path": [
+          "/Im19"
+        ],
+        "filter": "/DCTDecode",
+        "mask": true,
+        "pixels": [
+          862,
+          750
+        ]
+      },
+      {
+        "path": [
+          "/Im20"
+        ],
+        "filter": "/FlateDecode",
+        "mask": true,
+        "pixels": [
+          160,
+          160
+        ]
+      },
+      {
+        "path": [
+          "/Im21"
+        ],
+        "filter": "/FlateDecode",
+        "mask": true,
+        "pixels": [
+          160,
+          160
+        ]
+      }
+    ]
+  },
+  {
+    "source": "cern-poster",
+    "page": 1,
+    "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "images": [
+      {
+        "path": [
+          "/Image4"
+        ],
+        "filter": "/DCTDecode",
+        "mask": true,
+        "pixels": [
+          325,
+          325
+        ]
+      },
+      {
+        "path": [
+          "/Image5"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          225,
+          225
+        ]
+      },
+      {
+        "path": [
+          "/Image7"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          915,
+          611
+        ]
+      },
+      {
+        "path": [
+          "/Image8"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          882,
+          531
+        ]
+      },
+      {
+        "path": [
+          "/Image10"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1459,
+          817
+        ]
+      },
+      {
+        "path": [
+          "/Image11"
+        ],
+        "filter": "/DCTDecode",
+        "mask": true,
+        "pixels": [
+          517,
+          1000
+        ]
+      },
+      {
+        "path": [
+          "/Image12"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image13"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1576,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image14"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          286,
+          395
+        ]
+      },
+      {
+        "path": [
+          "/Image15"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          438,
+          398
+        ]
+      },
+      {
+        "path": [
+          "/Image16"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image17"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image18"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image19"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1152,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image20"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          2048,
+          1536
+        ]
+      },
+      {
+        "path": [
+          "/Image21"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1232,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image22"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image23"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image24"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          2048,
+          1152
+        ]
+      },
+      {
+        "path": [
+          "/Image25"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1536,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image26"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          525,
+          388
+        ]
+      },
+      {
+        "path": [
+          "/Image27"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          690,
+          388
+        ]
+      },
+      {
+        "path": [
+          "/Image28"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          1152,
+          2048
+        ]
+      },
+      {
+        "path": [
+          "/Image29"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          808,
+          627
+        ]
+      },
+      {
+        "path": [
+          "/Image30"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          419,
+          379
+        ]
+      },
+      {
+        "path": [
+          "/Image31"
+        ],
+        "filter": "/DCTDecode",
+        "mask": false,
+        "pixels": [
+          419,
+          379
+        ]
+      }
+    ]
+  }
+]

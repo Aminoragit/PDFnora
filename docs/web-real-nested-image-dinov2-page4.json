@@ -1,0 +1,423 @@
+{
+  "source": "dinov2-v2",
+  "page": 4,
+  "visited_resources": 28,
+  "images": [
+    {
+      "path": [
+        "/Im3",
+        "/Im0"
+      ],
+      "object": [
+        480,
+        0
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im1"
+      ],
+      "object": [
+        481,
+        0
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im10"
+      ],
+      "object": [
+        480,
+        0
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im11"
+      ],
+      "object": [
+        481,
+        0
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im12"
+      ],
+      "object": [
+        482,
+        0
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im13"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im14"
+      ],
+      "object": [
+        484,
+        0
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im15"
+      ],
+      "object": [
+        480,
+        0
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im16"
+      ],
+      "object": [
+        481,
+        0
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im17"
+      ],
+      "object": [
+        482,
+        0
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im18"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im19"
+      ],
+      "object": [
+        484,
+        0
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im2"
+      ],
+      "object": [
+        482,
+        0
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im20"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im21"
+      ],
+      "object": [
+        480,
+        0
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im22"
+      ],
+      "object": [
+        481,
+        0
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im23"
+      ],
+      "object": [
+        482,
+        0
+      ],
+      "pixels": [
+        249,
+        249
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im24"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im25"
+      ],
+      "object": [
+        484,
+        0
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im3"
+      ],
+      "object": [
+        484,
+        0
+      ],
+      "pixels": [
+        323,
+        322
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im4"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im5"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im6"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im7"
+      ],
+      "object": [
+        480,
+        0
+      ],
+      "pixels": [
+        298,
+        298
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im8"
+      ],
+      "object": [
+        481,
+        0
+      ],
+      "pixels": [
+        146,
+        146
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im9"
+      ],
+      "object": [
+        483,
+        0
+      ],
+      "pixels": [
+        309,
+        309
+      ],
+      "mask": "None",
+      "filter": "/FlateDecode"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "method": "Manually checked visible text in the independent Poppler rendering of the unchanged official page. Only selected clear poster labels; not full-page transcription.",
+  "page": 2,
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "image": "assets/tempo-page2-original.png",
+  "image_sha256": "81c4bcbea3ada2ee8924a7833df915f7771a97132e1fd2ed18751937a5129db5",
+  "poster_blue_lines": [
+    "Tropospheric Emissions:",
+    "Monitoring of Pollution"
+  ],
+  "poster_blue_region_source_points": [
+    470,
+    160,
+    605,
+    190
+  ],
+  "incorrect_observed_ocr_token": "\\",
+  "observed_snapshot": "web-real-tempo-mixed-before.json",
+  "selected_blue_lines_matched": 0,
+  "complete_image_accuracy_proven": false
+}

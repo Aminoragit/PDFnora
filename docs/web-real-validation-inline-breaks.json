@@ -1,0 +1,164 @@
+{
+  "method": "One unchanged official paper page plus frozen original glyph/line guards. Investigate actual wrap-hyphen ambiguity; restore source-CRLF-separated inline scripts and source-plus-geometry word boundaries. No corpus sweep.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "report": "web-real-inline-breaks-2026-11-01.md",
+  "runtime_sha256": {
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\paper_columnfix.py": "24925b252607fdb96736f03bb2d10c255d082006e4d8843dc17cb1e83c47fd4b",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_native_math_encoding.py": "2fea260e0888a6be93f8f55600d85c2d34d297c4231a2a0aa78774ba71260a04",
+    "sailing_pdf\\_native_math_shapes.py": "b5ca5b49df5bae287d3d52593c533e2230e38a22ce808ccbb5c568c49c43a6d5",
+    "sailing_pdf\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
+    "sailing_pdf\\extraction.py": "8efe98e461b7a458ec509423f9ad5fcc7d40dccaad43937ec600cb5cd85e586f"
+  },
+  "newly_restored_script_glyph_indices": [
+    4216,
+    4229
+  ],
+  "all_restored_script_glyph_indices": [
+    2325,
+    2378,
+    3715,
+    4216,
+    4229,
+    4726,
+    4846
+  ],
+  "inline_script_work": {
+    "scanned_glyphs": 1773,
+    "joined": [
+      2325,
+      2378,
+      3715,
+      4216,
+      4229,
+      4726,
+      4846
+    ],
+    "bridged": [
+      4216,
+      4229
+    ],
+    "limited": false
+  },
+  "glyph_count": 4240,
+  "source_glyph_characters_indices_geometry_preserved": true,
+  "raw_character_array_preserved": true,
+  "layout_source_index_ownership_multiset_preserved": true,
+  "word_records_before": 831,
+  "word_records_after": 831,
+  "affected_old_word_records": [
+    [
+      371.24798583984375,
+      467.8711853027344,
+      375.13238525390625,
+      474.1266784667969,
+      "g"
+    ],
+    [
+      401.1440124511719,
+      467.8711853027344,
+      405.0284118652344,
+      474.1266784667969,
+      "g"
+    ],
+    [
+      365.5539855957031,
+      470.5849609375,
+      392.9677734375,
+      481.5079040527344,
+      "x1and"
+    ],
+    [
+      395.45001220703125,
+      470.5849609375,
+      422.86279296875,
+      481.5079040527344,
+      "x2and"
+    ]
+  ],
+  "affected_new_word_records": [
+    [
+      365.5539855957031,
+      467.8711853027344,
+      375.216064453125,
+      481.5079040527344,
+      "x_{1}^{g}"
+    ],
+    [
+      378.3659973144531,
+      470.6945495605469,
+      392.9677734375,
+      479.6509094238281,
+      "and"
+    ],
+    [
+      395.45001220703125,
+      467.8711853027344,
+      405.1120910644531,
+      481.5079040527344,
+      "x_{2}^{g}"
+    ],
+    [
+      408.260986328125,
+      470.6945495605469,
+      422.86279296875,
+      479.6509094238281,
+      "and"
+    ]
+  ],
+  "unaffected_word_text_geometry_relative_order_preserved": 827,
+  "changed_block_indices": [
+    11
+  ],
+  "all_other_block_data_preserved": true,
+  "pytest_execution_counts": {
+    "web-real-inline-breaks-before.xml": 1,
+    "web-real-inline-breaks-guards.xml": 3,
+    "web-real-inline-breaks-public.xml": 1,
+    "web-real-inline-breaks-pure-api.xml": 1
+  },
+  "pytest_executions": 6,
+  "passed_executions": 5,
+  "historical_actual_failures_resolved": 1,
+  "unique_test_names_without_modes": 5,
+  "skipped": 0,
+  "original_page_pytest_executions": 3,
+  "frozen_original_component_executions": 3,
+  "standalone_cpu_page_executions": 1,
+  "standalone_native_hyphen_metadata_page_reads": 1,
+  "independent_pypdf_content_page_reads": 1,
+  "new_actual_ocr_invocations": 0,
+  "new_standalone_page_renders": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "font_shape_glyph_renders_derived_from_selected_paths": 9,
+  "other_pipeline_rasters_instrumented": false,
+  "selected_cpu_probe": {
+    "seconds": 0.12261279998347163,
+    "cpu_affinity_count": 1,
+    "memory_limit_mb": 512,
+    "timeout_seconds": 20,
+    "ocr_mode": "auto",
+    "ocr_languages": "eng"
+  },
+  "speedup_claimed": false,
+  "peak_rss_measured": false,
+  "hyphen_investigation": {
+    "artifact": "web-real-wrap-hyphen-metadata.json",
+    "selected_line_end_hyphens": 10,
+    "all_native_flags_identical": true,
+    "actualtext_entries": 0,
+    "automatic_dehyphenation_added": false
+  },
+  "apply_patch_context_mismatch_attempts": 1,
+  "remaining": [
+    "Semantic dehyphenation without explicit source semantics",
+    "Display equation structures and other inline script geometries",
+    "Rotated/table/non-Latin hosts",
+    "OCR errors and dynamic XFA",
+    "General accuracy, tail latency and peak memory"
+  ]
+}

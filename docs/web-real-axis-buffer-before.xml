@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.443" timestamp="2026-11-01T13:34:26.901753+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_axis_buffer_lifetime" name="test_actual_axis_preparation_closes_owned_buffers[normal]" time="0.299"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001DDA9794FC0&gt;
+original_axis = (&lt;PIL.Image.Image image mode=L size=1584x1224 at 0x1DDA9794E90&gt;, (54.45, 341.6504854368932, 266.31, 82.19417475728156))
+case = 'normal'
+
+    @pytest.mark.parametrize('case',['normal','ocr_timeout','after_rotate','after_resize'])
+    def test_actual_axis_preparation_closes_owned_buffers(monkeypatch,original_axis,case):
+        image,axis=original_axis
+        clock={'now':0}
+        monkeypatch.setattr(axes,'time',SimpleNamespace(monotonic=lambda:clock['now']))
+        temporaries,owned,frames,runs=[],[],[],[]
+        source=image.tobytes()
+    
+        for owner,name in [(Image.Image,n) for n in ('crop','rotate','resize','point','filter','copy')]+[(Image,'new'),(Image,'composite')]:
+            original=getattr(owner,name)
+    
+            def capture(*args,_original=original,_name=name,**kwargs):
+                direct=sys._getframe(1).f_globals is axes.__dict__
+                result=_original(*args,**kwargs)
+                if direct:
+                    temporaries.append(result)
+                    if case=='after_rotate' and _name=='rotate':
+                        clock['now']=2
+                    if case=='after_resize' and _name=='resize' and any(args[0] is buffer for buffer in owned):
+                        clock['now']=2
+                return result
+    
+            monkeypatch.setattr(owner,name,capture)
+        normalize=axes._normalize
+    
+        def normalized(*args):
+            assert clock['now']&lt;1, 'expired rotation began component normalization'
+            result=normalize(*args)
+            if result is not None:
+                owned.append(result[0])
+                if result[2]:
+                    owned.append(result[2][0])
+            return result
+    
+        monkeypatch.setattr(axes,'_normalize',normalized)
+        expand=ImageOps.expand
+    
+        def frame(*args,**kwargs):
+            assert clock['now']&lt;1, 'expired resize allocated another frame'
+            result=expand(*args,**kwargs)
+            frames.append(result)
+            return result
+    
+        monkeypatch.setattr(ImageOps,'expand',frame)
+    
+        def assert_closed(buffers):
+            for buffer in buffers:
+                with pytest.raises(ValueError,match='closed'):
+                    buffer.getpixel((0,0))
+    
+        def recognize(*args,**kwargs):
+            runs.append(1)
+            assert_closed([buffer for buffer in temporaries if not any(buffer is held for held in owned)])
+            assert frames
+            for buffer in [*owned,*frames]:
+                buffer.getpixel((0,0))
+            if case=='ocr_timeout':
+                raise TimeoutError
+            return 0,b''
+    
+        lines=[]
+&gt;       revised,warnings=axes.refine_axes(image,lines,(792,612),[axis],['unused-ocr','--psm','11'],
+            run=recognize,settings=sailing_pdf.Settings(ocr_languages='eng'),env={},deadline=1,
+            frame_budget=8,pixel_budget=1000000)
+
+tests\test_real_axis_buffer_lifetime.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_ocr_axes.py:287: in refine_axes
+    code, data = run(retry, payload, timeout=remaining,
+tests\test_real_axis_buffer_lifetime.py:89: in recognize
+    assert_closed([buffer for buffer in temporaries if not any(buffer is held for held in owned)])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+buffers = [&lt;PIL.Image.Image image mode=L size=99x133 at 0x1DDA9770590&gt;, &lt;PIL.Image.Image image mode=L size=99x133 at 0x1DDA9771A...mage.Image image mode=L size=79x22 at 0x1DDA9771CD0&gt;, &lt;PIL.Image.Image image mode=L size=158x44 at 0x1DDA82F07D0&gt;, ...]
+
+    def assert_closed(buffers):
+        for buffer in buffers:
+&gt;           with pytest.raises(ValueError,match='closed'):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\test_real_axis_buffer_lifetime.py:84: Failed</failure></testcase></testsuite></testsuites>

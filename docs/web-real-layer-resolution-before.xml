@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.367" timestamp="2026-11-02T11:46:47.835686+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_scan_layer_resolution" name="test_actual_nist_overlaid_scan_uses_high_resolution_foreground" time="0.134"><failure message="assert 1.62308498550965 == 4.166666666666667 ± 4.2e-06&#10;  &#10;  comparison failed&#10;  Obtained: 1.62308498550965&#10;  Expected: 4.166666666666667 ± 4.2e-06">tests\test_real_scan_layer_resolution.py:24: in test_actual_nist_overlaid_scan_uses_high_resolution_foreground
+    assert _ocr._scan_scale(page, 300 / 72) == pytest.approx(300 / 72)
+E   assert 1.62308498550965 == 4.166666666666667 ± 4.2e-06
+E     
+E     comparison failed
+E     Obtained: 1.62308498550965
+E     Expected: 4.166666666666667 ± 4.2e-06</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.522" timestamp="2026-11-02T15:51:35.963549+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_cache_identity" name="test_warm_cache_cannot_change_page_identity_or_document_settings" time="0.038" /><testcase classname="tests.test_real_cache_identity" name="test_mutable_caller_buffer_is_snapshot_before_cache_analysis" time="0.037"><failure message="AssertionError: assert {'number': 1,...x': 1056, ...} == {'number': 1,...x': 1056, ...}&#10;  &#10;  Omitting 8 identical items, use -vv to show&#10;  Differing items:&#10;  {'blocks': ({'type': 'text', 'bbox': {'x': 363, 'y': 49, 'w': 425, 'h': 103}, 'content': 'Data Product DefiniKons and ....}, {'type': 'text', 'bbox': {'x': 58, 'y': 747, 'w': 52, 'h': 19}, 'content': '6/17/14', 'markdown': '6/17/14', ...})} != {'blocks': [{'type': 'text', 'bbox': {'x': 363, 'y': 49, 'w': 425, 'h': 103}, 'content': 'Data Product DefiniKons and ....}, {'type': 'text', 'bbox': {'x': 58, 'y': 747, 'w': 52, 'h': 19}, 'content': '6/17/14', 'markdown': '6/17/14', ...}]}&#10;  {'diagnostics': {'kind': 'single_...&#10;  &#10;  ...Full output truncated (2 lines hidden), use '-vv' to show">source = b'%PDF-1.3\n%\xc4\xe5\xf2\xe5\xeb\xa7\xf3\xa0\xd0\xc4\xc6\n4 0 obj\n&lt;&lt; /Length 5 0 R /Filter /FlateDecode &gt;&gt;\nstream\n... 1 0 R /ID [ &lt;0bd05d0664d7a3b0cba21676572d7647&gt;\n&lt;0bd05d0664d7a3b0cba21676572d7647&gt; ] &gt;&gt;\nstartxref\n11974384\n%%EOF\n'
+
+    def test_mutable_caller_buffer_is_snapshot_before_cache_analysis(source):
+        buffer = bytearray(source)
+        expected = json.loads(
+            (ROOT / "docs/web-real-worker-result-reference.json").read_text(encoding="utf-8")
+        )["result"]["pages"][0]
+        with sailing_pdf.open(buffer, settings=sailing_pdf.Settings(ocr="off")) as document:
+            buffer[:] = b"\x00" * len(buffer)
+            page = document[22]
+            result = page.extract()
+            actual = result.to_dict()
+            actual["number"] = 1  # Frozen worker reference contains this page alone.
+&gt;           assert actual == expected
+E           AssertionError: assert {'number': 1,...x': 1056, ...} == {'number': 1,...x': 1056, ...}
+E             
+E             Omitting 8 identical items, use -vv to show
+E             Differing items:
+E             {'blocks': ({'type': 'text', 'bbox': {'x': 363, 'y': 49, 'w': 425, 'h': 103}, 'content': 'Data Product DefiniKons and ....}, {'type': 'text', 'bbox': {'x': 58, 'y': 747, 'w': 52, 'h': 19}, 'content': '6/17/14', 'markdown': '6/17/14', ...})} != {'blocks': [{'type': 'text', 'bbox': {'x': 363, 'y': 49, 'w': 425, 'h': 103}, 'content': 'Data Product DefiniKons and ....}, {'type': 'text', 'bbox': {'x': 58, 'y': 747, 'w': 52, 'h': 19}, 'content': '6/17/14', 'markdown': '6/17/14', ...}]}
+E             {'diagnostics': {'kind': 'single_...
+E             
+E             ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_real_cache_identity.py:58: AssertionError</failure></testcase><testcase classname="tests.test_real_cache_identity" name="test_warm_cache_validates_format_and_document_lifetime" time="0.033"><failure message="AssertionError: a cached/closed lookup loaded a native page">source = b'%PDF-1.3\n%\xc4\xe5\xf2\xe5\xeb\xa7\xf3\xa0\xd0\xc4\xc6\n4 0 obj\n&lt;&lt; /Length 5 0 R /Filter /FlateDecode &gt;&gt;\nstream\n... 1 0 R /ID [ &lt;0bd05d0664d7a3b0cba21676572d7647&gt;\n&lt;0bd05d0664d7a3b0cba21676572d7647&gt; ] &gt;&gt;\nstartxref\n11974384\n%%EOF\n'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001FD126D5BA0&gt;
+
+    def test_warm_cache_validates_format_and_document_lifetime(source, monkeypatch):
+        document = sailing_pdf.open(source, settings=sailing_pdf.Settings(ocr="off"))
+        try:
+            page = document[22]
+            result = page.extract()
+            words = page.get_text("words")
+            tables = page.find_tables()
+            assert words and tables
+    
+            def forbidden(*_args, **_kwargs):
+                raise AssertionError("a cached/closed lookup loaded a native page")
+    
+            monkeypatch.setattr(document, "_load", forbidden)
+            with pytest.raises(ValueError, match="^invalid_text_format$"):
+                page.get_text("html")
+            assert page.extract() is result
+            document.close()
+            for call in (
+                page.extract, page.get_text, lambda: page.get_text("dict"),
+                lambda: page.get_text("words"), lambda: page.get_text("blocks"),
+                page.find_tables, page.get_pixmap, lambda: page.rect, lambda: page.rotation,
+            ):
+                with pytest.raises(ValueError, match="^document_closed$"):
+&gt;                   call()
+
+tests\test_real_cache_identity.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_lock.py:21: in wrapper
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+sailing_pdf\document.py:237: in get_pixmap
+    page = self._document._load(self.number)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_args = (22,), _kwargs = {}
+
+    def forbidden(*_args, **_kwargs):
+&gt;       raise AssertionError("a cached/closed lookup loaded a native page")
+E       AssertionError: a cached/closed lookup loaded a native page
+
+tests\test_real_cache_identity.py:72: AssertionError</failure></testcase></testsuite></testsuites>

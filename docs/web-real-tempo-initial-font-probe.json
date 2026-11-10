@@ -1,0 +1,44 @@
+[
+  {
+    "index": 99,
+    "width_mismatch": true,
+    "relative_width": 7.019989013671875,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  },
+  {
+    "index": 169,
+    "width_mismatch": true,
+    "relative_width": 7.02001953125,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  },
+  {
+    "index": 968,
+    "width_mismatch": true,
+    "relative_width": 11.70001220703125,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  },
+  {
+    "index": 1083,
+    "width_mismatch": true,
+    "relative_width": 11.699981689453125,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  },
+  {
+    "index": 1370,
+    "width_mismatch": true,
+    "relative_width": 11.70001220703125,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  },
+  {
+    "index": 1639,
+    "width_mismatch": true,
+    "relative_width": 9.3599853515625,
+    "font_unicode_width": 0.45899999141693115,
+    "font_group_within_probe": 0
+  }
+]

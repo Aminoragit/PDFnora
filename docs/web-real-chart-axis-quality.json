@@ -1,0 +1,2474 @@
+{
+  "method": "Compare real chart labels and reading order under PSM 6 and automatic layout.",
+  "runs": [
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "mode": "single_block",
+      "repeat": 0,
+      "seconds": 6.908910500002094,
+      "calls": [
+        {
+          "psm": 6,
+          "seconds": 1.2783464000094682,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.4794285000534728,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.223298400058411,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.2479248000308871,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        }
+      ],
+      "confidence": 51.475684534037576,
+      "axis_panels": 0,
+      "axis_labels": [],
+      "work": {
+        "ocr_axis_work": {},
+        "ocr_region_work": {}
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 120
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 121
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 122
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 123
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 124
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 131
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 132
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 133
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 134
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "~=—«11/2022",
+          "exact": false,
+          "first_word": 135
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 148
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 149
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "«11/2022",
+          "exact": false,
+          "first_word": 152
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 165
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022»",
+          "exact": false,
+          "first_word": 166
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 167
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": ":~=««9/2022",
+          "exact": false,
+          "first_word": 168
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "+~=—«:11/2022",
+          "exact": false,
+          "first_word": 169
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 35
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "crv2",
+          "exact": false,
+          "first_word": 36
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": ">S‘®8S",
+          "exact": false,
+          "first_word": 24
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": ">—=©*=",
+          "exact": false,
+          "first_word": 111
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "&oyS2©",
+          "exact": false,
+          "first_word": 138
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "=Q=oD",
+          "exact": false,
+          "first_word": 154
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "reading_order_relaxed_split",
+        "reading_order_center_split",
+        "ocr_low_confidence",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "602b301f616358e2bf2fb9fb8ceaee07d25a6b14817536a754aea5d7c8850484",
+      "summary": {
+        "total": 26,
+        "exact": 14,
+        "x_ticks_exact": 13,
+        "legends_exact": 1,
+        "y_labels_exact": 0,
+        "tick_regions_in_verified_order": false
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "mode": "automatic",
+      "repeat": 0,
+      "seconds": 2.690918599953875,
+      "calls": [
+        {
+          "psm": 11,
+          "seconds": 1.0887302999617532,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.36243780003860593,
+          "frames": 2,
+          "pixels": 12768,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.4743292999919504,
+          "frames": 20,
+          "pixels": 586200,
+          "code": 0
+        }
+      ],
+      "confidence": 70.85240310311748,
+      "axis_panels": 4,
+      "axis_labels": [
+        "Ozone (ppbv)",
+        "NO2 (pptv)",
+        "CO (ppbv)",
+        "SO2 (ppbv)"
+      ],
+      "work": {
+        "ocr_axis_work": {
+          "probe_pixels": 284576,
+          "limited": false,
+          "candidates": 8,
+          "accepted": 4,
+          "ticks_removed": 15,
+          "tick_probes": 15,
+          "frames": 20,
+          "pixels": 586200
+        },
+        "ocr_region_work": {
+          "frames": 2,
+          "pixels": 12768
+        }
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 33
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 34
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 35
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 36
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 37
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 92
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 93
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 94
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 95
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 96
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 108
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 109
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 110
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 111
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 112
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 121
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 122
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 123
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 124
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 125
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 30
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "CFv2",
+          "exact": true,
+          "first_word": 32
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": "Ozone(ppbv)",
+          "exact": true,
+          "first_word": 23
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "NO2(pptv)",
+          "exact": true,
+          "first_word": 80
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "CO(ppbv)",
+          "exact": true,
+          "first_word": 98
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "SO2(ppbv)",
+          "exact": true,
+          "first_word": 113
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "ocr_region_refined",
+        "ocr_axis_refined",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "041cedcab5995552e648413a5f04081653c52094b05c9e3003f0e68abe9cc39a",
+      "summary": {
+        "total": 26,
+        "exact": 26,
+        "x_ticks_exact": 20,
+        "legends_exact": 2,
+        "y_labels_exact": 4,
+        "tick_regions_in_verified_order": true
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "mode": "single_block",
+      "repeat": 1,
+      "seconds": 6.202124800067395,
+      "calls": [
+        {
+          "psm": 6,
+          "seconds": 1.087132400018163,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.1343163999263197,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.2111442999448627,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.244956500013359,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        }
+      ],
+      "confidence": 51.475684534037576,
+      "axis_panels": 0,
+      "axis_labels": [],
+      "work": {
+        "ocr_axis_work": {},
+        "ocr_region_work": {}
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 120
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 121
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 122
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 123
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 124
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 131
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 132
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 133
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 134
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "~=—«11/2022",
+          "exact": false,
+          "first_word": 135
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 148
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 149
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "«11/2022",
+          "exact": false,
+          "first_word": 152
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 165
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022»",
+          "exact": false,
+          "first_word": 166
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 167
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": ":~=««9/2022",
+          "exact": false,
+          "first_word": 168
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "+~=—«:11/2022",
+          "exact": false,
+          "first_word": 169
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 35
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "crv2",
+          "exact": false,
+          "first_word": 36
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": ">S‘®8S",
+          "exact": false,
+          "first_word": 24
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": ">—=©*=",
+          "exact": false,
+          "first_word": 111
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "&oyS2©",
+          "exact": false,
+          "first_word": 138
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "=Q=oD",
+          "exact": false,
+          "first_word": 154
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "reading_order_relaxed_split",
+        "reading_order_center_split",
+        "ocr_low_confidence",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "602b301f616358e2bf2fb9fb8ceaee07d25a6b14817536a754aea5d7c8850484",
+      "summary": {
+        "total": 26,
+        "exact": 14,
+        "x_ticks_exact": 13,
+        "legends_exact": 1,
+        "y_labels_exact": 0,
+        "tick_regions_in_verified_order": false
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "mode": "automatic",
+      "repeat": 1,
+      "seconds": 2.6380474000470713,
+      "calls": [
+        {
+          "psm": 11,
+          "seconds": 1.0709742999169976,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.3417155999923125,
+          "frames": 2,
+          "pixels": 12768,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.46234119997825474,
+          "frames": 20,
+          "pixels": 586200,
+          "code": 0
+        }
+      ],
+      "confidence": 70.85240310311748,
+      "axis_panels": 4,
+      "axis_labels": [
+        "Ozone (ppbv)",
+        "NO2 (pptv)",
+        "CO (ppbv)",
+        "SO2 (ppbv)"
+      ],
+      "work": {
+        "ocr_axis_work": {
+          "probe_pixels": 284576,
+          "limited": false,
+          "candidates": 8,
+          "accepted": 4,
+          "ticks_removed": 15,
+          "tick_probes": 15,
+          "frames": 20,
+          "pixels": 586200
+        },
+        "ocr_region_work": {
+          "frames": 2,
+          "pixels": 12768
+        }
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 33
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 34
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 35
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 36
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 37
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 92
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 93
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 94
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 95
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 96
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 108
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 109
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 110
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 111
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 112
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 121
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 122
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 123
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 124
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 125
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 30
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "CFv2",
+          "exact": true,
+          "first_word": 32
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": "Ozone(ppbv)",
+          "exact": true,
+          "first_word": 23
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "NO2(pptv)",
+          "exact": true,
+          "first_word": 80
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "CO(ppbv)",
+          "exact": true,
+          "first_word": 98
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "SO2(ppbv)",
+          "exact": true,
+          "first_word": 113
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "ocr_region_refined",
+        "ocr_axis_refined",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "041cedcab5995552e648413a5f04081653c52094b05c9e3003f0e68abe9cc39a",
+      "summary": {
+        "total": 26,
+        "exact": 26,
+        "x_ticks_exact": 20,
+        "legends_exact": 2,
+        "y_labels_exact": 4,
+        "tick_regions_in_verified_order": true
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "mode": "single_block",
+      "repeat": 0,
+      "seconds": 6.734348800033331,
+      "calls": [
+        {
+          "psm": 6,
+          "seconds": 1.086219000048004,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.0840138000203297,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.2764092000434175,
+          "frames": 1,
+          "pixels": 7974040,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.3211177999619395,
+          "frames": 1,
+          "pixels": 7974040,
+          "code": 0
+        }
+      ],
+      "confidence": 55.69117991815855,
+      "axis_panels": 0,
+      "axis_labels": [],
+      "work": {
+        "ocr_axis_work": {},
+        "ocr_region_work": {}
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 64
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022:",
+          "exact": false,
+          "first_word": 65
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "2",
+          "exact": false,
+          "first_word": 62
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 63
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 94
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 95
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 96
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "+=:",
+          "exact": false,
+          "first_word": 97
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 112
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022»",
+          "exact": false,
+          "first_word": 114
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022»",
+          "exact": false,
+          "first_word": 115
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 116
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "«11/2022",
+          "exact": false,
+          "first_word": 117
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 263
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 264
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 265
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 266
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 267
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "a",
+          "exact": false,
+          "first_word": 58
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "~Crve",
+          "exact": false,
+          "first_word": 59
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": ">QQ300Q9",
+          "exact": false,
+          "first_word": 29
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "a,S",
+          "exact": false,
+          "first_word": 81
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "=10S_",
+          "exact": false,
+          "first_word": 106
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "=BQ206",
+          "exact": false,
+          "first_word": 228
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "reading_order_relaxed_split",
+        "reading_order_center_split",
+        "ocr_low_confidence",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "f9d9248f0cd2d801274f6f0db4bd7157ca8bb821e28a852f7ea978233cee1d05",
+      "summary": {
+        "total": 26,
+        "exact": 12,
+        "x_ticks_exact": 12,
+        "legends_exact": 0,
+        "y_labels_exact": 0,
+        "tick_regions_in_verified_order": false
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "mode": "automatic",
+      "repeat": 0,
+      "seconds": 2.7375311999348924,
+      "calls": [
+        {
+          "psm": 11,
+          "seconds": 1.106662099948153,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.3737340000225231,
+          "frames": 2,
+          "pixels": 12768,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.45567359996493906,
+          "frames": 20,
+          "pixels": 586200,
+          "code": 0
+        }
+      ],
+      "confidence": 76.4952606336207,
+      "axis_panels": 4,
+      "axis_labels": [
+        "Ozone (ppbv)",
+        "NO2 (pptv)",
+        "CO (ppbv)",
+        "SO2 (ppbv)"
+      ],
+      "work": {
+        "ocr_axis_work": {
+          "probe_pixels": 269373,
+          "limited": false,
+          "candidates": 8,
+          "accepted": 4,
+          "ticks_removed": 0,
+          "tick_probes": 2,
+          "frames": 20,
+          "pixels": 586200
+        },
+        "ocr_region_work": {
+          "frames": 2,
+          "pixels": 12768
+        }
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 41
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 42
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 43
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/222",
+          "exact": false,
+          "first_word": 44
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 45
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 56
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 57
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 58
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 59
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 60
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 72
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 73
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 74
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 75
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 76
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 87
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 88
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 89
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 90
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 91
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 34
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "CFv2",
+          "exact": true,
+          "first_word": 40
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": "Ozone(ppbv)",
+          "exact": true,
+          "first_word": 27
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "NO2(pptv)",
+          "exact": true,
+          "first_word": 46
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "CO(ppbv)",
+          "exact": true,
+          "first_word": 62
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "SO2(ppbv)",
+          "exact": true,
+          "first_word": 77
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "ocr_region_refined",
+        "ocr_axis_refined",
+        "reading_order_center_split",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "dbddc552d9b2a85df41a00d59bc584823b2a054e1e597d75525baea87d690307",
+      "summary": {
+        "total": 26,
+        "exact": 25,
+        "x_ticks_exact": 19,
+        "legends_exact": 2,
+        "y_labels_exact": 4,
+        "tick_regions_in_verified_order": true
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "mode": "single_block",
+      "repeat": 1,
+      "seconds": 6.746684100013226,
+      "calls": [
+        {
+          "psm": 6,
+          "seconds": 1.0849642999237403,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.1133321999805048,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.2523386999964714,
+          "frames": 1,
+          "pixels": 7974040,
+          "code": 0
+        },
+        {
+          "psm": 6,
+          "seconds": 1.3363548000343144,
+          "frames": 1,
+          "pixels": 7974040,
+          "code": 0
+        }
+      ],
+      "confidence": 55.69117991815855,
+      "axis_panels": 0,
+      "axis_labels": [],
+      "work": {
+        "ocr_axis_work": {},
+        "ocr_region_work": {}
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 64
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022:",
+          "exact": false,
+          "first_word": 65
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "2",
+          "exact": false,
+          "first_word": 62
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 63
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 94
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 95
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 96
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "+=:",
+          "exact": false,
+          "first_word": 97
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "",
+          "exact": false,
+          "first_word": null
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 112
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022»",
+          "exact": false,
+          "first_word": 114
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022»",
+          "exact": false,
+          "first_word": 115
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 116
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "«11/2022",
+          "exact": false,
+          "first_word": 117
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 263
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 264
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 265
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 266
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 267
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "a",
+          "exact": false,
+          "first_word": 58
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "~Crve",
+          "exact": false,
+          "first_word": 59
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": ">QQ300Q9",
+          "exact": false,
+          "first_word": 29
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "a,S",
+          "exact": false,
+          "first_word": 81
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "=10S_",
+          "exact": false,
+          "first_word": 106
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "=BQ206",
+          "exact": false,
+          "first_word": 228
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "reading_order_relaxed_split",
+        "reading_order_center_split",
+        "ocr_low_confidence",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "f9d9248f0cd2d801274f6f0db4bd7157ca8bb821e28a852f7ea978233cee1d05",
+      "summary": {
+        "total": 26,
+        "exact": 12,
+        "x_ticks_exact": 12,
+        "legends_exact": 0,
+        "y_labels_exact": 0,
+        "tick_regions_in_verified_order": false
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "mode": "automatic",
+      "repeat": 1,
+      "seconds": 2.678385899984278,
+      "calls": [
+        {
+          "psm": 11,
+          "seconds": 1.0323565999278799,
+          "frames": 1,
+          "pixels": 7986060,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.3992723999544978,
+          "frames": 2,
+          "pixels": 12768,
+          "code": 0
+        },
+        {
+          "psm": 7,
+          "seconds": 0.4457391999894753,
+          "frames": 20,
+          "pixels": 586200,
+          "code": 0
+        }
+      ],
+      "confidence": 76.4952606336207,
+      "axis_panels": 4,
+      "axis_labels": [
+        "Ozone (ppbv)",
+        "NO2 (pptv)",
+        "CO (ppbv)",
+        "SO2 (ppbv)"
+      ],
+      "work": {
+        "ocr_axis_work": {
+          "probe_pixels": 269373,
+          "limited": false,
+          "candidates": 8,
+          "accepted": 4,
+          "ticks_removed": 0,
+          "tick_probes": 2,
+          "frames": 20,
+          "pixels": 586200
+        },
+        "ocr_region_work": {
+          "frames": 2,
+          "pixels": 12768
+        }
+      },
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 41
+        },
+        {
+          "id": "plot1-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 42
+        },
+        {
+          "id": "plot1-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 43
+        },
+        {
+          "id": "plot1-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/222",
+          "exact": false,
+          "first_word": 44
+        },
+        {
+          "id": "plot1-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 45
+        },
+        {
+          "id": "plot2-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 56
+        },
+        {
+          "id": "plot2-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 57
+        },
+        {
+          "id": "plot2-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 58
+        },
+        {
+          "id": "plot2-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 59
+        },
+        {
+          "id": "plot2-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 60
+        },
+        {
+          "id": "plot3-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 72
+        },
+        {
+          "id": "plot3-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 73
+        },
+        {
+          "id": "plot3-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 74
+        },
+        {
+          "id": "plot3-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 75
+        },
+        {
+          "id": "plot3-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 76
+        },
+        {
+          "id": "plot4-3/2022",
+          "kind": "x_tick",
+          "expected": "3/2022",
+          "actual": "3/2022",
+          "exact": true,
+          "first_word": 87
+        },
+        {
+          "id": "plot4-5/2022",
+          "kind": "x_tick",
+          "expected": "5/2022",
+          "actual": "5/2022",
+          "exact": true,
+          "first_word": 88
+        },
+        {
+          "id": "plot4-7/2022",
+          "kind": "x_tick",
+          "expected": "7/2022",
+          "actual": "7/2022",
+          "exact": true,
+          "first_word": 89
+        },
+        {
+          "id": "plot4-9/2022",
+          "kind": "x_tick",
+          "expected": "9/2022",
+          "actual": "9/2022",
+          "exact": true,
+          "first_word": 90
+        },
+        {
+          "id": "plot4-11/2022",
+          "kind": "x_tick",
+          "expected": "11/2022",
+          "actual": "11/2022",
+          "exact": true,
+          "first_word": 91
+        },
+        {
+          "id": "CFv1",
+          "kind": "legend",
+          "expected": "CFv1",
+          "actual": "CFv1",
+          "exact": true,
+          "first_word": 34
+        },
+        {
+          "id": "CFv2",
+          "kind": "legend",
+          "expected": "CFv2",
+          "actual": "CFv2",
+          "exact": true,
+          "first_word": 40
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "kind": "y_label",
+          "expected": "Ozone (ppbv)",
+          "actual": "Ozone(ppbv)",
+          "exact": true,
+          "first_word": 27
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "kind": "y_label",
+          "expected": "NO₂ (pptv)",
+          "actual": "NO2(pptv)",
+          "exact": true,
+          "first_word": 46
+        },
+        {
+          "id": "CO (ppbv)",
+          "kind": "y_label",
+          "expected": "CO (ppbv)",
+          "actual": "CO(ppbv)",
+          "exact": true,
+          "first_word": 62
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "kind": "y_label",
+          "expected": "SO₂ (ppbv)",
+          "actual": "SO2(ppbv)",
+          "exact": true,
+          "first_word": 77
+        }
+      ],
+      "warnings": [
+        "ocr_applied",
+        "ocr_region_refined",
+        "ocr_axis_refined",
+        "reading_order_center_split",
+        "native_occluded_text_removed"
+      ],
+      "text_sha256": "dbddc552d9b2a85df41a00d59bc584823b2a054e1e597d75525baea87d690307",
+      "summary": {
+        "total": 26,
+        "exact": 25,
+        "x_ticks_exact": 19,
+        "legends_exact": 2,
+        "y_labels_exact": 4,
+        "tick_regions_in_verified_order": true
+      },
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+        "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+        "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+        "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+        "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    }
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "fb1855cc493d3daf6a106b9ea1afb89018fa91367b4d0b9c1e75c71370bfdeef",
+    "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+    "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
+  },
+  "reference_sha256": "827e19c38d60a9fa08a11234de86a6538ee6598c0c5c36ca2877b7ab284e8829",
+  "limits": {
+    "cpu_affinity": 1,
+    "memory_mb": 512,
+    "worker_timeout": 50
+  },
+  "note": "PSM 6 is a configuration ablation using the same current runtime and unchanged original PDF. 52 selected chart labels, including failed labels, are not whole-page accuracy. The unchanged reference includes a date partially covered by a visible emphasis frame on page 9; missing occluded digits are not inferred. Timings include word output and reference matching on a nonexclusive host."
+}

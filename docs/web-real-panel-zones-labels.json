@@ -1,0 +1,24 @@
+{
+  "method": "Independent original IPCC page 38 visual references: complete right-hand explanation and isolated left-axis tick in original-coordinate regions. Selected layout checks, not full-chart transcription or semantics.",
+  "cases": [
+    {
+      "id": "ipcc-panel-explanation-separated-from-plot",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "present_text_regions": [
+        {"text": "Implemented policies result in projected emissions that lead to warming of 3.2°C, with a range of 2.2°C to 3.5°C (medium confidence)", "box": [345, 170, 530, 210]},
+        {"text": "80", "box": [75, 130, 100, 165]}
+      ],
+      "anchors": [
+        "a) Net global greenhouse gas (GHG) emissions",
+        "2019 emissions were 12% higher than 2010",
+        "Limit warming to 2°C",
+        "Limit warming to 1.5°C",
+        "Implemented policies result in projected emissions",
+        "Key Implemented policies",
+        "b) Net global CO2 emissions"
+      ]
+    }
+  ]
+}

@@ -80,7 +80,7 @@ output/
   document.md          # 읽기 순서가 보정된 본문, 표, 상대 이미지 링크
   document.json        # 페이지, 블록, 좌표, 표 셀, 진단 결과
   page-0001.png        # 페이지 미리보기 (render_pages=False / --no-render로 제외)
-  image-<sha256>.jpg   # 임베디드 JPEG는 원본 바이트 그대로
+  image-<sha256>.jpg   # 양의 축정렬·불투명 JPEG는 원본 바이트 그대로
   image-<sha256>.png   # 그 밖의 임베디드 이미지 (extract_images=False / --no-images로 제외)
 ```
 
@@ -91,6 +91,21 @@ output/
 - `document.json`은 쪽 단위로 이어 쓰므로 JSON 전체를 메모리에 만들지 않습니다(940쪽 문서에서 JSON 쓰기의 최대 메모리 69 MiB → 1 MiB, 출력은 바이트 단위로 같음). 한도를 넘으면 즉시 멈추고 쓰던 파일을 지웁니다. 문자열을 돌려주는 `to_json()`은 전체 문자열이 필요하므로 그만큼 메모리를 씁니다.
 
 ## API
+
+같은 `Page` 객체에서 DPI를 달리해 `extract()`를 호출하면 텍스트·표·읽기 순서 분석을
+재사용하고 원본 포인트 좌표에서 픽셀 상자만 다시 계산합니다. 추출 후 `rect`·`rotation`
+조회도 페이지를 다시 열지 않습니다. DPI는 캐시가 있어도 36~300의 정수만 허용합니다.
+실제 이미지 렌더·파일 내보내기와 서로 다른 페이지 객체의 캐시는 별개입니다
+([실제 원본 검증](web-real-dpi-cache-2026-11-02.md)).
+
+`doc.settings`와 `page.number`는 읽기 전용입니다. 설정을 바꾸려면 새 문서를 열고,
+다른 쪽은 `doc[index]`로 선택합니다. bytes-like·스트림 입력은 열 때 복사합니다.
+경로 입력 파일은 문서가 열린 동안 수정하지 않아야 하며, 파일이 바뀌면 다시 엽니다
+([캐시 경계·수명 검증](web-real-cache-identity-2026-11-02.md)).
+
+내부 글리프·원시 문자 배열이 교체되면 줄 캐시도 갱신합니다. 현재 Windows의 실제
+KDI 1쪽에서 첫 조회는 분석·텍스트 페이지 각1회, 같은 Page의 재조회는 추가0회였습니다.
+측정 시간과 추적 메모리의 범위는 [캐시 비용 기록](web-real-prepared-cache-2026-11-02.md)에 있습니다.
 
 | API | 동작 |
 | --- | --- |
@@ -103,9 +118,11 @@ output/
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | 텍스트 레이아웃만 분석(`LayoutResult`) |
 
-같은 `Page` 객체에서 부르는 메서드는 글자·줄·표 계산을 공유합니다. 호출 순서와 관계없이 결과가 같고, 쪽마다 `words`·`text`·`find_tables()`·`markdown`을 차례로 부르면 9개 문서에서 0.3.3의 0.38배 시간입니다.
+같은 `Page` 객체에서 부르는 메서드는 글자·줄·표 계산을 공유합니다. 개발 중인 버전의 `words`도 최종 본문·표 셀의 줄과 글자를 재사용하므로 첫 호출에서 표 탐지 비용이 들 수 있습니다. 이후 `text`·`find_tables()`·`markdown`은 같은 결과를 재사용합니다. 표 탐지가 필요 없는 빠른 네이티브 본문은 `analyze_pdf()` 또는 `extract(..., tables=False)`로 처리할 수 있습니다.
 
-표의 `rows`와 Markdown은 병합 셀을 빈 칸이 있는 직사각형 행렬로 보이고(병합 셀의 글자는 첫 칸에), 병합 범위는 `Table.cells`와 JSON `blocks[].cells`의 `row_span`·`column_span`에 있습니다.
+개발 중인 `analyze_pdf()`·`analyze_page()`도 가려진 네이티브 글자 확인과 지역별 최종 읽기 순서를 적용합니다. `analyze_pdf()`와 표를 끈 추출은 적은 글자·가림·반복 패널의 단서가 있는 쪽만 벡터 경로를 다시 로드합니다. 일반 본문은 텍스트 전용 파싱을 유지합니다. 네이티브 분석 API는 `Settings.ocr` 값과 관계없이 OCR을 실행하지 않으므로 스캔이나 OCR 기반 매핑 교정에는 `extract()`를 사용하세요. [원본 706쪽 검증](web-real-native-reading-2026-10-29.md)에 범위와 한계를 기록했습니다.
+
+표의 `rows`는 병합 셀의 글자를 첫 칸에 두는 직사각형 행렬이며, 병합 범위는 `Table.cells`와 JSON `blocks[].cells`의 `row_span`·`column_span`에 있습니다. 개발 중인 텍스트 출력은 병합 셀이 덮는 칸을 중복하지 않습니다. 병합 구조를 확실히 표현할 수 있으면 Markdown에 HTML `table`의 `rowspan`·`colspan`을 사용합니다. 실제 빈 셀은 유지하며, 모호하게 겹치는 병합 구조는 기존 직사각형 출력으로 보존합니다.
 
 ```python
 for table in page.find_tables():
@@ -166,7 +183,7 @@ sailing-pdf protected.pdf --ask-password
 
 - 글자별 PDFium 좌표로 행·줄·문단을 만들고, 양쪽에 반복되는 줄과 중앙 여백을 근거로 2단을 판정합니다. 넓은 제목·구분 행을 기준으로 영역을 나눠 **왼쪽 위→아래, 오른쪽 위→아래, 그다음 구분 행** 순서로 읽습니다. 문단은 세로 간격, 번호 제목, 글자 크기 변화(제목·캡션·각주)에서 나눕니다.
 - 판정은 페이지마다 독립적입니다. 뒤쪽 양식·표 페이지가 앞쪽 논문 페이지에 영향을 주지 않습니다.
-- `/Rotate` 페이지도 화면에서 글자가 왼쪽→오른쪽으로 읽히면 동일하게 처리합니다. 세로쓰기·옆으로 누운 글자·오른쪽→왼쪽 문자가 주를 이루는 쪽은 PDFium의 콘텐츠 순서를 유지합니다.
+- `/Rotate` 페이지도 화면에서 글자가 왼쪽→오른쪽으로 읽히면 동일하게 처리합니다. 개발 버전은 똑바로 선 CJK 글자가 반복된 세로 열을 이루는 쪽에서 위쪽 띠부터, 각 띠의 오른쪽 열부터 아래로 읽습니다(`native_vertical_cjk`). 짧은 가로 머리말과 쪽 번호는 보존합니다. 방향·열 경계가 모호하거나 작업 한도를 넘으면 기존 콘텐츠 순서로 복귀합니다. 세로 표·루비와 임의의 혼합 조판까지 복원하는 기능은 아닙니다([원본 검증](web-real-cjk-vertical-2026-10-30.md)). 다른 비지원 방향은 PDFium의 콘텐츠 순서를 유지합니다.
 - 가로 쪽 안의 회전된 글자(arXiv 여백 스탬프, 그래프의 세로 축 제목, 도식의 세로 라벨)는 가로 줄에 섞지 않고 쪽 끝에 온전한 문단으로 둡니다. 표 셀 안에 있으면 그 셀에 들어갑니다. 글자마다 돌려 그린 기울임체처럼 기준선이 수평인 글자는 그대로 본문에 남깁니다.
 - 3단 이상 산문 쪽(IRS 안내서, 통계 보고서 등)은 `multi_column`으로 판정해 전폭 제목 아래 영역마다 왼쪽 단부터 읽습니다. 짧은 셀이 줄지어 있는 표 쪽은 행 순서를 유지합니다.
 - 채워진 양식 값과 텍스트 주석은 제자리에서 읽습니다(예: "Applicant name: Jane Q Example"). PDFium의 주석 평탄화를 같은 파일의 두 번째 사본에서 수행하고, 원래 쪽의 글자가 하나라도 사라지면 평탄화 결과를 쓰지 않습니다. 원본 파일은 바뀌지 않습니다.
@@ -174,17 +191,122 @@ sailing-pdf protected.pdf --ask-password
 
 ## 진단과 경고
 
-진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `regional`, `ocr`, `hybrid_ocr`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`. OCR·지역별 레이아웃은 THR 전략과 블록별 구역 경로를 반환합니다([상세](ocr-and-isolation.md)).
+정렬된 `•` 항목이나 짧은 라틴 문자 콜론 라벨이 반복되는 네이티브 문단은 항목별로
+나누고 이어지는 줄은 유지합니다. 작은 하단 왼쪽 날짜도 별도 줄의 위치·크기 근거가
+있을 때 분리합니다(`native_paragraph_boundaries_restored`). 원본 글리프와 단어 상자·
+전역 순서는 보존하지만 새 문단에 따라 블록 번호가 달라질 수 있습니다. 원문이 직접
+이어진 대문자 하이픈 줄바꿈은 텍스트에서 붙이며 원문 공백은 유지합니다. 작업 한도
+초과 시 `native_paragraph_structure_limit_exceeded`와 함께 원래 구조를 보존합니다.
+임의 목록·머리말·꼬리말의 일반 복원은 아닙니다([PDF/PPTX 원본 검증](web-real-native-paragraphs-2026-11-01.md)).
 
-주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
+한글 가운데점 복합어가 다음 줄로 이어지고 원본 인덱스·CR/LF·크기와 위치가 확인되면
+문단 구성 때 추가된 공백만 제거합니다(`native_korean_connector_joined`). 원문 공백과
+글리프·단어 상자는 보존하며 단어 API의 물리적 줄 조각은 유지합니다. 한도 초과 시
+`native_korean_connector_limit_exceeded`를 남깁니다. 임의 한글 어휘의 줄바꿈을 붙이는
+기능은 아닙니다([KDI 원본 검증](web-real-korean-connectors-2026-11-02.md)).
+
+개발 중인 버전은 Unicode 매핑 실패가 확인된 일부 TeX 수학 글꼴에서 내장 Encoding과
+실제 글자 모양을 함께 대조해 합 기호와 프라임 등을 복원합니다(`native_math_mapping_restored`).
+정상 숫자 `0`은 변경하지 않습니다. 작은 후보만 제한적으로 높은 배율로 대조하고,
+조회 횟수를 제한하며 글꼴·이미지 한도를 공유합니다. 실패·불확실·한도 초과 경고가 함께 있으면 일부 후보는
+복원되지 않은 상태입니다([프라임 원본 검증과 한계](web-real-math-primes-2026-11-01.md)).
+
+부정 슬래시가 숫자 `6`으로 잘못 매핑된 경우도 글꼴·잉크·정상 등호의 겹침을 확인하면
+최종 줄과 단어에서 `≠`로 표시합니다(`native_math_overlay_restored`). 두 원본 글리프와
+좌표는 유지합니다. `native_math_overlay_confirmed`는 글꼴 쌍의 확인, `unapplied`·
+`limit_exceeded`는 최종 표현에 적용하지 못한 상태를 뜻합니다([원본 검증](web-real-math-negation-2026-11-01.md)).
+
+우측 번호가 명시된 일부 라틴·그리스 문자 수식은 원본 위치와 보이는 분수선을 확인해
+분수·첨자·연산 범위를 `\frac{분자}{분모}`, `_{첨자}`, `^{첨자}`, `\substack{조건\\조건}`으로
+표시합니다(`native_math_structure_restored`). 단어 API도 분수 등 구조화된 항을 반환하므로
+수식 안의 단어 수·상자는 이전 시각 토큰과 달라질 수 있습니다. 원본 글리프는 보존합니다.
+`native_math_structure_uncertain`·`native_math_structure_limit_exceeded`이면 해당 문단의
+구조는 보존하며, 텍스트 전용 경로에서 필요한 선분을 다시 읽지 못하면
+`native_math_geometry_needed`가 남습니다. 번호 없는 수식·중첩 분수·행렬·일반 LaTeX
+렌더링은 보장하지 않습니다([실제 세 수식 검증과 한계](web-real-math-structure-2026-11-01.md)).
+
+개발 중인 버전은 같은 본문 문단에서 원본 문자 인덱스가 직접 이어지거나 CR/LF 두
+문자만 사이에 있고 크기·위치가 첨자와 일치하는 짧은 분리 줄을 해당 단어에 붙입니다(`native_inline_scripts_restored`).
+텍스트·Markdown·단어 API는 `224^{2}`, `g_{θ_{s}}`처럼 첨자 관계를 표시하고,
+글리프의 원문 문자·좌표는 보존합니다. 첨자에 붙어 읽히던 뒤 단어는 원문 CR/LF와
+실제 가로 간격을 모두 확인할 때 분리합니다([후속 원본 검증](web-real-inline-breaks-2026-11-01.md)). 별도 수식·짧은 표 셀·원본 순서가 모호한 경우는
+대상에서 제외합니다. 전체 수식 파서가 아니며 [실제 원본 검증과 한계](web-real-inline-scripts-2026-11-01.md)를 참고하세요.
+
+반복되는 세로 구분선만 있는 가로쓰기 비교 자료도 짧은 텍스트가 세 열 이상에 반복되고
+선분 끝점이 일치할 때 표로 복원할 수 있습니다(`native_vertical_rule_table`). 숫자 눈금·
+문장형 다단·선을 가로지르는 글자는 이 경로에서 제외합니다. 세로쓰기 표의 일반 지원은
+아닙니다([원본 검증](web-real-open-columns-2026-10-30.md)).
+
+개발 버전은 같은 문단에서 한자 위의 작은 가나와 원본 문자 슬롯이 함께 확인되면,
+해당 발음 주석을 본문 줄 뒤에 보존합니다(`native_ruby_reading_order`). 주석을 삭제하거나
+원문에 없는 괄호를 만들지 않습니다. 주석 없는 가로 문서는 기존 순서를 유지하며,
+모호한 대응과 작업 한도 초과는 원래 결과를 보존합니다. HTML 루비 태그나 세로 루비의
+일반 복원은 아닙니다([문화청 원본 검증](web-real-cjk-ruby-2026-10-30.md)).
+
+`native_panels`와 `native_panel_order`는 반복되는 네이티브 도형 경계를 확인해 각 패널의 제목·본문을 함께 읽었음을 뜻합니다. 가로 괘선만 있는 표는 짧은 셀의 반복 열 정렬도 확인될 때 복원합니다. 빈 열·병합 셀의 근거가 부족하면 본문으로 보존합니다. [복잡한 공개 실문서 검증](web-real-review-2026-10-29.md)을 참고하세요.
+
+개발 중인 버전의 자동 모드는 글자 폭 불일치로 손상된 네이티브 합자 매핑이 의심되는 쪽에서 텍스트 개체의 원본 픽셀을 재검사합니다. 두 보간 OCR이 나머지 글자·숫자·문장부호를 그대로 보존하며 같은 합자 확장에 동의할 때만 반영합니다. `native_mapping_refined` 경고와 `hybrid` 블록 출처로 표시하며, 쪽당 최대 32개 개체·64프레임은 기존 OCR 시간·픽셀 한도 안에서 동작합니다. `ocr="off"` 또는 `ocr_refine=False`이면 이 재검사를 하지 않습니다. [실문서 교정·검증 결과](web-real-native-mapping-2026-10-29.md)를 참고하세요.
+
+소문자 사이의 제어문자로 누락된 슬롯도 실제 글자 상자·중앙 잉크·두 OCR의 동일한
+1~3자 결과와 정확한 주변 원문이 확인될 때만 복원합니다. 모호한 정렬은 거부하고 같은
+32개 개체·64프레임 한도를 공유합니다. [제어문자 매핑의 실제 원본 검증](web-real-control-mapping-2026-10-30.md)을 참고하세요.
+
+같은 쪽에서 내부 대문자의 폭 불일치가 확인된 글꼴·문자 조합은 짧은 단어 첫머리에서도
+후보로 확인합니다. 같은 글꼴과 별도의 폭 불일치, 두 보간 OCR의 동일한 확장·주변 문자
+보존이 모두 필요합니다. 정상 대문자를 일괄 치환하지 않으며 같은 객체·프레임·픽셀·기한
+예산을 공유합니다([실제 PDF/PPTX 각주 검증](web-real-initial-ligature-2026-11-01.md)).
+
+재인식용 확대 프레임은 TIFF 압축 후 모델 호출 전에 픽셀 버퍼를 해제하고 크기 정보만
+남깁니다. 네이티브 문자·단어·영역·문맥·축 재인식에 적용하며, 원본 이미지와 필요한
+TIFF 입력은 유지합니다. 사용한 프레임·픽셀의 예산은 계속 차감합니다. 이는 버퍼 수명
+개선이며 전체 최대 메모리 절감량을 측정한 결과는 아닙니다([원본 검증](web-real-encoded-frame-release-2026-11-01.md)).
+
+전체 페이지 OCR도 후보 판정부터 이미지 준비·인식·보정을 같은 시간 예산으로 처리합니다.
+만료되면 다음 렌더·이미지 준비·모델을 시작하지 않습니다. 최초 인식 전에는 네이티브
+출력을 보존하고, 선택적 보정 중에는 이미 완료한 OCR과 해당 시간 초과 경고를 남깁니다.
+개별 PDFium·Pillow 연산의 선점은 보장하지 않습니다([실제 혼합 슬라이드 기한 검사](web-real-recover-deadline-2026-11-01.md)).
+
+첫 OCR 신뢰도가 낮고 회전 보정이 없는 경우, 선택적 보정은 이미지 안의 반복·정렬된
+작은 색상 글자도 확인합니다. 색 차이의 두 줄 이상이 있고 두 확대 보간의 문자·행·위치가
+일치하며 모든 단어 신뢰도가 90 이상일 때만 추가합니다(`ocr_color_text_restored`). 이미
+읽은 영역과 네이티브 글자는 보존하며 기존 프레임·픽셀·기한을 공유합니다. 흰 글자·한 줄
+라벨·임의 그림의 일반 OCR 복원은 아닙니다([실제 원본과 한계](web-real-color-text-2026-11-02.md)).
+
+흰 바탕의 가는 차트 선이 여러 행을 잇는 경우 분산 라벨 OCR을 선택하고, 반복된 축을 픽셀로 확인해 차트마다 눈금을 행 순서로 묶습니다. 짧은 범례 코드의 모호한 글자→숫자 교정은 반복 형식과 두 확대 OCR의 일치·신뢰도 상승을 모두 요구하며, 이미 읽힌 숫자는 바꾸지 않습니다. 기존 영역 재검사의 시간·64프레임·픽셀 한도를 공유합니다. [실제 차트의 라벨·순서 검증](web-real-chart-2026-10-29.md)에 실패한 세로 축 라벨도 함께 기록합니다.
+
+뒤에 그려진 불투명 사각형이 네이티브 글자를 덮고 최종 픽셀에도 글자 획이 없으면 `native_occluded_text_removed`로 알리고 보이지 않는 글자만 제외합니다. 이 검사는 OCR 없이 동작하며 복잡한 중첩 Form, 큰 이미지·벡터, 부분 가림의 완전한 판정은 지원하지 않습니다. 제한에 걸리거나 픽셀 확인에 실패하면 원래 글자를 보존합니다.
+
+겹친 차트 선·다른 라벨 때문에 판정이 어려우면 해당 텍스트 객체의 활성 상태를 메모리에서 잠시 바꿔 픽셀을 비교합니다. 원상 복구한 렌더가 최초와 같고, 비활성 상태에서도 해당 글자 영역의 픽셀이 그대로일 때만 제외합니다. 기본 검사와 합해 쪽당 64회 렌더·100만 픽셀·2초 안에서 동작하며 OCR이나 파일 저장을 하지 않습니다. API가 없으면 불확실한 글자는 보존합니다. [원본의 픽셀 대조와 실패 복구 검증](web-real-differential-2026-10-29.md)을 참고하세요.
+
+진단 `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `regional`, `native_panels`, `rotated_text`, `ocr`, `hybrid_ocr`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unsupported_xfa`, `unreadable`. `native_panels`·`native_panel_order`는 반복된 벡터 패널의 제목·본문 묶음을 복원한 결과입니다. `rotated_text`는 글자 각도와 진행 방향을 확인해 OCR 없이 복원한 네이티브 본문입니다. 반환 좌표는 원본 쪽 기준입니다. OCR·지역별 레이아웃은 THR 전략과 블록별 구역 경로를 반환합니다([상세](ocr-and-isolation.md)).
+
+전체 XFA 서식은 `unsupported_xfa`와 `xfa_dynamic_content_not_extracted`로 표시합니다.
+반환 텍스트·페이지 수·이미지는 정적 대체 화면일 수 있으며 동적 서식 본문을 읽었다는 뜻이 아닙니다.
+XML·스크립트 기반 폼 레이아웃을 실행하지 않고, `ocr='force'`도 대체 화면 재인식은 생략합니다.
+보이는 정적 텍스트는 보존하며 `find_tables(strict=True)`는 위 경고로 예외를 냅니다.
+정적 PDF 페이지를 가진 XFAF 유형의 서식은 계속 추출하지만 동적 계산·필드 의미까지 검증하지는 않습니다.
+완료 여부는 JSON의 `diagnostics`를 확인하십시오. 일반 텍스트 출력만으로는 경고가 전달되지 않습니다.
+
+이미지 내보내기는 필터에서 제외되는 텍스트·벡터·Form도 포함해 쪽당 최대 100,000개 개체와 15단계 탐색을 공유합니다. 한도를 넘으면 `image_object_limit_exceeded` 경고와 함께 해당 쪽의 남은 이미지 탐색을 중단합니다. 이미 추출한 본문과 이미지 결과는 유지됩니다.
+
+원래 비율을 유지한 정방향 비 JPEG 이미지는 원본의 정확한 픽셀 크기로 렌더링해 부동소수점 오차에 따른 확대·재표본화를 피합니다. 마스크와 클리핑은 계속 적용합니다. [실제 원본의 픽셀 보존 검증](web-real-original-image-pixels-2026-10-30.md).
+
+이미 올바른 유니코드 문자로 풀린 `ff`·`fi` 등의 합자는 OCR 없이 보존합니다. 같은 위치의 문자를 중복으로 지우기 전에 소유 개체와 원점을 확인하며, 알 수 없는 공유 문자 조합은 남기고 겹침을 경고합니다. [정상 합자 보존 검증](web-real-native-text-clusters-2026-10-31.md).
+
+주요 경고: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `text_orientation_corrected`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_object_limit_exceeded`, `image_extraction_failed`.
+
+이미지의 부모 Form·페이지 변환은 축 회전·반사는 픽셀 전치로, 일반 각도·기울임·비균일 배율은 한도 내 역변환으로 적용합니다. 변환된 JPEG는 PNG로 저장합니다. 디코딩 전 최종 크기 예산을 확인하고, 과도한 크기는 `image_skipped_pixel_limit`, 특이하거나 표현할 수 없는 변환은 `image_external_transform_not_applied`로 건너뜁니다. [검증 범위](web-real-image-affine-2026-10-31.md).
+
+JPEG 원본 바이트 유지는 기본 DeviceRGB·DeviceGray로 확인된 경우에 한합니다. CMYK·ICC 등 복합 색공간이나 확인할 수 없는 색공간은 기존 PDF 렌더링을 PNG로 보존합니다. 특수 Decode·EXIF와 모든 프로파일의 색 일치를 보장하지는 않습니다. [실제 색상 검증](web-real-jpeg-color-2026-10-31.md).
 
 ## 한계와 처리 제한
 
+- `text_scale_normalized`는 극소·대형 글자에서 내부 레이아웃 단위를 정규화했음을 뜻합니다. 본문·단어·표 셀의 반환 좌표는 원본 쪽 기준입니다. 균일한 90·180·270도 네이티브 표도 글자 각도와 진행 방향이 확인되면 OCR 없이 복원합니다.
 - PDFium이 열지 못하는 손상 파일은 `pdf_open_failed`로 실패합니다. pdf.js 회귀 코퍼스 678개 중 8개가 해당하며, PyMuPDF가 내용을 복구하는 것은 그중 Brotli 압축(PDF 2.0 신규 필터) 파일 1개입니다.
 - 스캔 위주의 쪽에는 기본 포함된 한국어·영어 OCR과 THR 읽기 순서 복원을 적용합니다. 엔진·데이터는 pip 설치에 포함되며 실행 중 다운로드하지 않습니다([설정](ocr-and-isolation.md)).
 - 구역별 단 변화·겹친 OCR 상자·패널·번호 조각을 처리합니다. 구조가 모호한 자유 배치나 저품질 스캔의 완전한 순서는 보장하지 않으며 진단을 확인해야 합니다.
-- 표의 첫 행을 Markdown 헤더로 씁니다. 실제로 빈 셀은 글자가 ""인 셀이고, 어느 셀도 덮지 않는 위치(ㄱ자 표의 빈 모서리 등)에는 셀이 없습니다. 그려진 괘선이 겹치면 셀도 겹칠 수 있습니다. CropBox에 걸친 표는 제외하고 경고합니다.
-- SMask가 있는 JPEG는 원본 바이트를 그대로 내보내므로 투명도가 빠집니다(PyMuPDF `extract_image()`와 같은 동작).
+- 일반 직사각형 표의 첫 행을 Markdown 헤더로 씁니다. 병합 표의 HTML 출력은 첫 행을 임의로 헤더로 지정하지 않습니다. 실제로 빈 셀은 글자가 ""인 셀이고, 어느 셀도 덮지 않는 위치(ㄱ자 표의 빈 모서리 등)에는 셀이 없습니다. 그려진 괘선이 겹치면 셀도 겹칠 수 있습니다. CropBox에 걸친 표는 제외하고 경고합니다.
+- JPEG도 픽셀 한도 내에서 렌더링해 알파를 확인합니다. 개체의 행렬이 양의 축정렬이고 불투명하면 원본 JPEG 바이트를 유지합니다. 회전·반사·기울임 또는 마스크·클리핑에 따른 투명도가 있으면 렌더링한 PNG를 저장합니다. JPEG에도 `max_image_pixels`와 디코딩 전 총 픽셀 한도를 적용하므로 종전의 무디코딩 복사보다 비용이 추가됩니다. [실제 마스크 검증](web-real-jpeg-masks-2026-10-31.md), [원본 방향 검증](web-real-jpeg-orientation-2026-10-31.md).
 
 ### 기본 제한
 
@@ -199,7 +321,7 @@ sailing-pdf protected.pdf --ask-password
 | DPI | 36–300 |
 
 - 문서 단위 한도를 넘으면 잘라내지 않고 실패합니다. 쪽 하나·이미지 하나의 문제(로드 실패, 렌더·디코딩 한도 초과, 렌더할 영역이 없는 쪽)는 그 항목만 건너뛰고 해당 쪽 경고로 알립니다.
-- 표 탐지는 쪽마다 선분 25만 개, 괘선 교점 10만 개, 단계별(교점 검사·셀 탐색·글자 배정) 작업 400만 회로 제한합니다. 넘으면 그 쪽의 괘선 표를 찾지 않고 `vector_graphics_too_complex_for_tables`(무괘선 표는 `text_too_complex_for_tables`) 경고를 내며, 글자는 본문에 그대로 남습니다. 몇 KB짜리 촘촘한 격자 한 쪽이 수십 초·수 GB를 쓰지 않도록 하는 장치이며, 실제 문서의 최대치보다 8배 이상 큽니다.
+- 표 탐지는 쪽마다 전체 페이지/Form 탐색 객체 10만 개, 중첩 깊이 15, 선분 25만 개, 괘선 교점 10만 개, 단계별(교점 검사·셀 탐색·글자 배정) 작업 400만 회로 제한합니다. 객체 예산은 텍스트·이미지·빈 Form·빈 핸들도 포함하며 자식 조회 전에 공유 예산에서 차감합니다. 넘거나 객체 수가 음수이면 부분 선 결과를 버리고 `vector_graphics_too_complex_for_tables`(무괘선 표는 `text_too_complex_for_tables`) 경고를 내며, 글자는 본문에 그대로 남습니다. 관측한 일부 문서의 여유를 모든 PDF에 대한 보장으로 해석하지 않습니다.
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
@@ -221,7 +343,7 @@ python benchmarks/conservation.py your.pdf   # 글자 손실·중복 검사
 python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 기준)
 ```
 
-- 테스트는 합성 PDF만 사용합니다. 한글 테스트용 폰트는 Windows의 맑은 고딕을 자동으로 찾고, 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다(없으면 해당 테스트만 건너뜀).
+- 기존 합성 PDF 회귀 검사와 별도로 `tests/test_web_real.py`는 공식 발행처의 원본 PDF를 SHA-256으로 확인해 직접 검사합니다. `python benchmarks/web_corpus.py --download`로 원본 캐시를 준비하며 캐시가 없으면 해당 검사만 건너뜁니다. 새 실문서 정확도·성능 검증은 생성 PDF를 쓰지 않습니다. 한글 회귀 테스트의 폰트는 Windows의 맑은 고딕을 사용하며 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다.
 - `tests/test_native.py`는 네이티브 코어와 순수 파이썬의 결과가 같은지 비교합니다.
 - 테스트는 위 명령으로 로컬에서 실행합니다. GitHub Actions는 push·PR·예약 실행 없이 수동 실행만 지원합니다. 플랫폼별 엔진·wheel이 필요할 때 `release.yml`을 직접 실행하며, `v*` 태그를 지정해 수동 실행하면 릴리스에 첨부합니다.
 

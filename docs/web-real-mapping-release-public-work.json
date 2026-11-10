@@ -1,0 +1,14 @@
+{
+  "calls": [
+    {
+      "frames": 22,
+      "prepared_frame_pixels": 5217200,
+      "live_pixel_buffers": 0,
+      "payload_bytes": 1082256,
+      "returncode": 0
+    }
+  ],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 30
+}

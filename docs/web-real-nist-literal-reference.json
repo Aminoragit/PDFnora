@@ -1,0 +1,23 @@
+{
+  "method": "Visual reread of existing independent original page render; retain observed lowercase see and visible terminal dot. Whether terminal dot after and is print punctuation or scan defect remains unresolved. Historical transcription unchanged.",
+  "historical_reference": "nist-page41-visual-reference.txt",
+  "historical_reference_sha256": "6cf3ddce8bceddfdd6efe4cbdc5727f5f17164af3c01165b4274a6c686384323",
+  "literal_reference": "nist-page41-literal-reference.txt",
+  "literal_reference_sha256": "ccb6bb60ee66d85b62f8ca8eb1d538df5657c9faadd37544665f877b60f42212",
+  "source_pdf_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "independent_render": "assets/nist-page41-visual-reference.png",
+  "independent_render_sha256": "a0e052940f3ffc94716124693f4f4317c81553737150439a3bb071bbbb4aced0",
+  "changes": [
+    {
+      "before": "(See Chapter 4)",
+      "after": "(see Chapter 4)",
+      "reason": "visible lower-case s"
+    },
+    {
+      "before": "updated and / line break / reissued",
+      "after": "updated and. / line break / reissued",
+      "reason": "retain visible dot, provenance of dot unresolved"
+    }
+  ],
+  "runtime_replacement_rules_added": false
+}

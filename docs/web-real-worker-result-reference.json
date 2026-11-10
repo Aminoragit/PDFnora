@@ -1,0 +1,440 @@
+{
+  "method": "One actual TEMPO page 23, OCR off. Page number normalized from 23 to 1 to model a sequential worker result; all extracted content/geometry unchanged. Not a whole-document or OCR accuracy pass.",
+  "source_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "source_page": 23,
+  "result": {
+    "dpi": 96,
+    "pages": [
+      {
+        "number": 1,
+        "width": 792.0,
+        "height": 612.0,
+        "width_px": 1056,
+        "height_px": 816,
+        "rotation": 0,
+        "title": "Data Product DefiniKons and Details",
+        "blocks": [
+          {
+            "type": "text",
+            "bbox": {
+              "x": 363,
+              "y": 49,
+              "w": 425,
+              "h": 103
+            },
+            "content": "Data Product DefiniKons and Details",
+            "markdown": "Data Product DefiniKons and Details",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 272.5078125,
+              "y0": 37.0472412109375,
+              "x1": 591.2086181640625,
+              "y1": 114.11923217773438
+            },
+            "cells": null,
+            "reading_order": null,
+            "reading_zone_path": null,
+            "source": "native"
+          },
+          {
+            "type": "table",
+            "bbox": {
+              "x": 66,
+              "y": 169,
+              "w": 924,
+              "h": 308
+            },
+            "content": "Data Product | DescripFon | Time beyond on-orbit checkout to deliver iniFal data | Maximum data latency aKer first release for ≥ 80% of all products†\nLevel 0 | Reconstructed, Unprocessed Instrument Data | 2 months | Within 2 hours of receipt at SAO\nLevel 1b | Calibrated, Geolocated Radiances | 4 months | Within 3 hours of Level 0 and ancillary data receipt at SAO\nLevel 2 | Derived Geophysical Data Products | 6 months | Within 24 hours of producKon of Level 1 at SAO\nLevel 3 | Derived Gridded Geophysical Data Products | 6 months | 1 month aVer compleKon of data accumulaKon required for individual geophysical products",
+            "markdown": "| Data Product | DescripFon | Time beyond on-orbit checkout to deliver iniFal data | Maximum data latency aKer first release for ≥ 80% of all products† |\n| --- | --- | --- | --- |\n| Level 0 | Reconstructed, Unprocessed Instrument Data | 2 months | Within 2 hours of receipt at SAO |\n| Level 1b | Calibrated, Geolocated Radiances | 4 months | Within 3 hours of Level 0 and ancillary data receipt at SAO |\n| Level 2 | Derived Geophysical Data Products | 6 months | Within 24 hours of producKon of Level 1 at SAO |\n| Level 3 | Derived Gridded Geophysical Data Products | 6 months | 1 month aVer compleKon of data accumulaKon required for individual geophysical products |",
+            "image_path": null,
+            "rows": [
+              [
+                "Data Product",
+                "DescripFon",
+                "Time beyond on-orbit checkout to deliver iniFal data",
+                "Maximum data latency aKer first release for ≥ 80% of all products†"
+              ],
+              [
+                "Level 0",
+                "Reconstructed, Unprocessed Instrument Data",
+                "2 months",
+                "Within 2 hours of receipt at SAO"
+              ],
+              [
+                "Level 1b",
+                "Calibrated, Geolocated Radiances",
+                "4 months",
+                "Within 3 hours of Level 0 and ancillary data receipt at SAO"
+              ],
+              [
+                "Level 2",
+                "Derived Geophysical Data Products",
+                "6 months",
+                "Within 24 hours of producKon of Level 1 at SAO"
+              ],
+              [
+                "Level 3",
+                "Derived Gridded Geophysical Data Products",
+                "6 months",
+                "1 month aVer compleKon of data accumulaKon required for individual geophysical products"
+              ]
+            ],
+            "rect": {
+              "x0": 49.697639744805905,
+              "y0": 126.81747969122912,
+              "x1": 742.8153198344904,
+              "y1": 358.00000132335117
+            },
+            "cells": [
+              {
+                "row": 0,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Data Product",
+                "bbox": {
+                  "x0": 49.697639744805905,
+                  "y0": 126.81747969122912,
+                  "x1": 222.97707377487149,
+                  "y1": 173.22021790793528
+                }
+              },
+              {
+                "row": 0,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "DescripFon",
+                "bbox": {
+                  "x0": 222.97707377487149,
+                  "y0": 126.81747969122912,
+                  "x1": 396.2565011485977,
+                  "y1": 173.22021790793528
+                }
+              },
+              {
+                "row": 0,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Time beyond on-orbit checkout to deliver iniFal data",
+                "bbox": {
+                  "x0": 396.2565011485977,
+                  "y0": 126.81747969122912,
+                  "x1": 569.5358938432579,
+                  "y1": 173.22021790793528
+                }
+              },
+              {
+                "row": 0,
+                "column": 3,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Maximum data latency aKer first release for ≥ 80% of all products†",
+                "bbox": {
+                  "x0": 569.5358938432579,
+                  "y0": 126.81747969122912,
+                  "x1": 742.8153198344904,
+                  "y1": 173.22021790793528
+                }
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Level 0",
+                "bbox": {
+                  "x0": 49.697639744805905,
+                  "y0": 173.22021790793528,
+                  "x1": 222.97707377487149,
+                  "y1": 216.88808245199874
+                }
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Reconstructed, Unprocessed Instrument Data",
+                "bbox": {
+                  "x0": 222.97707377487149,
+                  "y0": 173.22021790793528,
+                  "x1": 396.2565011485977,
+                  "y1": 216.88808245199874
+                }
+              },
+              {
+                "row": 1,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "2 months",
+                "bbox": {
+                  "x0": 396.2565011485977,
+                  "y0": 173.22021790793528,
+                  "x1": 569.5358938432579,
+                  "y1": 216.88808245199874
+                }
+              },
+              {
+                "row": 1,
+                "column": 3,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Within 2 hours of receipt at SAO",
+                "bbox": {
+                  "x0": 569.5358938432579,
+                  "y0": 173.22021790793528,
+                  "x1": 742.8153198344904,
+                  "y1": 216.88808245199874
+                }
+              },
+              {
+                "row": 2,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Level 1b",
+                "bbox": {
+                  "x0": 49.697639744805905,
+                  "y0": 216.88808245199874,
+                  "x1": 222.97707377487149,
+                  "y1": 259.78682447785263
+                }
+              },
+              {
+                "row": 2,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Calibrated, Geolocated Radiances",
+                "bbox": {
+                  "x0": 222.97707377487149,
+                  "y0": 216.88808245199874,
+                  "x1": 396.2565011485977,
+                  "y1": 259.78682447785263
+                }
+              },
+              {
+                "row": 2,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "4 months",
+                "bbox": {
+                  "x0": 396.2565011485977,
+                  "y0": 216.88808245199874,
+                  "x1": 569.5358938432579,
+                  "y1": 259.78682447785263
+                }
+              },
+              {
+                "row": 2,
+                "column": 3,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Within 3 hours of Level 0 and ancillary data receipt at SAO",
+                "bbox": {
+                  "x0": 569.5358938432579,
+                  "y0": 216.88808245199874,
+                  "x1": 742.8153198344904,
+                  "y1": 259.78682447785263
+                }
+              },
+              {
+                "row": 3,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Level 2",
+                "bbox": {
+                  "x0": 49.697639744805905,
+                  "y0": 259.78682447785263,
+                  "x1": 222.97707377487149,
+                  "y1": 302.68550350132864
+                }
+              },
+              {
+                "row": 3,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Derived Geophysical Data Products",
+                "bbox": {
+                  "x0": 222.97707377487149,
+                  "y0": 259.78682447785263,
+                  "x1": 396.2565011485977,
+                  "y1": 302.68550350132864
+                }
+              },
+              {
+                "row": 3,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "6 months",
+                "bbox": {
+                  "x0": 396.2565011485977,
+                  "y0": 259.78682447785263,
+                  "x1": 569.5358938432579,
+                  "y1": 302.68550350132864
+                }
+              },
+              {
+                "row": 3,
+                "column": 3,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Within 24 hours of producKon of Level 1 at SAO",
+                "bbox": {
+                  "x0": 569.5358938432579,
+                  "y0": 259.78682447785263,
+                  "x1": 742.8153198344904,
+                  "y1": 302.68550350132864
+                }
+              },
+              {
+                "row": 4,
+                "column": 0,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Level 3",
+                "bbox": {
+                  "x0": 49.697639744805905,
+                  "y0": 302.68550350132864,
+                  "x1": 222.97707377487149,
+                  "y1": 358.00000132335117
+                }
+              },
+              {
+                "row": 4,
+                "column": 1,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "Derived Gridded Geophysical Data Products",
+                "bbox": {
+                  "x0": 222.97707377487149,
+                  "y0": 302.68550350132864,
+                  "x1": 396.2565011485977,
+                  "y1": 358.00000132335117
+                }
+              },
+              {
+                "row": 4,
+                "column": 2,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "6 months",
+                "bbox": {
+                  "x0": 396.2565011485977,
+                  "y0": 302.68550350132864,
+                  "x1": 569.5358938432579,
+                  "y1": 358.00000132335117
+                }
+              },
+              {
+                "row": 4,
+                "column": 3,
+                "row_span": 1,
+                "column_span": 1,
+                "text": "1 month aVer compleKon of data accumulaKon required for individual geophysical products",
+                "bbox": {
+                  "x0": 569.5358938432579,
+                  "y0": 302.68550350132864,
+                  "x1": 742.8153198344904,
+                  "y1": 358.00000132335117
+                }
+              }
+            ],
+            "reading_order": null,
+            "reading_zone_path": null,
+            "source": "native"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 62,
+              "y": 495,
+              "w": 909,
+              "h": 160
+            },
+            "content": "All original observaFon data and standard science data products listed here, along with the scienFfic source code for algorithm soKware, coefficients, and ancillary data used to generate these products, shall be delivered to the designated NASA SMD/ESD-assigned DAAC within six months of compleFon of the prime mission. Data products are publicly distributed during the mission.",
+            "markdown": "All original observaFon data and standard science data products listed here, along with the scienFfic source code for algorithm soKware, coefficients, and ancillary data used to generate these products, shall be delivered to the designated NASA SMD/ESD-assigned DAAC within six months of compleFon of the prime mission. Data products are publicly distributed during the mission.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 46.13433074951172,
+              "y0": 370.956298828125,
+              "x1": 728.064208984375,
+              "y1": 491.3762969970703
+            },
+            "cells": null,
+            "reading_order": null,
+            "reading_zone_path": null,
+            "source": "native"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 62,
+              "y": 690,
+              "w": 829,
+              "h": 26
+            },
+            "content": "†80% of the products, not 80% of the product types, will be produced within this latency Fme.",
+            "markdown": "†80% of the products, not 80% of the product types, will be produced within this latency Fme.",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 46.13433074951172,
+              "y0": 517.6043167114258,
+              "x1": 668.5617065429688,
+              "y1": 537.1403198242188
+            },
+            "cells": null,
+            "reading_order": null,
+            "reading_zone_path": null,
+            "source": "native"
+          },
+          {
+            "type": "text",
+            "bbox": {
+              "x": 58,
+              "y": 747,
+              "w": 52,
+              "h": 19
+            },
+            "content": "6/17/14",
+            "markdown": "6/17/14",
+            "image_path": null,
+            "rows": null,
+            "rect": {
+              "x0": 43.20000076293945,
+              "y0": 560.1458358764648,
+              "x1": 82.86959838867188,
+              "y1": 574.7978363037109
+            },
+            "cells": null,
+            "reading_order": null,
+            "reading_zone_path": null,
+            "source": "native"
+          }
+        ],
+        "diagnostics": {
+          "kind": "single_column",
+          "confidence": 0.0,
+          "split_x": null,
+          "warnings": [],
+          "reading_order_strategy": "paper-columnfix"
+        },
+        "image_path": null
+      }
+    ],
+    "engine_version": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+    "schema_version": 1,
+    "engine": "pdfium",
+    "layout_version": "paper-columnfix-3-sailing-1"
+  }
+}

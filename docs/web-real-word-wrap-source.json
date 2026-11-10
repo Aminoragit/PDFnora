@@ -1,0 +1,114 @@
+[
+  {
+    "term": "Wein",
+    "text": "y (Wein-\nzaepfeletal.,2021;Radeno",
+    "codes": [
+      "0x57",
+      "0x65",
+      "0x69",
+      "0x6e",
+      "0x2d",
+      "0xa",
+      "0x7a",
+      "0x61",
+      "0x65",
+      "0x70"
+    ]
+  },
+  {
+    "term": "Ma",
+    "text": "on Machine Learning Research (01/",
+    "codes": [
+      "0x4d",
+      "0x61",
+      "0x63",
+      "0x68",
+      "0x69",
+      "0x6e",
+      "0x65",
+      "0x20",
+      "0x4c",
+      "0x65"
+    ]
+  },
+  {
+    "term": "Ma",
+    "text": "a (Ma-\nhajan et al., 2018; Radfor",
+    "codes": [
+      "0x4d",
+      "0x61",
+      "0x2d",
+      "0xa",
+      "0x68",
+      "0x61",
+      "0x6a",
+      "0x61",
+      "0x6e",
+      "0x20"
+    ]
+  },
+  {
+    "term": "fine-grained",
+    "text": "al fine-grained datasets. For the",
+    "codes": [
+      "0x66",
+      "0x69",
+      "0x6e",
+      "0x65",
+      "0x2d",
+      "0x67",
+      "0x72",
+      "0x61",
+      "0x69",
+      "0x6e"
+    ]
+  },
+  {
+    "term": "self-supervised",
+    "text": " a self-supervised retrieval syst",
+    "codes": [
+      "0x73",
+      "0x65",
+      "0x6c",
+      "0x66",
+      "0x2d",
+      "0x73",
+      "0x75",
+      "0x70",
+      "0x65",
+      "0x72"
+    ]
+  },
+  {
+    "term": "self-supervised",
+    "text": "ng self-supervised pretraining. A",
+    "codes": [
+      "0x73",
+      "0x65",
+      "0x6c",
+      "0x66",
+      "0x2d",
+      "0x73",
+      "0x75",
+      "0x70",
+      "0x65",
+      "0x72"
+    ]
+  },
+  {
+    "term": "self-supervised",
+    "text": "of\nself-supervised learning in te",
+    "codes": [
+      "0x73",
+      "0x65",
+      "0x6c",
+      "0x66",
+      "0x2d",
+      "0x73",
+      "0x75",
+      "0x70",
+      "0x65",
+      "0x72"
+    ]
+  }
+]

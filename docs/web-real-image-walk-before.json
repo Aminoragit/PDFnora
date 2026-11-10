@@ -1,0 +1,81 @@
+{
+  "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "reports": [
+    {
+      "page": 1,
+      "objects": [
+        {
+          "bounds": [
+            36.0,
+            492.239990234375,
+            756.0,
+            576.0
+          ],
+          "parent": null,
+          "pixels": [
+            1500,
+            175
+          ],
+          "filters": [
+            "DCTDecode"
+          ],
+          "level": 0
+        },
+        {
+          "bounds": [
+            36.0,
+            36.000030517578125,
+            755.9998779296875,
+            576.0
+          ],
+          "parent": null,
+          "pixels": [
+            2200,
+            1650
+          ],
+          "filters": [
+            "DCTDecode"
+          ],
+          "level": 0
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "objects": [
+        {
+          "bounds": [
+            35.874961853027344,
+            36.2500114440918,
+            755.7499389648438,
+            576.0
+          ],
+          "parent": null,
+          "pixels": [
+            548,
+            349
+          ],
+          "filters": [],
+          "level": 0
+        },
+        {
+          "bounds": [
+            36.0,
+            491.93560791015625,
+            755.9998779296875,
+            575.6956176757812
+          ],
+          "parent": null,
+          "pixels": [
+            2200,
+            256
+          ],
+          "filters": [
+            "DCTDecode"
+          ],
+          "level": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "method": "Probe original slide pixels for interior-capital native font mapping errors.\n\nDiagnostic only: no replacement is applied to extraction. OCR sees unchanged\npublished pixels and never the PPTX reference or a correction dictionary.\n",
+  "cases": [
+    {
+      "page": 17,
+      "frames": 10,
+      "pixels": 315736,
+      "candidates": [
+        {
+          "native": "OpFcal",
+          "box": [
+            129.98719787597656,
+            309.07598876953125,
+            165.4652099609375,
+            323.72796630859375
+          ],
+          "variants": [
+            [
+              {
+                "text": "Optical",
+                "confidence": 96.165207
+              }
+            ],
+            [
+              {
+                "text": "Optical",
+                "confidence": 96.731148
+              }
+            ]
+          ]
+        },
+        {
+          "native": "*ImplementaFon",
+          "box": [
+            555.1484375,
+            160.17156982421875,
+            641.7595825195312,
+            174.82357788085938
+          ],
+          "variants": [
+            [
+              {
+                "text": "*Implementation",
+                "confidence": 67.316116
+              }
+            ],
+            [
+              {
+                "text": "*implementation",
+                "confidence": 19.225121
+              }
+            ]
+          ]
+        },
+        {
+          "native": "unFl",
+          "box": [
+            707.3167724609375,
+            174.17160034179688,
+            730.177978515625,
+            188.8236083984375
+          ],
+          "variants": [
+            [
+              {
+                "text": "until",
+                "confidence": 95.592987
+              }
+            ],
+            [
+              {
+                "text": "until",
+                "confidence": 96.790359
+              }
+            ]
+          ]
+        },
+        {
+          "native": "aKer",
+          "box": [
+            555.1484375,
+            188.17156982421875,
+            579.0020141601562,
+            202.82357788085938
+          ],
+          "variants": [
+            [
+              {
+                "text": "after",
+                "confidence": 96.667839
+              }
+            ],
+            [
+              {
+                "text": "after",
+                "confidence": 96.700691
+              }
+            ]
+          ]
+        },
+        {
+          "native": "sFll",
+          "box": [
+            630.9951782226562,
+            264.1716003417969,
+            648.7059936523438,
+            278.8236083984375
+          ],
+          "variants": [
+            [
+              {
+                "text": "still",
+                "confidence": 96.794456
+              }
+            ],
+            [
+              {
+                "text": "still",
+                "confidence": 96.822906
+              }
+            ]
+          ]
+        }
+      ],
+      "seconds": 1.35666879999917
+    },
+    {
+      "page": 19,
+      "frames": 4,
+      "pixels": 79200,
+      "candidates": [
+        {
+          "native": "McLinden",
+          "box": [
+            64.09127044677734,
+            497.5595016479492,
+            98.77926635742188,
+            506.49549865722656
+          ],
+          "variants": [
+            [
+              {
+                "text": "McLinden",
+                "confidence": 91.353394
+              }
+            ],
+            [
+              {
+                "text": "McLinden",
+                "confidence": 91.849213
+              }
+            ]
+          ]
+        },
+        {
+          "native": "McElroy",
+          "box": [
+            59.644866943359375,
+            546.1054229736328,
+            88.53606414794922,
+            555.0414199829102
+          ],
+          "variants": [
+            [
+              {
+                "text": "McElroy",
+                "confidence": 96.162498
+              }
+            ],
+            [
+              {
+                "text": "McElroy",
+                "confidence": 95.473007
+              }
+            ]
+          ]
+        }
+      ],
+      "seconds": 1.547192099969834
+    },
+    {
+      "page": 22,
+      "frames": 10,
+      "pixels": 586824,
+      "candidates": [
+        {
+          "native": "OpFcal",
+          "box": [
+            222.6763153076172,
+            328.99139404296875,
+            258.1543273925781,
+            343.6434020996094
+          ],
+          "variants": [
+            [
+              {
+                "text": "Optical]",
+                "confidence": 30.823982
+              }
+            ],
+            [
+              {
+                "text": "Optical]",
+                "confidence": 32.642509
+              }
+            ]
+          ]
+        },
+        {
+          "native": "spaFal",
+          "box": [
+            302.40911865234375,
+            390.6865997314453,
+            346.4571533203125,
+            410.22259521484375
+          ],
+          "variants": [
+            [
+              {
+                "text": "Spatial",
+                "confidence": 95.170303
+              }
+            ],
+            [
+              {
+                "text": "Spatial",
+                "confidence": 94.649094
+              }
+            ]
+          ]
+        },
+        {
+          "native": "distribuFons",
+          "box": [
+            454.885986328125,
+            438.6865997314453,
+            538.9995727539062,
+            458.22259521484375
+          ],
+          "variants": [
+            [
+              {
+                "text": "distributions",
+                "confidence": 96.371849
+              }
+            ],
+            [
+              {
+                "text": "distributions",
+                "confidence": 96.24617
+              }
+            ]
+          ]
+        },
+        {
+          "native": "GeolocaFon",
+          "box": [
+            85.93244934082031,
+            476.6865997314453,
+            166.47006225585938,
+            496.22259521484375
+          ],
+          "variants": [
+            [
+              {
+                "text": "Geolocation",
+                "confidence": 92.377167
+              }
+            ],
+            [
+              {
+                "text": "Geolocation",
+                "confidence": 92.397942
+              }
+            ]
+          ]
+        },
+        {
+          "native": "duraFon,",
+          "box": [
+            141.34524536132812,
+            496.6865997314453,
+            202.78524780273438,
+            516.2226028442383
+          ],
+          "variants": [
+            [
+              {
+                "text": "duration,",
+                "confidence": 95.775169
+              }
+            ],
+            [
+              {
+                "text": "duration,",
+                "confidence": 96.30323
+              }
+            ]
+          ]
+        }
+      ],
+      "seconds": 1.2596763001056388
+    },
+    {
+      "page": 23,
+      "frames": 24,
+      "pixels": 1781600,
+      "candidates": [
+        {
+          "native": "DefiniKons",
+          "box": [
+            450.47900390625,
+            37.0472412109375,
+            591.2086181640625,
+            76.11920166015625
+          ],
+          "variants": [
+            [],
+            []
+          ]
+        },
+        {
+          "native": "aKer",
+          "box": [
+            692.0283203125,
+            136.19488525390625,
+            715.8818969726562,
+            150.84689331054688
+          ],
+          "variants": [
+            [
+              {
+                "text": "after",
+                "confidence": 96.717232
+              }
+            ],
+            [
+              {
+                "text": "after",
+                "confidence": 96.597008
+              }
+            ]
+          ]
+        },
+        {
+          "native": "DescripFon",
+          "box": [
+            281.3733825683594,
+            143.39486694335938,
+            338.3446044921875,
+            158.046875
+          ],
+          "variants": [
+            [],
+            []
+          ]
+        },
+        {
+          "native": "iniFal",
+          "box": [
+            475.00213623046875,
+            150.19485473632812,
+            503.2381591796875,
+            164.84686279296875
+          ],
+          "variants": [
+            [
+              {
+                "text": "initial]",
+                "confidence": 71.103256
+              }
+            ],
+            [
+              {
+                "text": "initial]",
+                "confidence": 64.710953
+              }
+            ]
+          ]
+        },
+        {
+          "native": "producKon",
+          "box": [
+            668.5682983398438,
+            267.4122009277344,
+            722.381103515625,
+            282.064208984375
+          ],
+          "variants": [
+            [
+              {
+                "text": "production",
+                "confidence": 96.316994
+              }
+            ],
+            [
+              {
+                "text": "production",
+                "confidence": 96.625397
+              }
+            ]
+          ]
+        },
+        {
+          "native": "aVer",
+          "box": [
+            618.9866943359375,
+            309.31878662109375,
+            642.2822875976562,
+            323.97076416015625
+          ],
+          "variants": [
+            [
+              {
+                "text": "after",
+                "confidence": 96.249054
+              }
+            ],
+            [
+              {
+                "text": "after",
+                "confidence": 96.265625
+              }
+            ]
+          ]
+        },
+        {
+          "native": "compleKon",
+          "box": [
+            644.99072265625,
+            309.31878662109375,
+            700.321533203125,
+            323.97076416015625
+          ],
+          "variants": [
+            [
+              {
+                "text": "completion",
+                "confidence": 96.325935
+              }
+            ],
+            [
+              {
+                "text": "completion",
+                "confidence": 96.6884
+              }
+            ]
+          ]
+        },
+        {
+          "native": "accumulaKon",
+          "box": [
+            574.9359130859375,
+            323.31878662109375,
+            640.843505859375,
+            337.9707946777344
+          ],
+          "variants": [
+            [
+              {
+                "text": "accumulation",
+                "confidence": 96.127869
+              }
+            ],
+            [
+              {
+                "text": "accumulation",
+                "confidence": 96.088135
+              }
+            ]
+          ]
+        },
+        {
+          "native": "observaFon",
+          "box": [
+            139.80831909179688,
+            370.956298828125,
+            238.98431396484375,
+            395.3763122558594
+          ],
+          "variants": [
+            [
+              {
+                "text": "observation",
+                "confidence": 96.144371
+              }
+            ],
+            [
+              {
+                "text": "observation",
+                "confidence": 96.11216
+              }
+            ]
+          ]
+        },
+        {
+          "native": "scienFfic",
+          "box": [
+            120.37232208251953,
+            394.956298828125,
+            193.54635620117188,
+            419.3763122558594
+          ],
+          "variants": [
+            [
+              {
+                "text": "scientific",
+                "confidence": 96.723274
+              }
+            ],
+            [
+              {
+                "text": "scientific",
+                "confidence": 96.550026
+              }
+            ]
+          ]
+        },
+        {
+          "native": "soKware,",
+          "box": [
+            416.1222839355469,
+            394.956298828125,
+            494.6761779785156,
+            419.3763122558594
+          ],
+          "variants": [
+            [
+              {
+                "text": "software,",
+                "confidence": 96.124512
+              }
+            ],
+            [
+              {
+                "text": "software,",
+                "confidence": 96.25296
+              }
+            ]
+          ]
+        },
+        {
+          "native": "compleFon",
+          "box": [
+            434.2163391113281,
+            442.956298828125,
+            528.520263671875,
+            467.3763122558594
+          ],
+          "variants": [
+            [
+              {
+                "text": "completion",
+                "confidence": 96.138031
+              }
+            ],
+            [
+              {
+                "text": "completion",
+                "confidence": 96.266624
+              }
+            ]
+          ]
+        }
+      ],
+      "seconds": 1.2353271000320092
+    }
+  ],
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
+}

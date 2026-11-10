@@ -1,0 +1,93 @@
+{
+  "method": "Independent anchor strings read from Poppler-rendered original pages; evaluated against saved final extraction, without reparsing PDF. Not full-page CER/WER.",
+  "cases": [
+    {
+      "page": 2,
+      "ordered_anchors": [
+        "一日本国憲法",
+        "朕は、日本国民の総意に基いて、新日本建設の礎が",
+        "れを公布せしめる。",
+        "御名御璽",
+        "昭和二十一年十一月三日",
+        "内閣総理大臣兼外務大臣吉田茂",
+        "大蔵大臣石橋湛山",
+        "日本国民は、正当に選挙された国会",
+        "われらは、平和を維持し",
+        "第一章天皇",
+        "第一条",
+        "第二条",
+        "第三条"
+      ],
+      "positions": [
+        1,
+        7,
+        96,
+        105,
+        109,
+        120,
+        229,
+        259,
+        632,
+        902,
+        907,
+        972,
+        1026
+      ],
+      "passed": true,
+      "characters": 1044,
+      "word_groups": 74,
+      "all_words_have_finite_positive_in_page_boxes": true,
+      "exact_character_multiset_preserved": true,
+      "word_sequence_equals_extracted_text": true,
+      "kind": "native_vertical_cjk",
+      "warnings": [
+        "native_vertical_cjk_order",
+        "text_direction_tables_not_extracted"
+      ],
+      "seconds": 0.021934099961072206
+    },
+    {
+      "page": 3,
+      "ordered_anchors": [
+        "2日本国憲法",
+        "内閣の助言と承認を必要とし",
+        "第四条",
+        "第五条",
+        "第六条",
+        "第七条",
+        "第八条",
+        "第二章戦争の放棄",
+        "第九条",
+        "第三章国民の権利及び義務"
+      ],
+      "positions": [
+        0,
+        30,
+        56,
+        161,
+        235,
+        306,
+        566,
+        632,
+        640,
+        794
+      ],
+      "passed": true,
+      "characters": 1135,
+      "word_groups": 77,
+      "all_words_have_finite_positive_in_page_boxes": true,
+      "exact_character_multiset_preserved": true,
+      "word_sequence_equals_extracted_text": true,
+      "kind": "native_vertical_cjk",
+      "warnings": [
+        "native_vertical_cjk_order",
+        "text_direction_tables_not_extracted"
+      ],
+      "seconds": 0.021818700013682246
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2
+  }
+}

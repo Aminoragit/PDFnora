@@ -1,0 +1,32 @@
+{
+  "source": "tempo-paired-pdf",
+  "page": 23,
+  "word": "DescripFon",
+  "outcome": "success",
+  "frame_sizes": [
+    [
+      354,
+      82
+    ],
+    [
+      354,
+      82
+    ]
+  ],
+  "frame_modes": [
+    "L",
+    "L"
+  ],
+  "encoded_frames": 2,
+  "live_frame_pixel_buffers_at_each_model_call": 0,
+  "prepared_frame_pixels": 58056,
+  "external_model_invocations": 0,
+  "frozen_original_ocr_replay": true,
+  "calls": [
+    "unused-ocr"
+  ],
+  "warnings": [
+    "native_mapping_refined"
+  ],
+  "original_geometry_preserved": true
+}

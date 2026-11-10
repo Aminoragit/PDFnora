@@ -86,7 +86,7 @@ def test_full_width_mid_page_separator(pdf):
 
 
 @pytest.mark.parametrize("rotation", [90, 180, 270])
-def test_rotations_abstain_and_preserve_text(pdf, tmp_path, rotation):
+def test_native_page_rotations_recover_reading_order(pdf, tmp_path, rotation):
     single_column(pdf)
     writer = PdfWriter()
     writer.add_page(PdfReader(pdf).pages[0].rotate(rotation))
@@ -94,8 +94,8 @@ def test_rotations_abstain_and_preserve_text(pdf, tmp_path, rotation):
     with rotated.open("wb") as stream:
         writer.write(stream)
     result = analyze_pdf(rotated)[0]
-    assert result.kind == "unsupported_rotation"
-    assert "rotation_not_supported" in result.warnings
+    assert result.kind == "rotated_text"
+    assert "text_orientation_corrected" in result.warnings
     assert "Paragraph line 00" in result.markdown
 
 

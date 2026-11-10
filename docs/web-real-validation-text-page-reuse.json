@@ -1,0 +1,33 @@
+{
+  "method": "Reuse scalar native ligature ownership metadata while the original text page is open. One unchanged published page, diverse lifetime/fallback/resource checks and pure-Python execution; no full suite/corpus or unrelated image/OCR rerun.",
+  "source": "dinov2-v2",
+  "page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "runtime_sha256": {
+    "sailing_pdf/_native_text_clusters.py": "cfed91d77b2712318754f7a0eca32b5a449027a12ad2c0ee9003b4a3f54230b0",
+    "sailing_pdf/_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf/paper_columnfix.py": "2c3d033aa9edf8a90d9d63e7430b46f9cf23808d872d8a137e64ed2245540c09"
+  },
+  "pytest_execution_counts": {
+    "web-real-text-page-reuse-initial.xml": 2,
+    "web-real-text-page-reuse-guards.xml": 2,
+    "web-real-text-page-reuse-pure.xml": 1
+  },
+  "pytest_executions": 5,
+  "pytest_failures": 0,
+  "pytest_skipped": 0,
+  "standalone_original_probes": 2,
+  "text_page_loads_before": 2,
+  "text_page_loads_after": 1,
+  "closed_text_pages_after": 1,
+  "scalar_metadata_entries": 16,
+  "native_handles_retained_in_sidecar": false,
+  "text_and_physical_words_preserved_exactly": true,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "observed_after_seconds": 0.037227299995720387,
+  "general_speedup_claimed": false,
+  "report": "web-real-text-page-reuse-2026-10-31.md",
+  "remaining": ["Nonadjacent overlaps and prepared-data replacement may still require lazy native loading", "Arbitrary-document semantics and reading-order accuracy", "Whole-document throughput and process-tree peak memory"]
+}

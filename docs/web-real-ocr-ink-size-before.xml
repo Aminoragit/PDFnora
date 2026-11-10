@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.278" timestamp="2026-11-01T00:38:25.818059+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_ocr_prose_headers" name="test_public_nist_extraction_reuses_frozen_ocr_and_joins_wrapped_prose" time="0.029"><failure message="AssertionError: assert 'NBS Serial Holdings. This publication is updated and. reissued annually to provide users with a quick reference to th... areas; at the Reference/Information and Circulation desks; and in many technical divisions and centers of the Bureau.' in ['titles shelved in a particular stack is posted on the aisle ends of the appropriate shelves.', 'Aecess to the journa... bound for about 2,750 frequently used journal titles and on the receipt of unbound issues for about 250 titles.', ...]&#10; +  where 'NBS Serial Holdings. This publication is updated and. reissued annually to provide users with a quick reference to th... areas; at the Reference/Information and Circulation desks; and in many technical divisions and centers of the Bureau.' = &lt;built-in method join of str object at 0x00007FFC28DBD048&gt;(&lt;generator object test_public_nist_extraction_reuses_frozen_ocr_and_joins_wrapped_prose.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001D292323D80&gt;)&#10; +    where &lt;built-in method join of str object at 0x00007FFC28DBD048&gt; = ' '.join">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D292317230&gt;
+
+    def test_public_nist_extraction_reuses_frozen_ocr_and_joins_wrapped_prose(monkeypatch):
+        case = json.loads((ROOT / "docs/web-real-ocr-visual-nist-before.json").read_text())["cases"][0]
+        words = case["evidence"]["words"]
+        lines = snapshot_lines(words)
+        groups = defaultdict(list)
+        for source in words:
+            groups[tuple(source[5:7])].append(Word(source[4], Box(*source[:4])))
+        for line, group in zip(lines, groups.values()):
+            line.__dict__["words"] = tuple(group)
+    
+        def forbidden(*args, **kwargs):
+            raise AssertionError("Frozen OCR replay started recognition")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(
+            real_pdf("nist-handbook"), settings=sailing_pdf.Settings(ocr="force", ocr_languages="eng")
+        ) as document:
+            page = document[40]
+            page._memo.update(
+                ocr_lines=(lines, 90), human_hints=((), (), ()), ocr_table_groups=[], ocr_source_dpi=100
+            )
+            result = page.extract()
+            blocks = [block.content for block in result.blocks if block.type == "text"]
+            assert blocks[0] == lines[0].text + " " + lines[1].text
+            assert blocks[1] == " ".join(line.text for line in lines[2:5])
+&gt;           assert " ".join(line.text for line in lines[5:16]) in blocks
+E           AssertionError: assert 'NBS Serial Holdings. This publication is updated and. reissued annually to provide users with a quick reference to th... areas; at the Reference/Information and Circulation desks; and in many technical divisions and centers of the Bureau.' in ['titles shelved in a particular stack is posted on the aisle ends of the appropriate shelves.', 'Aecess to the journa... bound for about 2,750 frequently used journal titles and on the receipt of unbound issues for about 250 titles.', ...]
+E            +  where 'NBS Serial Holdings. This publication is updated and. reissued annually to provide users with a quick reference to th... areas; at the Reference/Information and Circulation desks; and in many technical divisions and centers of the Bureau.' = &lt;built-in method join of str object at 0x00007FFC28DBD048&gt;(&lt;generator object test_public_nist_extraction_reuses_frozen_ocr_and_joins_wrapped_prose.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001D292323D80&gt;)
+E            +    where &lt;built-in method join of str object at 0x00007FFC28DBD048&gt; = ' '.join
+
+tests\test_real_ocr_prose_headers.py:101: AssertionError</failure></testcase></testsuite></testsuites>

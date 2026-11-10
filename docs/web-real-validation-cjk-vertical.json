@@ -1,0 +1,193 @@
+{
+  "method": "Diverse small original-based probes, geometry/exclusion/resource fault checks and narrow rotation/backend reinforcement. No full suite or whole-document rerun.",
+  "source_sha256": {
+    "sailing_pdf\\document.py": "bb091fa59ecd6864fb0e979db04c3b807b7cf888bf959fd7f6a4a9570fdddb67",
+    "sailing_pdf\\extraction.py": "1e8a4eb314e05f88220818aa307de0baab7bd516a770660025075da643ea49b9",
+    "sailing_pdf\\paper_columnfix.py": "41c5713d140c0e0577dd3eeba010a6e62e11defe68e800016cd74445472c56ca",
+    "sailing_pdf\\tables.py": "b71a4bd88f782a5120daa0d294beffeb039df8a7a346f1ef1db1f9fb65e9a743",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_form_diagnostics.py": "2b0bd7d040eeafe717267148cbcbd066eeda44b17310121a2321c5cf1f1527c2",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "a51ed2b2b810517ebde9516c09bd0bdb6e04854afa5f02a90fc902fed25d67da",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+    "sailing_pdf\\_native.pyd": "1b5e8146d628651e76885581e94c72c58bb3980ab0b206561c64cc3f5f3f9c86",
+    "sailing_pdf\\_native_cjk_vertical.py": "15ff40644879e3e1aa48d0f297b21e5b2ddc68630aefce10e2b63463e247c59b",
+    "sailing_pdf\\_native_curved_lines.py": "aee94da9e8c0d56e3f0ef592db27a9ee184f1e313e56e271d657a8b48a8e85e4",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "ea093216adb97d4b4d013cff5d6e91762a2022bb5501db475a83a7ede19c87c0",
+    "sailing_pdf\\_native_mapping.py": "d7b33df522368df3d143abefdf4bd5749497357615e3f4d55fd4865360b27ccd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_panel_zones.py": "f7682ffbbc3f7876d633f59e4ec9e7548d711365cec46d0af6298fb3470024e4",
+    "sailing_pdf\\_native_plot_panels.py": "2ced44fe75cc9895916fb1f8511cbb494c7e4d802695c14a5def1a8284b025e2",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "b3145f848ef62b0a0db958105678bdb16c3997385f70f022faf7e2885a53a86a",
+    "sailing_pdf\\_ocr.py": "63004a6affda0ae59e93c52c73147c2089df00bdd44f8f62dbccbfc675a3a8a0",
+    "sailing_pdf\\_ocr_axes.py": "05c84448d9da31fff2fe604b01546cfcef3eb42d9f2805b83ec98fd407004c8c",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_objects.py": "4a79291b90db0c41b747e0ff730cff7e767863578cb40981e3cb5c475539f519",
+    "sailing_pdf\\_ocr_refine.py": "174b27fc415cdb706ad055f8d9e7286582bf28cc146e75ee45d99aa36ac0b0ee",
+    "sailing_pdf\\_ocr_regions.py": "fe767c7de5a4c7b392b757a5195393319962b4d853bf99adfe8d5d954f203c06",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "e0b945599c4b8a5cf79464a16b3c31e8912127bed1e05c6c50b74ae5b78d9782",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "jp-constitution-vertical": "fe5591354a4569a39ebc608c570a1f63ab30082a29f020cf3de2deeccf7f5f24",
+    "jp-senate-bill": "a9153ffc1d07f4ee982140e07f097ed757abb9ccfbbb68d2042d20cb26d73fcd"
+  },
+  "unit_execution_counts": {
+    "web-cjk-vertical-tests.xml": 7,
+    "web-cjk-vertical-guard-tests.xml": 4,
+    "web-cjk-vertical-header-tests.xml": 2,
+    "web-cjk-rotation-guards.xml": 4,
+    "web-cjk-pure-public.xml": 1,
+    "web-cjk-alternate-public.xml": 1,
+    "web-cjk-ownership-test.xml": 1
+  },
+  "pytest_execution_total": 20,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "standalone_original_probe_page_executions": 6,
+  "original_poppler_page_renders": 4,
+  "independent_reference_checks": {
+    "total": 2,
+    "passed": 2
+  },
+  "final_original_checks": [
+    {
+      "page": 2,
+      "ordered_anchors": [
+        "一日本国憲法",
+        "朕は、日本国民の総意に基いて、新日本建設の礎が",
+        "れを公布せしめる。",
+        "御名御璽",
+        "昭和二十一年十一月三日",
+        "内閣総理大臣兼外務大臣吉田茂",
+        "大蔵大臣石橋湛山",
+        "日本国民は、正当に選挙された国会",
+        "われらは、平和を維持し",
+        "第一章天皇",
+        "第一条",
+        "第二条",
+        "第三条"
+      ],
+      "positions": [
+        1,
+        7,
+        96,
+        105,
+        109,
+        120,
+        229,
+        259,
+        632,
+        902,
+        907,
+        972,
+        1026
+      ],
+      "passed": true,
+      "characters": 1044,
+      "word_groups": 74,
+      "all_words_have_finite_positive_in_page_boxes": true,
+      "exact_character_multiset_preserved": true,
+      "word_sequence_equals_extracted_text": true,
+      "kind": "native_vertical_cjk",
+      "warnings": [
+        "native_vertical_cjk_order",
+        "text_direction_tables_not_extracted"
+      ],
+      "seconds": 0.021934099961072206
+    },
+    {
+      "page": 3,
+      "ordered_anchors": [
+        "2日本国憲法",
+        "内閣の助言と承認を必要とし",
+        "第四条",
+        "第五条",
+        "第六条",
+        "第七条",
+        "第八条",
+        "第二章戦争の放棄",
+        "第九条",
+        "第三章国民の権利及び義務"
+      ],
+      "positions": [
+        0,
+        30,
+        56,
+        161,
+        235,
+        306,
+        566,
+        632,
+        640,
+        794
+      ],
+      "passed": true,
+      "characters": 1135,
+      "word_groups": 77,
+      "all_words_have_finite_positive_in_page_boxes": true,
+      "exact_character_multiset_preserved": true,
+      "word_sequence_equals_extracted_text": true,
+      "kind": "native_vertical_cjk",
+      "warnings": [
+        "native_vertical_cjk_order",
+        "text_direction_tables_not_extracted"
+      ],
+      "seconds": 0.021818700013682246
+    }
+  ],
+  "limits": {
+    "max_glyphs": 20000,
+    "work_units": 200000,
+    "max_depth": 8,
+    "cpu_affinity": 1,
+    "worker_memory_mb": 512,
+    "original_probe_timeout_seconds": 20,
+    "ocr": "off"
+  },
+  "evidence_sha256": {
+    "web-cjk-vertical-tests.xml": "39aa942a1c9aa4361980c499714d64531b9f72577b6dffe78e655829578084b8",
+    "web-cjk-vertical-guard-tests.xml": "16582ac8baf54a8d61b3c695b88e27694802ac94163304b7962f3ec5fad9e12b",
+    "web-cjk-vertical-header-tests.xml": "dfc656e7c3a39db04de9dc1e0be2c1a93269dcc5a0e0fb379b492f9ac42974a3",
+    "web-cjk-rotation-guards.xml": "a6a44618d137f2475a0b3d952e2c1bacf921fdd7ce3d247a5f17be4b3d1a11e6",
+    "web-cjk-pure-public.xml": "a66f041c7a3e673eb05620285a89f37cc7f2e67305d55e157c7d5b70c53c1a91",
+    "web-cjk-alternate-public.xml": "0989d571a1d25d14cb6b5478c802ea4cf3d9b2322351461743f0f3bdf87ebab4",
+    "web-cjk-ownership-test.xml": "c3e7dfe20334ac872e5fc4c8c73bf000eb5bd4320f45ad57a82f1dbbf9357071",
+    "web-cjk-vertical-quality.json": "d73a8a6fe8296a579e8c42582971e19fa05a3491743c509e70c153ff6807cd4b",
+    "web-real-cjk-corpus.json": "dc36514fdada84717c2cf808aa86635cb7216b03e4b01596a11076fd494109bd",
+    "web-cjk-vertical-before.json": "85d4ef3307b6e6226d74c4bfacbca46c9676c79162cd94c1a8cc3aa8b11270e8",
+    "web-cjk-vertical-geometry.json": "45099945afe4c50f8505494d343ba316b3d63e6072ad5652fa147d4a906067bf",
+    "web-cjk-vertical-after-initial.json": "7f448c55dd3ecdd873aa74b3296577793fdf75af6d280477a1223522d8969803",
+    "web-cjk-vertical-page3.json": "9f9ce497c961d747ef01a31715215b41aca46e01912c04001aa0b1f9eb3b5e5a",
+    "web-cjk-vertical-page2-final.json": "2d3fae09fc3af3824df7965f16bc902579bd9c676bee12cb7bec84d170c0399b",
+    "web-cjk-vertical-page3-final.json": "fb77f7fe587f0f2e18eee6f0493abf375a11060681130033a79bfeb8a768aab3",
+    "assets/jp-constitution-vertical-original.png": "99399df0387f7b4ce381039bfabaff2f43ddb14b7164aaec6ddd48dcedb66190",
+    "assets/jp-constitution-vertical-page2.png": "39863e0eb53635288d952e7b3dfdd31f931a62ac8f7b4543f51ce0ba00f05448",
+    "assets/jp-constitution-vertical-page3.png": "b56e727ddb367208f85653fc313104f08c92a9397b13bf8e6d4ccface75753ce",
+    "assets/jp-senate-bill-original.png": "037745179114b2460d6b9c1de6b1738bd4b34e98c388ed85ce6fbd269e6e8481"
+  },
+  "artifact_sha256": {
+    "tests\\test_cjk_vertical.py": "0622cc17850f8272e1f2f8670d08953fb2151196e0bcd863c32ae2506234abfd",
+    "benchmarks\\web_cjk_probe.py": "36f5197732d8bc347030a5a0316e68f3cb592bccfafc7295400c2461f4a5b84a"
+  },
+  "limitations": [
+    "Two selected vertical pages only; not all 16 source pages.",
+    "Vertical tables remain unsupported and retain text_direction_tables_not_extracted.",
+    "Ruby and arbitrary marginal annotations, mixed text directions and scanned vertical OCR remain unverified.",
+    "Unit rotations use existing generated PDFs only as regression inputs, not independent accuracy evidence.",
+    "No peak-memory measurement or general speedup claim.",
+    "Word groups are principally vertical columns, not Japanese morphological words."
+  ]
+}

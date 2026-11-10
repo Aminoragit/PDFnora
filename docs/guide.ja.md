@@ -80,7 +80,7 @@ output/
   document.md          # 読み順のテキスト、表、相対画像リンク
   document.json        # ページ、ブロック、座標、表のセル、診断
   page-0001.png        # ページプレビュー（render_pages=False / --no-render で省略）
-  image-<sha256>.jpg   # 埋め込み JPEG は元のバイトのまま
+  image-<sha256>.jpg   # 正の軸整列・不透明JPEGは元のバイトのまま
   image-<sha256>.png   # その他の埋め込み画像（extract_images=False / --no-images で省略）
 ```
 
@@ -103,9 +103,13 @@ output/
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | テキストレイアウトのみ（`LayoutResult`） |
 
-同じ `Page` オブジェクトで呼ぶメソッドはグリフ・行・表の計算を共有します。呼び出し順に関係なく結果は同じで、各ページで `words`・`text`・`find_tables()`・`markdown` を順に呼ぶと 9 件の文書で 0.3.3 の 0.38 倍の時間です。
+同じ `Page` オブジェクトで呼ぶメソッドはグリフ・行・表の計算を共有します。開発版の `words` も確定した本文と表セルの行を再利用するため、最初の呼び出しには表の検出が含まれる場合があります。後続の `text`・`find_tables()`・`markdown` は結果を再利用します。表を検出しないネイティブ本文には `analyze_pdf()` または `extract(..., tables=False)` を使用できます。
 
-表の `rows` と Markdown は結合セルを空の位置を含む長方形の行列で表し（結合セルの文字は先頭の位置に）、結合範囲は `Table.cells` と JSON の `blocks[].cells` の `row_span`・`column_span` にあります。
+開発版の `analyze_pdf()` と `analyze_page()` も、覆われたネイティブ文字の確認と領域別の最終読み順を適用します。`analyze_pdf()` と表なし抽出は、文字数が少ないページ、上塗りや反復パネルの候補だけでベクトル形状を再読み込みし、通常の本文ではテキスト専用解析を維持します。ネイティブ解析は `Settings.ocr` にかかわらず OCR を実行しません。スキャンや OCR による文字マッピング修復には `extract()` を使用してください。[原本 706 ページの検証](web-real-native-reading-2026-10-29.md)に範囲と制限を記録しています。
+
+グラフ線や別ラベルが重なる不確かな覆い候補では、元のテキストオブジェクトをメモリ内で一時的に非アクティブにして比較します。その文字領域が変わらず、復元後の描画も最初と完全に一致した場合だけ除外します。基本検査と合わせてページごとに描画 64 回・100 万ピクセル・2 秒を上限とし、OCR や PDF 保存は行いません。API が使えない場合は不確かな文字を保持します。[原本の画素比較と復元検証](web-real-differential-2026-10-29.md)を参照してください。
+
+表の `rows` は結合セルの文字を先頭に置く長方形の行列で、結合範囲は `Table.cells` と JSON `blocks[].cells` にあります。開発版のテキスト出力は結合セルが覆う位置を重複しません。結合関係が明確な Markdown は HTML `table` の `rowspan`・`colspan` を使用します。実際の空セルは保持し、重複する結合が曖昧な場合は従来の長方形出力を保持します。
 
 ```python
 for table in page.find_tables():
@@ -166,7 +170,7 @@ sailing-pdf protected.pdf --ask-password
 
 - グリフごとの PDFium 座標から行・行片・段落を作り、段間の両側に繰り返し現れる行から 2 段組みを判定します。全幅の見出しや行でページを区間に分け、各区間を**左段の上から下、右段の上から下、その後に全幅の行**の順に読みます。段落は縦の間隔、番号付き見出し、文字サイズの変化（見出し、キャプション、脚注）で区切ります。
 - 判定はページごとに独立しています。後ろのフォームや表のページが前の論文ページに影響しません。
-- `/Rotate` ページも、画面上で文字が左から右へ読める場合は同様に処理します。縦書き、横倒し、右から左の文字が主なページは PDFium のコンテンツ順を保ちます。
+- `/Rotate` ページも、画面上で文字が左から右へ読める場合は同様に処理します。開発版では直立した CJK 文字の反復する縦列を、上の段から、各段の右列から下へ読みます（`native_vertical_cjk`）。短い横書きの柱とページ番号も保持します。曖昧な境界や作業上限では元のコンテンツ順に戻ります。縦書き表・ルビ・任意の混在組版の復元は未対応です（[原本検証](web-real-cjk-vertical-2026-10-30.md)）。その他の未対応方向では PDFium のコンテンツ順を保持します。
 - 横書きページ内の回転した文字（arXiv の余白スタンプ、グラフの縦軸タイトル、図の縦ラベル）は横の行に混ぜず、ページのテキストの後にまとまった段落として置きます。表のセル内にあればそのセルに入ります。1 文字ずつ回転して描かれていても基準線が水平な文字（一部ソフトの斜体など）は本文に残します。
 - 3 段以上の本文ページ（IRS の説明書、統計報告書など）は `multi_column` と判定し、全幅見出しの下の区間ごとに左の段から読みます。短いセルが並ぶ表のページは行順を保ちます。
 - 入力済みのフォーム値とテキスト注釈はその場所で読みます（例: "Applicant name: Jane Q Example"）。PDFium による注釈の平坦化は同じファイルを開いた 2 つ目のコピーで行い、元のページの文字が 1 つでも失われる場合は使いません。元のファイルは変わりません。
@@ -174,17 +178,47 @@ sailing-pdf protected.pdf --ask-password
 
 ## 診断と警告
 
-診断 `kind`: `two_column`、`single_column`、`blank`、`multi_column`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unreadable`。
+開発版では、上端・下端がそろう縦罫線の組が反復し、三列以上に短い文字列が
+並ぶ横書き比較資料を表として復元できます（`native_vertical_rule_table`）。数字の
+目盛だけの図、文章的な段組、罫線を横切る文字列は対象外です。縦書き表の一般対応
+ではありません（[原本検証](web-real-open-columns-2026-10-30.md)）。
 
-警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_extraction_failed`。
+開発版では、同じ段落の一文字の漢字の上にある小さな仮名について、位置と元の文字
+スロットの両方が一致すると、本文行の後に読みを保持します（`native_ruby_reading_order`）。
+削除や括弧の生成はしません。曖昧さや作業上限では元の結果を保持します。HTML の
+ルビ表現や一般的な縦書きルビの復元ではありません（[原本検証](web-real-cjk-ruby-2026-10-30.md)）。
+
+白い背景に細い線が連続するグラフでは分散ラベル OCR を使い、画素で確認した反復軸ごとに目盛りを行順へまとめます。短い凡例コードの文字→数字修復には反復形式と二つの拡大画像の一致・信頼度上昇が必要で、既存の数字は変更しません。領域再検査の時間・64 フレーム・画素上限を共有します。[原本グラフ検証](web-real-chart-2026-10-29.md)には未解決の縦軸ラベルも記録しています。
+
+診断 `kind`: `two_column`、`single_column`、`blank`、`multi_column`、`regional`、`native_panels`、`rotated_text`、`ocr`、`hybrid_ocr`、`unsupported_layout`、`unsupported_rotation`、`unsupported_text_direction`、`unsupported_xfa`、`unreadable`。`native_panels` と `native_panel_order` は反復するベクトルパネル内の見出しと本文をまとめた結果です。`rotated_text` は文字の角度と進行方向を確認し、OCR を使わずに回転した本文の順序を復元します。座標は元の表示ページ基準です。
+
+完全 XFA フォームは `unsupported_xfa` と `xfa_dynamic_content_not_extracted` を返します。
+テキスト・ページ数・画像は静的な代替画面のみの場合があり、動的本文の抽出を意味しません。
+XML/スクリプトのフォーム配置は実行せず、`ocr='force'` でも代替画面の再認識を省略します。
+静的テキストは保持し、`find_tables(strict=True)` は上記警告で例外になります。
+静的 PDF ページを持つ XFAF は引き続き抽出しますが、動的計算・フィールドの意味は検証しません。
+警告を伝えないプレーンテキストだけでなく、JSON の `diagnostics` を確認してください。
+
+画像の書き出しでは、除外されるテキスト・パス・Formも含めて、ページ当たり100,000オブジェクトと15階層の探索上限を共有します。上限に達すると`image_object_limit_exceeded`を記録し、そのページの残りの画像探索を停止します。抽出済みの本文と画像は保持します。
+
+元の縦横比を保つ正方向の非JPEG画像は、元の正確なピクセル寸法でレンダリングし、浮動小数点誤差による拡大・再サンプリングを避けます。マスクとクリッピングも適用します。[実際の原本での検証](web-real-original-image-pixels-2026-10-30.md)。
+
+正しいUnicode文字に展開済みの`ff`・`fi`などの合字はOCRなしで保持します。所有テキストオブジェクトと原点を確認し、不明な共有文字列は保持して重なりを警告します。[合字保持の検証](web-real-native-text-clusters-2026-10-31.md)。
+
+警告: `no_text_layer`、`low_column_confidence`、`more_than_two_columns`、`text_orientation_corrected`、`rotation_not_supported`、`text_direction_not_supported`、`rotated_tables_not_extracted`、`text_direction_tables_not_extracted`、`partially_clipped_table_not_extracted`、`table_detection_failed`、`vector_graphics_too_complex_for_tables`、`text_too_complex_for_tables`、`table_only_page`、`page_load_failed`、`page_not_rendered`、`image_skipped_pixel_limit`、`image_object_limit_exceeded`、`image_extraction_failed`。
+
+親Form・ページ変換は軸回転・反射を画素転置、一般角度・せん断・不均一倍率を上限内の逆変換で適用し、変換済みJPEGはPNGで保存します。デコード前に最終サイズを確認し、過大出力は`image_skipped_pixel_limit`、特異・表現不能な変換は`image_external_transform_not_applied`で省略します。[検証範囲](web-real-image-affine-2026-10-31.md)。
+
+JPEG原本バイトの保持は確認済みDeviceRGB・DeviceGrayに限ります。CMYK・ICCなど複雑または不明な色空間はPDFレンダリングの色をPNGで保持します。特殊Decode・EXIFや全プロファイルの色一致は保証しません。[実際の色検証](web-real-jpeg-color-2026-10-31.md)。
 
 ## 制限事項と処理上限
 
+- `text_scale_normalized` は極小・大型文字の内部レイアウト単位を正規化した診断です。本文・単語・表セルの座標は元の表示ページ基準です。字形の角度で方向を確認できる均一な 90・180・270 度のネイティブ表も OCR なしで復元します。
 - PDFium が開けない破損ファイルは `pdf_open_failed` で失敗します。pdf.js 回帰コーパス 678 件中 8 件が該当し、PyMuPDF が内容を復元できるのはそのうち 1 件（Brotli 圧縮、PDF 2.0 の新フィルター）です。
 - 標準搭載の韓国語・英語 OCR と THR で、テキスト層のないスキャンや混在ページを読みます。pip にエンジンと言語データを含み、実行時のモデル取得は行いません（[設定](ocr-and-isolation.md)）。
 - 領域ごとの列変更、重なった OCR ボックス、パネル、番号片を処理します。曖昧な自由配置と低品質スキャンは確認が必要です。
-- 表の 1 行目を Markdown のヘッダーにします。本当に空のセルは文字が "" のセルで、どのセルも覆わない位置（L 字形の表の空いた角など）にはセルがありません。描かれた罫線が重なるとセルも重なることがあります。CropBox で切れた表は除外して警告します。
-- SMask 付きの JPEG は元のバイトのまま書き出すため透明度が失われます（PyMuPDF の `extract_image()` と同じ動作）。
+- 通常の長方形の表は 1 行目を Markdown のヘッダーにします。結合セルの HTML 表ではヘッダー行を推測しません。本当に空のセルは文字が "" のセルで、どのセルも覆わない位置（L 字形の表の空いた角など）にはセルがありません。描かれた罫線が重なるとセルも重なることがあります。CropBox で切れた表は除外して警告します。
+- JPEGもピクセル上限内でレンダリングしてアルファを確認します。オブジェクトの行列が正の軸整列で不透明なら元のJPEGバイトを保持します。回転・反射・せん断またはマスク等の透明度がある場合はレンダリング済みPNGを保存します。JPEGにも`max_image_pixels`とデコード前の総ピクセル上限を適用するため、以前の無デコードコピーより処理が増えます。[マスク検証](web-real-jpeg-masks-2026-10-31.md)、[原本の方向検証](web-real-jpeg-orientation-2026-10-31.md)。
 
 ### 既定の上限
 
@@ -199,7 +233,7 @@ sailing-pdf protected.pdf --ask-password
 | DPI | 36–300 |
 
 - 文書全体の上限を超えると切り捨てずに失敗します。1 ページや 1 画像の問題（読み込めない、レンダリングやデコードの上限を超える、描画できる領域がない）はその項目だけを飛ばし、ページの警告で知らせます。
-- 表の検出はページごとにパスの線分 25 万本、罫線の交点 10 万個、段階ごと（交点の検査・セルの探索・文字の割り当て）400 万ステップまでです。超えるとそのページの罫線表は探さず、`vector_graphics_too_complex_for_tables`（罫線のない表は `text_too_complex_for_tables`）を警告し、文字は本文に残ります。数 KB の細かい格子 1 ページが数十秒・数 GB を使わないための上限で、実際の文書が必要とする量の 8 倍以上あります。
+- 表の検出はページごとに探索するページ/Form オブジェクト 10 万個、入れ子深さ 15、線分 25 万本、罫線交点 10 万個、段階ごと（交点検査・セル探索・文字割り当て）400 万ステップまでです。文字・画像・空の Form・空ハンドルも共有予算に含め、子の取得前に差し引きます。上限超過や負の個数では部分的な罫線を破棄し、`vector_graphics_too_complex_for_tables`（罫線なしは `text_too_complex_for_tables`）を警告し、文字は本文に残します。一部原本で観測した余裕は全 PDF の保証ではありません。
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
@@ -221,7 +255,7 @@ python benchmarks/conservation.py your.pdf   # 文字の欠落・重複を検査
 python tools/vendor_pdfium.py   # エンジンのバインディングを再生成（pypdfium2 5.14.0 ベース）
 ```
 
-- テストは合成 PDF だけを使います。韓国語テストは Windows では Malgun Gothic を自動で使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します（未指定ならそのテストだけスキップ）。
+- 既存の合成 PDF 回帰テストに加え、`tests/test_web_real.py` は公式発行元の未変更 PDF を SHA-256 で確認して直接検査します。`python benchmarks/web_corpus.py --download` でキャッシュを準備でき、原本がなければ該当テストはスキップします。新しい実文書の精度・性能検証では PDF 入力を生成しません。韓国語テストは Windows の Malgun Gothic を使い、他の OS では `SAILING_PDF_TEST_FONT` を指定します。
 - `tests/test_native.py` はネイティブコアと純 Python の結果が同一であることを確認します。
 - テストは上のコマンドでローカル実行します。GitHub Actions は手動実行のみで、push・PR・定期実行では起動しません。各環境のエンジン・wheel が必要なときに `release.yml` を実行し、`v*` タグを指定して手動実行するとリリースに添付します。
 

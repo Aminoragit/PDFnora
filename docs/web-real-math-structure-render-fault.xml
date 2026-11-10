@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.110" timestamp="2026-11-01T16:13:48.271314+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_structure" name="test_native_fraction_render_failure_keeps_original_text" time="0.012" /></testsuite></testsuites>

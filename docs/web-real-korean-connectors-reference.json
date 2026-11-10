@@ -1,0 +1,27 @@
+{
+  "method": "Visible compound boundary checked on an independent Poppler render of the unchanged official Korean page before implementation. Expected phrase authored in the initial failing test before code changes.",
+  "source": {
+    "id": "kdi-outlook",
+    "title": "KDI Economic Outlook - First Half 2024",
+    "publisher": "Korea Development Institute",
+    "url": "https://www.kdi.re.kr/file/download?atch_no=oXeLQ9f5kQgy5n9NhVDHjw%3D%3D",
+    "landing": "https://www.kdi.re.kr/research/economy?pub_no=18331",
+    "filename": "kdi-outlook.pdf",
+    "purpose": "Korean economic report with charts, tables and long-form text",
+    "sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+    "bytes": 23473279
+  },
+  "pdf_page": 113,
+  "printed_page": 112,
+  "image": "assets/kdi-page113-original.png",
+  "image_sha256": "9fee8ea47daefcb76340c768e4cd549a42f4e467e0acd4d7205642e6ea077dd4",
+  "expected_phrase": "\uc804\uae30\u22c5\uc218\ub3c4\u22c5\uac00\uc2a4\uc758 \uc0c1\uc2b9\ud3ed\uc774 \ucd95\uc18c\ub418\uba70",
+  "source_indices": {
+    "209": "\uae30",
+    "210": "\u22c5",
+    "211": "CR",
+    "212": "LF",
+    "213": "\uc218"
+  },
+  "lexical_boundaries_without_connector_not_inferred": true
+}

@@ -1,0 +1,563 @@
+{
+  "validated_at": "2026-10-29T22:28:36.483883+00:00",
+  "method": "Unmodified official web PDFs and paired PPTX; generated existing tests count only as regressions.",
+  "tests": {
+    "full": {
+      "passed": 580,
+      "seconds": 182.59,
+      "raw_output": "web-real-merged-final-pytest.txt",
+      "sha256": "3d1e7fc48d92b188e7c1d7a5f64a95998756c689440e5c073fd3db5b44294007"
+    },
+    "pure_python_related": {
+      "passed": 27,
+      "seconds": 2.18,
+      "raw_output": "web-real-merged-pure-python.txt",
+      "sha256": "7acf5402944ced514a37c11fb177fe24d8e46b92749d199426a1e1b5dd949600"
+    },
+    "pypdfium2_related": {
+      "passed": 27,
+      "seconds": 2.06,
+      "raw_output": "web-real-merged-pypdfium2.txt",
+      "sha256": "4a9f17b1a00695654ccc71160586368f7f9a7aec0abdc4f05950ccdfaa8f9b8f"
+    }
+  },
+  "original_pdf_tests": 164,
+  "new_original_pdf_tests": 11,
+  "word_api": {
+    "pages": 712,
+    "sequence_matches": 712,
+    "multiset_matches": 712,
+    "invalid_word_boxes": 0,
+    "all_body_character_sequences_unchanged": true
+  },
+  "merged_forms": {
+    "tables": 12,
+    "html_merged_tables": 12,
+    "rectangular_plain_separators": 2424,
+    "merged_plain_separators": 239,
+    "independent_field_labels_exact": 7,
+    "independent_field_labels_total": 7
+  },
+  "pptx": {
+    "shape_paragraphs": 147,
+    "shape_paragraphs_found": 132,
+    "tables": 5,
+    "exact_tables": 5,
+    "exact_structures": 5,
+    "matching_cells": 230,
+    "expected_cells": 230
+  },
+  "benchmark": {
+    "documents": [
+      {
+        "source": "ipcc-synthesis",
+        "pages": 186,
+        "seconds": [
+          3.435688699944876,
+          3.365151399979368
+        ],
+        "peak_tree_rss_mib": 116.43
+      },
+      {
+        "source": "samsung-korean",
+        "pages": 83,
+        "seconds": [
+          15.913746100035496,
+          15.867517300066538
+        ],
+        "peak_tree_rss_mib": 200.07
+      },
+      {
+        "source": "boe-stability",
+        "pages": 100,
+        "seconds": [
+          11.648283999995328,
+          11.646541199996136
+        ],
+        "peak_tree_rss_mib": 179.37
+      },
+      {
+        "source": "tempo-paired-pdf",
+        "pages": 24,
+        "seconds": [
+          30.15386900003068,
+          31.12026540003717
+        ],
+        "peak_tree_rss_mib": 217.42
+      },
+      {
+        "source": "nasa-geos",
+        "pages": 10,
+        "seconds": [
+          9.606264000060037,
+          9.64715229999274
+        ],
+        "peak_tree_rss_mib": 196.05
+      },
+      {
+        "source": "nasa-eclipse",
+        "pages": 47,
+        "seconds": [
+          20.38751070003491,
+          20.327598099946044
+        ],
+        "peak_tree_rss_mib": 166.33
+      },
+      {
+        "source": "cern-poster",
+        "pages": 1,
+        "seconds": [
+          0.09173949994146824,
+          0.09376399999018759
+        ],
+        "peak_tree_rss_mib": 53.63
+      },
+      {
+        "source": "nist-handbook",
+        "pages": 74,
+        "seconds": [
+          42.22955360007472,
+          41.71535230008885
+        ],
+        "peak_tree_rss_mib": 146.37
+      },
+      {
+        "source": "kdi-outlook",
+        "pages": 181,
+        "seconds": [
+          6.482713399920613,
+          6.337250099983066
+        ],
+        "peak_tree_rss_mib": 211.91
+      },
+      {
+        "source": "irs-1040-2025",
+        "pages": 2,
+        "seconds": [
+          0.11949049995746464,
+          0.11991480004508048
+        ],
+        "peak_tree_rss_mib": 50.04
+      },
+      {
+        "source": "uscis-i9",
+        "pages": 4,
+        "seconds": [
+          0.1404335000552237,
+          0.13972330000251532
+        ],
+        "peak_tree_rss_mib": 64.0
+      }
+    ],
+    "complete_page_runs": 1424,
+    "repeats": 2,
+    "cpu_affinity": 1,
+    "ocr_threads": 1,
+    "document_timeout_seconds": 180,
+    "memory_limit_mib": 512,
+    "peak_tree_rss_mib": 217.42,
+    "stable_text_and_modes": true,
+    "invalid_boxes": 0,
+    "out_of_page_boxes": 0,
+    "changed_plain_text_pages": [
+      {
+        "source": "ipcc-synthesis",
+        "page": 38
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 43
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 59
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 61
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 65
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 74
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 91
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 96
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 99
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 100
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 110
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 119
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 125
+      },
+      {
+        "source": "samsung-korean",
+        "page": 6
+      },
+      {
+        "source": "samsung-korean",
+        "page": 8
+      },
+      {
+        "source": "samsung-korean",
+        "page": 9
+      },
+      {
+        "source": "samsung-korean",
+        "page": 10
+      },
+      {
+        "source": "samsung-korean",
+        "page": 16
+      },
+      {
+        "source": "samsung-korean",
+        "page": 17
+      },
+      {
+        "source": "samsung-korean",
+        "page": 19
+      },
+      {
+        "source": "samsung-korean",
+        "page": 27
+      },
+      {
+        "source": "samsung-korean",
+        "page": 37
+      },
+      {
+        "source": "samsung-korean",
+        "page": 38
+      },
+      {
+        "source": "samsung-korean",
+        "page": 46
+      },
+      {
+        "source": "samsung-korean",
+        "page": 54
+      },
+      {
+        "source": "samsung-korean",
+        "page": 74
+      },
+      {
+        "source": "boe-stability",
+        "page": 57
+      },
+      {
+        "source": "tempo-paired-pdf",
+        "page": 18
+      },
+      {
+        "source": "tempo-paired-pdf",
+        "page": 19
+      },
+      {
+        "source": "nasa-eclipse",
+        "page": 35
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 10
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 29
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 32
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 48
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 55
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 73
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 75
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 76
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 81
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 82
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 83
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 84
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 86
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 89
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 94
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 96
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 98
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 99
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 100
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 101
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 102
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 104
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 106
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 108
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 109
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 111
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 112
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 114
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 116
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 117
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 118
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 119
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 121
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 122
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 123
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 128
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 129
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 131
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 132
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 133
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 134
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 152
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 159
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 167
+      },
+      {
+        "source": "kdi-outlook",
+        "page": 174
+      },
+      {
+        "source": "irs-1040-2025",
+        "page": 1
+      },
+      {
+        "source": "irs-1040-2025",
+        "page": 2
+      },
+      {
+        "source": "uscis-i9",
+        "page": 1
+      },
+      {
+        "source": "uscis-i9",
+        "page": 2
+      },
+      {
+        "source": "uscis-i9",
+        "page": 3
+      },
+      {
+        "source": "uscis-i9",
+        "page": 4
+      }
+    ]
+  },
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "c4b5c10553715299a61039ba7d8dd8e670a6a2a808a6a6775fb9a0cb978ffa38",
+    "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+    "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "ipcc-synthesis": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+    "samsung-korean": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+    "boe-stability": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92",
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+    "nasa-eclipse": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691",
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "nist-handbook": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+    "kdi-outlook": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+    "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+    "uscis-i9": "780f348c34df694bb0b4dbbfaf9f22b99b9757b80d16a37ba89aadf069597281"
+  },
+  "evidence_sha256": {
+    "web-real-words-merged-all.json": "059531cb247c12a1399d355b9f19a515cf6dbc3ff187ea3774dd5f00f92643bb",
+    "web-real-benchmark-merged-all.json": "77b4fc375fd286c8084de4787ff9caaa819648db05a656f9cf0881af506a9374",
+    "web-real-merged-form-quality.json": "c342761c3f9bb3a213a6262b5f044120c83c2fdf4b29402602a62e8af826001f",
+    "web-real-merged-pptx-quality.json": "64cfe1b8fb9ec55ebc61ad139192e17268ba5fa966ef748c745b51e00e3c05e3"
+  },
+  "artifact_sha256": {
+    "docs/web-real-merged-2026-10-30.md": "3d3fdbd6f4fff911fbbd90579b5a9d747d7dccdd6e20bf5e09e7a72332924aba",
+    "docs/assets/web-real-merged-preview.png": "0fb4f7f6cb1fbed5489ca3b0f0f512833bca2c49dcbbd318cf6f18f2b5c26917",
+    "tests/test_web_real.py": "d7f1d37c113d885ba5e728ea95f60b60bcf7448a07ef713789090ed0d7631cbd",
+    "benchmarks/web_form_quality.py": "dd07bc1f1fbd4c41a94aff895488a3a0acdc15f891ed8cca5219d699df4dd7af"
+  },
+  "environment": {
+    "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "engine": {
+      "version": "0.5.0",
+      "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+      "bundled_engine": true,
+      "native_core": true,
+      "text_only_parsing": true
+    }
+  },
+  "limitations": [
+    "HTML output requires a Markdown renderer that permits HTML tables; ambiguous overlap retains rectangular output.",
+    "Rectangular rows, cell metadata and source coordinates remain; redundant empty rectangles are omitted only from rendering.",
+    "Separator reduction is output-format improvement, not independent character-accuracy improvement.",
+    "Full form reading order, field semantics, actual occlusion, formula/chart meaning, nested forms and dynamic XFA remain incomplete.",
+    "Ten millisecond RSS samples may miss short peaks; nonexclusive-host timings do not prove causal speedups."
+  ]
+}

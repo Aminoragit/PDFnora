@@ -1,0 +1,27 @@
+[
+  {
+    "source": "kdi-outlook",
+    "page": 1,
+    "input_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+    "images": [
+      {
+        "path": [
+          "/Im0"
+        ],
+        "filter": "['/FlateDecode']",
+        "color": "/DeviceCMYK",
+        "decode": "None",
+        "pixels": [
+          3189,
+          2384
+        ]
+      }
+    ]
+  },
+  {
+    "source": "samsung-korean",
+    "page": 1,
+    "input_sha256": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+    "images": []
+  }
+]

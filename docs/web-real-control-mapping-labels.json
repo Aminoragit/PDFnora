@@ -1,0 +1,19 @@
+{
+  "method": "The visible word 'different' independently read from preserved Poppler renders of unchanged official IPCC pages 38 and 99. Original-coordinate word regions exclude unrelated repeated words. Selected ligature accuracy only.",
+  "cases": [
+    {
+      "id": "ipcc-38-control-mapped-ff",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "auto",
+      "present_word_regions": [{"words": ["different"], "box": [485, 435, 512, 450]}]
+    },
+    {
+      "id": "ipcc-99-control-mapped-ff",
+      "source": "ipcc-synthesis",
+      "page": 99,
+      "ocr": "auto",
+      "present_word_regions": [{"words": ["different"], "box": [395, 365, 435, 385]}]
+    }
+  ]
+}

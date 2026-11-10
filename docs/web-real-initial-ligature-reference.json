@@ -1,0 +1,42 @@
+{
+  "method": "Original slide23.xml shape paragraphs and table cells independently matched to a new Poppler rendering of the unchanged corresponding PDF page. No expected text inferred from parser output.",
+  "page": 23,
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "image": "assets/tempo-page23-original.png",
+  "image_sha256": "29e6c3bc3690b6362e0db7d92a1133e5feca38d76e0feaa1a7a2663f97f53e36",
+  "normalization": "Unicode NFKC and whitespace removal only",
+  "paragraphs": [
+    "Data Product Definitions and Details",
+    "6/17/14",
+    "All original observation data and standard science data products listed here, along with the scientific source code for algorithm software, coefficients, and ancillary data used to generate these products, shall be delivered to the designated NASA SMD/ESD-assigned DAAC within six months of completion of the prime mission.  Data products are publicly distributed during the mission.",
+    "\u202080% of the products, not 80% of the product types, will be produced within this latency time."
+  ],
+  "table_cells": [
+    "Data Product",
+    "Description",
+    "Time beyond on-orbit checkout to deliver initial data",
+    "Maximum data latency after first release for \u2265 80% of all products\u2020 ",
+    "Level 0",
+    "Reconstructed, Unprocessed Instrument Data",
+    "2 months",
+    "Within 2 hours of receipt at SAO",
+    "Level 1b",
+    "Calibrated, Geolocated Radiances",
+    "4 months",
+    "Within 3 hours of Level 0 and ancillary data receipt at SAO",
+    "Level 2",
+    "Derived Geophysical Data Products",
+    "6 months",
+    "Within 24 hours of production of Level 1 at SAO",
+    "Level 3",
+    "Derived Gridded Geophysical Data Products",
+    "6 months",
+    "1 month after completion of data accumulation required for individual geophysical products"
+  ],
+  "new_initial_source_index": 1639,
+  "new_initial_source_value": "F",
+  "new_initial_expected_value": "ti"
+}

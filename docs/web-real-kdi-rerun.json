@@ -1,0 +1,4926 @@
+{
+  "date": "2026-10-29T05:44:05.818961+00:00",
+  "sources": [
+    {
+      "id": "kdi-outlook",
+      "source_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+      "expected_pages": 181,
+      "runs": [
+        {
+          "seconds": 4.10519460006617,
+          "pages": [
+            {
+              "page": 1,
+              "text_chars": 76,
+              "text_sha256": "6a671e2de0dfaa228f983825dbf46511e86bd61e08e335918f627e5c6aafe41f",
+              "blocks": {
+                "text": 5
+              },
+              "warnings": [
+                "ocr_applied",
+                "ocr_low_confidence"
+              ],
+              "strategy": "thr-hierarchical-1",
+              "kind": "hybrid_ocr",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 2,
+              "text_chars": 35,
+              "text_sha256": "48a189f80c3cbb299674806deddff44a77a5e1d210582d8cfb48b8bd25be4a0d",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [
+                "ocr_applied",
+                "ocr_low_confidence"
+              ],
+              "strategy": "thr-hierarchical-1",
+              "kind": "hybrid_ocr",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 3,
+              "text_chars": 872,
+              "text_sha256": "c6287558162e3cad1756c376bae21be772023031e7ee0b519a8b4965d5c938eb",
+              "blocks": {
+                "text": 4
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 4,
+              "text_chars": 577,
+              "text_sha256": "d218c04739fd11739c026c4287f9f5c1edc42317dadce22aeed69e7b7ef9aa21",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 5,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 6,
+              "text_chars": 934,
+              "text_sha256": "10dd3884f553fa93824416deeac63f7bf0b6c2077e733b5234e6e2616c5486b6",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 7,
+              "text_chars": 958,
+              "text_sha256": "6a987c092351ed854194237cf74952f55ea0c3885376d51f8f7f63a0db5c00e4",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 8,
+              "text_chars": 943,
+              "text_sha256": "63847737116dcf8adc44953cb49c67600ca5a16997cc99a2644e34f76266f037",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 9,
+              "text_chars": 636,
+              "text_sha256": "29b9c2ff6df3aa6829bde0ee26bb9f5ae8edd4c21f88e0570a93844ac17e3110",
+              "blocks": {
+                "text": 10
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 10,
+              "text_chars": 1244,
+              "text_sha256": "ef25a1dc632e097f1610a43a7d5fc61cb12ec5cc9c316e7b20f5595ab9628866",
+              "blocks": {
+                "text": 4,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 11,
+              "text_chars": 823,
+              "text_sha256": "d7db73e0d4120123dc0db8cebae3641eca7cc9f1276c4b2fdedd3fb90d7c5228",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 12,
+              "text_chars": 764,
+              "text_sha256": "d67ce05c8508f85505c45890c4a209de46874931291f73a18861c3139cb679d1",
+              "blocks": {
+                "text": 12
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 13,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 14,
+              "text_chars": 17,
+              "text_sha256": "6da528e3680982f7f4ecfa31adb1cb185042b4fe6a1e970e205a2061b9082d2a",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 15,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 16,
+              "text_chars": 15,
+              "text_sha256": "dc682356ff989c590546414914770806ab9f820d26b640fcccd57cdf5a9ee60c",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 17,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 18,
+              "text_chars": 1371,
+              "text_sha256": "2c4bf32f0305c5af9c61f85f7851748b0fe3ac0e77c7469550387c69dd9ccfae",
+              "blocks": {
+                "text": 7,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 19,
+              "text_chars": 641,
+              "text_sha256": "486512c1d25e5d49c77d7c841668f28794df8dad9d497f631f380a529bd29a61",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 20,
+              "text_chars": 750,
+              "text_sha256": "5a928f32e4c5740667f74d978deeeb01a8edb9b56f072c453b0d6b1cb8bd2f20",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 21,
+              "text_chars": 1678,
+              "text_sha256": "f919836d3d19a396f4da10b82b4cbd4994c26692320595d15b44b1ceaf076f2a",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 22,
+              "text_chars": 815,
+              "text_sha256": "79b2432ff2975b4788cdcee64f299ecc3df9b4fb801941f50a793bbc1ba8df5b",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 23,
+              "text_chars": 761,
+              "text_sha256": "baf49753ca60fdfa37aac4d9fd7a2951a3864a60b2222470ffa9c7cf0141c0d1",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 24,
+              "text_chars": 70,
+              "text_sha256": "9ffa56e88709b5c08cb07a43b113b06835594a37408ac176cb1845fb5be9d5fc",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 25,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 26,
+              "text_chars": 967,
+              "text_sha256": "87f4c62c72ce9a941be9f88d68cfd60fbf12815061cc086c209b348451920b66",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 27,
+              "text_chars": 928,
+              "text_sha256": "21f57064395dda4e2d1f8e67582d899890d13f0689694e3be4b9cdffa00c8100",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 28,
+              "text_chars": 340,
+              "text_sha256": "62d023f81419a37dee9341bf2153bb8d44607243f08f0c537f916e100db7e92a",
+              "blocks": {
+                "text": 7
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 29,
+              "text_chars": 1262,
+              "text_sha256": "b5d349fcb1a93709c01512965e3818097bdb395ede8f5923adcd4c5a19eb5490",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 30,
+              "text_chars": 50,
+              "text_sha256": "0bb11a01c75e09270f737048ef8f1a9aa8066580cfbb8d9930542cc23f054621",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 31,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 32,
+              "text_chars": 1192,
+              "text_sha256": "5c29db1cc4d1befaaef6fd5eac04d615038a3856b5b4c45b442bcbb594a38d1f",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 33,
+              "text_chars": 856,
+              "text_sha256": "27028a74379f0d92b44a555c9e5234923d4eb2bef05abd83aa576e35615161f8",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 34,
+              "text_chars": 821,
+              "text_sha256": "68d90ac7a60978e97837050b68aac6712677ed4cc40e0d44719fe2caad2213a3",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 35,
+              "text_chars": 587,
+              "text_sha256": "f978089d7dcd09620f418355aa8e67fea9446d6a0959ca04048e03628496e094",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 36,
+              "text_chars": 848,
+              "text_sha256": "2cb73c35cc3ae52357430fb6c8d50e7be985c4855a41b79cfc93da47e7b234be",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 37,
+              "text_chars": 501,
+              "text_sha256": "fee18a0a2077984abb6079d9598c4ffd8d45b2788136e24f433ddf0cfa5f7a5a",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 38,
+              "text_chars": 12,
+              "text_sha256": "40abcc48fd9201f2fb5ff7810b814dbf1724d035aa4072ec032866c19879075b",
+              "blocks": {
+                "text": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 39,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 40,
+              "text_chars": 159,
+              "text_sha256": "b28b32842917acd434530b40b0f29f96a01d3d841a5c806a6ec788fe303e12eb",
+              "blocks": {
+                "text": 4
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 41,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 42,
+              "text_chars": 749,
+              "text_sha256": "85970fcbf3713a0f14f3ba78a25246494a497300aa6dad45313107d19ca3c10d",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 43,
+              "text_chars": 977,
+              "text_sha256": "09b639e3981a2344699abdc826d223bc2d35e11055676acaa6a62440f1c58c8d",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 44,
+              "text_chars": 976,
+              "text_sha256": "c1b4932545f9c773bc6cc5cdf7ad6d7e1e6278eadff799dddefc8c4c3388d733",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 45,
+              "text_chars": 1019,
+              "text_sha256": "43d46bbcddad90e7658d76719335b2f8ef0cff2c43fce370ddde7e513c3c04bc",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 46,
+              "text_chars": 1025,
+              "text_sha256": "ee81907f1714e2a3270c23255b4ca7b1de7ac2f6f6165dffbd4890752f61cae8",
+              "blocks": {
+                "text": 22
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 47,
+              "text_chars": 896,
+              "text_sha256": "3308a0d53ffad2c9520161d31d9a9b1530d1f2689f5f4df77989b0067695917d",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 48,
+              "text_chars": 891,
+              "text_sha256": "d8bd48421cad1a8a1255ba44ca2c24e82e211a6422457114728edae1c533bdef",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 49,
+              "text_chars": 1073,
+              "text_sha256": "83c1205d95d785ea04f9c68eb87df2017ae97179784aa9f994bb318514cbdc8a",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 50,
+              "text_chars": 722,
+              "text_sha256": "d596659dbaab2688a9ec7b1d0861c6d4827c9ce14421d57df9e7da329e9a5947",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 51,
+              "text_chars": 931,
+              "text_sha256": "2ed1ca2cf5f437e22545d0a819cbf09613c24a9eada3f674c018b075bd6987d9",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 52,
+              "text_chars": 738,
+              "text_sha256": "2102cac2679319992c285591e1d69a2b216960255266b3d5d08a21289280bcd9",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 53,
+              "text_chars": 817,
+              "text_sha256": "fca74ac0a9f69f752c4d1321f8f4ec8e29e0bdf55029837713fa750bb6663dcf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 54,
+              "text_chars": 987,
+              "text_sha256": "0d3adb7d2fd0445c64be5f690f863305206f6d712191502a9e48f0b3da2ab1a4",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 55,
+              "text_chars": 935,
+              "text_sha256": "85afa8302090a89076a65b478b19d4efa64b0961b11910d57196da290cbb3759",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 56,
+              "text_chars": 827,
+              "text_sha256": "b45249e155f564d83a3906ea9b13cd48f58c80387d82adbe6de610090c3cae4e",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 57,
+              "text_chars": 548,
+              "text_sha256": "601e80821d46a55c233a6d54f22f55e9d37c6aa6b8b24a4928ecc5aadfe4ca0b",
+              "blocks": {
+                "text": 9
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 58,
+              "text_chars": 833,
+              "text_sha256": "7cdb567c44b1e207e60b69f7d742b3cadb29c742b05d2553e5371c8fcb9fb47e",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 59,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 60,
+              "text_chars": 956,
+              "text_sha256": "19b47c72104d2b52b0b6ff4c7ccad950c79f91e0ab74828e577a9f1f4f9b8caa",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 61,
+              "text_chars": 1008,
+              "text_sha256": "9263081dc39299826eaf630805a8b7be1a5175ab315d0c25b9fac2de23d26bcd",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 62,
+              "text_chars": 1119,
+              "text_sha256": "f52005c1ecd8eed908f2e8520cbf670f0e9085aae73cbde02413a5af1e200e70",
+              "blocks": {
+                "text": 24
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 63,
+              "text_chars": 652,
+              "text_sha256": "a6de68a22692a4a75d3d0b6eba48e5506997493af971f77cae2be456ff89871c",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 64,
+              "text_chars": 2628,
+              "text_sha256": "f8538f49f1eba6f515b6c55e48ebdcfa79a00e95d1cf4057157be6e0884ad4da",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 65,
+              "text_chars": 1152,
+              "text_sha256": "6073a395a6cbb57c264aa7ba394ddd14e5c5ca3cae915913e5ea3d6b25dc14e3",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 66,
+              "text_chars": 830,
+              "text_sha256": "37a3d4fe3837354d22613f112e5a70fbd172124c3da9fcb6bd4ef0134449e10f",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 67,
+              "text_chars": 640,
+              "text_sha256": "0ff398ee2ab7339f8e9df8edc7a38695d5250add7735a6b2f6abb7b7ba28b432",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 68,
+              "text_chars": 14,
+              "text_sha256": "b98332f888485896e40ee5ace87f812ac8ee5899ad0d1991e63da866f0dc5552",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 69,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 70,
+              "text_chars": 119,
+              "text_sha256": "e7cb8cc199376af00c5fc2915753c9a67ff1cd27c7984ec205c71a1a46b71ce8",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 71,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 72,
+              "text_chars": 620,
+              "text_sha256": "d00e5f3c2a3354939d02ad1b6b4b77a0f7cd0b226116a2c1467f8ca6d2119bdf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 73,
+              "text_chars": 1655,
+              "text_sha256": "762cb0529d73edae1d8cd5b07f26fe631f648264c4da294388bb8cf7fe119228",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 74,
+              "text_chars": 689,
+              "text_sha256": "e58472958868e423208c9431e1c3b2af406837d5590b73f3b739a3cb03e4a894",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 75,
+              "text_chars": 1727,
+              "text_sha256": "ccb68ab285f5f0e475b6b999bcb1f5a72ce90ccda78899b5ad485e1d1ae44ffa",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 76,
+              "text_chars": 1792,
+              "text_sha256": "1c21959882355ade4d64fd3b3caf259c94a47b25f87dc1f7b41be3b059a08ccf",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 77,
+              "text_chars": 190,
+              "text_sha256": "a49eabfec3fd7b7f93af819d41218c812502777e339f43dc6b3692775ef123c4",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 78,
+              "text_chars": 654,
+              "text_sha256": "b7b059ad564b074ac66e47863de3b5d0fd6058314e8e8eb62f255f5dbf752597",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 79,
+              "text_chars": 534,
+              "text_sha256": "a0ba22639bb68e4aedb14903e89e2c0d5b5ca1b8089b5a2ad17c6f36f045d523",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 80,
+              "text_chars": 723,
+              "text_sha256": "51c58f9042a63b198268d6191b500df856cadbf5ecac33977e00a6580c27f9a1",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 81,
+              "text_chars": 1303,
+              "text_sha256": "c5d1cce1fd25df594c079a9f21aafaf7a55f65f0363d2355e7f4ffe182cdac88",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 82,
+              "text_chars": 885,
+              "text_sha256": "65992c1a5b3221851ba135674e6fce908c63bc26663d5eda8e090bfde5b1b7f9",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 83,
+              "text_chars": 1452,
+              "text_sha256": "e03841f59f1b4df3d8029471ba636418239306a1d42d81e4bab190ece55a1c9b",
+              "blocks": {
+                "text": 10,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 84,
+              "text_chars": 1096,
+              "text_sha256": "ed2229750e48f733242f13d53756074b174b07a09a19995a6d5f14c3040da715",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 85,
+              "text_chars": 686,
+              "text_sha256": "6d96c1e59fd31000c580e36748577622eff2c06278ceb44abfad8bfe90cbccd2",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 86,
+              "text_chars": 1062,
+              "text_sha256": "66f423fcaa9ca105d4bfba832e622d2478da6d98b36687495af9db8f2f9761a8",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 87,
+              "text_chars": 520,
+              "text_sha256": "f1faff231863d7ea5a050c9884e4ba5a733816539c7e06ec273ab859a9b9daad",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 88,
+              "text_chars": 573,
+              "text_sha256": "7b8ce195e37b4eb171700f008e7c9ef8e99877b8b4f85b24010feadf3ba923c5",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 89,
+              "text_chars": 1934,
+              "text_sha256": "89138705f9055274771e8c7f41d984077fe1c7f96551a3c4b33e464880f50313",
+              "blocks": {
+                "text": 14,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 90,
+              "text_chars": 672,
+              "text_sha256": "425a6a30817cc264343db4aa73511b33071390628c37a1b827f4426f868d8ae7",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 91,
+              "text_chars": 849,
+              "text_sha256": "3f70a98e72e2945f39cd6b1a2b7318856a47d8bf4934f2196089a84de1e6632e",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 92,
+              "text_chars": 843,
+              "text_sha256": "ffb69eca893885c8bc5b4faea160ec3461fc745da37c1948505b5e565d2eae0a",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 93,
+              "text_chars": 558,
+              "text_sha256": "4588290ce26e6f9c53d7f57b5d8c1d4fa712f5fa142901ee3925e2d6752fe5a0",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 94,
+              "text_chars": 1648,
+              "text_sha256": "c2478be9bc368450f8aa511abc4b8de06659f2e5d77ad8b751df71e63e6819bc",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 95,
+              "text_chars": 376,
+              "text_sha256": "ea12298ea1a245a69115b4bb056e422333ea920a4231fd4d99fbe9a62fa60477",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 96,
+              "text_chars": 1031,
+              "text_sha256": "1949727f77748382d5c5782da604c17309d069a11cefb38c752961ca41994ebe",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 97,
+              "text_chars": 695,
+              "text_sha256": "86cb9a9a3c016603b92522752fb8126f1a529da6be631ab237ffb93b8474e089",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 98,
+              "text_chars": 1092,
+              "text_sha256": "b4a8db2f37cb48f19a152ada2af271215c2fd8c45998b0916236b437bf9002b7",
+              "blocks": {
+                "text": 17,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 99,
+              "text_chars": 1477,
+              "text_sha256": "ed0bfdb528c7ba25b7ed74254f5640072cef9836efa8b0a7d7cec1bbbb4cf072",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 100,
+              "text_chars": 1362,
+              "text_sha256": "eca2ca7e999a0d9ecf62f2cf04d986562c56a205478ae0b1c301127bcf45c8ca",
+              "blocks": {
+                "text": 14,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 101,
+              "text_chars": 1143,
+              "text_sha256": "7eae1d9a11e7003ae29afddc9a8b1c5aa990ce16fc3d642fa72aefabf09975af",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 102,
+              "text_chars": 1624,
+              "text_sha256": "84c35105cfe6d4acac7435bfcda2ab087bf61b2dcd9fbb791b2d4a6abae4c911",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 103,
+              "text_chars": 927,
+              "text_sha256": "2516973383d3e3162a33de7677f203d34d91784cbdef42a4d6766a8e79740522",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 104,
+              "text_chars": 1612,
+              "text_sha256": "170118b9a0550ad4c0de45d0b78f8572915471593d805c1b570bb46faec51dca",
+              "blocks": {
+                "text": 12,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 105,
+              "text_chars": 974,
+              "text_sha256": "6f722d41dc04c8545b9b052d35dd2a987e23cd66b7c30dce8258122cf6ba1f1f",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 106,
+              "text_chars": 2564,
+              "text_sha256": "bc2a68ec8c729789d0feb2fbc2196622f6a53e83a83190c01b8385bbabac202d",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 107,
+              "text_chars": 832,
+              "text_sha256": "a28d930a9033701a14caff58724a2c3eac247293b152d34cb829b53ae0b4b205",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 108,
+              "text_chars": 972,
+              "text_sha256": "61aea4023f7db17bdeaa66a58ab1db5691279ea1dc859c2ccfabfd27a9275727",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 109,
+              "text_chars": 1343,
+              "text_sha256": "f91f5d839d6065d79cff7ba301435fcd6ee17dc7aee46225959a692512be6aa8",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 110,
+              "text_chars": 525,
+              "text_sha256": "680ae04f0767c36668fb174c86f1572d27ad5b4ef9be213bc1596373a8493819",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 111,
+              "text_chars": 1665,
+              "text_sha256": "1e76872d6d20660c5d40bb3dffd35c2ee90d93800ffe34ac878a5e6347eb896a",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 112,
+              "text_chars": 1501,
+              "text_sha256": "ef2aec45d27441d74254a82549aff8cd39e65a3384c71686d5dae5b3abe7db4d",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 113,
+              "text_chars": 824,
+              "text_sha256": "aae770d54f6b12151ff7aba9a48d201f3c89594bbc35d411b667824889845aaa",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 114,
+              "text_chars": 1996,
+              "text_sha256": "9edff41cbc1bad146f8f71e488e768918c46c6c567a04f45b43b644fe8b5943f",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 115,
+              "text_chars": 970,
+              "text_sha256": "995b83c744390f7893f2d33a528ce1b3c97a7787825edd5c6920b513ac02735f",
+              "blocks": {
+                "text": 21
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 116,
+              "text_chars": 1377,
+              "text_sha256": "5a77d27010dd6ac651d8760629c96715395d19d48b8ef75802d01ed0145c9176",
+              "blocks": {
+                "text": 14,
+                "table": 1
+              },
+              "warnings": [
+                "duplicate_text_removed"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 117,
+              "text_chars": 1251,
+              "text_sha256": "4f3bc38622281a1065178051c1c75db2a011ad67b66ab8fd00fc943fbd5a62e3",
+              "blocks": {
+                "text": 18,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 118,
+              "text_chars": 1765,
+              "text_sha256": "1906c285966347f466ce2c55b03ed4a30711f88ebb92f87ac0b8d7286712cb20",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 119,
+              "text_chars": 945,
+              "text_sha256": "89e2d29ca4c0580f983b79f6d7501cae847363fabb648992f4699b125d8f8729",
+              "blocks": {
+                "text": 17,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 120,
+              "text_chars": 303,
+              "text_sha256": "f7f10d3ed3de16ebc180f3f063f3d4fdc72fa0864a225af5bde0f697027f9f9b",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 121,
+              "text_chars": 1557,
+              "text_sha256": "75b8a2a551e76d9860e00e6452de721b2f214345140906008f0662d1db2b7e4b",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 122,
+              "text_chars": 1969,
+              "text_sha256": "b73a1b41a04093d5067e39d098d1b0df4536f910e6e3151c29a3a01561ae06d2",
+              "blocks": {
+                "text": 10,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 123,
+              "text_chars": 1648,
+              "text_sha256": "011e41f8b51b84a112eb7ef75d767e021da993cfb6a6d4a44255649cb65e4f21",
+              "blocks": {
+                "text": 8,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 124,
+              "text_chars": 635,
+              "text_sha256": "4b7c4188d3369281d12b3cc420fccaac6d7ac1621ba00ac5bd555eea27183660",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 125,
+              "text_chars": 728,
+              "text_sha256": "96fd5f18c06e5b7ca1433c5dd10b8685c0d25c24bfcf63d09d5231297714c958",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 126,
+              "text_chars": 599,
+              "text_sha256": "5593503709293453bd495b50e2a95c2c2494492d3381ec755db281d8b5d7b92d",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 127,
+              "text_chars": 842,
+              "text_sha256": "fc88e4ff97aca9375ba48f48b35313e81e6f73d536b687d1359576d90f6a1345",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 128,
+              "text_chars": 1254,
+              "text_sha256": "741e7e17703c268e2a863840f5556335913548227527bfb2c16993a578d21605",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 129,
+              "text_chars": 1026,
+              "text_sha256": "5bfcba49607548c83ce99e488ce0c8b95929011104116f402c3583490f485cd4",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 130,
+              "text_chars": 917,
+              "text_sha256": "c473b6a77c22852e1115a74dae065c9865fb42965aa352a7a60889a51f8a58eb",
+              "blocks": {
+                "text": 13,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 131,
+              "text_chars": 1244,
+              "text_sha256": "561c1a84c5bcc7a882a5725db4f18d02b92b7364567b59706c4b16c8b4debfdc",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 132,
+              "text_chars": 1395,
+              "text_sha256": "82bb39b86ea71d4c05028dad44328ee61316566389eaa5e5e7d049c378b3a7e4",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 133,
+              "text_chars": 1226,
+              "text_sha256": "0df954402baff940ab7061b01e7741e4ff78ce0e2525e2004f3931a030bdcb38",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 134,
+              "text_chars": 1458,
+              "text_sha256": "a41032b8cc4a3fe4ae2d735c1eb3d7be83dd04d4d100b19512f60505d6264aa3",
+              "blocks": {
+                "text": 13,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 135,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 136,
+              "text_chars": 52,
+              "text_sha256": "3d85b61d9bae6daa66ad9d4791e72ac377196600fd4c7a89427c464cc44fc099",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 137,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 138,
+              "text_chars": 682,
+              "text_sha256": "50b424eb96e3fabe4a696fa1e25de07f80f4e1dcbef84895d3c4ca71a2565670",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 139,
+              "text_chars": 845,
+              "text_sha256": "4b115f3568adbf29ba0b673905efa6b0afbed0990d0e3d28c21658d3a3b3b884",
+              "blocks": {
+                "text": 33
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 140,
+              "text_chars": 598,
+              "text_sha256": "82081bd6c69a6035f7476d7d2d7e4585b5b6dc42b6c33e4b70dd86df9fde0439",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 141,
+              "text_chars": 676,
+              "text_sha256": "394dadac00c983b45ca7c85afb74c0aa9dfc146f0feb4999c2b835991acaa9df",
+              "blocks": {
+                "text": 21
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 142,
+              "text_chars": 652,
+              "text_sha256": "99e0919f6c324162df95b3ecf881eb707018cf207eca5ddd6df1d3ab119eac5f",
+              "blocks": {
+                "text": 27
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 143,
+              "text_chars": 773,
+              "text_sha256": "70c983a58f59ece3c3af326e99d3dea1bbd371bb5484d11ca979a9e1e956b449",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 144,
+              "text_chars": 665,
+              "text_sha256": "5b0feb0ab31b934fe7b0b07192937dcf55d04f0574afcf26ff6613a7ac4083a0",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 145,
+              "text_chars": 732,
+              "text_sha256": "2867db79c13971bebe79c6821c52b08d2c80dfc4c660a2fbb2bb81a6b2e3a0a9",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 146,
+              "text_chars": 648,
+              "text_sha256": "ccd9d76ad0a7a72c7cb4575e682aeb10bd8a013af65003f99f780b1e3601f134",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 147,
+              "text_chars": 2269,
+              "text_sha256": "0ea927eb207d97b50c818fc6506caa55c7df29985128981e2392314aca151adc",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 148,
+              "text_chars": 652,
+              "text_sha256": "eca5486dd45cc39db8176a029bc9d059c2701b2df2ca9f0f1b4917883d89f3b8",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 149,
+              "text_chars": 1559,
+              "text_sha256": "5e63d25a9cfd29badaba30c5090730bf61e4f2571e21dadd99474dc338952fc1",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 150,
+              "text_chars": 775,
+              "text_sha256": "bef92092acc87e40f8c41e171dfcd9abbed7498e806f635374eb862e40edb936",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 151,
+              "text_chars": 625,
+              "text_sha256": "3537cf3464caf64d6409e7f6cbf8baec8f9b40a341417869faae4b37b76106f3",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 152,
+              "text_chars": 688,
+              "text_sha256": "3f609f83b085904a0a1fdb54b61ba75f1a12131f13f9786237fddd698576ffb5",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 153,
+              "text_chars": 613,
+              "text_sha256": "d777487a2eee2b2ae095ab0331914080fcfe3d5e14786f18a35877763081b9b3",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 154,
+              "text_chars": 790,
+              "text_sha256": "0213cd0a9af52cae817beff3363ca8a0c6286aa4d27afef5b9711fdf20f0e673",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 155,
+              "text_chars": 721,
+              "text_sha256": "77f78db34c11db1a00f8434aca9bfb9d8aea138e35fce9e5ed14acf11c2f2819",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 156,
+              "text_chars": 673,
+              "text_sha256": "5c5b651db105ee531a4bf0312174b37ed55bcdfe66239bc7c2a0d7391e441604",
+              "blocks": {
+                "text": 23
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 157,
+              "text_chars": 640,
+              "text_sha256": "784f9cf5a14ce9587852ca58863f4737746e42cef3145176bd7c25af6336d7fc",
+              "blocks": {
+                "text": 27
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 158,
+              "text_chars": 1410,
+              "text_sha256": "9a066fd604315ec6945aa9a903bd3df4df7b02142b7f0aef5085ba9a95a54c19",
+              "blocks": {
+                "table": 1,
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 159,
+              "text_chars": 703,
+              "text_sha256": "c2188b89b51a6514d8b43257fc14abc9fb7edfa9e3439538814370af47ed440e",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 160,
+              "text_chars": 639,
+              "text_sha256": "eadcd15abb013b835b5671169517955f1499429769f4da7d2826c48d320f7191",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 161,
+              "text_chars": 833,
+              "text_sha256": "5cc95fe2fbfc502a3c0e102f609acc68f5b36b9bf9138c48f4f99c1f8d1faa48",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 162,
+              "text_chars": 759,
+              "text_sha256": "9bdf598b7603b3dd553376dac45d7c87775eb72f4403d75eabfb7fc0ed2888f2",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 163,
+              "text_chars": 677,
+              "text_sha256": "1635e0854444cad9b16eeec725e09009b477b542a33ba1f3155b45d61812b4ac",
+              "blocks": {
+                "text": 23
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 164,
+              "text_chars": 708,
+              "text_sha256": "83da0faab57047acc50607ff9262cae82b6e1a3a72b4b43d84abce0c3571a0cf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 165,
+              "text_chars": 681,
+              "text_sha256": "119cfa450334f8894993b106a9badac6b7181a917fdf7e90a8024259d8a6bade",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 166,
+              "text_chars": 1300,
+              "text_sha256": "fa3b4bd9170d49020d45fd0f87b3311ddaac6f2f50f2593a10db70a5069abc20",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 167,
+              "text_chars": 745,
+              "text_sha256": "318c0760c88c095861d00ab7e6025d1a37c320e79fb1423af9ba1296d35e4ea2",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 168,
+              "text_chars": 1209,
+              "text_sha256": "6394c895627db1f5c872274d721cb01d04940e1e7284ca899ef6171860e06451",
+              "blocks": {
+                "text": 4,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 169,
+              "text_chars": 1639,
+              "text_sha256": "d2666674c5df9e0055f27bbcfcf1e93179e90b80aac0af6c36d74b659f046f32",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 170,
+              "text_chars": 553,
+              "text_sha256": "12a4ac26c03d5cfba1733b97b6db93a98c60e09ea06b3d2bd66bd6ad5e27cf0b",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 171,
+              "text_chars": 1618,
+              "text_sha256": "832091a0f2641e14d80401cb303a4e262dd932ddecf179639f2ce02650c5ef05",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 172,
+              "text_chars": 1256,
+              "text_sha256": "46b820ac8d228d62ed648bf84414ab94683a14c5f674c8f154bf341df833db36",
+              "blocks": {
+                "table": 1
+              },
+              "warnings": [
+                "table_only_page"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 173,
+              "text_chars": 812,
+              "text_sha256": "8b711b1161900314fc7e653c09b033db383d7196eede085a1d0fcad09f1bbd83",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 174,
+              "text_chars": 1241,
+              "text_sha256": "ec28d6779f391125755ebe64545a2b3566533f0a2f51b3d2f186a342478ff2ca",
+              "blocks": {
+                "table": 1,
+                "text": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 175,
+              "text_chars": 1327,
+              "text_sha256": "17c4cef28f0134ab926f50bf11923e3082737ac022d691538c93669ff9094d3f",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 176,
+              "text_chars": 1275,
+              "text_sha256": "b4027193d7a4f2b5054b1edb67e5cc1f90d7a4c17e9612f5dc53cbbe658d01eb",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 177,
+              "text_chars": 1358,
+              "text_sha256": "8ff0359bd490baa60ba16fe4ad6b2acae59eb2a05efec953dfb7e6c8d6193467",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 178,
+              "text_chars": 1499,
+              "text_sha256": "b65e305719a2353136b33e024c7038b7e74e244717d5a450d814edc8ab5277d8",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 179,
+              "text_chars": 1585,
+              "text_sha256": "4d096370b06504106777730c8c3739c18841bd8efb2dfec18dce3c51a1dffb1d",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 180,
+              "text_chars": 1645,
+              "text_sha256": "3120b7ec5695dad888fab3655942691ab01435520bc99a7c2940360a245dd7a4",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 181,
+              "text_chars": 1196,
+              "text_sha256": "75b5e2da75d6f0a25151184149d43f33acf0fb62f674c193de1cc1feba7b9ed1",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            }
+          ],
+          "text_chars": 159870,
+          "engine": {
+            "version": "0.5.0",
+            "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+            "bundled_engine": true,
+            "native_core": true,
+            "text_only_parsing": true
+          },
+          "single_core": true,
+          "peak_tree_rss_mib": 210.7,
+          "sampled_tree_cpu_seconds": 4.0
+        },
+        {
+          "seconds": 3.8588115000166,
+          "pages": [
+            {
+              "page": 1,
+              "text_chars": 76,
+              "text_sha256": "6a671e2de0dfaa228f983825dbf46511e86bd61e08e335918f627e5c6aafe41f",
+              "blocks": {
+                "text": 5
+              },
+              "warnings": [
+                "ocr_applied",
+                "ocr_low_confidence"
+              ],
+              "strategy": "thr-hierarchical-1",
+              "kind": "hybrid_ocr",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 2,
+              "text_chars": 35,
+              "text_sha256": "48a189f80c3cbb299674806deddff44a77a5e1d210582d8cfb48b8bd25be4a0d",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [
+                "ocr_applied",
+                "ocr_low_confidence"
+              ],
+              "strategy": "thr-hierarchical-1",
+              "kind": "hybrid_ocr",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 3,
+              "text_chars": 872,
+              "text_sha256": "c6287558162e3cad1756c376bae21be772023031e7ee0b519a8b4965d5c938eb",
+              "blocks": {
+                "text": 4
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 4,
+              "text_chars": 577,
+              "text_sha256": "d218c04739fd11739c026c4287f9f5c1edc42317dadce22aeed69e7b7ef9aa21",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 5,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 6,
+              "text_chars": 934,
+              "text_sha256": "10dd3884f553fa93824416deeac63f7bf0b6c2077e733b5234e6e2616c5486b6",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 7,
+              "text_chars": 958,
+              "text_sha256": "6a987c092351ed854194237cf74952f55ea0c3885376d51f8f7f63a0db5c00e4",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 8,
+              "text_chars": 943,
+              "text_sha256": "63847737116dcf8adc44953cb49c67600ca5a16997cc99a2644e34f76266f037",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 9,
+              "text_chars": 636,
+              "text_sha256": "29b9c2ff6df3aa6829bde0ee26bb9f5ae8edd4c21f88e0570a93844ac17e3110",
+              "blocks": {
+                "text": 10
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 10,
+              "text_chars": 1244,
+              "text_sha256": "ef25a1dc632e097f1610a43a7d5fc61cb12ec5cc9c316e7b20f5595ab9628866",
+              "blocks": {
+                "text": 4,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 11,
+              "text_chars": 823,
+              "text_sha256": "d7db73e0d4120123dc0db8cebae3641eca7cc9f1276c4b2fdedd3fb90d7c5228",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 12,
+              "text_chars": 764,
+              "text_sha256": "d67ce05c8508f85505c45890c4a209de46874931291f73a18861c3139cb679d1",
+              "blocks": {
+                "text": 12
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 13,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 14,
+              "text_chars": 17,
+              "text_sha256": "6da528e3680982f7f4ecfa31adb1cb185042b4fe6a1e970e205a2061b9082d2a",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 15,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 16,
+              "text_chars": 15,
+              "text_sha256": "dc682356ff989c590546414914770806ab9f820d26b640fcccd57cdf5a9ee60c",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 17,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 18,
+              "text_chars": 1371,
+              "text_sha256": "2c4bf32f0305c5af9c61f85f7851748b0fe3ac0e77c7469550387c69dd9ccfae",
+              "blocks": {
+                "text": 7,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 19,
+              "text_chars": 641,
+              "text_sha256": "486512c1d25e5d49c77d7c841668f28794df8dad9d497f631f380a529bd29a61",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 20,
+              "text_chars": 750,
+              "text_sha256": "5a928f32e4c5740667f74d978deeeb01a8edb9b56f072c453b0d6b1cb8bd2f20",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 21,
+              "text_chars": 1678,
+              "text_sha256": "f919836d3d19a396f4da10b82b4cbd4994c26692320595d15b44b1ceaf076f2a",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 22,
+              "text_chars": 815,
+              "text_sha256": "79b2432ff2975b4788cdcee64f299ecc3df9b4fb801941f50a793bbc1ba8df5b",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 23,
+              "text_chars": 761,
+              "text_sha256": "baf49753ca60fdfa37aac4d9fd7a2951a3864a60b2222470ffa9c7cf0141c0d1",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 24,
+              "text_chars": 70,
+              "text_sha256": "9ffa56e88709b5c08cb07a43b113b06835594a37408ac176cb1845fb5be9d5fc",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 25,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 26,
+              "text_chars": 967,
+              "text_sha256": "87f4c62c72ce9a941be9f88d68cfd60fbf12815061cc086c209b348451920b66",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 27,
+              "text_chars": 928,
+              "text_sha256": "21f57064395dda4e2d1f8e67582d899890d13f0689694e3be4b9cdffa00c8100",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 28,
+              "text_chars": 340,
+              "text_sha256": "62d023f81419a37dee9341bf2153bb8d44607243f08f0c537f916e100db7e92a",
+              "blocks": {
+                "text": 7
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 29,
+              "text_chars": 1262,
+              "text_sha256": "b5d349fcb1a93709c01512965e3818097bdb395ede8f5923adcd4c5a19eb5490",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 30,
+              "text_chars": 50,
+              "text_sha256": "0bb11a01c75e09270f737048ef8f1a9aa8066580cfbb8d9930542cc23f054621",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 31,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 32,
+              "text_chars": 1192,
+              "text_sha256": "5c29db1cc4d1befaaef6fd5eac04d615038a3856b5b4c45b442bcbb594a38d1f",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 33,
+              "text_chars": 856,
+              "text_sha256": "27028a74379f0d92b44a555c9e5234923d4eb2bef05abd83aa576e35615161f8",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 34,
+              "text_chars": 821,
+              "text_sha256": "68d90ac7a60978e97837050b68aac6712677ed4cc40e0d44719fe2caad2213a3",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 35,
+              "text_chars": 587,
+              "text_sha256": "f978089d7dcd09620f418355aa8e67fea9446d6a0959ca04048e03628496e094",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 36,
+              "text_chars": 848,
+              "text_sha256": "2cb73c35cc3ae52357430fb6c8d50e7be985c4855a41b79cfc93da47e7b234be",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 37,
+              "text_chars": 501,
+              "text_sha256": "fee18a0a2077984abb6079d9598c4ffd8d45b2788136e24f433ddf0cfa5f7a5a",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 38,
+              "text_chars": 12,
+              "text_sha256": "40abcc48fd9201f2fb5ff7810b814dbf1724d035aa4072ec032866c19879075b",
+              "blocks": {
+                "text": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 39,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 40,
+              "text_chars": 159,
+              "text_sha256": "b28b32842917acd434530b40b0f29f96a01d3d841a5c806a6ec788fe303e12eb",
+              "blocks": {
+                "text": 4
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 41,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 42,
+              "text_chars": 749,
+              "text_sha256": "85970fcbf3713a0f14f3ba78a25246494a497300aa6dad45313107d19ca3c10d",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 43,
+              "text_chars": 977,
+              "text_sha256": "09b639e3981a2344699abdc826d223bc2d35e11055676acaa6a62440f1c58c8d",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 44,
+              "text_chars": 976,
+              "text_sha256": "c1b4932545f9c773bc6cc5cdf7ad6d7e1e6278eadff799dddefc8c4c3388d733",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 45,
+              "text_chars": 1019,
+              "text_sha256": "43d46bbcddad90e7658d76719335b2f8ef0cff2c43fce370ddde7e513c3c04bc",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 46,
+              "text_chars": 1025,
+              "text_sha256": "ee81907f1714e2a3270c23255b4ca7b1de7ac2f6f6165dffbd4890752f61cae8",
+              "blocks": {
+                "text": 22
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 47,
+              "text_chars": 896,
+              "text_sha256": "3308a0d53ffad2c9520161d31d9a9b1530d1f2689f5f4df77989b0067695917d",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 48,
+              "text_chars": 891,
+              "text_sha256": "d8bd48421cad1a8a1255ba44ca2c24e82e211a6422457114728edae1c533bdef",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 49,
+              "text_chars": 1073,
+              "text_sha256": "83c1205d95d785ea04f9c68eb87df2017ae97179784aa9f994bb318514cbdc8a",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 50,
+              "text_chars": 722,
+              "text_sha256": "d596659dbaab2688a9ec7b1d0861c6d4827c9ce14421d57df9e7da329e9a5947",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 51,
+              "text_chars": 931,
+              "text_sha256": "2ed1ca2cf5f437e22545d0a819cbf09613c24a9eada3f674c018b075bd6987d9",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 52,
+              "text_chars": 738,
+              "text_sha256": "2102cac2679319992c285591e1d69a2b216960255266b3d5d08a21289280bcd9",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 53,
+              "text_chars": 817,
+              "text_sha256": "fca74ac0a9f69f752c4d1321f8f4ec8e29e0bdf55029837713fa750bb6663dcf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 54,
+              "text_chars": 987,
+              "text_sha256": "0d3adb7d2fd0445c64be5f690f863305206f6d712191502a9e48f0b3da2ab1a4",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 55,
+              "text_chars": 935,
+              "text_sha256": "85afa8302090a89076a65b478b19d4efa64b0961b11910d57196da290cbb3759",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 56,
+              "text_chars": 827,
+              "text_sha256": "b45249e155f564d83a3906ea9b13cd48f58c80387d82adbe6de610090c3cae4e",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 57,
+              "text_chars": 548,
+              "text_sha256": "601e80821d46a55c233a6d54f22f55e9d37c6aa6b8b24a4928ecc5aadfe4ca0b",
+              "blocks": {
+                "text": 9
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 58,
+              "text_chars": 833,
+              "text_sha256": "7cdb567c44b1e207e60b69f7d742b3cadb29c742b05d2553e5371c8fcb9fb47e",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 59,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 60,
+              "text_chars": 956,
+              "text_sha256": "19b47c72104d2b52b0b6ff4c7ccad950c79f91e0ab74828e577a9f1f4f9b8caa",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 61,
+              "text_chars": 1008,
+              "text_sha256": "9263081dc39299826eaf630805a8b7be1a5175ab315d0c25b9fac2de23d26bcd",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 62,
+              "text_chars": 1119,
+              "text_sha256": "f52005c1ecd8eed908f2e8520cbf670f0e9085aae73cbde02413a5af1e200e70",
+              "blocks": {
+                "text": 24
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 63,
+              "text_chars": 652,
+              "text_sha256": "a6de68a22692a4a75d3d0b6eba48e5506997493af971f77cae2be456ff89871c",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 64,
+              "text_chars": 2628,
+              "text_sha256": "f8538f49f1eba6f515b6c55e48ebdcfa79a00e95d1cf4057157be6e0884ad4da",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 65,
+              "text_chars": 1152,
+              "text_sha256": "6073a395a6cbb57c264aa7ba394ddd14e5c5ca3cae915913e5ea3d6b25dc14e3",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 66,
+              "text_chars": 830,
+              "text_sha256": "37a3d4fe3837354d22613f112e5a70fbd172124c3da9fcb6bd4ef0134449e10f",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 67,
+              "text_chars": 640,
+              "text_sha256": "0ff398ee2ab7339f8e9df8edc7a38695d5250add7735a6b2f6abb7b7ba28b432",
+              "blocks": {
+                "text": 11
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 68,
+              "text_chars": 14,
+              "text_sha256": "b98332f888485896e40ee5ace87f812ac8ee5899ad0d1991e63da866f0dc5552",
+              "blocks": {
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 69,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 70,
+              "text_chars": 119,
+              "text_sha256": "e7cb8cc199376af00c5fc2915753c9a67ff1cd27c7984ec205c71a1a46b71ce8",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 71,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 72,
+              "text_chars": 620,
+              "text_sha256": "d00e5f3c2a3354939d02ad1b6b4b77a0f7cd0b226116a2c1467f8ca6d2119bdf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 73,
+              "text_chars": 1655,
+              "text_sha256": "762cb0529d73edae1d8cd5b07f26fe631f648264c4da294388bb8cf7fe119228",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 74,
+              "text_chars": 689,
+              "text_sha256": "e58472958868e423208c9431e1c3b2af406837d5590b73f3b739a3cb03e4a894",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 75,
+              "text_chars": 1727,
+              "text_sha256": "ccb68ab285f5f0e475b6b999bcb1f5a72ce90ccda78899b5ad485e1d1ae44ffa",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 76,
+              "text_chars": 1792,
+              "text_sha256": "1c21959882355ade4d64fd3b3caf259c94a47b25f87dc1f7b41be3b059a08ccf",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 77,
+              "text_chars": 190,
+              "text_sha256": "a49eabfec3fd7b7f93af819d41218c812502777e339f43dc6b3692775ef123c4",
+              "blocks": {
+                "text": 8
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 78,
+              "text_chars": 654,
+              "text_sha256": "b7b059ad564b074ac66e47863de3b5d0fd6058314e8e8eb62f255f5dbf752597",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 79,
+              "text_chars": 534,
+              "text_sha256": "a0ba22639bb68e4aedb14903e89e2c0d5b5ca1b8089b5a2ad17c6f36f045d523",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 80,
+              "text_chars": 723,
+              "text_sha256": "51c58f9042a63b198268d6191b500df856cadbf5ecac33977e00a6580c27f9a1",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 81,
+              "text_chars": 1303,
+              "text_sha256": "c5d1cce1fd25df594c079a9f21aafaf7a55f65f0363d2355e7f4ffe182cdac88",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 82,
+              "text_chars": 885,
+              "text_sha256": "65992c1a5b3221851ba135674e6fce908c63bc26663d5eda8e090bfde5b1b7f9",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 83,
+              "text_chars": 1452,
+              "text_sha256": "e03841f59f1b4df3d8029471ba636418239306a1d42d81e4bab190ece55a1c9b",
+              "blocks": {
+                "text": 10,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 84,
+              "text_chars": 1096,
+              "text_sha256": "ed2229750e48f733242f13d53756074b174b07a09a19995a6d5f14c3040da715",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 85,
+              "text_chars": 686,
+              "text_sha256": "6d96c1e59fd31000c580e36748577622eff2c06278ceb44abfad8bfe90cbccd2",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 86,
+              "text_chars": 1062,
+              "text_sha256": "66f423fcaa9ca105d4bfba832e622d2478da6d98b36687495af9db8f2f9761a8",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 87,
+              "text_chars": 520,
+              "text_sha256": "f1faff231863d7ea5a050c9884e4ba5a733816539c7e06ec273ab859a9b9daad",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 88,
+              "text_chars": 573,
+              "text_sha256": "7b8ce195e37b4eb171700f008e7c9ef8e99877b8b4f85b24010feadf3ba923c5",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 89,
+              "text_chars": 1934,
+              "text_sha256": "89138705f9055274771e8c7f41d984077fe1c7f96551a3c4b33e464880f50313",
+              "blocks": {
+                "text": 14,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 90,
+              "text_chars": 672,
+              "text_sha256": "425a6a30817cc264343db4aa73511b33071390628c37a1b827f4426f868d8ae7",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 91,
+              "text_chars": 849,
+              "text_sha256": "3f70a98e72e2945f39cd6b1a2b7318856a47d8bf4934f2196089a84de1e6632e",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 92,
+              "text_chars": 843,
+              "text_sha256": "ffb69eca893885c8bc5b4faea160ec3461fc745da37c1948505b5e565d2eae0a",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 93,
+              "text_chars": 558,
+              "text_sha256": "4588290ce26e6f9c53d7f57b5d8c1d4fa712f5fa142901ee3925e2d6752fe5a0",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 94,
+              "text_chars": 1648,
+              "text_sha256": "c2478be9bc368450f8aa511abc4b8de06659f2e5d77ad8b751df71e63e6819bc",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 95,
+              "text_chars": 376,
+              "text_sha256": "ea12298ea1a245a69115b4bb056e422333ea920a4231fd4d99fbe9a62fa60477",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 96,
+              "text_chars": 1031,
+              "text_sha256": "1949727f77748382d5c5782da604c17309d069a11cefb38c752961ca41994ebe",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 97,
+              "text_chars": 695,
+              "text_sha256": "86cb9a9a3c016603b92522752fb8126f1a529da6be631ab237ffb93b8474e089",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 98,
+              "text_chars": 1092,
+              "text_sha256": "b4a8db2f37cb48f19a152ada2af271215c2fd8c45998b0916236b437bf9002b7",
+              "blocks": {
+                "text": 17,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 99,
+              "text_chars": 1477,
+              "text_sha256": "ed0bfdb528c7ba25b7ed74254f5640072cef9836efa8b0a7d7cec1bbbb4cf072",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 100,
+              "text_chars": 1362,
+              "text_sha256": "eca2ca7e999a0d9ecf62f2cf04d986562c56a205478ae0b1c301127bcf45c8ca",
+              "blocks": {
+                "text": 14,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 101,
+              "text_chars": 1143,
+              "text_sha256": "7eae1d9a11e7003ae29afddc9a8b1c5aa990ce16fc3d642fa72aefabf09975af",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 102,
+              "text_chars": 1624,
+              "text_sha256": "84c35105cfe6d4acac7435bfcda2ab087bf61b2dcd9fbb791b2d4a6abae4c911",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 103,
+              "text_chars": 927,
+              "text_sha256": "2516973383d3e3162a33de7677f203d34d91784cbdef42a4d6766a8e79740522",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 104,
+              "text_chars": 1612,
+              "text_sha256": "170118b9a0550ad4c0de45d0b78f8572915471593d805c1b570bb46faec51dca",
+              "blocks": {
+                "text": 12,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 105,
+              "text_chars": 974,
+              "text_sha256": "6f722d41dc04c8545b9b052d35dd2a987e23cd66b7c30dce8258122cf6ba1f1f",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 106,
+              "text_chars": 2564,
+              "text_sha256": "bc2a68ec8c729789d0feb2fbc2196622f6a53e83a83190c01b8385bbabac202d",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 107,
+              "text_chars": 832,
+              "text_sha256": "a28d930a9033701a14caff58724a2c3eac247293b152d34cb829b53ae0b4b205",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 108,
+              "text_chars": 972,
+              "text_sha256": "61aea4023f7db17bdeaa66a58ab1db5691279ea1dc859c2ccfabfd27a9275727",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 109,
+              "text_chars": 1343,
+              "text_sha256": "f91f5d839d6065d79cff7ba301435fcd6ee17dc7aee46225959a692512be6aa8",
+              "blocks": {
+                "text": 16,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 110,
+              "text_chars": 525,
+              "text_sha256": "680ae04f0767c36668fb174c86f1572d27ad5b4ef9be213bc1596373a8493819",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 111,
+              "text_chars": 1665,
+              "text_sha256": "1e76872d6d20660c5d40bb3dffd35c2ee90d93800ffe34ac878a5e6347eb896a",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 112,
+              "text_chars": 1501,
+              "text_sha256": "ef2aec45d27441d74254a82549aff8cd39e65a3384c71686d5dae5b3abe7db4d",
+              "blocks": {
+                "text": 15,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 113,
+              "text_chars": 824,
+              "text_sha256": "aae770d54f6b12151ff7aba9a48d201f3c89594bbc35d411b667824889845aaa",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 114,
+              "text_chars": 1996,
+              "text_sha256": "9edff41cbc1bad146f8f71e488e768918c46c6c567a04f45b43b644fe8b5943f",
+              "blocks": {
+                "text": 12,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 115,
+              "text_chars": 970,
+              "text_sha256": "995b83c744390f7893f2d33a528ce1b3c97a7787825edd5c6920b513ac02735f",
+              "blocks": {
+                "text": 21
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 116,
+              "text_chars": 1377,
+              "text_sha256": "5a77d27010dd6ac651d8760629c96715395d19d48b8ef75802d01ed0145c9176",
+              "blocks": {
+                "text": 14,
+                "table": 1
+              },
+              "warnings": [
+                "duplicate_text_removed"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 117,
+              "text_chars": 1251,
+              "text_sha256": "4f3bc38622281a1065178051c1c75db2a011ad67b66ab8fd00fc943fbd5a62e3",
+              "blocks": {
+                "text": 18,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 118,
+              "text_chars": 1765,
+              "text_sha256": "1906c285966347f466ce2c55b03ed4a30711f88ebb92f87ac0b8d7286712cb20",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 119,
+              "text_chars": 945,
+              "text_sha256": "89e2d29ca4c0580f983b79f6d7501cae847363fabb648992f4699b125d8f8729",
+              "blocks": {
+                "text": 17,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 120,
+              "text_chars": 303,
+              "text_sha256": "f7f10d3ed3de16ebc180f3f063f3d4fdc72fa0864a225af5bde0f697027f9f9b",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 121,
+              "text_chars": 1557,
+              "text_sha256": "75b8a2a551e76d9860e00e6452de721b2f214345140906008f0662d1db2b7e4b",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 122,
+              "text_chars": 1969,
+              "text_sha256": "b73a1b41a04093d5067e39d098d1b0df4536f910e6e3151c29a3a01561ae06d2",
+              "blocks": {
+                "text": 10,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 123,
+              "text_chars": 1648,
+              "text_sha256": "011e41f8b51b84a112eb7ef75d767e021da993cfb6a6d4a44255649cb65e4f21",
+              "blocks": {
+                "text": 8,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 124,
+              "text_chars": 635,
+              "text_sha256": "4b7c4188d3369281d12b3cc420fccaac6d7ac1621ba00ac5bd555eea27183660",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 125,
+              "text_chars": 728,
+              "text_sha256": "96fd5f18c06e5b7ca1433c5dd10b8685c0d25c24bfcf63d09d5231297714c958",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 126,
+              "text_chars": 599,
+              "text_sha256": "5593503709293453bd495b50e2a95c2c2494492d3381ec755db281d8b5d7b92d",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 127,
+              "text_chars": 842,
+              "text_sha256": "fc88e4ff97aca9375ba48f48b35313e81e6f73d536b687d1359576d90f6a1345",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 128,
+              "text_chars": 1254,
+              "text_sha256": "741e7e17703c268e2a863840f5556335913548227527bfb2c16993a578d21605",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 129,
+              "text_chars": 1026,
+              "text_sha256": "5bfcba49607548c83ce99e488ce0c8b95929011104116f402c3583490f485cd4",
+              "blocks": {
+                "text": 13,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 130,
+              "text_chars": 917,
+              "text_sha256": "c473b6a77c22852e1115a74dae065c9865fb42965aa352a7a60889a51f8a58eb",
+              "blocks": {
+                "text": 13,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 131,
+              "text_chars": 1244,
+              "text_sha256": "561c1a84c5bcc7a882a5725db4f18d02b92b7364567b59706c4b16c8b4debfdc",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 132,
+              "text_chars": 1395,
+              "text_sha256": "82bb39b86ea71d4c05028dad44328ee61316566389eaa5e5e7d049c378b3a7e4",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 133,
+              "text_chars": 1226,
+              "text_sha256": "0df954402baff940ab7061b01e7741e4ff78ce0e2525e2004f3931a030bdcb38",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 134,
+              "text_chars": 1458,
+              "text_sha256": "a41032b8cc4a3fe4ae2d735c1eb3d7be83dd04d4d100b19512f60505d6264aa3",
+              "blocks": {
+                "text": 13,
+                "table": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 135,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 136,
+              "text_chars": 52,
+              "text_sha256": "3d85b61d9bae6daa66ad9d4791e72ac377196600fd4c7a89427c464cc44fc099",
+              "blocks": {
+                "text": 3
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 137,
+              "text_chars": 0,
+              "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "blocks": {},
+              "warnings": [
+                "no_text_layer"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "blank",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 138,
+              "text_chars": 682,
+              "text_sha256": "50b424eb96e3fabe4a696fa1e25de07f80f4e1dcbef84895d3c4ca71a2565670",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 139,
+              "text_chars": 845,
+              "text_sha256": "4b115f3568adbf29ba0b673905efa6b0afbed0990d0e3d28c21658d3a3b3b884",
+              "blocks": {
+                "text": 33
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 140,
+              "text_chars": 598,
+              "text_sha256": "82081bd6c69a6035f7476d7d2d7e4585b5b6dc42b6c33e4b70dd86df9fde0439",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 141,
+              "text_chars": 676,
+              "text_sha256": "394dadac00c983b45ca7c85afb74c0aa9dfc146f0feb4999c2b835991acaa9df",
+              "blocks": {
+                "text": 21
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 142,
+              "text_chars": 652,
+              "text_sha256": "99e0919f6c324162df95b3ecf881eb707018cf207eca5ddd6df1d3ab119eac5f",
+              "blocks": {
+                "text": 27
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 143,
+              "text_chars": 773,
+              "text_sha256": "70c983a58f59ece3c3af326e99d3dea1bbd371bb5484d11ca979a9e1e956b449",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 144,
+              "text_chars": 665,
+              "text_sha256": "5b0feb0ab31b934fe7b0b07192937dcf55d04f0574afcf26ff6613a7ac4083a0",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 145,
+              "text_chars": 732,
+              "text_sha256": "2867db79c13971bebe79c6821c52b08d2c80dfc4c660a2fbb2bb81a6b2e3a0a9",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 146,
+              "text_chars": 648,
+              "text_sha256": "ccd9d76ad0a7a72c7cb4575e682aeb10bd8a013af65003f99f780b1e3601f134",
+              "blocks": {
+                "text": 17
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 147,
+              "text_chars": 2269,
+              "text_sha256": "0ea927eb207d97b50c818fc6506caa55c7df29985128981e2392314aca151adc",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 148,
+              "text_chars": 652,
+              "text_sha256": "eca5486dd45cc39db8176a029bc9d059c2701b2df2ca9f0f1b4917883d89f3b8",
+              "blocks": {
+                "text": 14
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 149,
+              "text_chars": 1559,
+              "text_sha256": "5e63d25a9cfd29badaba30c5090730bf61e4f2571e21dadd99474dc338952fc1",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 150,
+              "text_chars": 775,
+              "text_sha256": "bef92092acc87e40f8c41e171dfcd9abbed7498e806f635374eb862e40edb936",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 151,
+              "text_chars": 625,
+              "text_sha256": "3537cf3464caf64d6409e7f6cbf8baec8f9b40a341417869faae4b37b76106f3",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 152,
+              "text_chars": 688,
+              "text_sha256": "3f609f83b085904a0a1fdb54b61ba75f1a12131f13f9786237fddd698576ffb5",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 153,
+              "text_chars": 613,
+              "text_sha256": "d777487a2eee2b2ae095ab0331914080fcfe3d5e14786f18a35877763081b9b3",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 154,
+              "text_chars": 790,
+              "text_sha256": "0213cd0a9af52cae817beff3363ca8a0c6286aa4d27afef5b9711fdf20f0e673",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 155,
+              "text_chars": 721,
+              "text_sha256": "77f78db34c11db1a00f8434aca9bfb9d8aea138e35fce9e5ed14acf11c2f2819",
+              "blocks": {
+                "text": 15
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 156,
+              "text_chars": 673,
+              "text_sha256": "5c5b651db105ee531a4bf0312174b37ed55bcdfe66239bc7c2a0d7391e441604",
+              "blocks": {
+                "text": 23
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 157,
+              "text_chars": 640,
+              "text_sha256": "784f9cf5a14ce9587852ca58863f4737746e42cef3145176bd7c25af6336d7fc",
+              "blocks": {
+                "text": 27
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 158,
+              "text_chars": 1410,
+              "text_sha256": "9a066fd604315ec6945aa9a903bd3df4df7b02142b7f0aef5085ba9a95a54c19",
+              "blocks": {
+                "table": 1,
+                "text": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 159,
+              "text_chars": 703,
+              "text_sha256": "c2188b89b51a6514d8b43257fc14abc9fb7edfa9e3439538814370af47ed440e",
+              "blocks": {
+                "text": 8,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 160,
+              "text_chars": 639,
+              "text_sha256": "eadcd15abb013b835b5671169517955f1499429769f4da7d2826c48d320f7191",
+              "blocks": {
+                "text": 18
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 161,
+              "text_chars": 833,
+              "text_sha256": "5cc95fe2fbfc502a3c0e102f609acc68f5b36b9bf9138c48f4f99c1f8d1faa48",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 162,
+              "text_chars": 759,
+              "text_sha256": "9bdf598b7603b3dd553376dac45d7c87775eb72f4403d75eabfb7fc0ed2888f2",
+              "blocks": {
+                "text": 19
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 163,
+              "text_chars": 677,
+              "text_sha256": "1635e0854444cad9b16eeec725e09009b477b542a33ba1f3155b45d61812b4ac",
+              "blocks": {
+                "text": 23
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 164,
+              "text_chars": 708,
+              "text_sha256": "83da0faab57047acc50607ff9262cae82b6e1a3a72b4b43d84abce0c3571a0cf",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 165,
+              "text_chars": 681,
+              "text_sha256": "119cfa450334f8894993b106a9badac6b7181a917fdf7e90a8024259d8a6bade",
+              "blocks": {
+                "text": 20
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 166,
+              "text_chars": 1300,
+              "text_sha256": "fa3b4bd9170d49020d45fd0f87b3311ddaac6f2f50f2593a10db70a5069abc20",
+              "blocks": {
+                "text": 5,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 167,
+              "text_chars": 745,
+              "text_sha256": "318c0760c88c095861d00ab7e6025d1a37c320e79fb1423af9ba1296d35e4ea2",
+              "blocks": {
+                "text": 9,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 168,
+              "text_chars": 1209,
+              "text_sha256": "6394c895627db1f5c872274d721cb01d04940e1e7284ca899ef6171860e06451",
+              "blocks": {
+                "text": 4,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 169,
+              "text_chars": 1639,
+              "text_sha256": "d2666674c5df9e0055f27bbcfcf1e93179e90b80aac0af6c36d74b659f046f32",
+              "blocks": {
+                "text": 6,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 170,
+              "text_chars": 553,
+              "text_sha256": "12a4ac26c03d5cfba1733b97b6db93a98c60e09ea06b3d2bd66bd6ad5e27cf0b",
+              "blocks": {
+                "text": 16
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 171,
+              "text_chars": 1618,
+              "text_sha256": "832091a0f2641e14d80401cb303a4e262dd932ddecf179639f2ce02650c5ef05",
+              "blocks": {
+                "text": 11,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 172,
+              "text_chars": 1256,
+              "text_sha256": "46b820ac8d228d62ed648bf84414ab94683a14c5f674c8f154bf341df833db36",
+              "blocks": {
+                "table": 1
+              },
+              "warnings": [
+                "table_only_page"
+              ],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 173,
+              "text_chars": 812,
+              "text_sha256": "8b711b1161900314fc7e653c09b033db383d7196eede085a1d0fcad09f1bbd83",
+              "blocks": {
+                "text": 13
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 174,
+              "text_chars": 1241,
+              "text_sha256": "ec28d6779f391125755ebe64545a2b3566533f0a2f51b3d2f186a342478ff2ca",
+              "blocks": {
+                "table": 1,
+                "text": 2
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 175,
+              "text_chars": 1327,
+              "text_sha256": "17c4cef28f0134ab926f50bf11923e3082737ac022d691538c93669ff9094d3f",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 176,
+              "text_chars": 1275,
+              "text_sha256": "b4027193d7a4f2b5054b1edb67e5cc1f90d7a4c17e9612f5dc53cbbe658d01eb",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 177,
+              "text_chars": 1358,
+              "text_sha256": "8ff0359bd490baa60ba16fe4ad6b2acae59eb2a05efec953dfb7e6c8d6193467",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 178,
+              "text_chars": 1499,
+              "text_sha256": "b65e305719a2353136b33e024c7038b7e74e244717d5a450d814edc8ab5277d8",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 179,
+              "text_chars": 1585,
+              "text_sha256": "4d096370b06504106777730c8c3739c18841bd8efb2dfec18dce3c51a1dffb1d",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 180,
+              "text_chars": 1645,
+              "text_sha256": "3120b7ec5695dad888fab3655942691ab01435520bc99a7c2940360a245dd7a4",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            },
+            {
+              "page": 181,
+              "text_chars": 1196,
+              "text_sha256": "75b5e2da75d6f0a25151184149d43f33acf0fb62f674c193de1cc1feba7b9ed1",
+              "blocks": {
+                "text": 2,
+                "table": 1
+              },
+              "warnings": [],
+              "strategy": "paper-columnfix",
+              "kind": "single_column",
+              "invalid_boxes": 0,
+              "out_of_page_boxes": 0
+            }
+          ],
+          "text_chars": 159870,
+          "engine": {
+            "version": "0.5.0",
+            "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+            "bundled_engine": true,
+            "native_core": true,
+            "text_only_parsing": true
+          },
+          "single_core": true,
+          "peak_tree_rss_mib": 212.12,
+          "sampled_tree_cpu_seconds": 3.7812
+        }
+      ],
+      "completed": true
+    }
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "cd436499e8fcefe3d8a25b7f5d336e76f6c53bad5512d804579152581d7da035",
+    "sailing_pdf\\extraction.py": "a42e205eb64fb02551148f5677ff827bf0cfcafb0126a6b8481b997e530b8f63",
+    "sailing_pdf\\paper_columnfix.py": "4bc4455d6357795955d9e49506becc29064a212be00b621d6f1bac611a8fc7e3",
+    "sailing_pdf\\tables.py": "c87b012ff850a8448d18f9e55fe3d0e2a822fc7d6b196d6c850e430524dd582f",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_ocr.py": "d7d192cd31c45df56fe606e3f3ef1b30ab4c79af7a7a8e7b4a91a0b96339ec5e",
+    "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+    "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+    "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "1985b84dca88ce54ca08ad34b589eb28153d99eac22b601b010c6c6924c46c0a",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "memory_mb": 512,
+  "timeout": 180,
+  "method": "Whole original PDFs; fresh CPU-affined worker; 10ms aggregate tree RSS sampling; no generated input. Completion and box checks do not establish text accuracy or reading order."
+}

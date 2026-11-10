@@ -5,6 +5,7 @@ from __future__ import annotations
 from bisect import bisect_left, bisect_right
 
 from .paper_columnfix import Box
+from ._ocr_geometry import reading_box
 from . import tables
 
 
@@ -116,7 +117,7 @@ def grid_geometry(page, memo):
     return groups
 
 
-def without_rules(image, groups, dimensions):
+def without_rules(image, groups, dimensions, *, softened=False):
     """A recognition-only copy: erase verified cell edges, keep source pixels."""
     from PIL import ImageDraw
     cleaned = image.copy()
@@ -129,9 +130,32 @@ def without_rules(image, groups, dimensions):
         for x0, y0, x1, y1 in cells:
             edges.update(((x0, y0, x1, y0), (x0, y1, x1, y1),
                           (x0, y0, x0, y1), (x1, y0, x1, y1)))
-    for x0, y0, x1, y1 in edges:
+    probe_budget = 2_000_000
+    for x0, y0, x1, y1 in sorted(edges):
+        thickness = max(1, round(min(sx, sy) * 1.25))
+        if softened:
+            horizontal = y0 == y1
+            coordinate = round(y0 * sy if horizontal else x0 * sx)
+            start, end = (round(x0 * sx), round(x1 * sx)) if horizontal else (round(y0 * sy), round(y1 * sy))
+            radius = max(3, round(min(sx, sy) * 2.5))
+            bounds = ((max(0, start), max(0, coordinate - radius), min(image.width, end), min(image.height, coordinate + radius + 1))
+                      if horizontal else
+                      (max(0, coordinate - radius), max(0, start), min(image.width, coordinate + radius + 1), min(image.height, end)))
+            pixels = max(0, bounds[2] - bounds[0]) * max(0, bounds[3] - bounds[1])
+            if 0 < pixels <= probe_budget:
+                probe_budget -= pixels
+                from PIL import Image
+                with image.crop(bounds) as strip:
+                    with strip.point(lambda p: 255 if p < 220 else 0) as ink:
+                        size = (1, ink.height) if horizontal else (ink.width, 1)
+                        with ink.resize(size, Image.Resampling.BOX) as projection:
+                            positions = [i for i, value in enumerate(projection.tobytes()) if value >= 140]
+                if positions:
+                    origin = bounds[1] if horizontal else bounds[0]
+                    thickness = max(thickness, 2 * max(abs(origin + positions[0] - coordinate),
+                                                       abs(origin + positions[-1] - coordinate)) + 1)
         draw.line((round(x0 * sx), round(y0 * sy), round(x1 * sx), round(y1 * sy)),
-                  fill=255, width=max(1, round(min(sx, sy) * 1.25)))
+                  fill=255, width=thickness)
     return cleaned
 
 
@@ -155,13 +179,13 @@ def grid_only(image, groups, dimensions):
 
 def _word_rows(words):
     rows = []
-    for word in sorted(words, key=lambda w: (w.bbox.center_y, w.bbox.x0)):
-        if rows and abs(word.bbox.center_y - rows[-1][0].bbox.center_y) <= max(
-                1, min(word.bbox.height, rows[-1][0].bbox.height) * .55):
+    for word in sorted(words, key=lambda w: (reading_box(w).center_y, reading_box(w).x0)):
+        if rows and abs(reading_box(word).center_y - reading_box(rows[-1][0]).center_y) <= max(
+                1, min(reading_box(word).height, reading_box(rows[-1][0]).height) * .55):
             rows[-1].append(word)
         else:
             rows.append([word])
-    return [sorted(row, key=lambda w: w.bbox.x0) for row in rows]
+    return [sorted(row, key=lambda w: reading_box(w).x0) for row in rows]
 
 
 def _cell_text(words):
@@ -179,12 +203,13 @@ def extract_tables(page, lines, memo, existing, *, force):
         except tables.TooComplex:
             return [], lines, ("ocr_tables_too_complex",)
     words = [word for line in lines for word in line.words]
-    ordered = sorted(enumerate(words), key=lambda item: item[1].bbox.center_y)
-    ys = [w.bbox.center_y for _, w in ordered]
+    ordered = sorted(enumerate(words), key=lambda item: reading_box(item[1]).center_y)
+    ys = [reading_box(w).center_y for _, w in ordered]
+    frame = memo.get('ocr_frame')
     used, found, budget = set(), [], tables.MAX_TABLE_STEPS
     for cells in memo["ocr_table_groups"]:
         box = Box(*tables.cells_bbox(cells))
-        if not force and any(_overlap(box, t.bbox) > .7 for t in existing):
+        if not force and any(_overlap(box, frame.to_reading(t.bbox) if frame else t.bbox) > .7 for t in existing):
             continue
         texts, owned = {}, set()
         for x0, y0, x1, y1 in cells:
@@ -193,7 +218,7 @@ def extract_tables(page, lines, memo, existing, *, force):
             if budget < 0:
                 return [], lines, ("ocr_tables_too_complex",)
             members = [(i, word) for i, word in ordered[first:last]
-                       if x0 <= (word.bbox.x0 + word.bbox.x1) / 2 < x1
+                       if x0 <= (reading_box(word).x0 + reading_box(word).x1) / 2 < x1
                        and i not in owned and i not in used]
             owned.update(i for i, _ in members)
             texts[x0, y0] = _cell_text([w for _, w in members])
@@ -203,9 +228,18 @@ def extract_tables(page, lines, memo, existing, *, force):
             continue
         rows, content, markdown = _table_strings(grid)
         spans = tables.cell_spans(cells)
-        table_cells = tuple(sorted((TableCell(r, c, rs, cs, rows[r][c], Box(*cell))
-            for cell, (r, c, rs, cs) in zip(cells, spans)), key=lambda cell: (cell.row, cell.column)))
-        found.append(Table(box, rows, content, markdown, table_cells))
+        table_cells = []
+        for cell, (r, c, rs, cs) in zip(cells, spans):
+            cell_box = Box(*cell)
+            table_cell = TableCell(r, c, rs, cs, rows[r][c], frame.to_source(cell_box) if frame else cell_box)
+            if frame:
+                table_cell.__dict__['reading_bbox'] = cell_box
+            table_cells.append(table_cell)
+        table_cells = tuple(sorted(table_cells, key=lambda cell: (cell.row, cell.column)))
+        physical_box = frame.to_source(box) if frame else box
+        found.append(Table(physical_box, rows, content, markdown, table_cells))
+        if frame:
+            memo.setdefault('human_block_boxes', {})[content, physical_box] = box
         used.update(owned)
     if not used:
         return found, lines, ()
@@ -223,22 +257,142 @@ def _overlap(a, b):
     return intersection / max(1, min(a.width * a.height, b.width * b.height))
 
 
-def ordered_words(result, lines):
+def _append_word(output, word, block_no, line_no, word_no):
+    if (getattr(word, 'space_before', None) is False and output
+            and output[-1][5:7] == (block_no, line_no)):
+        previous = output[-1]
+        output[-1] = (min(previous[0], word.bbox.x0), min(previous[1], word.bbox.y0),
+            max(previous[2], word.bbox.x1), max(previous[3], word.bbox.y1),
+            previous[4] + word.text, *previous[5:])
+        return word_no
+    output.append((word.bbox.x0, word.bbox.y0, word.bbox.x1, word.bbox.y1,
+                   word.text, block_no, line_no, word_no))
+    return word_no + 1
+
+
+def ordered_words(result, lines, memo=None):
     """The same cached OCR words, in block and table-cell reading order."""
+    if memo is not None and memo.get('word_source_lines') is not None:
+        lines = memo['word_source_lines']
     words = [word for line in lines for word in line.words]
-    ordered = sorted(enumerate(words), key=lambda item: item[1].bbox.center_y)
-    ys, used, output = [w.bbox.center_y for _, w in ordered], set(), []
+    positions = {id(word): (line_no, word_no) for line_no, line in enumerate(lines)
+                 for word_no, word in enumerate(line.words)}
+    ordered = sorted(enumerate(words), key=lambda item: reading_box(item[1]).center_y)
+    ys, used, output = [reading_box(w).center_y for _, w in ordered], set(), []
+    memo = {} if memo is None else memo
+    frame = memo.get('ocr_frame')
+    if frame:
+        physical = sorted(enumerate(words), key=lambda item: item[1].bbox.center_y)
+        physical_ys = [word.bbox.center_y for _, word in physical]
+    else:
+        physical, physical_ys = ordered, ys
+    logical = {(word.text, word.bbox): (line_no, word_no)
+               for line_no, line in enumerate(memo.get('human_reading_lines', ()))
+               for word_no, word in enumerate(line.words)}
+    offset = len(memo.get('human_reading_lines', ()))
+    for word in words:
+        source_line, source_word = positions[id(word)]
+        positions[id(word)] = logical.get((word.text, word.bbox), (offset + source_line, source_word))
+    ocr_ids = {id(word) for line in memo.get('ocr_lines', ((), 0))[0] for word in line.words}
+    native_cells, glyph_word_owners = {}, {}
+    prepared = memo.get('prepared')
+    if prepared and any(block.type == 'table' and block.source != 'ocr' for block in result.blocks):
+        from .tables import cell_rows, MAX_TABLE_STEPS, TooComplex
+        from .paper_columnfix import _text_rows, _word_groups, _word, Word
+        glyphs, chars = prepared
+        native_frame = memo.get('native_geometry')
+        if native_frame:
+            from ._native_geometry import normalized_glyphs
+            glyphs = normalized_glyphs(glyphs, native_frame)
+        budget, taken = [MAX_TABLE_STEPS], set()
+        try:
+            for block_no, block in enumerate(result.blocks):
+                if block.type != 'table' or block.source == 'ocr':
+                    continue
+                boxes = [native_frame.to_reading(cell.bbox) if native_frame else cell.bbox for cell in block.cells]
+                cells = [(box.x0, box.y0, box.x1, box.y1) for box in boxes]
+                owners = {}
+                _, occupied = cell_rows(cells, glyphs, chars, taken, budget, owners)
+                taken.update(occupied)
+                rows = []
+                for cell in cells:
+                    members = owners.get(cell[:2], ())
+                    for row in _text_rows(members):
+                        words_in_row = [_word(group) for group in _word_groups(row, chars)]
+                        if native_frame:
+                            words_in_row = [Word(word.text, native_frame.to_source(word.bbox)) for word in words_in_row]
+                        rows.append(words_in_row)
+                native_cells[block_no] = rows, occupied
+        except TooComplex:
+            native_cells.clear()
+        if native_cells:
+            offset = 0
+            for line in lines:
+                for word_no, group in enumerate(line._groups):
+                    for glyph in group:
+                        glyph_word_owners.setdefault(glyph.index, []).append(offset + word_no)
+                offset += len(line.words)
+    owned_lines = memo.get('text_block_lines', memo.get('human_block_lines', {}))
+    indices = {}
+    if owned_lines:
+        for i, word in enumerate(words):
+            indices.setdefault((word.text, word.bbox), []).append(i)
     for block_no, block in enumerate(result.blocks):
-        boxes = [cell.bbox for cell in block.cells] if block.type == "table" else [block.rect]
+        if block_no in native_cells:
+            rows, occupied = native_cells[block_no]
+            for index in occupied:
+                used.update(glyph_word_owners.get(index, ()))
+            for line_no, row in enumerate(rows):
+                word_no = 0
+                for word in row:
+                    word_no = _append_word(output, word, block_no, line_no, word_no)
+            continue
+        known = owned_lines.get((block.content, block.rect)) if block.type == 'text' else None
+        if known is not None:
+            # Use the exact lines that produced the text block. A native text
+            # box can overlap a scanned paragraph or another column; selecting
+            # words again by its rectangle can borrow its neighbor's payloads.
+            for line_no, line in enumerate(known):
+                word_no = 0
+                for word in line.words:
+                    used.update(indices.get((word.text, word.bbox), ()))
+                    word_no = _append_word(output, word, block_no, line_no, word_no)
+            continue
+        if block.type == 'table':
+            boxes = [(reading_box(cell), bool(frame and hasattr(cell, 'reading_bbox'))) for cell in block.cells]
+        else:
+            bounds = memo.get('human_block_boxes', {})
+            box = bounds.get((block.content, block.rect))
+            boxes = [(box if box is not None else frame.to_reading(block.rect) if frame else block.rect,
+                      bool(frame and block.source in ('ocr', 'hybrid')))]
+            if not frame or block.source == 'native':
+                boxes = [(block.rect, False)]
         line_no = 0
-        for box in boxes:
-            first, last = bisect_left(ys, box.y0), bisect_right(ys, box.y1)
-            members = [(i, word) for i, word in ordered[first:last]
-                       if box.x0 <= (word.bbox.x0 + word.bbox.x1) / 2 <= box.x1 and i not in used]
+        for box, normalized in boxes:
+            selected, centers = (ordered, ys) if normalized else (physical, physical_ys)
+            first, last = bisect_left(centers, box.y0), bisect_right(centers, box.y1)
+            members = [(i, word) for i, word in selected[first:last]
+                       if box.x0 <= ((reading_box(word).x0 + reading_box(word).x1) / 2 if normalized
+                                     else (word.bbox.x0 + word.bbox.x1) / 2) <= box.x1 and i not in used]
+            if ocr_ids and block.source in ('ocr', 'native'):
+                members = [(i, word) for i, word in members if (id(word) in ocr_ids) == (block.source == 'ocr')]
+            elif frame and block.source == 'hybrid':
+                members = [(i, word) for i, word in members if id(word) in ocr_ids]
+                first, last = bisect_left(physical_ys, block.rect.y0), bisect_right(physical_ys, block.rect.y1)
+                members.extend((i, word) for i, word in physical[first:last]
+                               if id(word) not in ocr_ids and i not in used
+                               and block.rect.x0 <= (word.bbox.x0 + word.bbox.x1) / 2 <= block.rect.x1)
             used.update(i for i, _ in members)
-            for row in _word_rows([word for _, word in members]):
-                for word_no, word in enumerate(row):
-                    output.append((word.bbox.x0, word.bbox.y0, word.bbox.x1, word.bbox.y1,
-                                   word.text, block_no, line_no, word_no))
+            # Reuse reconstructed lines. A noisy/tall word box must not move a
+            # word behind the sentence after text extraction has ordered it.
+            rows = {}
+            for _, word in members:
+                source_line, source_word = positions[id(word)]
+                rows.setdefault(source_line, []).append((source_word, word))
+            for source_line in sorted(rows):
+                row = [word for _, word in sorted(rows[source_line], key=lambda item: item[0])]
+                word_no = 0
+                for word in row:
+                    word_no = _append_word(output, word, block_no, line_no, word_no)
                 line_no += 1
     return tuple(output)

@@ -1,0 +1,69 @@
+{
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "page": 3,
+  "records": [
+    {
+      "index": 531,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "] or with a soft assign\u0002"
+    },
+    {
+      "index": 885,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "to propagate soft pseudo-labels to unlabelled data in a self\u0002"
+    },
+    {
+      "index": 1129,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "where no labels are available. Previous works have also com\u0002"
+    },
+    {
+      "index": 1248,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "] and perfor\u0002"
+    },
+    {
+      "index": 1305,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "pre\u0002"
+    },
+    {
+      "index": 1676,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "student and teacher have the same architecture and use distil\u0002"
+    },
+    {
+      "index": 3764,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": ", we learn to match these distributions by min\u0002"
+    },
+    {
+      "index": 4079,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "different distorted views, or crops, of an image with multi\u0002"
+    },
+    {
+      "index": 4390,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "views are passed through the teacher, there\u0002"
+    },
+    {
+      "index": 5075,
+      "native_unicode": 2,
+      "hyphen_flag": 1,
+      "object_text": "with differ\u0002"
+    }
+  ],
+  "decoded_content_bytes": 28002,
+  "actualtext_entries": 0,
+  "marked_content_operators": 0
+}

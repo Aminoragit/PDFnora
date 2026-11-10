@@ -1,0 +1,81 @@
+{
+  "documents": 9,
+  "original_pages": 706,
+  "page_runs": 1412,
+  "completed": 9,
+  "all_text_hashes_stable": true,
+  "sources": [
+    {
+      "id": "ipcc-synthesis",
+      "pages": 186,
+      "median_seconds": 2.976670300035039,
+      "max_tree_rss_mib": 116.21,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "samsung-korean",
+      "pages": 83,
+      "median_seconds": 16.90331869997317,
+      "max_tree_rss_mib": 200.44,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "boe-stability",
+      "pages": 100,
+      "median_seconds": 11.336326650023693,
+      "max_tree_rss_mib": 179.82,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "pages": 24,
+      "median_seconds": 33.536757649999345,
+      "max_tree_rss_mib": 216.9,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "nasa-geos",
+      "pages": 10,
+      "median_seconds": 13.71971314997063,
+      "max_tree_rss_mib": 202.85,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "nasa-eclipse",
+      "pages": 47,
+      "median_seconds": 39.552117399987765,
+      "max_tree_rss_mib": 165.66,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "cern-poster",
+      "pages": 1,
+      "median_seconds": 0.050401350017637014,
+      "max_tree_rss_mib": 51.66,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    },
+    {
+      "id": "nist-handbook",
+      "pages": 74,
+      "median_seconds": 75.93029585000477,
+      "max_tree_rss_mib": 148.3,
+      "invalid_boxes": 0,
+      "outside_boxes": 4
+    },
+    {
+      "id": "kdi-outlook",
+      "pages": 181,
+      "median_seconds": 8.057308649993502,
+      "max_tree_rss_mib": 210.03,
+      "invalid_boxes": 0,
+      "outside_boxes": 0
+    }
+  ]
+}

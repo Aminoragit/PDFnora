@@ -1,0 +1,39 @@
+{
+  "method": "Recover visible line-end hyphens confirmed by native flags and valid geometry, not lexical guessing. One unchanged published page, independent pypdf reference and related metadata/resource fault checks; no synthetic PDF, OCR or full suite/corpus.",
+  "source": "dinov2-v2",
+  "page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "runtime_sha256": {
+    "sailing_pdf/_native_hyphens.py": "3ef0136a226279aeaec081432960717f1b3aa225298f56984c1fb5c391a94a73",
+    "sailing_pdf/paper_columnfix.py": "e36be1c2a83aa0f8713d0344bde0526b9caff4bda97f09fcf5b7c83914280c41"
+  },
+  "pytest_execution_counts": {
+    "web-real-hyphens-initial.xml": 2,
+    "web-real-hyphens-fixture-recheck.xml": 1,
+    "web-real-hyphens-guards.xml": 4,
+    "web-real-hyphens-pure.xml": 1
+  },
+  "pytest_executions": 8,
+  "passed_executions": 7,
+  "historical_precondition_failures": 1,
+  "historical_failure_reason": "The expected word fragment omitted the opening parenthesis in (Wein; adjusted selection only, then reran that case.",
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_bundled_cases_passed": 6,
+  "pure_python_cases_passed": 1,
+  "standalone_selected_page_probes": 3,
+  "prior_glyphs_preserved_exactly": 2943,
+  "restored_source_indices": [2027, 2366],
+  "final_glyphs_and_unique_source_indices": 2945,
+  "native_flag_queries": [2027, 2366],
+  "max_hyphen_candidates": 64,
+  "text_changes": {"Wein zaepfel": "Wein-zaepfel", "Ma hajan": "Ma-hajan"},
+  "lexical_dehyphenation_claimed": false,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "single_page_seconds": 0.03767390002030879,
+  "general_speedup_claimed": false,
+  "report": "web-real-native-hyphens-2026-10-31.md",
+  "remaining": ["Lexical dehyphenation without changing compound words", "Cross-column and cross-page continuation", "General document/language coverage", "Diagram semantic reading order", "Over-budget or unreadable marker recovery"]
+}

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.379" timestamp="2026-11-01T16:55:42.652218+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_mapping_early_release" name="test_encoded_original_word_releases_pixels_before_recognition[success]" time="0.101"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000020968772520&gt;
+original_word = (&lt;PdfPage 0x20969a89e80&gt;, ([&lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000209688B5430&gt;, &lt;sailing_pdf.paper_colum...ocr_min_confidence=60.0, tesseract_command='auto', tessdata_dir=None, isolation_timeout=60.0, isolation_memory_mb=512))
+outcome = 'success'
+
+    @pytest.mark.parametrize("outcome", ["success", "timeout", "fallback"])
+    def test_encoded_original_word_releases_pixels_before_recognition(
+        monkeypatch, original_word, outcome
+    ):
+        page, prepared, group, checks, settings = original_word
+        frames, sizes, modes, calls = [], [], [], []
+        expand = ImageOps.expand
+    
+        def captured_expand(*args, **kwargs):
+            frame = expand(*args, **kwargs)
+            frames.append(frame)
+            sizes.append(frame.size)
+            modes.append(frame.mode)
+            return frame
+    
+        monkeypatch.setattr(ImageOps, "expand", captured_expand)
+        # Select the actual word whose old model output is independently frozen.
+        monkeypatch.setattr(mapping, "_candidates", lambda *_args: [group])
+        monkeypatch.setattr(mapping, "_initial_candidates", lambda *_args: [])
+        monkeypatch.setattr(_ocr_runtime, "command", lambda *_args: ["unused-ocr"])
+        monkeypatch.setattr(_ocr_runtime, "external_command", lambda: ["unused-fallback"])
+        monkeypatch.setattr(_ocr_runtime, "native_unavailable", lambda: None)
+    
+        def recognize(command, payload, **_kwargs):
+            calls.append(command[0])
+            assert len(frames) == 2
+            for frame in frames:
+                with pytest.raises(ValueError, match="closed"):
+                    frame.getpixel((0, 0))
+            with closing(Image.open(io.BytesIO(payload))) as encoded:
+                assert encoded.n_frames == 2
+                for index, expected in enumerate(sizes):
+                    encoded.seek(index)
+                    assert encoded.size == expected
+                    encoded.load()
+            if outcome == "timeout":
+                raise TimeoutError
+            return (77 if outcome == "fallback" and len(calls) == 1 else 0), b""
+    
+        def replay_words(_data, geometry, _settings):
+            assert [frame.size for frame in geometry] == sizes
+            assert all(not isinstance(frame, Image.Image) for frame in geometry)
+            return {
+                i: [SimpleNamespace(**word) for word in check["words"]]
+                for i, check in enumerate(checks)
+            }
+    
+        monkeypatch.setattr(_process, "run_bounded", recognize)
+        monkeypatch.setattr(_ocr_regions, "_frame_words", replay_words)
+        memo = {}
+&gt;       revised = mapping.repair(page, prepared, settings, memo)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_real_mapping_early_release.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_native_mapping.py:342: in repair
+    code, data = run_bounded(command, payload, timeout=remaining, max_bytes=output_limit, env=env)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = ['unused-ocr', 'stdin', 'stdout', '-l', 'eng', '--oem', ...]
+payload = b'II*\x00\xf6#\x00\x00\x80?\xe0P8$\x16\r\x07\x84BaP\xb8d6\x1d\x0f\x88DbQ8\xa4V-\x17\x8cFcQ\xb8\xe4v=\x1f\x90HdR9$\x96M...00\x00\x1c\x01\x03\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+_kwargs = {'timeout': 29.922093800036237, 'max_bytes': 4000000, 'env': {'ALLUSERSPROFILE': 'C:\\ProgramData', 'APPDATA': 'C:\\Us...r-plugin"]', 'BROWSER_USE_ACCESS_PIPE_PATH': '\\\\.\\pipe\\codex-app-tools-0a55d790-37ee-4e4e-842f-4aae325c6217', ...}}
+
+    def recognize(command, payload, **_kwargs):
+        calls.append(command[0])
+        assert len(frames) == 2
+        for frame in frames:
+&gt;           with pytest.raises(ValueError, match="closed"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\test_real_mapping_early_release.py:75: Failed</failure></testcase></testsuite></testsuites>

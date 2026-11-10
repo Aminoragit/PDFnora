@@ -1,0 +1,197 @@
+{
+  "method": "Unmodified official paper page, embedded Type 1 encoding and independent FreeType/native glyph ink comparison. Targeted native/API/resource faults; no corpus or OCR sweep.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "report": "web-real-math-primes-2026-11-01.md",
+  "runtime_sha256": {
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\paper_columnfix.py": "24925b252607fdb96736f03bb2d10c255d082006e4d8843dc17cb1e83c47fd4b",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_native_math_encoding.py": "2d5fe4c577c043b83d37042ee2b027e3de0d67a76c8f50423b65303079124801",
+    "sailing_pdf\\_native_math_shapes.py": "5fa09f7498fcab496563f008edf4a8e5a7ed99516d48cb0476cc7bff53d2394a",
+    "sailing_pdf\\_native_mapping.py": "bb7da7678023f7f6f9519b71ea29027b55265fe3cf468087c62f4571c89c40fe",
+    "sailing_pdf\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
+    "sailing_pdf\\extraction.py": "8efe98e461b7a458ec509423f9ad5fcc7d40dccaad43937ec600cb5cd85e586f"
+  },
+  "source_glyph_count": 4240,
+  "intended_glyph_changes": [
+    [
+      4510,
+      "0",
+      "\u2032"
+    ],
+    [
+      4518,
+      "0",
+      "\u2032"
+    ],
+    [
+      4542,
+      "0",
+      "\u2032"
+    ]
+  ],
+  "all_source_indices_geometry_and_orientation_preserved": true,
+  "changed_raw_character_indices": [
+    4510,
+    4518,
+    4542
+  ],
+  "normal_zeros_preserved": 5,
+  "words": 831,
+  "intended_word_changes": [
+    {
+      "before": [
+        480.6673889160156,
+        539.1846466064453,
+        514.1976318359375,
+        551.3759155273438,
+        "Ps(x0)).",
+        12,
+        1,
+        2
+      ],
+      "after": [
+        480.6673889160156,
+        539.1846466064453,
+        514.1976318359375,
+        551.3759155273438,
+        "Ps(x\u2032)).",
+        12,
+        1,
+        2
+      ]
+    },
+    {
+      "before": [
+        413.72198486328125,
+        554.7000274658203,
+        415.9187316894531,
+        559.4023742675781,
+        "0",
+        12,
+        4,
+        0
+      ],
+      "after": [
+        413.72198486328125,
+        554.7000274658203,
+        415.9187316894531,
+        559.4023742675781,
+        "\u2032",
+        12,
+        4,
+        0
+      ]
+    },
+    {
+      "before": [
+        409.10198974609375,
+        562.0180206298828,
+        422.4310302734375,
+        570.2384338378906,
+        "x06=",
+        12,
+        6,
+        0
+      ],
+      "after": [
+        409.10198974609375,
+        562.0180206298828,
+        422.4310302734375,
+        570.2384338378906,
+        "x\u20326=",
+        12,
+        6,
+        0
+      ]
+    }
+  ],
+  "all_word_geometry_order_and_metadata_preserved": true,
+  "unaffected_word_records_preserved": 828,
+  "changed_block_indices": [
+    12
+  ],
+  "other_14_block_data_preserved": true,
+  "layout_source_glyph_ownership_multiset_preserved": true,
+  "font_mapping_work": {
+    "probes": 24,
+    "operator_probes": 16,
+    "prime_probes": 8,
+    "fonts": 3,
+    "font_bytes": 22843,
+    "shape_renders": 6,
+    "shape_raster_work": 88248,
+    "changed": [
+      2691,
+      4476,
+      4504,
+      4510,
+      4518,
+      4542
+    ]
+  },
+  "low_resolution_prime_soft_iou": [
+    0.42364569482244874,
+    0.42364569482244874,
+    0.4140514009846815
+  ],
+  "high_resolution_prime_soft_iou": [
+    0.8176087481776892,
+    0.8175776743175927,
+    0.8596449614826874
+  ],
+  "shape_threshold_weakened": false,
+  "shared_font_and_raster_caps_increased": false,
+  "ordinary_operators_keep_scale": 3,
+  "tiny_glyph_scale": 12,
+  "operator_probe_cap": 128,
+  "separate_prime_probe_cap": 64,
+  "independent_pass_transactions": true,
+  "prime_failure_preserves_confirmed_sum_pass": true,
+  "pytest_execution_counts": {
+    "web-real-primes-before.xml": 1,
+    "web-real-primes-guards.xml": 4,
+    "web-real-primes-public.xml": 1,
+    "web-real-primes-pure-text-only.xml": 1
+  },
+  "pytest_executions": 7,
+  "passed_executions": 6,
+  "historical_actual_failures_resolved": 1,
+  "unique_test_names_without_modes": 6,
+  "skipped": 0,
+  "selected_guards": [
+    "actual digit-zero ink substituted for prime candidates",
+    "shared raster quota exhausted before prime masks",
+    "separate prime probe quota",
+    "prime font API failure"
+  ],
+  "original_page_pytest_opens": 4,
+  "standalone_font_resolution_page_reads": 2,
+  "standalone_cpu_page_executions": 1,
+  "new_actual_ocr_invocations": 0,
+  "new_standalone_page_renders": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "original_glyph_rasters_in_two_resolution_probes": 6,
+  "original_font_shape_glyph_rasters_derived_from_pytest_and_cpu_paths": 33,
+  "other_pipeline_rasters_instrumented": false,
+  "selected_cpu_probe": {
+    "seconds": 0.10583600006066263,
+    "cpu_affinity_count": 1,
+    "memory_limit_mb": 512,
+    "timeout_seconds": 20,
+    "ocr_mode": "auto",
+    "ocr_languages": "eng"
+  },
+  "speedup_claimed": false,
+  "peak_rss_measured": false,
+  "existing_latin_object_ink_default_scale_preserved": 3,
+  "remaining": [
+    "Overlay negation, display equation structure and source semantic order",
+    "Other real fonts, rotations and damaged font programs",
+    "General tail latency and peak memory",
+    "Hyphen semantics, OCR errors and dynamic XFA"
+  ]
+}

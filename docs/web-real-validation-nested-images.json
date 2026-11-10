@@ -1,0 +1,30 @@
+{
+  "method": "A newly web-searched unmodified research PDF, one actual Form diagram page; independent pypdf content-stream geometry vs PDFium export. No runtime changes, no full suite/corpus, no OCR.",
+  "source": "dinov2-v2",
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "selected_export_page": 4,
+  "form_image_depth": 1,
+  "image_placements": 26,
+  "independent_content_operations": 1147,
+  "max_box_error_points": 0.000025272949187638005,
+  "bundled_single_page_export_executions": 1,
+  "alternate_single_page_pytest_executions": 1,
+  "pytest_failures": 0,
+  "pytest_skipped": 0,
+  "candidate_metadata_pages": 6,
+  "additional_reference_and_color_metadata_page_reads": 2,
+  "native_metadata_page_reads": 1,
+  "poppler_page_renders": 1,
+  "unique_png_files": 9,
+  "observed_bundled_seconds": 0.22924800007604063,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "runtime_sha256": {
+    "sailing_pdf/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
+    "sailing_pdf/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
+  },
+  "pixel_observation": {"exact_source_rgb_matches": 7, "different_source_rgb": 19, "pixel_identity_claimed": false},
+  "report": "web-real-nested-images-2026-10-30.md",
+  "remaining": ["Images within multiple consecutive Forms", "Detailed pixel differences after rendering/clipping/resampling", "Full vector/raster diagram semantics", "Text overlap diagnostics and full reading-order accuracy on this new page"]
+}

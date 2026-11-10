@@ -1,0 +1,50 @@
+[
+  {
+    "path": [
+      "/Im3",
+      "/Im0"
+    ],
+    "size": [
+      298,
+      298
+    ],
+    "mae": 0.0,
+    "same_rgb": true,
+    "alpha_range": [
+      255,
+      255
+    ]
+  },
+  {
+    "path": [
+      "/Im3",
+      "/Im5"
+    ],
+    "size": [
+      309,
+      309
+    ],
+    "mae": 0.0,
+    "same_rgb": true,
+    "alpha_range": [
+      255,
+      255
+    ]
+  },
+  {
+    "path": [
+      "/Im3",
+      "/Im14"
+    ],
+    "size": [
+      323,
+      322
+    ],
+    "mae": 0.0,
+    "same_rgb": true,
+    "alpha_range": [
+      255,
+      255
+    ]
+  }
+]

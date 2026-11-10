@@ -100,10 +100,9 @@ def test_pip_runtime_korean_and_english_use_the_packaged_models(pdf, monkeypatch
 @pytest.mark.parametrize('invalid_image', [True, False])
 def test_private_runtime_rejects_invalid_images_and_cumulative_pixel_overflow(invalid_image):
     prefix = _ocr_runtime.command(Settings())
-    code, _ = run_bounded([*prefix, '--version'], b'', timeout=20, max_bytes=4096)
-    if code == 77:
-        pytest.skip('Host application-control policy blocks the OCR dependency DLL')
-    assert code == 0
+    # Invalid input is rejected before importing the native OCR dependency,
+    # including on hosts that cannot load that dependency.
+    assert prefix is not None and len(prefix) > 1
     payload = b'invalid image'
     if not invalid_image:
         with Image.new('L', (32, 32), 255) as image, io.BytesIO() as stream:
@@ -112,4 +111,4 @@ def test_private_runtime_rejects_invalid_images_and_cumulative_pixel_overflow(in
     code, output = run_bounded([*prefix, 'stdin', 'stdout'], payload, timeout=20,
         max_bytes=4096, env=dict(os.environ, SAILING_PDF_OCR_PIXEL_LIMIT='1500'))
     assert code == 1
-    assert b'invalid image' not in output
+    assert output == b''

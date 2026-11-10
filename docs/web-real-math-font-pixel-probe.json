@@ -1,0 +1,23 @@
+[
+  {
+    "index": 2691,
+    "code": "P",
+    "soft_iou": 0.7568243402193896,
+    "actual_aspect": 0.9666666666666667,
+    "expected_aspect": 0.953125
+  },
+  {
+    "index": 4476,
+    "code": "X",
+    "soft_iou": 0.8341785149016495,
+    "actual_aspect": 0.9761904761904762,
+    "expected_aspect": 0.9555555555555556
+  },
+  {
+    "index": 4529,
+    "code": "P",
+    "soft_iou": 0.2188995489203856,
+    "actual_aspect": 1.1,
+    "expected_aspect": 0.953125
+  }
+]

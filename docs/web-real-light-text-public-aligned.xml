@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.841" timestamp="2026-11-02T10:44:54.796026+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_light_text" name="test_original_poster_white_body_is_recovered_with_native_records_preserved" time="2.139"><failure message="AssertionError: assert 'TEMPO’s concurrent high temporal (hourly) and spatial resolution measurements from geostationary orbit of tropospheri...taset that provides understanding and improves prediction of air quality and climate forcing in Greater North America.' in 'Hourly atmospheric pollution from geostationary Earth orbit PI: Kelly Chance, Smithsonian Astrophysical Observatory I...onitoring of Pollution North American component of an international constellation for air quality observations 6/17/14'&#10; +  where 'TEMPO’s concurrent high temporal (hourly) and spatial resolution measurements from geostationary orbit of tropospheri...taset that provides understanding and improves prediction of air quality and climate forcing in Greater North America.' = &lt;built-in method join of str object at 0x00007FFC28E8D048&gt;(['TEMPO’s concurrent high temporal (hourly) and spatial', 'resolution measurements from geostationary orbit of', 'trop...hat provides', 'understanding and improves prediction of air quality', 'and climate forcing in Greater North America.'])&#10; +    where &lt;built-in method join of str object at 0x00007FFC28E8D048&gt; = ' '.join&#10; +  and   'Hourly atmospheric pollution from geostationary Earth orbit PI: Kelly Chance, Smithsonian Astrophysical Observatory I...onitoring of Pollution North American component of an international constellation for air quality observations 6/17/14' = &lt;built-in method join of str object at 0x00007FFC28E8D048&gt;(['Hourly', 'atmospheric', 'pollution', 'from', 'geostationary', 'Earth', ...])&#10; +    where &lt;built-in method join of str object at 0x00007FFC28E8D048&gt; = ' '.join&#10; +    and   ['Hourly', 'atmospheric', 'pollution', 'from', 'geostationary', 'Earth', ...] = &lt;built-in method split of str object at 0x0000014C87DA6AA0&gt;()&#10; +      where &lt;built-in method split of str object at 0x0000014C87DA6AA0&gt; = 'Hourly atmospheric pollution from geostationary Earth orbit\n\nPI: Kelly Chance, Smithsonian Astrophysical Observator...ing of Pollution\n\nNorth American component of an international constellation for air quality observations\n\n6/17/14'.split&#10; +        where 'Hourly atmospheric pollution from geostationary Earth orbit\n\nPI: Kelly Chance, Smithsonian Astrophysical Observator...ing of Pollution\n\nNorth American component of an international constellation for air quality observations\n\n6/17/14' = PageResult(number=2, width=792.0, height=612.0, width_px=1056, height_px=816, rotation=0, title='Hourly atmospheric po...ext_uncertain', 'native_paragraph_boundaries_restored'), reading_order_strategy='thr-hierarchical-1'), image_path=None).text">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000014C88ED3BB0&gt;
+
+    def test_original_poster_white_body_is_recovered_with_native_records_preserved(monkeypatch):
+        import psutil
+    
+        before = _read("web-real-tempo-bullets-before.json")
+        reference = _read("web-real-poster-white-reference.json")
+        path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
+        prefix = external_command()
+        assert prefix, "existing external OCR runtime required for actual inference"
+        batches = []
+        run = _ocr.run_bounded
+    
+        def recognize(command, payload, **kwargs):
+            with closing(Image.open(io.BytesIO(payload))) as image:
+                count = image.n_frames
+                sizes = []
+                for index in range(count):
+                    image.seek(index)
+                    sizes.append(image.size)
+            assert sum(b["frames"] for b in batches) + count &lt;= 12
+            code, data = run(command, payload, **dict(kwargs, memory_mb=256))
+            batches.append(dict(frames=count, sizes=sizes, code=code,
+                                tsv=data.decode("utf-8-sig")))
+            return code, data
+    
+        monkeypatch.setattr(_ocr, "run_bounded", recognize)
+        process = psutil.Process()
+        affinity = process.cpu_affinity()
+        process.cpu_affinity(affinity[:1])
+        try:
+            with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+                ocr="auto", ocr_languages="eng", ocr_timeout=10,
+                tesseract_command=prefix[0],
+            )) as document:
+                page = document[1]
+                result = page.extract()
+                words = page.get_text("words")
+                snapshot = dict(text=result.text, warnings=result.diagnostics.warnings,
+                                work=page._memo.get("ocr_light_text_work"), calls=batches,
+                                words=words, ocr_lines=[l.text for l in page._memo["ocr_lines"][0]])
+                if target := os.environ.get("SAILING_PDF_LIGHT_TEXT_EVIDENCE"):
+                    Path(target).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+&gt;               assert " ".join(reference["lines"]) in " ".join(result.text.split())
+E               AssertionError: assert 'TEMPO’s concurrent high temporal (hourly) and spatial resolution measurements from geostationary orbit of tropospheri...taset that provides understanding and improves prediction of air quality and climate forcing in Greater North America.' in 'Hourly atmospheric pollution from geostationary Earth orbit PI: Kelly Chance, Smithsonian Astrophysical Observatory I...onitoring of Pollution North American component of an international constellation for air quality observations 6/17/14'
+E                +  where 'TEMPO’s concurrent high temporal (hourly) and spatial resolution measurements from geostationary orbit of tropospheri...taset that provides understanding and improves prediction of air quality and climate forcing in Greater North America.' = &lt;built-in method join of str object at 0x00007FFC28E8D048&gt;(['TEMPO’s concurrent high temporal (hourly) and spatial', 'resolution measurements from geostationary orbit of', 'trop...hat provides', 'understanding and improves prediction of air quality', 'and climate forcing in Greater North America.'])
+E                +    where &lt;built-in method join of str object at 0x00007FFC28E8D048&gt; = ' '.join
+E                +  and   'Hourly atmospheric pollution from geostationary Earth orbit PI: Kelly Chance, Smithsonian Astrophysical Observatory I...onitoring of Pollution North American component of an international constellation for air quality observations 6/17/14' = &lt;built-in method join of str object at 0x00007FFC28E8D048&gt;(['Hourly', 'atmospheric', 'pollution', 'from', 'geostationary', 'Earth', ...])
+E                +    where &lt;built-in method join of str object at 0x00007FFC28E8D048&gt; = ' '.join
+E                +    and   ['Hourly', 'atmospheric', 'pollution', 'from', 'geostationary', 'Earth', ...] = &lt;built-in method split of str object at 0x0000014C87DA6AA0&gt;()
+E                +      where &lt;built-in method split of str object at 0x0000014C87DA6AA0&gt; = 'Hourly atmospheric pollution from geostationary Earth orbit\n\nPI: Kelly Chance, Smithsonian Astrophysical Observator...ing of Pollution\n\nNorth American component of an international constellation for air quality observations\n\n6/17/14'.split
+E                +        where 'Hourly atmospheric pollution from geostationary Earth orbit\n\nPI: Kelly Chance, Smithsonian Astrophysical Observator...ing of Pollution\n\nNorth American component of an international constellation for air quality observations\n\n6/17/14' = PageResult(number=2, width=792.0, height=612.0, width_px=1056, height_px=816, rotation=0, title='Hourly atmospheric po...ext_uncertain', 'native_paragraph_boundaries_restored'), reading_order_strategy='thr-hierarchical-1'), image_path=None).text
+
+tests\test_real_light_text.py:108: AssertionError</failure></testcase></testsuite></testsuites>

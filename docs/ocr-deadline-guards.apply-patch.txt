@@ -1,0 +1,51 @@
+*** Begin Patch
+*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_refine.py
+@@
+     if not korean and not low_resolution:
+         return lines, ()
++    if deadline <= time.monotonic():
++        return lines, ("ocr_refinement_timeout",)
+     targets = []
+@@
+         for word_index, word in enumerate(words):
++            if deadline <= time.monotonic():
++                return lines, ("ocr_refinement_timeout",)
+             core = word.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
+@@
+         for _line, _word, word, kind in targets:
++            if deadline <= time.monotonic():
++                return lines, ("ocr_refinement_timeout",)
+             box = word.bbox
+@@
+-        with io.BytesIO() as buffer:
++        if deadline <= time.monotonic():
++            return lines, ("ocr_refinement_timeout",)
++        with io.BytesIO() as buffer:
+             crops[0].save(buffer, format="TIFF", save_all=True, append_images=crops[1:],
+*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_regions.py
+@@
+     frames, contexts, replacements = [], [], {}
+-    sx, sy = image.width / dimensions[0], image.height / dimensions[1]
+-    factor = min(3, max(1, int(settings.ocr_dpi / (sx * 72))))
+     try:
++        if deadline <= time.monotonic():
++            return replacements, ('ocr_region_timeout',)
++        sx, sy = image.width / dimensions[0], image.height / dimensions[1]
++        factor = min(3, max(1, int(settings.ocr_dpi / (sx * 72))))
+         for line in lines:
++            if deadline <= time.monotonic():
++                return replacements, ('ocr_region_timeout',)
+             if not any(id(word) in proposals for word in line.words) or not 2 <= len(line.words) <= 64:
+@@
+         for index, (kind, box, _members, _original) in enumerate(targets):
++            if deadline <= time.monotonic():
++                return lines, ('ocr_region_timeout',)
+             inset = .8 if kind == 'cell' else 0
+*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_axes.py
+@@
+         if not frames:
+             return lines, ('ocr_axis_limit_exceeded',) if work['limited'] else ()
++        if deadline <= time.monotonic():
++            return lines, ('ocr_axis_timeout',)
+         with io.BytesIO() as stream:
+*** End Patch

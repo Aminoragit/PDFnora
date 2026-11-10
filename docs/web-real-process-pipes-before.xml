@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.303" timestamp="2026-11-02T16:34:14.271646+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_process_pipe_lifetime" name="test_bounded_process_reads_output_while_sending_real_pdf_bytes" time="3.046"><failure message="TimeoutError: process_timeout">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+
+    def test_bounded_process_reads_output_while_sending_real_pdf_bytes(actual_files):
+        pdf, result = actual_files
+        # The child fills stdout before reading stdin: both pipes exceed OS capacity.
+        script = (
+            "import hashlib,pathlib,sys;"
+            "reply=pathlib.Path(sys.argv[1]).read_bytes();"
+            "sys.stdout.buffer.write(reply);sys.stdout.buffer.flush();"
+            "data=sys.stdin.buffer.read();"
+            "assert hashlib.sha256(data).hexdigest()==sys.argv[2]"
+        )
+&gt;       code, output = _process.run_bounded(
+            [sys.executable, "-c", script, str(result), hashlib.sha256(pdf.read_bytes()).hexdigest()],
+            pdf.read_bytes(), timeout=3, max_bytes=result.stat().st_size, memory_mb=128,
+        )
+
+tests\test_process_pipe_lifetime.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = ['C:\\Python315\\python.exe', '-c', 'import hashlib,pathlib,sys;reply=pathlib.Path(sys.argv[1]).read_bytes();sys.stdou..._pdf\\docs\\web-real-worker-result-reference.json', '628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7']
+data = b'%PDF-1.3\n%\xc4\xe5\xf2\xe5\xeb\xa7\xf3\xa0\xd0\xc4\xc6\n4 0 obj\n&lt;&lt; /Length 5 0 R /Filter /FlateDecode &gt;&gt;\nstream\n... 1 0 R /ID [ &lt;0bd05d0664d7a3b0cba21676572d7647&gt;\n&lt;0bd05d0664d7a3b0cba21676572d7647&gt; ] &gt;&gt;\nstartxref\n11974384\n%%EOF\n'
+timeout = 3, max_bytes = 16626, env = None, memory_mb = 128
+
+    def run_bounded(command: list[str], data: bytes, *, timeout: float, max_bytes: int,
+                    env: dict | None = None, memory_mb: int | None = None) -&gt; tuple[int, bytes]:
+        """No shell, inherited console, unbounded output, or surviving child processes.
+    
+        Input is sent only after the Windows job has been attached. On POSIX the
+        isolated Python launcher calls child_limits; all children share a kill group.
+        """
+        deadline = time.monotonic() + timeout
+        own_group = os.name != "nt" and os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp())
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.DEVNULL, env=env,
+                                   start_new_session=own_group,
+                                   creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+        job = None
+    
+        def stop():
+            if job is not None:
+                job.close()
+            elif own_group:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            elif process.poll() is None:
+                process.kill()
+    
+        def exchange():
+            try:
+                with process.stdin:
+                    process.stdin.write(data)
+            except OSError:
+                pass
+            chunks, size = [], 0
+            while chunk := process.stdout.read1(min(65536, max_bytes + 1)):
+                size += len(chunk)
+                if size &gt; max_bytes:
+                    stop()
+                    raise ValueError("output_limit_exceeded")
+                chunks.append(chunk)
+            return b"".join(chunks)
+    
+        pool = None
+        try:
+            if os.name == "nt":
+                job = _WindowsJob(process, memory_mb)
+            pool = ThreadPoolExecutor(max_workers=1)
+            future = pool.submit(exchange)
+            try:
+                output = future.result(timeout=max(0.001, deadline - time.monotonic()))
+            except FutureTimeout:
+&gt;               raise TimeoutError("process_timeout") from None
+E               TimeoutError: process_timeout
+
+sailing_pdf\_process.py:127: TimeoutError</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_parallel_worker_eof_does_not_skip_exit_deadline" time="1.721"><failure message="Failed: DID NOT RAISE TimeoutError">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019D69A41810&gt;
+tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1299/test_parallel_worker_eof_does_0')
+
+    def test_parallel_worker_eof_does_not_skip_exit_deadline(actual_files, monkeypatch, tmp_path):
+        pdf, reference = actual_files
+        decoded = _isolated._decode_result(
+            json.loads(reference.read_text(encoding="utf-8"))["result"], sailing_pdf.Settings(),
+        )
+        payload = tmp_path / "actual-result.pickle"
+        payload.write_bytes(pickle.dumps(("ok", (list(decoded.pages), [], 0, 0))))
+        launch = extraction.subprocess.Popen
+        processes = []
+        script = (
+            "import os,pathlib,pickle,sys,time;pickle.load(sys.stdin.buffer);"
+            "sys.stdout.buffer.write(pathlib.Path(sys.argv[1]).read_bytes());"
+            "sys.stdout.buffer.flush();os.close(1);time.sleep(1.5);os._exit(0)"
+        )
+    
+        def start(_command, **kwargs):
+            process = launch([sys.executable, "-c", script, str(payload)], **kwargs)
+            processes.append(process)
+            return process
+    
+        monkeypatch.setattr(extraction.subprocess, "Popen", start)
+        started = time.monotonic()
+        try:
+            with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.4)) as document:
+&gt;               with pytest.raises(TimeoutError, match="^worker_timeout$"):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE TimeoutError
+
+tests\test_process_pipe_lifetime.py:72: Failed</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_partial_worker_launch_failure_reaps_started_process" time="0.033"><failure message="AssertionError: assert (1 == 1 and None is not None)&#10; +  where 1 = len([&lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;])&#10; +  and   None = poll()&#10; +    where poll = &lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;.poll">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019D69A410F0&gt;
+
+    def test_partial_worker_launch_failure_reaps_started_process(actual_files, monkeypatch):
+        pdf, _reference = actual_files
+        launch = extraction.subprocess.Popen
+        processes = []
+    
+        def start(_command, **kwargs):
+            if processes:
+                raise OSError("injected second worker start failure")
+            process = launch([sys.executable, "-c", "import time;time.sleep(5)"], **kwargs)
+            processes.append(process)
+            return process
+    
+        monkeypatch.setattr(extraction.subprocess, "Popen", start)
+        try:
+            with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=1)) as document:
+                with pytest.raises(OSError, match="injected second worker"):
+                    extraction._run_workers(document, 2, 96, None, False, False, False)
+&gt;           assert len(processes) == 1 and processes[0].poll() is not None
+E           AssertionError: assert (1 == 1 and None is not None)
+E            +  where 1 = len([&lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;])
+E            +  and   None = poll()
+E            +    where poll = &lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;.poll
+
+tests\test_process_pipe_lifetime.py:101: AssertionError</failure></testcase></testsuite></testsuites>

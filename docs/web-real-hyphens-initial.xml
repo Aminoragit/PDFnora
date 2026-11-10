@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="1.673" timestamp="2026-10-31T23:04:37.016361+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_native_hyphens" name="test_original_hidden_line_end_hyphens_keep_visible_text_and_physical_words" time="0.113"><failure message="AssertionError: assert (510.36071777...ein-', 7, ...) == (510.36071777...Wein', 7, ...)&#10;  &#10;  At index 2 diff: 539.66064453125 != 536.3432006835938&#10;  Use -v to get more diff">original = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/dinov2-v2.pdf'), {'source': 'dinov2-v2', 'page': 4, 'input_sha256': '3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91', 'seconds': 0.03297639999072999, ...})
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000178F640C8A0&gt;
+
+    def test_original_hidden_line_end_hyphens_keep_visible_text_and_physical_words(
+        original, monkeypatch
+    ):
+        path, before = original
+        independent = PdfReader(path).pages[3].extract_text()
+        assert "Wein-\nzaepfel" in independent and "Ma-\nhajan" in independent
+        monkeypatch.setattr(
+            _process, "run_bounded", lambda *_a, **_k: pytest.fail("hyphen started OCR")
+        )
+        monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+            page = document[3]
+            result = page.extract()
+            assert result.text == before["text"].replace("Wein zaepfel", "Wein-zaepfel").replace(
+                "Ma hajan", "Ma-hajan"
+            )
+            assert "self-supervised" in result.text and "fine-grained" in result.text
+            assert "Hénaff" in result.text
+            words = page.get_text("words")
+            assert len(words) == len(before["words"])
+            for actual, old in zip(words, before["words"]):
+                if old[4] in ("Wein", "Ma"):
+                    assert actual[4] == old[4] + "-"
+                    assert actual[:2] == tuple(old[:2]) and actual[3] == old[3]
+                    assert actual[2] &gt; old[2] and actual[5:] == tuple(old[5:])
+                else:
+&gt;                   assert actual == tuple(old)
+E                   AssertionError: assert (510.36071777...ein-', 7, ...) == (510.36071777...Wein', 7, ...)
+E                     
+E                     At index 2 diff: 539.66064453125 != 536.3432006835938
+E                     Use -v to get more diff
+
+tests\test_native_hyphens.py:56: AssertionError</failure></testcase><testcase classname="tests.test_native_hyphens" name="test_original_hyphen_metadata_rejection_keeps_input_atomic[not_hyphen]" time="0.017" /></testsuite></testsuites>

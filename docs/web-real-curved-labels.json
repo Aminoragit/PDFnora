@@ -1,0 +1,15 @@
+{
+  "method": "Two complete curve labels independently transcribed from the preserved Poppler image of unchanged IPCC page 38. Exact normalized text blocks and original-coordinate regions exclude matching legend text. Not full-chart meaning or within-panel ground truth.",
+  "cases": [
+    {
+      "id": "ipcc-two-curved-native-labels",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "present_text_regions": [
+        {"text": "Limit warming to 2°C", "box": [200, 260, 310, 305]},
+        {"text": "Limit warming to 1.5°C", "box": [200, 300, 310, 335]}
+      ]
+    }
+  ]
+}

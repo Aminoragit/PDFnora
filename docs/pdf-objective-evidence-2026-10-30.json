@@ -1,0 +1,1027 @@
+{
+  "method": "Static completion-evidence inventory. Existing artifacts and source hashes only; no PDF parsing, rendering, OCR, unit test, or performance execution.",
+  "manifest_entry_count": 21,
+  "hash_pinned_pdf_sources": 19,
+  "hash_pinned_pptx_sources": 1,
+  "unpinned_candidates_excluded_from_evidence": [
+    "cern-atlas"
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "eac46cb55e38b604d0638142157a374f76863fab1b793b68f296cf40609f2a7c",
+    "sailing_pdf\\extraction.py": "be48fb6cbdd269df3f41162a396e281af311c7e63a3de2f37036e396dfd3a88b",
+    "sailing_pdf\\_image_orientation.py": "d98809ab90e2eaf0005c6df140b63acd5eda551c07bf0942f9cd4b0a2a6c99ab",
+    "sailing_pdf\\paper_columnfix.py": "60286f5ab898d79eadc2b4729131dc5cc48c036c703ee9ac25db4ea03b859656",
+    "sailing_pdf\\_native_paragraphs.py": "26c52fb4a7ffbe0f6e359220e5b5f7da99ce0d1c1c7ce31c6b8c11dc7c338bf8",
+    "sailing_pdf\\_native_code.py": "f56ced8810f97d84fa61f7bc77a1d8ef7bebb5ac56342c64b90fd77eb145d406",
+    "sailing_pdf\\_native_math_encoding.py": "ff77286672f9d6edf76744a56d568f9a43594a545b6d862a492375eb979da10c",
+    "sailing_pdf\\_native_math_shapes.py": "5fa09f7498fcab496563f008edf4a8e5a7ed99516d48cb0476cc7bff53d2394a",
+    "sailing_pdf\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
+    "sailing_pdf\\_native_math_overlays.py": "08bb09adf4f938436c94dcf9c9d79d3145dc9324c18e1fc8196cb802b4a7b369",
+    "sailing_pdf\\_native_math_structure.py": "1d79a9f535da4e40385fe8c2081c4281eeeef1e8d3f0ee4a573cf5fb83728766",
+    "sailing_pdf\\tables.py": "b71a4bd88f782a5120daa0d294beffeb039df8a7a346f1ef1db1f9fb65e9a743",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_form_diagnostics.py": "2b0bd7d040eeafe717267148cbcbd066eeda44b17310121a2321c5cf1f1527c2",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\_isolated.py": "39e2087a57cceae65343a93509da2afe6e12980e0a734aabfab176979789c641",
+    "sailing_pdf\\_result_validation.py": "aea4ce02cda1e28ca650fdca36461a6bbde0943d4ccf9ed8ba3c7789ed30d121",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+    "sailing_pdf\\_native.pyd": "1b5e8146d628651e76885581e94c72c58bb3980ab0b206561c64cc3f5f3f9c86",
+    "sailing_pdf\\_native_cjk_vertical.py": "15ff40644879e3e1aa48d0f297b21e5b2ddc68630aefce10e2b63463e247c59b",
+    "sailing_pdf\\_native_curved_lines.py": "aee94da9e8c0d56e3f0ef592db27a9ee184f1e313e56e271d657a8b48a8e85e4",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "ea093216adb97d4b4d013cff5d6e91762a2022bb5501db475a83a7ede19c87c0",
+    "sailing_pdf\\_native_mapping.py": "5eaedad566a41d836332db7076cca9513bb93dda8a89abe867b4d8d8b8928a2f",
+    "sailing_pdf\\_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_panel_zones.py": "f7682ffbbc3f7876d633f59e4ec9e7548d711365cec46d0af6298fb3470024e4",
+    "sailing_pdf\\_native_plot_panels.py": "2ced44fe75cc9895916fb1f8511cbb494c7e4d802695c14a5def1a8284b025e2",
+    "sailing_pdf\\_native_ruby.py": "f82c4738da5fa92b68d083068051bfe1c2ed2aa0030f9d897b18355f85c024a1",
+    "sailing_pdf\\_native_text_clusters.py": "cfed91d77b2712318754f7a0eca32b5a449027a12ad2c0ee9003b4a3f54230b0",
+    "sailing_pdf\\_native_hyphens.py": "3ef0136a226279aeaec081432960717f1b3aa225298f56984c1fb5c391a94a73",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "25b0c7d76b7ce3c94223a4c4727d9f8961ac5208a3722ae639629d213ad6965f",
+    "sailing_pdf\\_ocr.py": "e966063329d7aec0370d7dcb860b203ef2630feb3ed75070a3e3a63fedbc6cf4",
+    "sailing_pdf\\_ocr_color_text.py": "171dddeffc20f84ec7a7ec748f4b554e08f9c78605d122df076158ad24dc7aa8",
+    "sailing_pdf\\_ocr_paragraphs.py": "2b04e6046f8d49357bdc1388bb5e03ba09d0fd9890382915c8e4b73433945a2b",
+    "sailing_pdf\\_ocr_axes.py": "49b60e9c6a58c6fa5376e5c9fa7e27e7af40ffaa6afdd4138a13f268168aac0c",
+    "sailing_pdf\\_ocr_geometry.py": "5d8e1e84c2236f5ca0e8470219ad5ee3d75fcc9bfa257855e2758a3e5d491ee0",
+    "sailing_pdf\\_ocr_objects.py": "4a79291b90db0c41b747e0ff730cff7e767863578cb40981e3cb5c475539f519",
+    "sailing_pdf\\_ocr_refine.py": "5899c7222634f6b589e7b31db17b6cb4adabb8782dee21872f896da73794cc53",
+    "sailing_pdf\\_ocr_regions.py": "1849948bc08a598f7f2d88c3cc855d07d8920184565e8d30e324c6a4f17760fe",
+    "sailing_pdf\\_ocr_runtime.py": "e4661715c667897b7d62a8a25334c32d24802b6ca2821362b9042c3724ed1de5",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0e988926a9d23ae01eacbe32f51476e939a3b38ceb9d829d1f212a549da56487",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "e0b945599c4b8a5cf79464a16b3c31e8912127bed1e05c6c50b74ae5b78d9782",
+    "sailing_pdf\\_vertical_rule_tables.py": "d77fbb16ebb6f26660c3f26c3d8e0300e8caa68c422042e822b208af98c959cf",
+    "sailing_pdf\\_worker.py": "77dc213299987111e348d3d96c4ed116b82a32fef86d062cf99e1cca1178bbc8",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a",
+    "sailing_pdf\\_ocr_light_text.py": "e115575c27a04192e165711b405bf844a7bad7ea73f102b5df449c5ca84a940e",
+    "setup.py": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152"
+  },
+  "evidence_lineage": [
+    {
+      "evidence": "web-real-validation-vertical-unit.json",
+      "evidence_sha256": "cf40cbe39d6c73811a7989c02baa61db327c75cb9c8f312eb34b25d41b4ea2af",
+      "changed_runtime_files": [
+        "sailing_pdf\\document.py",
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_ocr.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py",
+        "sailing_pdf\\_tesseract.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_ocr_objects.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-control-mapping.json",
+      "evidence_sha256": "05d823adce0910ed043eda8de19ddbb5146e8f855262d67aa384a1a55bae4c5f",
+      "changed_runtime_files": [
+        "sailing_pdf\\document.py",
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_ocr.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py",
+        "sailing_pdf\\_tesseract.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_ocr_objects.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-xfa.json",
+      "evidence_sha256": "b544d9dfe3d90f4f9fd696755d209f74521c4a9365e90e3479fcdc65a4175cd1",
+      "changed_runtime_files": [
+        "sailing_pdf\\document.py",
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\tables.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_native.c",
+        "sailing_pdf\\_native_mapping.py",
+        "sailing_pdf\\_native_panel_zones.py",
+        "sailing_pdf\\_ocr.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py",
+        "sailing_pdf\\_tesseract.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native.pyd",
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_ocr_objects.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-ocr-admission.json",
+      "evidence_sha256": "118b72f034999a535246e0e7bb6a1b769ad6e69fcef1426dd8a6b25720c69dcb",
+      "changed_runtime_files": [
+        "sailing_pdf\\document.py",
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_ocr.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_ocr_objects.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-ocr-probe.json",
+      "evidence_sha256": "aa7b6a2ed181b5c21a9fc7a0f1c3b9a3806ea62c9811856eb3e8adde003a0c16",
+      "changed_runtime_files": [
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_ocr.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-ocr-buffer.json",
+      "evidence_sha256": "1f26af76a1b96e305923659a71c450d08884d37681b6db2c7b2d5b8354e101f7",
+      "changed_runtime_files": [
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py",
+        "sailing_pdf\\_ocr_axes.py",
+        "sailing_pdf\\_ocr_refine.py",
+        "sailing_pdf\\_ocr_regions.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    },
+    {
+      "evidence": "web-real-validation-ocr-deadline-pending.json",
+      "evidence_sha256": "9235a55411941129cf97e5ae401f3ca2112e444b0a831a1d8dafd44e5fdbebb8",
+      "changed_runtime_files": [
+        "sailing_pdf\\extraction.py",
+        "sailing_pdf\\paper_columnfix.py",
+        "sailing_pdf\\_human_order.py"
+      ],
+      "runtime_files_added_since_evidence": [
+        "sailing_pdf\\_native_cjk_vertical.py",
+        "sailing_pdf\\_native_ruby.py",
+        "sailing_pdf\\_vertical_rule_tables.py"
+      ],
+      "native_layout_core_hash_matches": false
+    }
+  ],
+  "source_provenance": [
+    {
+      "id": "ipcc-synthesis",
+      "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_FullVolume.pdf",
+      "filename": "ipcc-synthesis.pdf",
+      "sha256": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6"
+    },
+    {
+      "id": "samsung-korean",
+      "url": "https://www.samsung.com/sec/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2024_KOR.pdf",
+      "filename": "samsung-korean.pdf",
+      "sha256": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0"
+    },
+    {
+      "id": "boe-stability",
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2025/financial-stability-report-july-2025.pdf",
+      "filename": "boe-stability.pdf",
+      "sha256": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92"
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "url": "https://www.cfa.harvard.edu/atmosphere/publications/KChance-AQAST-17jun2014.pdf",
+      "filename": "tempo-paired.pdf",
+      "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
+    },
+    {
+      "id": "tempo-paired-pptx",
+      "url": "https://www.cfa.harvard.edu/atmosphere/publications/KChance-AQAST-17jun2014.pptx",
+      "filename": "tempo-paired.pptx",
+      "sha256": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+    },
+    {
+      "id": "nasa-geos",
+      "url": "https://tempo.si.edu/presentations/August2024/Oral/D1_1610_Knowland_GEOS-CF_eDAA.pdf",
+      "filename": "nasa-geos.pdf",
+      "sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
+    },
+    {
+      "id": "nasa-eclipse",
+      "url": "https://science.nasa.gov/wp-content/uploads/2024/02/welcomeandpart1-eclipse-essentials-1.pdf",
+      "filename": "nasa-eclipse.pdf",
+      "sha256": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691"
+    },
+    {
+      "id": "cern-atlas",
+      "url": "https://cds.cern.ch/record/2290541/files/ATL-DAQ-SLIDE-2017-924.pdf?version=1",
+      "filename": "cern-atlas.pdf"
+    },
+    {
+      "id": "cern-poster",
+      "url": "https://indico.cern.ch/event/1474681/contributions/6219670/attachments/2967301/5220954/LHCC_2024_print.pdf",
+      "filename": "cern-poster.pdf",
+      "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610"
+    },
+    {
+      "id": "nist-handbook",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3394.pdf",
+      "filename": "nist-handbook.pdf",
+      "sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41"
+    },
+    {
+      "id": "kdi-outlook",
+      "url": "https://www.kdi.re.kr/file/download?atch_no=oXeLQ9f5kQgy5n9NhVDHjw%3D%3D",
+      "filename": "kdi-outlook.pdf",
+      "sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05"
+    },
+    {
+      "id": "irs-1040-2025",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "filename": "irs-1040-2025.pdf",
+      "pages": 2,
+      "sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+    },
+    {
+      "id": "uscis-i9",
+      "url": "https://www.uscis.gov/sites/default/files/document/forms/i-9.pdf",
+      "filename": "uscis-i9.pdf",
+      "pages": 4,
+      "sha256": "780f348c34df694bb0b4dbbfaf9f22b99b9757b80d16a37ba89aadf069597281"
+    },
+    {
+      "id": "ircc-imm5257e",
+      "url": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/kits/forms/imm5257/01-09-2023/imm5257e.pdf",
+      "filename": "ircc-imm5257e.pdf",
+      "pages": 1,
+      "sha256": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
+    },
+    {
+      "id": "jp-constitution-vertical",
+      "filename": "jp-constitution-vertical.pdf",
+      "pages": 16,
+      "url": "https://hou-bun.com/01main/01_04_siryo_pdf_02.pdf",
+      "landing": "https://hou-bun.com/01main/01_04.html",
+      "bytes": 913270,
+      "sha256": "fe5591354a4569a39ebc608c570a1f63ab30082a29f020cf3de2deeccf7f5f24"
+    },
+    {
+      "id": "jp-senate-bill",
+      "filename": "jp-senate-bill.pdf",
+      "pages": 3,
+      "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/pdf/t1002160022160.pdf",
+      "landing": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/gian.htm",
+      "bytes": 45249,
+      "sha256": "a9153ffc1d07f4ee982140e07f097ed757abb9ccfbbb68d2042d20cb26d73fcd"
+    },
+    {
+      "id": "jp-romanization",
+      "filename": "jp-romanization.pdf",
+      "pages": 7,
+      "bytes": 615641,
+      "sha256": "8eade8ea202ed69bac25b779028360b25702513d6ada6e433059dc73ce0e0077",
+      "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/94303201_01.pdf",
+      "landing": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html"
+    },
+    {
+      "id": "dinov2-v2",
+      "filename": "dinov2-v2.pdf",
+      "pages": 32,
+      "bytes": 8049044,
+      "sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+      "url": "https://arxiv.org/pdf/2304.07193v2",
+      "landing": "https://arxiv.org/abs/2304.07193"
+    },
+    {
+      "id": "eci-altona-documentation",
+      "filename": "eci-altona-documentation.pdf",
+      "url": "https://eci.org/lib/exe/altonatestsuite_documentation_eng.pdf",
+      "sha256": "7b9358f8c23fff7a7300fdbecfeee02b539189549be3700fc0ba2995fb1dbf4d",
+      "pages": 32,
+      "bytes": 2636909,
+      "role": "RGB metadata candidate only; not CMYK accuracy evidence"
+    },
+    {
+      "id": "eci-altona-visual",
+      "filename": "eci-altona-visual.pdf",
+      "url": "https://eci.org/lib/exe/altona_visual_1v2a_x3.pdf",
+      "sha256": "6b73ff0186bbc19b8896eff545d4102216987bb34af62794fa0844b611031727",
+      "pages": 1,
+      "bytes": 12245550,
+      "role": "Selected photographic CMYK and ICC image evidence"
+    },
+    {
+      "id": "dino-iccv2021",
+      "filename": "dino-iccv2021.pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.pdf",
+      "sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+      "pages": 11,
+      "bytes": 14105648,
+      "role": "Selected page 3 actual two-column pseudocode and equation layout"
+    }
+  ],
+  "additional_test_executions": 0,
+  "additional_pdf_page_executions": 0,
+  "additional_ocr_frame_executions": 0,
+  "continuous_ocr_conservative_total": 307,
+  "completion_proven": false,
+  "known_gaps": [
+    "One Bunka paired-rule comparison table now matches 18 reference cells; blank/numeric-only/irregular/merged/vertical-writing tables are not generally covered by the new path.",
+    "Native vertical CJK order was verified on two original pages; vertical tables, ruby, arbitrary mixed typesetting and scanned vertical OCR remain unsupported or unverified.",
+    "Native header stage preserved keys/paths/warnings on one captured real input; broad whole-page accuracy, latency distributions and peak-memory improvements remain unmeasured.",
+    "Deadline/resource injection cases passed; no new full-document accuracy or peak-memory measurement was performed.",
+    "Built-in tesserocr inference is blocked by host application control; external fallback evidence cannot prove it.",
+    "Dynamic XFA body/layout/scripts are unsupported.",
+    "Selected reading-order/anchor evidence is not arbitrary-document semantics or full-page CER/WER.",
+    "Small single-worker timings and parser RSS observations are not full-corpus throughput or whole-process-tree peak RSS."
+  ],
+  "note": "Unchanged native-core hashes preserve provenance of narrow historical evidence; they do not prove current full extraction behavior. Source manifest inventory is not a new download or input-file hash verification.",
+  "explicitly_approved_ocr_maximum": 308,
+  "deadline_verification": {
+    "executed": 7,
+    "passed": 7,
+    "reexecuted": 0,
+    "report": "web-real-validation-ocr-deadline.json",
+    "unused_conditional_recheck_allowance": 1
+  },
+  "verification_update": "After explicit user approval, exactly seven previously pending unit cases passed. Original static source/provenance inventory remains applicable; no additional real PDF processing.",
+  "native_header_optimization": {
+    "status": "six_related_units_and_three_original_reference_pages_passed",
+    "report": "native-header-validation-2026-10-30.json",
+    "unit_executions": 6,
+    "original_page_executions": 3
+  },
+  "testing_policy_clarification": "2026-10-30: 300 is not a fixed ceiling, target or cumulative stopping point. Prefer diverse small relevant cases and avoid redundant reruns; global AGENTS files updated.",
+  "execution_counts_are_descriptive_not_fixed_caps": true,
+  "native_header_stage_probe": {
+    "original_page_executions": 1,
+    "metadata_replays": 2,
+    "root_calls": 1,
+    "keys_paths_warnings_equal": true,
+    "old_source_hash_authenticated": true,
+    "report": "native-header-irs-stage.json",
+    "report_sha256": "4deeb01e98d818b407520a204ec6134cc209740fd0080840437e584c281dc217",
+    "derived_old_comparisons": 1516,
+    "derived_new_comparison_upper_bound": 349
+  },
+  "native_vertical_cjk": {
+    "status": "implemented_selected_original_references_and_related_checks_passed",
+    "report": "web-real-validation-cjk-vertical.json",
+    "pytest_executions": 20,
+    "independent_original_pages": 2,
+    "ocr_added": false,
+    "vertical_tables_supported": false
+  },
+  "native_single_han_ruby": {
+    "report": "web-real-validation-cjk-ruby.json",
+    "pytest_executions": 15,
+    "original_page": 3,
+    "source": "jp-romanization",
+    "exact_characters_and_word_boxes_preserved": true
+  },
+  "axis_ocr_buffer_lifetime": {
+    "report": "web-real-validation-axis-buffer-lifetime.json",
+    "pytest_executions": 13,
+    "distinct_selected_cases_passed": 7,
+    "resolved_actual_buffer_cleanup_failures": 2,
+    "resolved_test_preparation_failures": 3,
+    "original_page_parse_and_render_executions": 10,
+    "actual_ocr_model_invocations": 0,
+    "subscript_pixels_and_mapping_preserved": true,
+    "general_resource_or_accuracy_proven": false
+  },
+  "number_anchor_candidate_search": {
+    "report": "web-real-validation-anchor-search.json",
+    "pytest_executions": 6,
+    "original_page_executions": 2,
+    "actual_public_positive_anchor_case_proven": false,
+    "actual_word_component_entries": 425,
+    "old_center_y_reads": 1252,
+    "new_center_y_reads": 16,
+    "new_actual_ocr_invocations": 0,
+    "whole_page_speed_claimed": false
+  },
+  "worker_json_result_validation": {
+    "report": "web-real-validation-worker-result.json",
+    "pytest_executions": 18,
+    "passed_executions": 16,
+    "resolved_actual_failures": 2,
+    "unique_final_cases": 15,
+    "actual_pdf_page_extractions": 2,
+    "actual_new_model_batches": 0,
+    "actual_reference_result_fields_preserved": true,
+    "task_ids": [
+      "ISO-02"
+    ],
+    "whole_product_complete": false
+  },
+  "native_two_level_bullet_lists": {
+    "report": "web-real-validation-nested-lists.json",
+    "pytest_executions": 8,
+    "passed_executions": 7,
+    "historical_actual_failures_resolved": 1,
+    "unique_selected_cases": 7,
+    "selected_actual_page": 14,
+    "restored_list_items": 11,
+    "preserved_glyphs": 632,
+    "preserved_word_text_boxes_and_order": 117,
+    "commonmark_levels_match_pptx": true,
+    "actual_new_model_batches": 0,
+    "general_reading_order_proven": false
+  },
+  "png_encoding_stream_lifetime": {
+    "report": "web-real-validation-png-stream.json",
+    "pytest_executions": 7,
+    "passed_executions": 6,
+    "historical_actual_failures_resolved": 1,
+    "unique_selected_cases": 6,
+    "report_finalization_reruns": 0,
+    "streams_closed_and_caller_pixels_preserved": true,
+    "document_and_pixmap_close_detachment_verified": true,
+    "static_checks_passed": true,
+    "actual_new_model_batches": 0,
+    "general_peak_rss_improvement_proven": false
+  },
+  "page_dpi_analysis_reuse": {
+    "report": "web-real-validation-dpi-cache.json",
+    "pytest_executions": 5,
+    "passed_executions": 4,
+    "historical_actual_failures_resolved": 1,
+    "distinct_selected_cases": 4,
+    "native_analysis_calls_before": 2,
+    "native_analysis_calls_after": 1,
+    "native_page_loads_after": 1,
+    "native_full_word_records_preserved": 151,
+    "actual_new_model_batches": 0,
+    "hybrid_frozen_recognition_calls": 2,
+    "dpi_validation_before_cache_lookup": true,
+    "general_speedup_or_peak_rss_measured": false
+  },
+  "native_korean_connector_wrap": {
+    "report": "web-real-validation-korean-connectors.json",
+    "pytest_executions": 10,
+    "passed_executions": 8,
+    "historical_actual_failures_resolved": 1,
+    "historical_test_edit_failures_resolved": 1,
+    "distinct_selected_cases": 8,
+    "source_glyph_characters_indices_geometry_preserved": 660,
+    "all_word_records_preserved": 151,
+    "block_count_types_geometry_order_preserved": 15,
+    "changed_block_indices": [
+      4
+    ],
+    "actual_new_model_batches": 0,
+    "single_cpu_public_seconds": 0.05414919997565448,
+    "general_korean_wrap_or_speedup_proven": false
+  },
+  "small_white_text_diagnostic": {
+    "report": "web-real-validation-poster-white-diagnostic.json",
+    "actual_model_batches": 2,
+    "actual_frames": 3,
+    "independently_transcribed_words": 40,
+    "reference_characters_without_whitespace": 269,
+    "fast_invert_character_edits": 1,
+    "threshold_character_edits": 40,
+    "cached_best_invert_character_edits": 2,
+    "runtime_changed": false,
+    "new_pdf_loads": 0,
+    "new_pdf_renders": 0,
+    "new_downloads": 0,
+    "small_white_text_accuracy_complete": false
+  },
+  "small_color_text": {
+    "report": "web-real-validation-color-text.json",
+    "pytest_executions": 12,
+    "passed_executions": 12,
+    "independent_visible_rows_before": 0,
+    "independent_visible_rows_after": 2,
+    "actual_new_model_batches": 8,
+    "native_source_glyphs_preserved": 1079,
+    "native_word_geometry_text_order_preserved": 165,
+    "original_ocr_words_preserved": 2,
+    "new_words": 5,
+    "shared_budget_pixels_used": 750391,
+    "shared_budget_frames_used": 2,
+    "selected_single_cpu_public_seconds": 1.3565929000033066,
+    "public_model_execution_precedes_final_resource_guards": true,
+    "final_normal_path_verified_with_frozen_actual_tsv": true,
+    "small_image_accuracy_complete": false,
+    "general_speedup_or_peak_rss_proven": false
+  },
+  "full_page_ocr_preparation_deadline": {
+    "report": "web-real-validation-recover-deadline.json",
+    "pytest_executions": 11,
+    "passed_executions": 10,
+    "historical_actual_failures_resolved": 1,
+    "distinct_selected_cases": 10,
+    "actual_new_model_batches": 1,
+    "postfix_actual_model_batches": 0,
+    "normal_frozen_output_text_blocks_preserved": 19,
+    "controlled_preparation_seconds": 0.6,
+    "controlled_remaining_model_seconds": 9.4,
+    "optional_timeout_preserves_completed_ocr": true,
+    "small_image_text_accuracy_complete": false,
+    "general_speedup_or_peak_rss_proven": false
+  },
+  "native_paragraph_boundaries": {
+    "report": "web-real-validation-native-paragraphs.json",
+    "pytest_executions": 11,
+    "passed_executions": 9,
+    "historical_actual_failures_resolved": 1,
+    "historical_test_configuration_failures_resolved": 1,
+    "distinct_selected_cases": 9,
+    "original_paragraphs_before": 6,
+    "independent_original_paragraphs_after": 18,
+    "source_glyph_characters_indices_geometry_preserved": 1079,
+    "word_geometry_text_global_order_preserved": 165,
+    "block_numbering_changed_to_match_boundaries": true,
+    "actual_new_model_batches": 0,
+    "single_cpu_final_probe_seconds": 0.028259600047022104,
+    "idempotence_preserves_layout_identity": true,
+    "general_structure_or_speedup_proven": false
+  },
+  "encoded_ocr_frame_release": {
+    "report": "web-real-validation-encoded-frame-release.json",
+    "pytest_executions": 11,
+    "passed_executions": 10,
+    "historical_actual_failures_resolved": 1,
+    "distinct_selected_cases": 10,
+    "actual_new_model_batches": 1,
+    "public_encoded_frames": 22,
+    "public_prepared_frame_pixels": 5217200,
+    "public_live_frame_pixel_buffers_at_model_call": 0,
+    "public_all_word_records_preserved": 174,
+    "remaining_context_frame_budget_verified": 62,
+    "usage_accounting_and_source_pixels_preserved": true,
+    "peak_rss_or_general_speedup_measured": false
+  },
+  "native_initial_ligature": {
+    "report": "web-real-validation-initial-ligature.json",
+    "pytest_executions": 4,
+    "passed_executions": 4,
+    "original_selected_page_extractions": 3,
+    "original_font_metadata_page_reads": 1,
+    "new_poppler_page_renders": 1,
+    "confirmed_mapping_ocr_batches": 2,
+    "shape_paragraphs_before": 3,
+    "shape_paragraphs_after": 4,
+    "exact_pptx_table_cells": 20,
+    "word_geometry_order_metadata_preserved": 174,
+    "glyph_geometry_indices_orientation_preserved": 936,
+    "mapping_frames_before": 20,
+    "mapping_frames_after": 22,
+    "mapping_pixels_before": 4443024,
+    "mapping_pixels_after": 5217200,
+    "general_accuracy_or_speedup_proven": false
+  },
+  "native_math_rule_reuse": {
+    "report": "web-real-validation-math-rule-reuse.json",
+    "pytest_executions": 3,
+    "passed_executions": 2,
+    "historical_actual_failures_resolved": 1,
+    "original_selected_page_executions": 3,
+    "rule_reads_before": 2,
+    "rule_reads_after": 1,
+    "text_markdown_all_word_records_preserved": 812,
+    "table_filter_fraction_removal_injection_passed": true,
+    "new_actual_ocr_invocations": 0,
+    "new_cpu_benchmark_executions": 0,
+    "general_speedup_proven": false
+  },
+  "native_math_structure": {
+    "report": "web-real-validation-math-structure.json",
+    "pytest_executions": 10,
+    "passed_executions": 9,
+    "historical_actual_pytest_failures_resolved": 1,
+    "frozen_component_diagnostics": 2,
+    "frozen_component_diagnostic_failures_resolved": 1,
+    "independently_transcribed_equations_matched": 3,
+    "source_glyph_characters_indices_geometry_preserved": 4240,
+    "unaffected_block_data_preserved": 12,
+    "unaffected_word_records_preserved": 798,
+    "words_before": 831,
+    "words_after": 812,
+    "math_word_groups_are_structured_terms": true,
+    "new_actual_ocr_invocations": 0,
+    "selected_auto_single_cpu_probe_seconds": 0.11089700006414205,
+    "fraction_strip_pixels_per_probe": 5226,
+    "native_rule_read_may_duplicate_table_detection": true,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "native_math_negation": {
+    "report": "web-real-validation-negation.json",
+    "pytest_executions": 10,
+    "passed_executions": 7,
+    "historical_actual_failures_resolved": 2,
+    "historical_fixture_failures_resolved": 1,
+    "verified_not_equal_pairs": 1,
+    "source_glyph_characters_indices_geometry_preserved": 4240,
+    "word_geometry_order_and_metadata_preserved": 831,
+    "unaffected_word_records_preserved": 830,
+    "new_actual_ocr_invocations": 0,
+    "selected_auto_single_cpu_probe_seconds": 0.11330540000926703,
+    "shared_font_and_raster_caps_increased": false,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "native_math_primes": {
+    "report": "web-real-validation-primes.json",
+    "pytest_executions": 7,
+    "passed_executions": 6,
+    "historical_actual_failures_resolved": 1,
+    "restored_primes": 3,
+    "normal_zeros_preserved": 5,
+    "source_glyph_indices_geometry_preserved": 4240,
+    "word_geometry_order_and_metadata_preserved": 831,
+    "unaffected_word_records_preserved": 828,
+    "new_actual_ocr_invocations": 0,
+    "selected_auto_single_cpu_probe_seconds": 0.10583600006066263,
+    "shared_font_and_raster_caps_increased": false,
+    "prime_failure_preserves_confirmed_operator_pass": true,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "native_inline_source_breaks": {
+    "report": "web-real-validation-inline-breaks.json",
+    "pytest_executions": 6,
+    "passed_executions": 5,
+    "historical_actual_failures_resolved": 1,
+    "additional_restored_scripts": 2,
+    "source_glyph_characters_indices_geometry_preserved": 4240,
+    "unaffected_word_text_geometry_order_preserved": 827,
+    "new_actual_ocr_invocations": 0,
+    "selected_auto_single_cpu_probe_seconds": 0.12261279998347163,
+    "ambiguous_line_end_hyphens_investigated": 10,
+    "automatic_dehyphenation_added": false,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "native_inline_scripts": {
+    "report": "web-real-validation-inline-scripts.json",
+    "pytest_executions": 11,
+    "passed_executions": 10,
+    "historical_actual_failures_resolved": 1,
+    "restored_detached_scripts": 5,
+    "source_glyph_characters_indices_geometry_preserved": 4240,
+    "unaffected_word_text_geometry_order_preserved": 826,
+    "word_records_before": 836,
+    "word_records_after": 831,
+    "new_actual_ocr_invocations": 0,
+    "selected_single_cpu_probe_seconds": 0.102446100092493,
+    "text_only_math_shape_owner_reference_fixed": true,
+    "current_pure_python_math_shape_branch_executed": true,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "native_math_encoding": {
+    "report": "web-real-validation-math-encoding.json",
+    "pytest_executions": 18,
+    "post_shape_verification_pytest_executions": 7,
+    "selected_actual_public_pages": 1,
+    "restored_sum_symbols": 3,
+    "glyph_indices_and_geometry_preserved": 4240,
+    "word_geometry_order_and_metadata_preserved": 836,
+    "new_actual_ocr_invocations": 0,
+    "selected_single_cpu_probe_seconds": 0.1439855000935495,
+    "shape_confirmation_adds_work": true,
+    "general_math_accuracy_or_speedup_proven": false
+  },
+  "actual_two_column_native_code": {
+    "report": "web-real-validation-native-code.json",
+    "pytest_executions": 7,
+    "distinct_selected_cases_passed": 6,
+    "resolved_initial_detector_failures": 1,
+    "word_text_and_coordinates_preserved": 836,
+    "source_glyphs_preserved": 4240,
+    "code_lines": 24,
+    "new_actual_ocr_invocations": 0,
+    "general_math_or_code_accuracy_proven": false
+  },
+  "ocr_ink_height_paragraph_boundaries": {
+    "report": "web-real-validation-ocr-ink-size.json",
+    "pytest_executions": 8,
+    "distinct_selected_cases_passed": 6,
+    "historical_actual_failures_resolved": 1,
+    "additional_wrapped_paragraphs_rejoined": 2,
+    "words_and_coordinates_preserved": 314,
+    "new_actual_ocr_invocations": 0,
+    "general_accuracy_proven": false
+  },
+  "real_ocr_model_comparison": {
+    "report": "web-real-ocr-model-comparison.json",
+    "additional_actual_model_invocations": 2,
+    "additional_actual_model_frames": 2,
+    "additional_original_pipeline_pages": 1,
+    "additional_cached_contexts": 1,
+    "runtime_parser_changes": 0,
+    "default_model_replaced": false,
+    "casefold_character_edits_before_and_after": 3,
+    "casefold_word_edits_before": 3,
+    "casefold_word_edits_after": 4,
+    "general_speed_or_accuracy_claimed": false
+  },
+  "real_ocr_prose_false_headers": {
+    "report": "web-real-validation-prose-headers.json",
+    "pytest_executions": 7,
+    "distinct_final_cases_passed": 5,
+    "historical_failures_resolved": 2,
+    "actual_model_invocations_including_diagnostics": 6,
+    "actual_model_frames_including_diagnostics": 49,
+    "public_replay_words_and_coordinates_preserved": 314,
+    "model_letter_errors_remain": true,
+    "general_accuracy_proven": false
+  },
+  "despeckle_temporary_image_lifetime": {
+    "report": "web-real-validation-despeckle-lifetime.json",
+    "standalone_original_probe_executions": 5,
+    "discarded_instrumentation_cycle_execution": 1,
+    "open_owned_buffers_before": 6,
+    "open_owned_buffers_after": 0,
+    "natural_noise_positive_proven": false,
+    "actual_ocr_processes": 0,
+    "general_peak_memory_claimed": false
+  },
+  "ocr_retry_temporary_image_lifetime": {
+    "report": "web-real-validation-ocr-buffer-lifetime.json",
+    "pytest_executions": 5,
+    "distinct_final_cases_passed": 4,
+    "actual_buffer_lifetime_failure_resolved": 1,
+    "temporaries_closed_before_recognition": true,
+    "caller_image_preserved": true,
+    "actual_ocr_processes": 0,
+    "general_peak_memory_claimed": false
+  },
+  "mapping_deadline_and_real_buffer_lifetime": {
+    "report": "web-real-validation-mapping-deadline.json",
+    "pytest_executions": 12,
+    "distinct_final_cases_passed": 6,
+    "historical_failures_resolved": 5,
+    "actual_ocr_processes": 0,
+    "general_peak_memory_claimed": false
+  },
+  "native_text_page_reuse": {
+    "report": "web-real-validation-text-page-reuse.json",
+    "pytest_executions": 5,
+    "selected_original_text_page_loads_before": 2,
+    "selected_original_text_page_loads_after": 1,
+    "text_and_words_preserved": true,
+    "retained_native_handles": false
+  },
+  "jpeg_pdf_color_preservation": {
+    "report": "web-real-validation-jpeg-color.json",
+    "pytest_executions": 5,
+    "actual_complex_color_images": 2,
+    "independent_poppler_region": true,
+    "new_decode_pass_added": false,
+    "all_color_accuracy_proven": false
+  },
+  "external_image_affine_shape": {
+    "report": "web-real-validation-image-affine.json",
+    "pytest_executions": 8,
+    "independent_shear_scale_angle_cases_passed": 3,
+    "failed_then_diagnosed_bounded_probe_attempts": 1,
+    "successful_bounded_probes": 1,
+    "source_decode_before_transform_budget_rejection": false,
+    "all_parent_clipping_and_blending_proven": false
+  },
+  "external_image_orientation": {
+    "report": "web-real-validation-external-image-orientation.json",
+    "pytest_executions": 6,
+    "independent_pixels_match_for_two_real_handle_faults": true,
+    "new_decode_pass_added": false,
+    "general_affine_application_proven": false
+  },
+  "own_jpeg_orientation_preservation": {
+    "report": "web-real-validation-jpeg-orientation.json",
+    "pytest_executions": 4,
+    "actual_original_rotated_images": 1,
+    "new_decode_pass_added": false,
+    "parent_and_page_rotation_generalization_proven": false
+  },
+  "masked_jpeg_alpha_preservation": {
+    "report": "web-real-validation-jpeg-masks.json",
+    "pytest_executions": 7,
+    "resolved_reference_precondition_failures": 1,
+    "selected_actual_mask_images": 2,
+    "opaque_jpeg_byte_control": true,
+    "adds_bounded_decode_cost": true
+  },
+  "native_visible_hyphen_recovery": {
+    "report": "web-real-validation-native-hyphens.json",
+    "pytest_executions": 8,
+    "resolved_fixture_failures": 1,
+    "prior_glyphs_preserved": 2943,
+    "restored_glyphs": 2,
+    "ocr_executed": false,
+    "lexical_dehyphenation_proven": false
+  },
+  "native_text_clusters": {
+    "report": "web-real-validation-text-clusters.json",
+    "pytest_executions": 7,
+    "glyphs_preserved": 2943,
+    "queried_characters": 16,
+    "ocr_executed": false,
+    "remaining_line_end_joining": true
+  },
+  "actual_form_image_placement": {
+    "report": "web-real-validation-nested-images.json",
+    "images": 26,
+    "form_depth": 1,
+    "independent_coordinate_match": true,
+    "bundled_page_exports": 1,
+    "alternate_pytest_executions": 1,
+    "pixel_identity_proven": true,
+    "pixel_identity_scope": "Selected page's 26 positive upright aspect-preserving image placements; RGB reference matches and all five output alpha channels are opaque.",
+    "pixel_followup_report": "web-real-validation-original-image-pixels.json"
+  },
+  "bounded_image_export_walk": {
+    "report": "web-real-validation-image-export-walk.json",
+    "distinct_bundled_cases_passed": 10,
+    "alternate_engine_cases_passed": 1,
+    "pytest_executions": 13,
+    "resolved_fixture_failures": 2,
+    "wrapper_count_before": 1649,
+    "wrapper_count_after": 1,
+    "ocr_added": false
+  },
+  "closed_document_input_lifetime": {
+    "report": "web-real-validation-close-lifetime.json",
+    "pytest_executions": 3,
+    "standalone_original_probes": 2,
+    "retained_source_bytes_before": 11982988,
+    "retained_source_bytes_after": 0,
+    "ocr_added": false
+  },
+  "native_paired_column_table": {
+    "report": "web-real-validation-open-columns.json",
+    "pytest_executions": 16,
+    "independent_cells": 18,
+    "rows": 6,
+    "columns": 3,
+    "actual_chart_controls": 2,
+    "existing_table_control": 1,
+    "ocr_added": false
+  },
+  "white_raster_prose_recovery": {
+    "report": "web-real-validation-light-text.json",
+    "pytest_executions": 23,
+    "passed_executions": 19,
+    "resolved_failed_executions": 4,
+    "restored_white_lines": 6,
+    "restored_white_words": 40,
+    "native_glyphs_preserved": 1079,
+    "native_words_preserved": 165,
+    "all_new_ocr_process_calls": 13,
+    "all_new_ocr_input_frames": 31,
+    "title_artifact_remaining": false,
+    "completion_proven": false,
+    "white_stage_pixels": 1428251,
+    "task_REF_01_complete": true
+  },
+  "nist_multilayer_resolution_diagnostic": {
+    "report": "web-real-nist-layer-resolution-2026-11-02.md",
+    "actual_ocr_batches": 3,
+    "actual_ocr_frames": 6,
+    "metadata_test_executions": 2,
+    "candidate_adopted": false,
+    "old_default_restored": true,
+    "task_OCR_03_complete": false,
+    "independent_reference_reread": "web-real-nist-literal-reference.json"
+  },
+  "shared_isolation_deadline_and_publication": {
+    "report": "web-real-validation-isolated-publication.json",
+    "completed_task_ids": [
+      "RES-01",
+      "ISO-03",
+      "ISO-05"
+    ],
+    "pytest_executions": 18,
+    "passed_executions": 16,
+    "resolved_failures": 2,
+    "actual_pdf_page_extractions": 2,
+    "actual_new_model_batches": 0,
+    "full_api_hard_deadline_proven": false
+  },
+  "linux_installed_native_ocr": {
+    "report": "web-real-validation-linux-installed.json",
+    "completed_task_ids": [
+      "OCR-01",
+      "PKG-05"
+    ],
+    "actual_ocr_calls": 2,
+    "actual_ocr_frames": 2,
+    "actual_selected_page_extractions": 7,
+    "compiler_absent_wheel_tag": "py3-none-any",
+    "compiled_wheel_tag": "cp310-abi3-linux_x86_64",
+    "all_os_proven": false,
+    "whole_accuracy_proven": false
+  },
+  "cache_identity_and_lifetime": {
+    "report": "web-real-cache-identity-2026-11-02.md",
+    "completed_task_ids": [
+      "CACHE-02",
+      "CACHE-04"
+    ],
+    "pytest_executions": 8,
+    "passed_executions": 5,
+    "product_failures_resolved": 1,
+    "test_implementation_failures_resolved": 2,
+    "unique_selected_cases": 5,
+    "actual_pdf_page_analyses": 9,
+    "actual_ocr_calls": 0
+  },
+  "ocr_runtime_selection": {
+    "report": "web-real-runtime-selection-2026-11-02.md",
+    "completed_task_ids": [
+      "OCR-02"
+    ],
+    "pytest_executions": 11,
+    "passed_executions": 9,
+    "product_failures_resolved": 1,
+    "test_configuration_failures_resolved": 1,
+    "actual_new_ocr_calls": 1,
+    "actual_new_ocr_frames": 1,
+    "reused_native_ocr_calls_not_new": 2
+  },
+  "prepared_cache_and_cost": {
+    "report": "web-real-prepared-cache-2026-11-02.md",
+    "completed_task_ids": [
+      "CACHE-03",
+      "CACHE-05"
+    ],
+    "pytest_executions": 9,
+    "passed_executions": 6,
+    "product_failures_resolved": 2,
+    "test_input_selection_failures_resolved": 1,
+    "actual_new_ocr_calls": 0,
+    "new_cache_cost_probe_executions": 1,
+    "traced_released_with_page_cache_bytes": 225634
+  },
+  "process_boundary": {
+    "report": "web-real-process-boundary-2026-11-02.md",
+    "strengthened_complete_task_ids": [
+      "ISO-02"
+    ],
+    "pytest_executions": 20,
+    "passed_executions": 17,
+    "product_failures_resolved": 3,
+    "final_unique_windows_cases_passed": 15,
+    "selected_linux_contracts_passed": 3,
+    "linux_test_setup_failures": 1,
+    "new_actual_pdf_page_extractions": {
+      "Windows": 4,
+      "Linux": 2,
+      "total": 6
+    },
+    "actual_new_ocr_calls": 0
+  },
+  "krihs_parenthetical_current": {
+    "report": "web-real-krihs-parenthetical-2026-11-02.md",
+    "completed_task_ids": [
+      "OCR-04"
+    ],
+    "actual_ocr_calls": 3,
+    "actual_ocr_frames": 15,
+    "actual_page_extractions": 1,
+    "seconds": 4.951597646999971,
+    "first_phrase_exact": true,
+    "whole_page_accuracy_proven": false
+  }
+}

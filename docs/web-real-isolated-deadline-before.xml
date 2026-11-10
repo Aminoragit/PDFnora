@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.331" timestamp="2026-11-02T12:01:37.176445+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_isolated_deadline" name="test_source_preparation_is_deducted_from_worker_timeout" time="0.028"><failure message="assert [10] == [6.0]&#10;  &#10;  At index 0 diff: 10 != 6.0&#10;  Use -v to get more diff">tests\test_real_isolated_deadline.py:58: in test_source_preparation_is_deducted_from_worker_timeout
+    assert observed == [6.0]
+E   assert [10] == [6.0]
+E     
+E     At index 0 diff: 10 != 6.0
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

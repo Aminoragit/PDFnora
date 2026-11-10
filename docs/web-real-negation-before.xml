@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.346" timestamp="2026-11-01T15:04:00.803644+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_overlays" name="test_original_not_equal_changes_presentation_without_losing_source_glyphs" time="0.132"><failure message="AssertionError: assert 'x′≠ x' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'&#10; +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...ve_code_layout_preserved', 'native_math_mapping_restored'), reading_order_strategy='paper-columnfix'), image_path=None).text">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001CD774FFA80&gt;
+
+    def test_original_not_equal_changes_presentation_without_losing_source_glyphs(monkeypatch):
+        source = json.loads((ROOT / "docs/web-real-two-column-primes.json").read_text())
+        path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("native not-equal restoration started OCR")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")) as document:
+            page = document[2]
+            result = page.extract()
+&gt;           assert "x′≠ x" in result.text
+E           AssertionError: assert 'x′≠ x' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'
+E            +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...ve_code_layout_preserved', 'native_math_mapping_restored'), reading_order_strategy='paper-columnfix'), image_path=None).text
+
+tests\test_real_math_overlays.py:27: AssertionError</failure></testcase></testsuite></testsuites>

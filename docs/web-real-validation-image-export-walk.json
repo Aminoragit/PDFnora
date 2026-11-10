@@ -1,0 +1,41 @@
+{
+  "method": "Bounded image export with selected hash-pinned originals, metadata faults on a real Form, and one alternate-engine check. No synthetic PDF, full suite/corpus, or OCR.",
+  "input_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+    "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+  },
+  "runtime_sha256": {
+    "sailing_pdf/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
+    "sailing_pdf/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
+  },
+  "runtime_note": "Last paper_columnfix.py change only expands the page_objects docstring. Passing execution evidence is reused; cost JSON retains its actual pre-docstring hash.",
+  "unit_execution_counts": {
+    "web-real-image-walk-initial-tests.xml": 3,
+    "web-real-image-walk-fixture-recheck.xml": 2,
+    "web-real-image-walk-reinforcement-tests.xml": 7,
+    "web-real-image-walk-alternate-test.xml": 1
+  },
+  "pytest_executions": 13,
+  "pytest_passed_executions": 11,
+  "historical_failures": 2,
+  "failure_reason": "Test setup assumed two top-level IRS Forms; the actual original has one. Corrected only that assumption, then rechecked the affected two cases.",
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_bundled_cases_passed": 10,
+  "alternate_engine_cases_passed": 1,
+  "before_metadata_pages": 3,
+  "standalone_cost_pages": 1,
+  "cost": {
+    "source": "irs-1040-2025",
+    "page": 1,
+    "old_wrapper_count": 1649,
+    "new_wrapper_count": 1,
+    "cpu_affinity_count": 1,
+    "memory_mb": 512,
+    "timeout_seconds": 20,
+    "whole_document_speedup_claimed": false
+  },
+  "report": "web-real-image-export-walk-2026-10-30.md",
+  "unverified": ["Actual image inside multiple nested Forms", "Pixel equivalence for all image filters and masks", "Whole-document latency, memory and reading-order generalization", "Host-blocked tesserocr inference and dynamic XFA content"]
+}

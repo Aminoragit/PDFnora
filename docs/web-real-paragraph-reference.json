@@ -1,0 +1,30 @@
+{
+  "method": "Original slide2.xml paragraphs plus visible bullet markers manually checked against independent Poppler original image before implementation.",
+  "page": 2,
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "image": "assets/tempo-page2-original.png",
+  "image_sha256": "81c4bcbea3ada2ee8924a7833df915f7771a97132e1fd2ed18751937a5129db5",
+  "expected_paragraphs": [
+    "Hourly atmospheric pollution from geostationary Earth orbit",
+    "PI: Kelly Chance, Smithsonian Astrophysical Observatory",
+    "Instrument Development: Ball Aerospace",
+    "Project Management: NASA LaRC",
+    "Other Institutions: NASA GSFC, NOAA, EPA, NCAR, Harvard, UC Berkeley, St. Louis U, U Alabama Huntsville, U Nebraska, RT Solutions, Carr Astronautics",
+    "International collaboration: Korea, Europe, Canada, Mexico",
+    "Selected Nov. 2012 as NASA\u2019s first Earth Venture Instrument",
+    "\u2022 Instrument delivery May 2017",
+    "\u2022 NASA will arrange hosting on commercial geostationary communications satellite with launch expected NET 11/2018",
+    "Provides hourly daylight observations to capture rapidly varying emissions & chemistry important for air quality",
+    "\u2022 UV/visible grating spectrometer to measure key elements in tropospheric ozone and aerosol pollution",
+    "\u2022 Exploits extensive measurement heritage from LEO missions",
+    "\u2022 Distinguishes boundary layer from free tropospheric & stratospheric ozone",
+    "Aligned with Earth Science Decadal Survey recommendations",
+    "\u2022 Makes many of the GEO-CAPE atmosphere measurements",
+    "\u2022 Responds to the phased implementation recommendation of GEO-CAPE mission design team",
+    "North American component of an international constellation for air quality observations",
+    "6/17/14"
+  ]
+}

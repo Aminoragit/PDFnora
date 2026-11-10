@@ -1,0 +1,757 @@
+{
+  "date": "2026-10-29",
+  "python": "3.15.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "model_sha256": {
+    "eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+  },
+  "runtime_versions": {
+    "Pillow": "12.3.0",
+    "reportlab": "5.1.0",
+    "pypdf": "6.21.2",
+    "psutil": "7.2.2",
+    "tesserocr": "2.12.0"
+  },
+  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "single_core": true,
+  "engine": {
+    "version": "0.5.0",
+    "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+    "bundled_engine": true,
+    "native_core": true,
+    "text_only_parsing": true
+  },
+  "repeats": 1,
+  "source_sha256": {
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "fe89f74b59c1a44ac6a1da8f81298860eea29a9846a8cdd1454be9c64f6de0f7",
+    "sailing_pdf\\_engine.py": "ec9d9e8574c60928d472019e8ec1ee29098068336d04de9d3d3f05599e23bd8e",
+    "sailing_pdf\\_human_order.py": "3eb3fec4139fa930761705d32ee4b7847e73b1519dc7f6172ec0f24164ed7053",
+    "sailing_pdf\\_isolated.py": "28e1b27b6aa2f3d7039a86b7cd9b90e46404b9a8645b34663975999f37b28849",
+    "sailing_pdf\\_lock.py": "dfb211ae230c03af194bb9cfff634e5c17139b9ecaddc3549a3998a7dc258f68",
+    "sailing_pdf\\_native.c": "37bdbdc2a5f71b898f52cd6ffb70094be87086475fda707d5ef2d5eb981ac910",
+    "sailing_pdf\\_ocr.py": "da0f198373411befda0f146fb712d4562538e24ac42f95885e6cc6afbff27f56",
+    "sailing_pdf\\_ocr_refine.py": "2df5f8a0b86848c40efc3c8796bd310c7e93a7fa6aae0869818730b550293126",
+    "sailing_pdf\\_ocr_regions.py": "26ec43902c89e45f78029cf0c061c1e1cc50ceaee1f975db10f1f96b1b27d18b",
+    "sailing_pdf\\_ocr_runtime.py": "009813eb00fb48d643e05bc47268e569c2de9773c0099faac7cfceb661a91735",
+    "sailing_pdf\\_ocr_tables.py": "d290cd0fb08e33009231c5140023e04d86ed0ec6b40bc726228ead53d2095565",
+    "sailing_pdf\\_process.py": "cea911347309e04c9da1b5765ae2c32f40e70c680ca01f2ab76f7d6470e82a9a",
+    "sailing_pdf\\_reading_order.py": "102fe8d333d6e276dcee0855cf48d71e333852605904d2e081d1282d8a58b898",
+    "sailing_pdf\\_tesseract.py": "7405f4d8d61dd840310f69da0600a3533b0c28bff9562238826dfa2d51ed378c",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\document.py": "d7c152ae7897e01a3f68d27b8ccbdcd8a79ea68f5929b3b090746f126362e882",
+    "sailing_pdf\\extraction.py": "32de57f13a42b0119105ef78457bb1de453788c0a19d7561aa42e0bff64fff7a",
+    "sailing_pdf\\paper_columnfix.py": "6a8a93d48af853f0546d9c722e1e90187546ce880089da4ebb1844a3fd2b1703",
+    "sailing_pdf\\tables.py": "7a002a8f28f0da926f160d6daab9c5b5df4de09b0933d2e0a8e1d8f8cd09eb6a"
+  },
+  "case_prefix": "native_columns_",
+  "method": "Cold child per run; isolated extraction 384MiB/15s; outer process tree 512MiB/25s. 10ms RSS/CPU sampling includes wrapper, parser and OCR processes; shared RSS may be counted twice. Text exact collapses whitespace but preserves case and punctuation; CER ignores whitespace and case. A case passes only when every repeat satisfies its contract. Mutation pass means bounded completion or explicit rejection, not successful recovery. Native rotation requires exact text in logical reading order. Synthetic corpus, no universal accuracy claim.",
+  "queue_comparison": {},
+  "median_comparison": {},
+  "cases": [
+    {
+      "name": "native_columns_2_90_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "e1e28acb5c09c9d925d919aa396e58bd1fb1f66384cad8ededeba5caeb3b93f4",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1823,
+      "max_tree_rss_mib": 76.79,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18227310001384467,
+          "peak_tree_rss_mib": 76.79,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_90_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "e286e7ead6813470a4b025906d13338a233665588ce10527a4e01f29ab936c86",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1867,
+      "max_tree_rss_mib": 77.18,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.1866864000330679,
+          "peak_tree_rss_mib": 77.18,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_180_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "59fb465813fe48a132e40ac51ff10ef1369d6cd15543021cda45c46dcc673d4c",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1776,
+      "max_tree_rss_mib": 75.18,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.17756929999450222,
+          "peak_tree_rss_mib": 75.18,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_180_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "b0d781e15c03de91aca7a6370a8b5c589f3714a31ef32515086b7c41acbe5cec",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1804,
+      "max_tree_rss_mib": 76.5,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.18041620001895353,
+          "peak_tree_rss_mib": 76.5,
+          "sampled_tree_cpu_seconds": 0.3125
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_270_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "bc208c184572f9a7710d3aacf67cb3f7586049a8e4da9c62efc772349f07bafb",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1791,
+      "max_tree_rss_mib": 76.21,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.17913370003225282,
+          "peak_tree_rss_mib": 76.21,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_270_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "49ad8a447904639995b1e46016c51433eabccae3594d0954d8b6e232c3331fab",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04291845493562232,
+      "median_seconds": 0.1858,
+      "max_tree_rss_mib": 77.47,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.18579120002686977,
+          "peak_tree_rss_mib": 77.47,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_90_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "28cf5a8999a80fd32c5918dbba4de8faf75b9849b1857e90798e2dbe0992cfca",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.1821,
+      "max_tree_rss_mib": 77.5,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18210450001060963,
+          "peak_tree_rss_mib": 77.5,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_90_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "08a17e494c4e231631faa7ba6013d246f25b3521193d595329b74bed6c20a987",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.2004,
+      "max_tree_rss_mib": 76.42,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.20043280004756525,
+          "peak_tree_rss_mib": 76.42,
+          "sampled_tree_cpu_seconds": 0.375
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_180_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "4fa43eb6fbf9dad2796f67b6df0e24ca96841dd00228294207accef39d695533",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.1985,
+      "max_tree_rss_mib": 76.21,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19852840004023165,
+          "peak_tree_rss_mib": 76.21,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_180_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "3daf418c6cbf4472c793518bc7569b1b36f4663faf1863502607e09e5ac05e55",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.2047,
+      "max_tree_rss_mib": 76.47,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.20465729996794835,
+          "peak_tree_rss_mib": 76.47,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_270_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "862ef0cfd94632027d920e0cf373349c00337a0be3af9c2f5611c2cfb7e1a4f6",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.1994,
+      "max_tree_rss_mib": 77.01,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.19941150001250207,
+          "peak_tree_rss_mib": 77.01,
+          "sampled_tree_cpu_seconds": 0.3438
+        }
+      ]
+    },
+    {
+      "name": "native_columns_2_270_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "d34157e308ef72718f6c3cddb5a0ebf9c1468fbbb034241a9a47565efe6be3d2",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.043668122270742356,
+      "median_seconds": 0.1924,
+      "max_tree_rss_mib": 75.2,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 011. Every item keeps its order. Article 001. Every item keeps its order.Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.19242350000422448,
+          "peak_tree_rss_mib": 75.2,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_90_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "a146fc72af10b1698c6f73ca5f29ccb3b00e56f27524cb283a02b67b6d26cecf",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.2041,
+      "max_tree_rss_mib": 76.13,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.2040872999932617,
+          "peak_tree_rss_mib": 76.13,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_90_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "544ce8f9132a8ffe467a39a0fb109f4cc04a937bdc28692e586b6eb3d8f85152",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.2234,
+      "max_tree_rss_mib": 76.32,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.Article 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.22338560002390295,
+          "peak_tree_rss_mib": 76.32,
+          "sampled_tree_cpu_seconds": 0.4219
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_180_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "906bd20986592b65af4f4e1afc57f1ca2ffd8d15c4f6b7ff1c1efefa1bec5ee9",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.1748,
+      "max_tree_rss_mib": 76.99,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.17478420003317297,
+          "peak_tree_rss_mib": 76.99,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_180_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "48a4870b1183ae426f042a50bca0fe30e96bbd751b767ac598ee17d8fe9814d1",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.1971,
+      "max_tree_rss_mib": 76.77,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.19713009998667985,
+          "peak_tree_rss_mib": 76.77,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_270_metadata",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "16e3177d556d19dcce602c71fecebb5b16d0272cd6bff0a8628cdea6670019ff",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.1891,
+      "max_tree_rss_mib": 76.38,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.18910849996609613,
+          "peak_tree_rss_mib": 76.38,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_270_content",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "bc6cfd3e24d7d011c096a48125d361d8c233889de7e7e9284cd0c434c17369ad",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.04523580365736285,
+      "median_seconds": 0.2216,
+      "max_tree_rss_mib": 76.57,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Native column heading\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.Article 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.22163729998283088,
+          "peak_tree_rss_mib": 76.57,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_90_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "a71ce11bd8f3f5e46cb60f4910235a14412a9fa863197ff963671e1baad724d9",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.1912,
+      "max_tree_rss_mib": 75.43,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.191248299961444,
+          "peak_tree_rss_mib": 75.43,
+          "sampled_tree_cpu_seconds": 0.3906
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_90_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "e75fa12e7c55714cc52fb3fb049b1f07b5f0114976057c8510f8c95dd03e3250",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.189,
+      "max_tree_rss_mib": 76.82,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.Article 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.18903840001439676,
+          "peak_tree_rss_mib": 76.82,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_180_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "e1bf05c5ad9c9b266fd2a8438886176db77afd7dc34aaecefb630eee9f641552",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.2158,
+      "max_tree_rss_mib": 76.32,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.21583150001242757,
+          "peak_tree_rss_mib": 76.32,
+          "sampled_tree_cpu_seconds": 0.4062
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_180_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "a5e095d6f4e5e64aee0c7d1e3d2d9a57870e723eb57579535304d2c286b9e86c",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.1838,
+      "max_tree_rss_mib": 77.26,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.18377330002840608,
+          "peak_tree_rss_mib": 77.26,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_270_metadata_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "e23ee226e13335330450070afc573cff8746473fa5a5e3f7d9034c1350cf0a62",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.1793,
+      "max_tree_rss_mib": 76.76,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.\nArticle 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.\nArticle 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.\nArticle 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.\nArticle 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.\nArticle 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.\nArticle 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.\nArticle 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.\nArticle 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.\nArticle 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "rotation_not_supported"
+          ],
+          "seconds": 0.1792807000456378,
+          "peak_tree_rss_mib": 76.76,
+          "sampled_tree_cpu_seconds": 0.3125
+        }
+      ]
+    },
+    {
+      "name": "native_columns_3_270_content_short",
+      "category": "native",
+      "passed": false,
+      "all_runs_passed": false,
+      "run_passes": [
+        false
+      ],
+      "fixture_sha256": "64159aed3491494a7d905aca285796ac7707eeabce122001e05bebd1019492bd",
+      "text_exact": false,
+      "line_recall": 1.0,
+      "cer_ignore_whitespace_case": 0.045764362220058426,
+      "median_seconds": 0.1748,
+      "max_tree_rss_mib": 76.05,
+      "recognition_stable": true,
+      "runs": [
+        {
+          "text": "Summary\nArticle 021. Every item keeps its order. Article 011. Every item keeps its order. Article 001. Every item keeps its order.Article 022. Every item keeps its order. Article 012. Every item keeps its order. Article 002. Every item keeps its order.Article 023. Every item keeps its order. Article 013. Every item keeps its order. Article 003. Every item keeps its order.Article 024. Every item keeps its order. Article 014. Every item keeps its order. Article 004. Every item keeps its order.Article 025. Every item keeps its order. Article 015. Every item keeps its order. Article 005. Every item keeps its order.Article 026. Every item keeps its order. Article 016. Every item keeps its order. Article 006. Every item keeps its order.Article 027. Every item keeps its order. Article 017. Every item keeps its order. Article 007. Every item keeps its order.Article 028. Every item keeps its order. Article 018. Every item keeps its order. Article 008. Every item keeps its order.Article 029. Every item keeps its order. Article 019. Every item keeps its order. Article 009. Every item keeps its order.Article 030. Every item keeps its order. Article 020. Every item keeps its order. Article 010. Every item keeps its order.",
+          "pages": 1,
+          "warnings": [
+            "text_direction_not_supported"
+          ],
+          "seconds": 0.17481230001430959,
+          "peak_tree_rss_mib": 76.05,
+          "sampled_tree_cpu_seconds": 0.3594
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "passed": 0,
+    "failed": [
+      "native_columns_2_90_metadata",
+      "native_columns_2_90_content",
+      "native_columns_2_180_metadata",
+      "native_columns_2_180_content",
+      "native_columns_2_270_metadata",
+      "native_columns_2_270_content",
+      "native_columns_2_90_metadata_short",
+      "native_columns_2_90_content_short",
+      "native_columns_2_180_metadata_short",
+      "native_columns_2_180_content_short",
+      "native_columns_2_270_metadata_short",
+      "native_columns_2_270_content_short",
+      "native_columns_3_90_metadata",
+      "native_columns_3_90_content",
+      "native_columns_3_180_metadata",
+      "native_columns_3_180_content",
+      "native_columns_3_270_metadata",
+      "native_columns_3_270_content",
+      "native_columns_3_90_metadata_short",
+      "native_columns_3_90_content_short",
+      "native_columns_3_180_metadata_short",
+      "native_columns_3_180_content_short",
+      "native_columns_3_270_metadata_short",
+      "native_columns_3_270_content_short"
+    ]
+  }
+}

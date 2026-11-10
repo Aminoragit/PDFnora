@@ -1,0 +1,121 @@
+{
+  "method": "One new best-model context invocation and one new one-frame original-page extraction; compare with existing fast/refined page evidence. Different refinement configurations and single timings; no general speed/accuracy claim.",
+  "source": "nist-handbook",
+  "page": 41,
+  "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "reference_sha256": "6cf3ddce8bceddfdd6efe4cbdc5727f5f17164af3c01165b4274a6c686384323",
+  "models": {
+    "fast": {
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "best": {
+      "bytes": 15400601,
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+    }
+  },
+  "existing_fast_with_refinement": {
+    "casefold_character_edits": 3,
+    "reference_characters": 1586,
+    "cer": 0.0018915510718789407,
+    "casefold_word_edits": 3,
+    "reference_words": 314,
+    "recognized_words": 314,
+    "wer": 0.009554140127388535,
+    "differences": [
+      {
+        "reference": [
+          "Access"
+        ],
+        "recognized": [
+          "Aecess"
+        ]
+      },
+      {
+        "reference": [
+          "and"
+        ],
+        "recognized": [
+          "and."
+        ]
+      },
+      {
+        "reference": [
+          "card"
+        ],
+        "recognized": [
+          "ecard"
+        ]
+      },
+      {
+        "reference": [
+          "(See"
+        ],
+        "recognized": [
+          "(see"
+        ]
+      }
+    ],
+    "frames": 47,
+    "model_invocations": 4,
+    "seconds": 2.259121200069785,
+    "parent_peak_rss_bytes": 66412544
+  },
+  "new_best_without_refinement": {
+    "casefold_character_edits": 3,
+    "reference_characters": 1586,
+    "cer": 0.0018915510718789407,
+    "casefold_word_edits": 4,
+    "reference_words": 314,
+    "recognized_words": 313,
+    "wer": 0.012738853503184714,
+    "differences": [
+      {
+        "reference": [
+          "and",
+          "reissued"
+        ],
+        "recognized": [
+          "and-reissued"
+        ]
+      },
+      {
+        "reference": [
+          "subscribing"
+        ],
+        "recognized": [
+          "subseribing"
+        ]
+      },
+      {
+        "reference": [
+          "can"
+        ],
+        "recognized": [
+          "ean"
+        ]
+      },
+      {
+        "reference": [
+          "(See"
+        ],
+        "recognized": [
+          "(see"
+        ]
+      }
+    ],
+    "frames": 1,
+    "model_invocations": 1,
+    "seconds": 2.0250895000062883,
+    "parent_peak_rss_bytes": 66330624
+  },
+  "new_actual_model_invocations": 2,
+  "new_actual_frames": 2,
+  "cpu_affinity_count": 1,
+  "page_memory_limit_mb": 512,
+  "page_timeout_seconds": 45,
+  "context_memory_limit_mb": 256,
+  "context_timeout_seconds": 5,
+  "default_model_replaced": false,
+  "runtime_parser_changes": 0
+}

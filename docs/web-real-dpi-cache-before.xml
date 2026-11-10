@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.728" timestamp="2026-11-02T09:33:37.642630+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_page_dpi_cache" name="test_original_native_page_analyzed_once_across_dpi_and_formats" time="0.138"><failure message="assert (2 == 1)&#10; +  where 2 = len([144, 96])">tests\test_real_page_dpi_cache.py:60: in test_original_native_page_analyzed_once_across_dpi_and_formats
+    assert len(analyses) == 1 and loads == [(112, False)]
+E   assert (2 == 1)
+E    +  where 2 = len([144, 96])</failure></testcase></testsuite></testsuites>

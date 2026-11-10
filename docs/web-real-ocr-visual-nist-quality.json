@@ -1,0 +1,82 @@
+{
+  "method": "Manual visual transcription scored only after actual OCR; whitespace ignored for CER, punctuation retained. One selected scan page; not corpus accuracy. Some isolated scan speckles and case glyphs may be visually ambiguous.",
+  "reference_sha256": "6cf3ddce8bceddfdd6efe4cbdc5727f5f17164af3c01165b4274a6c686384323",
+  "independent_poppler_render_sha256": "a0e052940f3ffc94716124693f4f4317c81553737150439a3bb071bbbb4aced0",
+  "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "page": 41,
+  "metrics": {
+    "case_sensitive_chars": {
+      "reference_count": 1586,
+      "edits": 4,
+      "rate": 0.0025220680958385876
+    },
+    "casefold_chars": {
+      "reference_count": 1586,
+      "edits": 3,
+      "rate": 0.0018915510718789407
+    },
+    "case_sensitive_words": {
+      "reference_count": 314,
+      "edits": 4,
+      "rate": 0.012738853503184714
+    },
+    "casefold_words": {
+      "reference_count": 314,
+      "edits": 3,
+      "rate": 0.009554140127388535
+    }
+  },
+  "word_differences": [
+    {
+      "operation": "replace",
+      "reference": [
+        "Access"
+      ],
+      "recognized": [
+        "Aecess"
+      ]
+    },
+    {
+      "operation": "replace",
+      "reference": [
+        "and"
+      ],
+      "recognized": [
+        "and."
+      ]
+    },
+    {
+      "operation": "replace",
+      "reference": [
+        "card"
+      ],
+      "recognized": [
+        "ecard"
+      ]
+    },
+    {
+      "operation": "replace",
+      "reference": [
+        "(See"
+      ],
+      "recognized": [
+        "(see"
+      ]
+    }
+  ],
+  "actual_ocr_page_executions": 1,
+  "full_page_pipeline_model_invocations": 4,
+  "full_page_pipeline_frames": 47,
+  "diagnostic_model_invocations": 2,
+  "diagnostic_frames": 2,
+  "diagnostic_crops_previously_cached": true,
+  "full_page_seconds": 2.259121200069785,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "parent_peak_rss_bytes": 66412544,
+  "parent_peak_excludes_ocr_children": true,
+  "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "runtime_sha256": {
+    "sailing_pdf/_human_order.py": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0"
+  }
+}

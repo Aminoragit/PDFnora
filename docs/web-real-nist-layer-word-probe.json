@@ -1,0 +1,103 @@
+{
+  "method": "Two actual damaged words on corrected 300DPI layered-page render, two resampling variants per word, same fast model/PSM7. No whole-page OCR rerun.",
+  "source_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "targets": [
+    {
+      "original": "Aecess",
+      "bounds": [
+        262,
+        419,
+        450,
+        458
+      ],
+      "source_rect": [
+        67.15929739551787,
+        101.02084912812738,
+        103.61720169594186,
+        109.17930250189538
+      ]
+    },
+    {
+      "original": "eard",
+      "bounds": [
+        141,
+        1291,
+        267,
+        1327
+      ],
+      "source_rect": [
+        37.897032101756515,
+        310.26118271417744,
+        59.963658388855244,
+        317.93972706595906
+      ]
+    }
+  ],
+  "frame_pixel_sha256": [
+    "f229135da6417b1c763e211d1fb13564eeed66d9322938a6c16ddb1b0c84afd4",
+    "a6419e96e5d7791f276f7e359adf279adfa15ab4af5a5fc466dd1c015dbd5d1d",
+    "5e0a3d9780dedbc95bb5f2eca87546f01816a571f3a11316b81a18517c5a0b36",
+    "13515026d4390db091527e88714eb4d5fa7789980db7f7497713f28aa5c0f9c6"
+  ],
+  "frames": 4,
+  "code": 0,
+  "seconds": 0.4604370000306517,
+  "words": [
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "1",
+      "left": "46",
+      "top": "14",
+      "width": "304",
+      "height": "68",
+      "conf": "67.230522",
+      "text": "Aeceess"
+    },
+    {
+      "level": "5",
+      "page_num": "2",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "1",
+      "left": "46",
+      "top": "14",
+      "width": "304",
+      "height": "68",
+      "conf": "17.966881",
+      "text": "Access"
+    },
+    {
+      "level": "5",
+      "page_num": "3",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "1",
+      "left": "44",
+      "top": "14",
+      "width": "184",
+      "height": "65",
+      "conf": "90.934189",
+      "text": "eard"
+    },
+    {
+      "level": "5",
+      "page_num": "4",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "1",
+      "left": "44",
+      "top": "14",
+      "width": "184",
+      "height": "65",
+      "conf": "91.057991",
+      "text": "eard"
+    }
+  ]
+}

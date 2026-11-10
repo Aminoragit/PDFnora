@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.651" timestamp="2026-11-02T09:28:55.664708+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_korean_connectors" name="test_original_korean_native_analysis_repairs_the_same_connector" time="0.104"><failure message="NameError: name 'block' is not defined">tests\test_real_korean_connectors.py:134: in test_original_korean_native_analysis_repairs_the_same_connector
+    if block.content != old["text"]:
+       ^^^^^
+E   NameError: name 'block' is not defined</failure></testcase></testsuite></testsuites>

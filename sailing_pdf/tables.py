@@ -29,6 +29,7 @@ MIN_EDGE = 3.0              # shorter rules are ignored after merging
 ALIGNED = 1.0               # endpoint drift still treated as horizontal/vertical
 MAX_PATH_SEGMENTS = 4096    # longer single paths are drawings, maps or charts
 MAX_PAGE_SEGMENTS = 250_000
+MAX_PAGE_OBJECTS = 100_000  # includes text, images, empty Forms and null handles
 # Work limits per page, each far above real documents: a few kilobytes of drawn grid
 # can otherwise cost minutes and gigabytes. Exceeding one gives up on the page's tables.
 MAX_RULE_CROSSINGS = 100_000
@@ -59,26 +60,31 @@ def _path_objects(page, visible: Matrix):
     """
     get_type = pdfium_raw.FPDFPageObj_GetType
     path_type, form_type = pdfium_raw.FPDF_PAGEOBJ_PATH, pdfium_raw.FPDF_PAGEOBJ_FORM
+    remaining = MAX_PAGE_OBJECTS
 
-    def walk(handles, parent: Matrix, depth: int):
+    def walk(container, is_form: bool, parent: Matrix, depth: int):
+        nonlocal remaining
+        count = (pdfium_raw.FPDFFormObj_CountObjects(container) if is_form
+                 else pdfium_raw.FPDFPage_CountObjects(container))
+        if count < 0 or count > remaining:
+            raise TooComplex
+        remaining -= count  # reserve before fetching or allocating any children
+        getter = pdfium_raw.FPDFFormObj_GetObject if is_form else pdfium_raw.FPDFPage_GetObject
+        handles = (getter(container, k) for k in range(count))
         for handle in handles:
             if not handle:
                 continue
             kind = get_type(handle)
             if kind == path_type:
                 yield handle, parent
-            elif kind == form_type and depth < 15:
+            elif kind == form_type:
+                if depth >= 15:
+                    raise TooComplex
                 matrix = _matrix(handle)
                 if matrix is not None:
-                    get_child = pdfium_raw.FPDFFormObj_GetObject
-                    children = [get_child(handle, k)
-                                for k in range(pdfium_raw.FPDFFormObj_CountObjects(handle))]
-                    yield from walk(children, multiply(matrix, parent), depth + 1)
+                    yield from walk(handle, True, multiply(matrix, parent), depth + 1)
 
-    page_handle = page.raw
-    get_object = pdfium_raw.FPDFPage_GetObject
-    yield from walk((get_object(page_handle, k)
-                     for k in range(pdfium_raw.FPDFPage_CountObjects(page_handle))), visible, 0)
+    yield from walk(page.raw, False, visible, 0)
 
 
 def _matrix(handle) -> Matrix | None:
@@ -125,7 +131,7 @@ PATH_FUNCTIONS = ("FPDFPage_CountObjects", "FPDFPage_GetObject", "FPDFPageObj_Ge
                   "FPDFPathSegment_GetClose")
 
 
-def ruling_edges(page) -> tuple[list[Edge], list[Edge], bool]:
+def ruling_edges(page, *, transform: Matrix | None = None) -> tuple[list[Edge], list[Edge], bool]:
     """Exact horizontal and vertical path segments; True when over the page budget.
 
     Every visible path is read in full, and every segment counts against the page
@@ -134,16 +140,26 @@ def ruling_edges(page) -> tuple[list[Edge], list[Edge], bool]:
     The native core reads them without a Python call per segment.
     """
     visible = visible_matrix(page)
+    if transform is not None:
+        visible = multiply(visible, transform)
     addresses = _native_addresses(PATH_FUNCTIONS) if _native is not None else None
     if addresses is not None:
         kinds = (pdfium_raw.FPDF_PAGEOBJ_PATH, pdfium_raw.FPDF_PAGEOBJ_FORM,
                  pdfium_raw.FPDF_SEGMENT_LINETO, pdfium_raw.FPDF_SEGMENT_MOVETO)
         return _native.path_rules(ctypes.cast(page.raw, ctypes.c_void_p).value, visible,
-                                  addresses, kinds, MAX_PATH_SEGMENTS, MAX_PAGE_SEGMENTS, ALIGNED)
+                                  addresses, kinds, MAX_PATH_SEGMENTS, MAX_PAGE_SEGMENTS, ALIGNED,
+                                  MAX_PAGE_OBJECTS)
     return _python_ruling_edges(page, visible)
 
 
 def _python_ruling_edges(page, visible: Matrix) -> tuple[list[Edge], list[Edge], bool]:
+    try:
+        return _python_ruling_edges_unchecked(page, visible)
+    except TooComplex:
+        return [], [], True
+
+
+def _python_ruling_edges_unchecked(page, visible: Matrix) -> tuple[list[Edge], list[Edge], bool]:
     horizontal: list[Edge] = []
     vertical: list[Edge] = []
     count_segments = pdfium_raw.FPDFPath_CountSegments
@@ -299,35 +315,44 @@ def _group_cells(cells: Sequence[Cell]) -> list[list[Cell]]:
     return sorted(tables, key=lambda group: min((cell[1], cell[0]) for cell in group))
 
 
-def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge]) -> list[list[Cell]]:
+def find_cell_groups(horizontal: Sequence[Edge], vertical: Sequence[Edge], *, side_support=None) -> list[list[Cell]]:
     """Cell groups of the tables these rules draw; raises TooComplex past the work limits."""
     horizontal, vertical = merge_edges(horizontal), merge_edges(vertical)
     if not horizontal or not vertical:
         return []
-    vertical = _open_outer_edges(horizontal, vertical)
+    vertical = _open_outer_edges(horizontal, vertical, _support=side_support)
     return _group_cells(_cells(_intersections(horizontal, vertical)))
 
 
-def _open_outer_edges(horizontal, vertical):
+def _open_outer_edges(horizontal, vertical, *, _open=False, _budget=MAX_TABLE_STEPS, _support=None):
     """Continue a header's outer rule along repeated, aligned row endpoints.
 
     Open-sided shaded tables often draw the outer verticals only in the header.
-    At least three horizontal endpoints and an existing touching vertical are
-    required. Large gaps, long extrapolations and interior rules are excluded.
-    No glyph or expected cell text participates in the inference.
+    An existing vertical needs three horizontal endpoints. A fully open side
+    needs five long aligned rows and two complete interior dividers. Both paths
+    share the stage work limit. New side inferences also require compact native
+    row-label evidence; no expected cell text is consulted.
     """
     result = list(vertical)
-    budget = MAX_TABLE_STEPS
+    budget = _budget
     xs = [edge[0] for edge in sorted(vertical)]
     ordered = sorted(vertical)
+    if _open:
+        if _support is None:
+            return vertical
+        long = [edge for edge in horizontal if edge[2] - edge[1] >= 80]
+        if len(long) > 2000:
+            return vertical
+        bands = [band for group in _cluster(long, lambda e: e[1], INTERSECT)
+                 for band in _cluster(group, lambda e: e[2], INTERSECT)]
     for endpoint in (1, 2):
-        for group in _cluster(horizontal, lambda e: e[endpoint], INTERSECT):
-            if len(group) < 3:
+        for group in bands if _open else _cluster(horizontal, lambda e: e[endpoint], INTERSECT):
+            if len(group) < (5 if _open else 3):
                 continue
             x = sum(e[endpoint] for e in group) / len(group)
             first, last = bisect_left(xs, x - INTERSECT), bisect_right(xs, x + INTERSECT)
             anchors = ordered[first:last]
-            if not anchors:
+            if not anchors and not _open:
                 continue
             positions = sorted({e[0] for e in group})
             gaps = [b - a for a, b in zip(positions, positions[1:]) if b - a > SNAP]
@@ -336,6 +361,10 @@ def _open_outer_edges(horizontal, vertical):
             typical = median(gaps)
             inner_left = min(e[1] for e in group) + INTERSECT
             inner_right = max(e[2] for e in group) - INTERSECT
+            if _open:
+                budget -= len(vertical)
+                if budget < 0:
+                    raise TooComplex
             interior = [edge for edge in vertical if inner_left < edge[0] < inner_right]
             runs = [[]]
             for y in positions:
@@ -355,17 +384,61 @@ def _open_outer_edges(horizontal, vertical):
                 budget -= len(anchors)
                 if budget < 0:
                     raise TooComplex
+                nearby = [anchor for anchor in anchors
+                          if min(anchor[2], run[-1]) - max(anchor[1], run[0]) >= MIN_EDGE]
+                if _open:
+                    supported, budget = _support(group, run, interior, budget)
+                    if not supported:
+                        continue
+                if not nearby:
+                    if not _open:
+                        continue
+                    # A fully open side still needs a repeated rectangular
+                    # band and two complete, well-separated interior dividers.
+                    # Underlined prose and isolated chart axes do not supply it.
+                    top, bottom = run[0], run[-1]
+                    budget -= len(group) + len(interior) + len(run)
+                    if budget < 0:
+                        raise TooComplex
+                    positions_in_run = set(run)
+                    band = [edge for edge in group if edge[0] in positions_in_run and edge[2] - edge[1] >= 80]
+                    if (len({edge[0] for edge in band}) < 5 or not 6 <= typical <= 80
+                            or bottom - top > min(400, typical * 12)):
+                        continue
+                    opposite = [edge[3 - endpoint] for edge in band]
+                    if max(opposite) - min(opposite) > INTERSECT:
+                        continue
+                    outer = median([edge[endpoint] for edge in band])
+                    cuts = sorted({vx for vx, vt, vb in interior
+                                   if vt <= top + INTERSECT and vb >= bottom - INTERSECT})
+                    if (len(cuts) < 2 or cuts[-1] - cuts[0] < 8
+                            or not 8 <= min(abs(vx - outer) for vx in cuts) <= min(80, typical * 5)):
+                        continue
+                    result.append((outer, top, bottom))
+                    continue
                 top, bottom = run[0], run[-1]
-                for vx, vt, vb in anchors:
+                for vx, vt, vb in nearby:
+                    middle_anchor = False
+                    if _support is not None and top < vt < vb < bottom and vb - vt >= typical * 2:
+                        budget -= len(run)
+                        if budget < 0:
+                            raise TooComplex
+                        middle_anchor = sum(vt - INTERSECT <= y <= vb + INTERSECT for y in run) >= 3
+                        if middle_anchor:
+                            middle_anchor, budget = _support(group, run, interior, budget)
                     if (min(vb, bottom) - max(vt, top) >= MIN_EDGE
                             and max(vt - top, bottom - vb) <= min(120, typical * 6)
-                            and (abs(vt - top) <= INTERSECT or abs(vb - bottom) <= INTERSECT)):
+                            and (abs(vt - top) <= INTERSECT or abs(vb - bottom) <= INTERSECT
+                                 or middle_anchor)):
                         result.append((vx, min(top, vt), max(bottom, vb)))
-    return merge_edges(result)
+    result = merge_edges(result)
+    return result if _open or _support is None else _open_outer_edges(
+        horizontal, result, _open=True, _budget=budget, _support=_support)
 
 
 def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str],
-              taken: frozenset[int] | set[int] = frozenset(), budget: list[int] | None = None
+              taken: frozenset[int] | set[int] = frozenset(), budget: list[int] | None = None,
+              owners: dict | None = None
               ) -> tuple[list[list[str | None]], set[int]]:
     """Text grid, plus the char indices of the glyphs it used.
 
@@ -374,6 +447,8 @@ def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str]
     its centre, so overlapping cells never repeat text, and glyphs in ``taken``
     (used by another table) are skipped. ``budget`` holds the steps left for the
     page's tables (MAX_TABLE_STEPS when None); TooComplex is raised when it runs out.
+    Optional ``owners`` receives each cell's exact glyph list for the word API;
+    it is transient and is never attached to serialized cells.
     """
     left = min(cell[0] for cell in cells)
     top = min(cell[1] for cell in cells)
@@ -395,6 +470,8 @@ def cell_rows(cells: Sequence[Cell], glyphs: Sequence[Glyph], raw: Sequence[str]
                    if x0 <= (g.x0 + g.x1) / 2 < x1 and g.index not in taken
                    and g.index not in used]
         used.update(g.index for g in members)
+        if owners is not None:
+            owners[x0, y0] = members
         texts[(x0, y0)] = text_block(members, raw) if members else ""
     tops = sorted({cell[1] for cell in cells})
     lefts = sorted({cell[0] for cell in cells})

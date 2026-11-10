@@ -1,0 +1,35 @@
+{
+  "method": "Actual masked JPEGs in pinned original CERN/NASA PDFs. Preserve rendered alpha, retain opaque JPEG bytes and reject pixel-budget violations before decode. Diverse small cases; no synthetic PDFs, full suite, full corpus or OCR.",
+  "input_sha256": {
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
+  },
+  "runtime_sha256": {"sailing_pdf/extraction.py": "39f4756ce749cb2c8f166458fe06803506683f1117ccd0f457efdc38ff52fc8f"},
+  "pytest_execution_counts": {
+    "web-real-jpeg-mask-initial.xml": 2,
+    "web-real-jpeg-mask-reference-recheck.xml": 1,
+    "web-real-jpeg-mask-reinforcement.xml": 3,
+    "web-real-jpeg-mask-alternate.xml": 1
+  },
+  "pytest_executions": 7,
+  "passed_executions": 6,
+  "historical_precondition_failures": 1,
+  "historical_failure_reason": "Assumed source aspect was preserved for CERN logo. Actual original is stretched, so compare alpha with an independently resized SMask reference rather than an exact source-size assertion.",
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_bundled_cases_passed": 5,
+  "alternate_cases_passed": 1,
+  "standalone_probes": {"candidate_metadata_pages": 2, "native_metadata_pages": 2, "independent_mask_reference_page_reads": 3, "selected_export_page_reads": 1},
+  "selected_export_source": "cern-poster",
+  "selected_export_image_indices": [0, 1, 5],
+  "masked_alpha_mean_absolute_errors": [0.008617216117216117, 0.0751547098852488],
+  "opaque_original_jpeg_bytes_preserved": true,
+  "source_size_and_total_budget_rejected_before_decode": true,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "observed_export_seconds": [0.03619589994195849, 0.0021741000236943364, 0.019860600004903972],
+  "general_speedup_claimed": false,
+  "report": "web-real-jpeg-masks-2026-10-31.md",
+  "remaining": ["JPEG orientation and Decode/color transformations", "Background-dependent blending semantics", "General complex masks and clipping", "Whole-document throughput and peak-resource generalization"]
+}

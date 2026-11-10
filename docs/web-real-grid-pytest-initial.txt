@@ -1,0 +1,26 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 34%]
+........................................................................ [ 46%]
+........................................................................ [ 57%]
+................................................F....................... [ 69%]
+........................................................................ [ 81%]
+........................................................................ [ 92%]
+..............................................                           [100%]
+================================== FAILURES ===================================
+___________ test_glyph_assignment_is_limited_across_the_page_tables ___________
+tests\test_tables.py:227: in test_glyph_assignment_is_limited_across_the_page_tables
+    assert len(opened[0].find_tables()) == 2
+E   AssertionError: assert 0 == 2
+E    +  where 0 = len(TableList([], warnings=('table_detection_failed',)))
+E    +    where TableList([], warnings=('table_detection_failed',)) = find_tables()
+E    +      where find_tables = <sailing_pdf.document.Page object at 0x000001E8F5D47050>.find_tables
+============================= slowest 5 durations =============================
+7.02s call     tests/test_web_real.py::test_published_visible_slide_footer_is_preserved[7]
+6.74s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[samsung-korean-70-text]
+6.15s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[nist-handbook-13-words]
+5.59s call     tests/test_native_geometry.py::test_enormous_native_page_with_stretched_type_stays_bounded_and_intact[1000000000-384]
+5.43s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[tempo-paired-pdf-7-text]
+=========================== short test summary info ===========================
+FAILED tests/test_tables.py::test_glyph_assignment_is_limited_across_the_page_tables
+1 failed, 621 passed in 204.84s (0:03:24)

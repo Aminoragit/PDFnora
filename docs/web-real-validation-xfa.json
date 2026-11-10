@@ -1,0 +1,95 @@
+{
+  "method": "One new unchanged official dynamic XFA original and three selected static controls; diverse small probes and related reinforcement, no full-corpus/suite rerun.",
+  "source_sha256": {
+    "sailing_pdf\\document.py": "6e21cf7bcb106e787f5e22ae71f0137d3ff59a81013b1a1a53a9d770648afcaf",
+    "sailing_pdf\\extraction.py": "1e8a4eb314e05f88220818aa307de0baab7bd516a770660025075da643ea49b9",
+    "sailing_pdf\\paper_columnfix.py": "d81ed6581abcabd9a574b3414cdafe0c7fc8232c55453baa4e5b42358d9237d9",
+    "sailing_pdf\\tables.py": "2eb5361869fb989a5e6ded33b90540b8f0654f89ff2d6f3b6eab329bd9ac5fd1",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_form_diagnostics.py": "2b0bd7d040eeafe717267148cbcbd066eeda44b17310121a2321c5cf1f1527c2",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_curved_lines.py": "aee94da9e8c0d56e3f0ef592db27a9ee184f1e313e56e271d657a8b48a8e85e4",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "ea093216adb97d4b4d013cff5d6e91762a2022bb5501db475a83a7ede19c87c0",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_panel_zones.py": "6bced256dc7bd068d0acfd1c1b32de759fc0d2f8d65282544784cba8d8b72884",
+    "sailing_pdf\\_native_plot_panels.py": "2ced44fe75cc9895916fb1f8511cbb494c7e4d802695c14a5def1a8284b025e2",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "b3145f848ef62b0a0db958105678bdb16c3997385f70f022faf7e2885a53a86a",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "ircc-imm5257e": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e",
+    "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+    "uscis-i9": "780f348c34df694bb0b4dbbfaf9f22b99b9757b80d16a37ba89aadf069597281",
+    "ipcc-synthesis": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6"
+  },
+  "tests": {
+    "related": 19,
+    "cli": 1,
+    "pure": 14,
+    "pypdfium2": 14,
+    "tables": 18
+  },
+  "pytest_case_executions_including_failures_and_retries": 83,
+  "selected_original_page_executions_before_after": 8,
+  "selected_text_word_coordinate_and_table_preservation": 4,
+  "xfa": {
+    "static_fallback_pages": 1,
+    "form_type": 2,
+    "packets": 10,
+    "static_text_characters": 680,
+    "kind_after": "unsupported_xfa",
+    "warning": "xfa_dynamic_content_not_extracted",
+    "dynamic_form_body_extracted": false
+  },
+  "static_xfaf_control": {
+    "form_type": 3,
+    "packets": 11,
+    "changed": false
+  },
+  "evidence_sha256": {
+    "web-real-xfa-corpus.json": "9976e37a739eb4b94c2d295dbb29c8cda7947d4830926cd1c5117c9dfc3fdffa",
+    "web-real-xfa-before.json": "cb4a7ab81d17f5bc3a9b2f50e4f7b30bf2213c21236e8657a38b775673b080e0",
+    "web-real-xfa-after.json": "392283f5f0d43d62bcf8a1cea835c62587e676a313fc60520e8cedf67a3d6a8c",
+    "web-real-xfa-related.txt": "790c1b59cfbc0c3d80de0378828e648cd0f14effb1418465e98e9be7bdf81d02",
+    "web-real-xfa-cli.txt": "3da0fd0cffa458354f5a4dfd8807566d9e67005f898df9b8ea2bcb2e3c3abee1",
+    "web-real-xfa-pure.txt": "4883dbaf5a3e2ea55d90d6f432971b95fb50c390652b9da29738d1eff2a70a76",
+    "web-real-xfa-pypdfium2.txt": "079ed969b112280459f86dd2b801b4e290feda528d9509d4a7e111dc04bde179",
+    "web-real-xfa-tables.txt": "a4420f6aa1d6272c50e5e22612c4abc542d21e27992508e1d51d2aa38500eb84",
+    "web-real-xfa-2026-10-30.md": "d926d6b46042c4cf1716ab2ec7b2d3261eda63210ae16f1545454e85853d4a14",
+    "assets/web-real-xfa-fallback-original.png": "e104067e721cfe551231b6fa62031a2119cf56fbfe6ab9b47d641dab3b96b396"
+  },
+  "artifact_sha256": {
+    "tests\\test_web_real.py": "d9eaeac5ca8e46b732979ee8729ac7f9e4c439fc7111807f0af4e2f6e1391dfc",
+    "docs\\guide.md": "d88c6e122a616260b550237fc643304b87298fcd25bfdff3a6daac8871a277d5",
+    "docs\\guide.en.md": "672a1816695206fb5e58ce1af19ce1d9fdbf85ffd0207668c37740988ee52d63",
+    "docs\\guide.ja.md": "aeaef701e6b2cf6cad53a30085e92b0ec1636a30237bb3a816ed9821ed835064",
+    "docs\\guide.zh-CN.md": "1d8a7e1ebfa014cfbc0441c02ca5267414a3d9789540679405e621e731dcc047",
+    "docs\\ocr-and-isolation.md": "0289d7565712039b9fa334a05c6b6d9fcab506f96a98518c2d51cefd9c2f595f"
+  },
+  "limitations": [
+    "Dynamic XFA layout/data/scripts remain unsupported; this change reports missing content and avoids futile OCR, not form-body recovery.",
+    "Page counts and rendered images may describe only a static fallback.",
+    "Small sample RSS-after-extraction is not peak RSS or whole-corpus performance."
+  ]
+}

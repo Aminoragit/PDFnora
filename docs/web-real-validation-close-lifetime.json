@@ -1,0 +1,21 @@
+{
+  "method": "One unchanged published PPTX-paired PDF, first-page geometry only. Diverse input-ownership and cleanup-failure checks; no generated PDFs, full suite, full corpus, or OCR.",
+  "source": "tempo-paired-pdf",
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "selected_pages": [1],
+  "standalone_before_probe_executions": 1,
+  "standalone_after_probe_executions": 1,
+  "pytest_executions": 3,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "cases": ["bytes input and transient page ownership", "mapped input weak-reference lifetime", "scratch-close failure cleanup of real main PDF"],
+  "retained_source_bytes_before": 11982988,
+  "retained_source_bytes_after": 0,
+  "runtime_sha256": {
+    "sailing_pdf/document.py": "52137ec84f5edb3eab4024359ae2a0e9fd9044cbca1508283504597af88d6f04",
+    "sailing_pdf/paper_columnfix.py": "27d987bfbbe87a31dc3822513bc9854027b432c9846ee4ffa2ddc43ae7f0e8ea"
+  },
+  "test_command": "C:\\Python315\\python.exe -m pytest tests/test_document_lifetime.py -q --junitxml=docs/web-real-close-lifetime-tests.xml",
+  "report": "web-real-close-lifetime-2026-10-30.md",
+  "limits": ["Python retained allocation is not process RSS", "No new reading-order or OCR accuracy claim", "Actual successful annotation-flattening path not re-executed", "Host-blocked tesserocr inference and dynamic XFA remain unverified or unsupported"]
+}

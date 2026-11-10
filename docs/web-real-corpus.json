@@ -1,0 +1,125 @@
+{
+  "method": "Real publicly published documents found by web search. No generated PDFs. Originals remain in an ignored local cache; this manifest does not grant redistribution rights.",
+  "sources": [
+    {
+      "id": "ipcc-synthesis",
+      "title": "IPCC AR6 Synthesis Report - Full Volume",
+      "publisher": "IPCC",
+      "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_FullVolume.pdf",
+      "landing": "https://www.ipcc.ch/report/ar6/syr/",
+      "filename": "ipcc-synthesis.pdf",
+      "purpose": "Scientific figures, maps, mathematical labels, multi-column prose and references",
+      "sha256": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+      "bytes": 4913496
+    },
+    {
+      "id": "samsung-korean",
+      "title": "Samsung Electronics Sustainability Report 2024 - Korean",
+      "publisher": "Samsung Electronics",
+      "url": "https://www.samsung.com/sec/sustainability/media/pdf/Samsung_Electronics_Sustainability_Report_2024_KOR.pdf",
+      "landing": "https://www.samsung.com/sec/sustainability/digital-library/sustainability-report/",
+      "filename": "samsung-korean.pdf",
+      "purpose": "Korean report with dense tables, infographics, mixed scripts and small notes",
+      "sha256": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+      "bytes": 3839654
+    },
+    {
+      "id": "boe-stability",
+      "title": "Financial Stability Report - July 2025",
+      "publisher": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2025/financial-stability-report-july-2025.pdf",
+      "landing": "https://www.bankofengland.co.uk/financial-stability-report/2025/july-2025",
+      "filename": "boe-stability.pdf",
+      "purpose": "Long financial report, dense charts, legends, footnotes and tables",
+      "sha256": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92",
+      "bytes": 3727970
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "title": "TEMPO Status - June 2014",
+      "publisher": "Smithsonian Astrophysical Observatory / NASA TEMPO",
+      "url": "https://www.cfa.harvard.edu/atmosphere/publications/KChance-AQAST-17jun2014.pdf",
+      "landing": "https://tempo.si.edu/presentations.html",
+      "filename": "tempo-paired.pdf",
+      "paired_source": "tempo-paired-pptx",
+      "purpose": "Published PDF paired with original PowerPoint, maps, diagrams and embedded images",
+      "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+      "bytes": 11982988
+    },
+    {
+      "id": "tempo-paired-pptx",
+      "title": "TEMPO Status - June 2014 - Original PPTX",
+      "publisher": "Smithsonian Astrophysical Observatory / NASA TEMPO",
+      "url": "https://www.cfa.harvard.edu/atmosphere/publications/KChance-AQAST-17jun2014.pptx",
+      "landing": "https://tempo.si.edu/presentations.html",
+      "filename": "tempo-paired.pptx",
+      "purpose": "Original OOXML evidence for exported shapes, tables, charts and slide text",
+      "sha256": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e",
+      "bytes": 12722482
+    },
+    {
+      "id": "nasa-geos",
+      "title": "NASA GEOS Composition Forecast: Overview, TEMPO Support, and Version 2 updates",
+      "publisher": "NASA / TEMPO DART",
+      "url": "https://tempo.si.edu/presentations/August2024/Oral/D1_1610_Knowland_GEOS-CF_eDAA.pdf",
+      "landing": "https://tempo.si.edu/presentations.html",
+      "filename": "nasa-geos.pdf",
+      "purpose": "Recent science presentation with multiple chart panels and maps",
+      "sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+      "bytes": 4084241
+    },
+    {
+      "id": "nasa-eclipse",
+      "title": "Total Solar Eclipse Training - Eclipse Essentials",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/wp-content/uploads/2024/02/welcomeandpart1-eclipse-essentials-1.pdf",
+      "landing": "https://science.nasa.gov/resource/total-solar-eclipse-training/",
+      "filename": "nasa-eclipse.pdf",
+      "purpose": "PowerPoint-style training material with photographs, diagrams and text overlays",
+      "sha256": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691",
+      "bytes": 10179274
+    },
+    {
+      "id": "cern-atlas",
+      "title": "ATLAS HLT tracking presentation",
+      "publisher": "CERN / ATLAS",
+      "url": "https://cds.cern.ch/record/2290541/files/ATL-DAQ-SLIDE-2017-924.pdf?version=1",
+      "landing": "https://cds.cern.ch/record/2290541",
+      "filename": "cern-atlas.pdf",
+      "purpose": "Technical presentation with plots, detector diagrams and mathematical labels"
+    },
+    {
+      "id": "cern-poster",
+      "title": "LHCC 2024 poster",
+      "publisher": "CERN / CMS",
+      "url": "https://indico.cern.ch/event/1474681/contributions/6219670/attachments/2967301/5220954/LHCC_2024_print.pdf",
+      "landing": "https://indico.cern.ch/event/1474681/",
+      "filename": "cern-poster.pdf",
+      "purpose": "Large-format PowerPoint poster with dense technical diagrams and small text",
+      "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+      "bytes": 5264003
+    },
+    {
+      "id": "nist-handbook",
+      "title": "Handbook for NBS Staff, NBSIR 86-3394",
+      "publisher": "National Bureau of Standards / NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3394.pdf",
+      "landing": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir86-3394.pdf",
+      "filename": "nist-handbook.pdf",
+      "purpose": "Original scanned technical handbook for real OCR testing",
+      "sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+      "bytes": 3734534
+    },
+    {
+      "id": "kdi-outlook",
+      "title": "KDI Economic Outlook - First Half 2024",
+      "publisher": "Korea Development Institute",
+      "url": "https://www.kdi.re.kr/file/download?atch_no=oXeLQ9f5kQgy5n9NhVDHjw%3D%3D",
+      "landing": "https://www.kdi.re.kr/research/economy?pub_no=18331",
+      "filename": "kdi-outlook.pdf",
+      "purpose": "Korean economic report with charts, tables and long-form text",
+      "sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+      "bytes": 23473279
+    }
+  ]
+}

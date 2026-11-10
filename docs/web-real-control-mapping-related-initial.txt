@@ -1,0 +1,32 @@
+.........................F............F...........                       [100%]
+================================== FAILURES ===================================
+_ test_published_lettered_panel_order_matches_native_analysis_and_public_words[auto] _
+tests\test_web_real.py:806: in test_published_lettered_panel_order_matches_native_analysis_and_public_words
+    assert analyze_page(native, 38, document.settings).markdown == result.text
+E   AssertionError: assert 'Summary for ... Policymakers' == 'Summary for ... Policymakers'
+E     
+E     Skipping 1546 identical leading characters in diff, use -v to show
+E     - ese are different ways to achieve net-zero CO2
+E     ?           ^^
+E     + ese are di erent ways to achieve net-zero CO2
+E     ?           ^
+E       ...
+E     
+E     ...Full output truncated (19 lines hidden), use '-vv' to show
+_ test_published_panel_explanations_do_not_merge_with_plot_ticks_and_annotations[auto] _
+tests\test_web_real.py:994: in test_published_panel_explanations_do_not_merge_with_plot_ticks_and_annotations
+    assert analyze_page(native, 38, document.settings).markdown == result.text
+E   AssertionError: assert 'Summary for ... Policymakers' == 'Summary for ... Policymakers'
+E     
+E     Skipping 1546 identical leading characters in diff, use -v to show
+E     - ese are different ways to achieve net-zero CO2
+E     ?           ^^
+E     + ese are di erent ways to achieve net-zero CO2
+E     ?           ^
+E       ...
+E     
+E     ...Full output truncated (19 lines hidden), use '-vv' to show
+=========================== short test summary info ===========================
+FAILED tests/test_web_real.py::test_published_lettered_panel_order_matches_native_analysis_and_public_words[auto]
+FAILED tests/test_web_real.py::test_published_panel_explanations_do_not_merge_with_plot_ticks_and_annotations[auto]
+2 failed, 48 passed, 250 deselected in 15.95s

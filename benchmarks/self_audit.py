@@ -365,7 +365,8 @@ def run(args, directory):
             "median_seconds": statistics.median(m["seconds"] for m in measurements),
             "max_tree_rss_mib": max(m["peak_tree_rss_mib"] for m in measurements)})
     source_hashes = {name: hashlib.sha256((ROOT / "sailing_pdf" / name).read_bytes()).hexdigest()
-                     for name in ("_human_order.py", "_ocr.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py",
+                     for name in ("_human_order.py", "_ocr.py", "_ocr_geometry.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py",
+                                  "_native.c", "_native_geometry.py", "paper_columnfix.py", "_reading_order.py",
                                   "tables.py", "extraction.py", "document.py", "_ocr_runtime.py", "_tesseract.py")}
     from sailing_pdf._ocr_runtime import command, TESSDATA
     from sailing_pdf import Settings

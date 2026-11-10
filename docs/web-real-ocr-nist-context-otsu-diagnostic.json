@@ -1,0 +1,44 @@
+{
+  "source_crop_sha256": "263f6a7ed53eb01f75796a0ccb565b6db08f441c3a933d6b70ab59189eb1d70e",
+  "threshold": 155,
+  "processed_sha256": "ae96df09c336a16ed3807f7943f5a2b6b62c2dcc35f16ff7b0209c0898f46184",
+  "code": 0,
+  "rows": [
+    {
+      "text": "Aecess",
+      "confidence": 81.444427
+    },
+    {
+      "text": "to",
+      "confidence": 96.047813
+    },
+    {
+      "text": "the",
+      "confidence": 96.047813
+    },
+    {
+      "text": "journals",
+      "confidence": 96.435471
+    },
+    {
+      "text": "in",
+      "confidence": 95.964363
+    },
+    {
+      "text": "the",
+      "confidence": 96.611649
+    },
+    {
+      "text": "collections",
+      "confidence": 95.927406
+    },
+    {
+      "text": "of",
+      "confidence": 94.709183
+    },
+    {
+      "text": "the",
+      "confidence": 94.709183
+    }
+  ]
+}

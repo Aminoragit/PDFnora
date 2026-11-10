@@ -1,0 +1,86 @@
+{
+  "method": "One shared parent/child deadline with pinned real input and frozen actual table JSON; real PNG bytes for file transport faults; actual IRCC isolated export control. Controlled clock/fault cases are not PDF accuracy tests.",
+  "report": "web-real-isolated-publication-2026-11-02.md",
+  "completed_task_ids": [
+    "RES-01",
+    "ISO-03",
+    "ISO-05"
+  ],
+  "partial_task_ids": [
+    "RES-02",
+    "RES-05",
+    "RES-06",
+    "RES-08",
+    "ISO-01",
+    "ISO-04",
+    "API-02",
+    "API-06"
+  ],
+  "runtime_source_sha256": {
+    "sailing_pdf/_isolated.py": "8e7d15f0d86430ec7f0239ec6ac242f6895f42ed3d9463b82b1beef294096a3b",
+    "sailing_pdf/_result_validation.py": "19e7daff4d40c18a6b48bc2e101c8a6ad85b7e9d6499ad68a3041ad1c690323d",
+    "sailing_pdf/paper_columnfix.py": "7db72d96cb5e3b5141c7368482a41af8dd524cdccaf4d1e49e0b42ac44321742"
+  },
+  "test_sources_sha256": {
+    "tests/test_real_isolated_deadline.py": "b4e195c6a50db004198cf9144b01d882f32f38ab65fc065a0404d50b0fb579ed",
+    "tests/test_real_isolated_publish.py": "c04a7daca69a262aa68085700633bed84ffd6ed5f26bdfa10704be9724cab1f4",
+    "tests/test_real_worker_result_validation.py": "d8b486834a6f6f7b449d9b148a30d101fc978fe70284b152628b738a63cfafa8"
+  },
+  "reference": "web-real-worker-result-reference.json",
+  "reference_sha256": "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab",
+  "asset_payload": "assets/tempo-poster-pdf-original.png",
+  "asset_payload_sha256": "0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b",
+  "asset_payload_is_page_render_reference": false,
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "ircc-imm5257e": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
+  },
+  "junit_files": [
+    "web-real-isolated-deadline-before.xml",
+    "web-real-isolated-deadline-after.xml",
+    "web-real-isolated-publish.xml",
+    "web-real-isolated-publish-public.xml",
+    "web-real-worker-dpi-before.xml",
+    "web-real-worker-dpi-after.xml"
+  ],
+  "junit_counts": {
+    "tests": 18,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 18,
+  "passed_executions": 16,
+  "resolved_actual_failures": 2,
+  "unique_final_cases": 14,
+  "controlled_preparation_seconds": 4,
+  "controlled_initial_timeout_seconds": 10,
+  "controlled_remaining_worker_timeout_seconds": 6,
+  "stream_timeout_stops_after_one_read": true,
+  "caller_stream_not_closed": true,
+  "serialized_and_decoded_expiry_prevents_publish": true,
+  "cancel_deadline_and_json_limit_remove_only_owned_files": true,
+  "concurrent_writer_collision_file_preserved": true,
+  "invalid_asset_path_refused_before_output_creation": true,
+  "unicode_json_and_markdown_roundtrip_match": true,
+  "actual_pdf_page_extractions": 2,
+  "actual_page_image_preparations": 2,
+  "actual_new_model_batches": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "host_platform": "Windows x64",
+  "full_api_hard_deadline_proven": false,
+  "whole_process_tree_memory_proven": false,
+  "other_os_publication_executed": false,
+  "completion_proven": false,
+  "static_checks": {
+    "ruff_E9_F": "passed",
+    "scoped_diff_whitespace": "passed"
+  },
+  "remaining": [
+    "A running parent read/write/serialization/cleanup call is not preempted",
+    "Whole-API wall bound, POSIX aggregate memory and OS-specific descendant cleanup remain incomplete",
+    "Failure rollback is not atomic visibility to concurrent readers",
+    "Real IRCC is a static XFA fallback, not dynamic content recovery"
+  ]
+}

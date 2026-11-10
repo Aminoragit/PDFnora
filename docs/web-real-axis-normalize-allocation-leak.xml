@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.403" timestamp="2026-11-01T13:39:54.533832+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_axis_buffer_lifetime" name="test_actual_subscript_normalization_preserves_pixels_and_cleans_failure[composite_failure]" time="0.139"><failure message="Failed: DID NOT RAISE OSError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000018190864FC0&gt;
+original_axis = (&lt;PIL.Image.Image image mode=L size=1584x1224 at 0x18190864E90&gt;, (54.45, 341.6504854368932, 266.31, 82.19417475728156))
+case = 'composite_failure'
+
+    @pytest.mark.parametrize('case',['pixels','composite_failure'])
+    def test_actual_subscript_normalization_preserves_pixels_and_cleans_failure(monkeypatch,original_axis,case):
+        image,_axis=original_axis
+        with closing(image.crop((40,560,66,670))) as crop, closing(crop.rotate(270,expand=True,fillcolor=255)) as source:
+            pixels=source.tobytes()
+            if case=='pixels':
+                record=json.loads((Path(__file__).resolve().parents[1]/'docs/web-real-axis-normalize-baseline.json').read_text())
+                assert record['sha256'] in {hashlib.sha256(record['source'].encode()).hexdigest(),
+                    hashlib.sha256(record['source'].replace('\n','\r\n').encode()).hexdigest()}
+                module=types.ModuleType('sailing_pdf._axis_normalize_baseline')
+                module.__package__='sailing_pdf'
+                exec(compile(record['source'],'&lt;axis-normalization-baseline&gt;','exec'),module.__dict__)
+                before=module._normalize(source)
+                assert before is not None and before[2] is not None
+                expected=(before[0].size,before[0].tobytes(),before[1],before[2][0].tobytes(),before[2][1])
+                before[0].close()
+                before[2][0].close()
+            buffers=[]
+            for owner,name in [(Image,'new'),(Image.Image,'filter'),(Image.Image,'copy'),(Image.Image,'crop'),(Image.Image,'resize')]:
+                original=getattr(owner,name)
+    
+                def capture(*args,_original=original,**kwargs):
+                    direct=sys._getframe(1).f_globals is axes.__dict__
+                    result=_original(*args,**kwargs)
+                    if direct:
+                        buffers.append(result)
+                    return result
+    
+                monkeypatch.setattr(owner,name,capture)
+            if case=='composite_failure':
+                def fail(*args,**kwargs):
+                    raise OSError('controlled composite allocation failure')
+                monkeypatch.setattr(Image,'composite',fail)
+&gt;               with pytest.raises(OSError,match='controlled composite'):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               Failed: DID NOT RAISE OSError
+
+tests\test_real_axis_buffer_lifetime.py:145: Failed</failure></testcase></testsuite></testsuites>

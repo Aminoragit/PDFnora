@@ -1,0 +1,127 @@
+{
+  "before": {
+    "files": [
+      {
+        "name": "image-23062381fb985d561a9ef7921cc8eb8ebf5a32fe58ed509fa61bcb2e6533acaf.png",
+        "bytes": 201349,
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      {
+        "name": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+        "bytes": 44561,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-7ed52b62ebff3d9638e2b22cb8708e7497015e14d96cd8b4f454997996bb75a4.png",
+        "bytes": 201342,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-b80100bea5060b99fcda50324bd043bef8c5817cb92b7f4a08150c239e61bf01.png",
+        "bytes": 225543,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-bf5124980fd2b400a4cc87e546f2eaa36928f64b55443fb21b2bebc0bdfe840e.png",
+        "bytes": 45022,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+        "bytes": 115341,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-e62edb123689e2c893b66184189c3d74dfe8371874a4178f181462bb5c209e77.png",
+        "bytes": 215398,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-ebb622128cd0fc2a6f0c5baaf318c777f29a65604b8f18c0345dc4c90d23110c.png",
+        "bytes": 117628,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-f88cafd007b0dd4277ffebe39de24a33f2bdc79b18ffdd8d184d7f9d114df1bb.png",
+        "bytes": 226704,
+        "alpha_range": [
+          255,
+          255
+        ]
+      }
+    ],
+    "bytes": 1392888
+  },
+  "after": {
+    "files": [
+      {
+        "name": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+        "bytes": 44561,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+        "bytes": 216077,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-c270f376b72d66e71ea9fa0acdcf62f449d638fcb73e166ec5686977c68594e0.png",
+        "bytes": 159305,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+        "bytes": 115341,
+        "alpha_range": [
+          255,
+          255
+        ]
+      },
+      {
+        "name": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+        "bytes": 223422,
+        "alpha_range": [
+          255,
+          255
+        ]
+      }
+    ],
+    "bytes": 758706
+  },
+  "runtime_sha256": {
+    "sailing_pdf/extraction.py": "0251649918e826b3ed44d1e1ab5e7bac90ea79cf0d0854d4b41b229f0be1b382"
+  }
+}

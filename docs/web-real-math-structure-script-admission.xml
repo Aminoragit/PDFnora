@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.112" timestamp="2026-11-01T16:26:25.891525+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_structure" name="test_unverified_mixed_script_text_is_not_rewritten" time="0.013" /></testsuite></testsuites>

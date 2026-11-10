@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-29T02:11:09.492904+00:00",
+  "sources": [
+    {
+      "id": "ipcc-synthesis",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\ipcc-synthesis.pdf",
+      "bytes": 4913496,
+      "sha256": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6"
+    },
+    {
+      "id": "samsung-korean",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\samsung-korean.pdf",
+      "bytes": 3839654,
+      "sha256": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0"
+    },
+    {
+      "id": "boe-stability",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\boe-stability.pdf",
+      "bytes": 3727970,
+      "sha256": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92"
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\tempo-paired.pdf",
+      "bytes": 11982988,
+      "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
+    },
+    {
+      "id": "tempo-paired-pptx",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\tempo-paired.pptx",
+      "bytes": 12722482,
+      "sha256": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+    },
+    {
+      "id": "nasa-geos",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\nasa-geos.pdf",
+      "bytes": 4084241,
+      "sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
+    },
+    {
+      "id": "nasa-eclipse",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\nasa-eclipse.pdf",
+      "bytes": 10179274,
+      "sha256": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691"
+    },
+    {
+      "id": "cern-atlas",
+      "status": "unavailable",
+      "error": "ValueError: not_a_pdf_response"
+    },
+    {
+      "id": "cern-poster",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\cern-poster.pdf",
+      "bytes": 5264003,
+      "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610"
+    },
+    {
+      "id": "nist-handbook",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\nist-handbook.pdf",
+      "bytes": 3734534,
+      "sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41"
+    },
+    {
+      "id": "kdi-outlook",
+      "status": "downloaded",
+      "path": "D:\\sailing_pdf\\.venv\\web-real-corpus\\kdi-outlook.pdf",
+      "bytes": 23473279,
+      "sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05"
+    }
+  ]
+}

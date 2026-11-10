@@ -1,0 +1,51 @@
+{
+  "source": "cern-poster",
+  "page": 1,
+  "image_index": 8,
+  "input_sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+  "original_jpeg_sha256": "e8bdc38517634a8589b33057692c2398ae71ff843568704b70811d191cdd889e",
+  "source_size": [
+    286,
+    395
+  ],
+  "image_matrix": [
+    0.0,
+    -212.53375244140625,
+    326.3695373535156,
+    0.0,
+    599.447998046875,
+    1200.4736328125
+  ],
+  "output_size": [
+    440,
+    286
+  ],
+  "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-oriented-qqqizlr4\\image-d26625d940da908db1ec940e41c2ea024b97e14bc678b703423519cfaff22c3f.png",
+  "output_bytes": 55202,
+  "block_box": [
+    599.447998046875,
+    2169.5263671875,
+    925.8175048828125,
+    2382.0601196289062
+  ],
+  "rgb_mae": {
+    "clockwise": [
+      0.20802606484424666,
+      0.208375715193897,
+      0.20906706929434202
+    ],
+    "opposite": [
+      62.4417514303878,
+      62.43003814367451,
+      62.51308804831532
+    ]
+  },
+  "seconds": 0.03017289994750172,
+  "warnings": [],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "runtime_sha256": {
+    "sailing_pdf/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"
+  }
+}

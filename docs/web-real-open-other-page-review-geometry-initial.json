@@ -1,0 +1,709 @@
+{
+  "method": "Same current runtime with prior anchored-side algorithm vs extension. Prior normalized body hash must reproduce; exact character multiset is compared independently of order. Original pages are rendered for visual review.",
+  "sources": [
+    {
+      "source": "ipcc-synthesis",
+      "page": 33,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "e956a976acdf15650fa6335a9b6fd00b72db570bf42801c25bf78a27f2fa4c4f",
+          "characters": 3225,
+          "multiset_sha256": "11a89c58ab33f7eb85374a56fda11e50d9906ad01a8ee161a883b57efba3d5b8",
+          "tables": [
+            {
+              "box": [
+                279.79178639820645,
+                202.6933055394888,
+                449.3929103504527,
+                288.699079649789
+              ],
+              "rows": 6,
+              "columns": 16,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  | • • |  | \n |  |  |  |  |  | • • |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  |  |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  | • • • |  |  |  |  |  |  | • • |  | \n |  |  | • • •• • • • |  |  | • • • • |  |  |  | • • • |  |  |  |  | "
+            },
+            {
+              "box": [
+                177.71217139561972,
+                358.75505932047963,
+                319.93962597846985,
+                444.6296854019165
+              ],
+              "rows": 6,
+              "columns": 11,
+              "text": " |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  | • |  | • • | \n | • • |  | • |  | • |  | • |  |  | \n | • |  | • |  | • |  | • • |  | • | \n | • |  | • • • |  | • • |  |  |  | • | \n | • • • |  | • • • |  | • • • |  | • • • |  | • • • | "
+            },
+            {
+              "box": [
+                380.6993070311016,
+                358.75505932047963,
+                521.2734985351562,
+                444.6296854019165
+              ],
+              "rows": 6,
+              "columns": 11,
+              "text": " |  |  |  |  |  |  |  |  | • | \n |  |  | • • • |  | • • • |  | • • |  | • • | \n |  |  | • • • |  | • • • |  | • • |  |  | \n | • |  |  |  |  |  |  |  | • | \n | • • • |  | • • |  | • |  | • |  | • | \n | • • • •• • • |  | • |  | • • • |  | • • |  |  | "
+            },
+            {
+              "box": [
+                267.38460273742675,
+                643.9395682017008,
+                329.1314378465925,
+                712.782341003418
+              ],
+              "rows": 5,
+              "columns": 5,
+              "text": " |  |  |  | \n | • • |  |  | \n | • |  | • • • | \n | • • |  |  | \n | • • • • |  | • • • • | "
+            }
+          ],
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ]
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "5d99329790e984fb9797c3b5ae52e6e7799317ba3ae6b3f120bf39444e09eadc",
+          "characters": 3225,
+          "multiset_sha256": "11a89c58ab33f7eb85374a56fda11e50d9906ad01a8ee161a883b57efba3d5b8",
+          "tables": [
+            {
+              "box": [
+                279.79178639820645,
+                202.6933055394888,
+                449.3929103504527,
+                288.699079649789
+              ],
+              "rows": 6,
+              "columns": 16,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  | • • |  | \n |  |  |  |  |  | • • |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  |  |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  | • • • |  |  |  |  |  |  | • • |  | \n |  |  | • • •• • • • |  |  | • • • • |  |  |  | • • • |  |  |  |  | "
+            },
+            {
+              "box": [
+                168.11199951171875,
+                358.75505932047963,
+                330.0449565705799,
+                444.6296854019165
+              ],
+              "rows": 7,
+              "columns": 13,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  | \n\n |  |  |  |  |  |  |  | • |  | • • |  | •\n |  | • • |  | • |  | • |  | • |  |  |  | • •\n |  | • |  | • |  | • |  | • • |  | • |  | \n |  | • |  | • • • |  | • • |  |  |  | • |  | \n |  | • • • |  | • • • |  | • • • |  | • • • |  | • • • |  | • •"
+            },
+            {
+              "box": [
+                380.6993070311016,
+                358.75505932047963,
+                536.8679911295573,
+                444.6296854019165
+              ],
+              "rows": 6,
+              "columns": 12,
+              "text": " |  |  |  |  |  |  |  |  | • |  | • •\n |  |  | • • • |  | • • • |  | • • |  | • • |  | • •\n |  |  | • • • |  | • • • |  | • • |  |  |  | \n | • |  |  |  |  |  |  |  | • |  | •\n | • • • |  | • • |  | • |  | • |  | • |  | • •\n | • • • •• • • |  | • |  | • • • |  | • • |  |  |  | "
+            },
+            {
+              "box": [
+                255.62000226974487,
+                643.9395682017008,
+                342.1621110704211,
+                712.782341003418
+              ],
+              "rows": 5,
+              "columns": 7,
+              "text": " |  | \n |  | • • |  | \n |  | • |  | • • • |  | \n |  | • • |  |  |  | \n |  | • • • • |  | • • • • |  | • • • •"
+            }
+          ],
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "33d08f4b7ef7f2bae16ac81c36efc6c028a1061fffb5d726697017fd8760eb0b",
+          "characters": 1552,
+          "multiset_sha256": "9ea17440fae81388e820f27cd410f93ad3690fe89e8521f0cc00a164ca078cce",
+          "tables": [
+            {
+              "box": [
+                92.88258223100142,
+                127.63397216796875,
+                334.31199512635357,
+                359.3192367553711
+              ],
+              "rows": 6,
+              "columns": 6,
+              "text": "a) Net glo a) Net glo gas (GH | bal greenh bal greenh G) emissio | ouse ouse ns |  | \ngas (GH | G) emissio 2019 emissions 12% higher tha | ns were n 2010 | IImmpplleemmeenn | tteeddppoolliicciieess\n | Natio Cont rang | nally Determ ributions (ND e in 2030 | ined Cs) | \n |  |  |  | \nnet zero |  | LLimimit i LLimimitit w wa | twwaarrmmin inggtto arrmminingg to 1 | o22°°CC\n |  |  | to 1.. | 55°°CC"
+            },
+            {
+              "box": [
+                375.2142059326172,
+                414.4620056152344,
+                522.927001953125,
+                533.6392440795898
+              ],
+              "rows": 7,
+              "columns": 7,
+              "text": " |  | Illustrative Mitigation Pathways (IMPs)\n\n |  |  |  | these are di erent ways to achieve net-zero CO2\n\n |  |  |  |  |  | \n9n 1o 0s i 2r a p |  | D P n L S e S g - - R G e P P - - N M M P\nm o c |  | P - I I M M P I I M I"
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "670d0e09c21c72d026b0d4f44ed542bd56a64a3d17c719d48f8afa013321d4e8",
+          "characters": 1552,
+          "multiset_sha256": "9ea17440fae81388e820f27cd410f93ad3690fe89e8521f0cc00a164ca078cce",
+          "tables": [
+            {
+              "box": [
+                92.88258223100142,
+                127.63397216796875,
+                334.31199512635357,
+                359.3192367553711
+              ],
+              "rows": 6,
+              "columns": 6,
+              "text": "a) Net glo a) Net glo gas (GH | bal greenh bal greenh G) emissio | ouse ouse ns |  | \ngas (GH | G) emissio 2019 emissions 12% higher tha | ns were n 2010 | IImmpplleemmeenn | tteeddppoolliicciieess\n | Natio Cont rang | nally Determ ributions (ND e in 2030 | ined Cs) | \n |  |  |  | \nnet zero |  | LLimimit i LLimimitit w wa | twwaarrmmin inggtto arrmminingg to 1 | o22°°CC\n |  |  | to 1.. | 55°°CC"
+            },
+            {
+              "box": [
+                92.88258223100142,
+                381.6180114746094,
+                334.31199512635357,
+                605.9929962158203
+              ],
+              "rows": 9,
+              "columns": 5,
+              "text": " |  |  |  | \nb) Net glo | bal CO2 em | issions |  | \n |  |  |  | \n |  |  |  | \n |  |  |  | \nnet zero |  |  |  | \n00 2020 2040 2060 2080 21\nc) Global | methane (C | H4) emissi | ons | \nnet zero |  |  |  | "
+            },
+            {
+              "box": [
+                375.2142059326172,
+                414.4620056152344,
+                522.927001953125,
+                533.6392440795898
+              ],
+              "rows": 7,
+              "columns": 7,
+              "text": " |  | Illustrative Mitigation Pathways (IMPs)\n\n |  |  |  | these are di erent ways to achieve net-zero CO2\n\n |  |  |  |  |  | \n9n 1o 0s i 2r a p |  | D P n L S e S g - - R G e P P - - N M M P\nm o c |  | P - I I M M P I I M I"
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "source": "ipcc-synthesis",
+      "page": 91,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "c8277d293891992ec7739869e64b669e6d78f5a8145ac74ed7cd7d2e783dab0a",
+          "characters": 2466,
+          "multiset_sha256": "662fb4fa0edf51713d7b4aa13a6a6d24aa58237a8b30aaeabc3599d3e9936e38",
+          "tables": [
+            {
+              "box": [
+                278.86406510216847,
+                128.12644828110933,
+                471.66636362942785,
+                225.8979847771781
+              ],
+              "rows": 6,
+              "columns": 16,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  | • • |  | \n |  |  |  |  |  | • • |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  |  |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  | • • • |  |  |  |  |  |  | • • |  | \n |  |  | • • •• • • • |  |  | • • • • |  |  |  | • • • |  |  |  |  | "
+            },
+            {
+              "box": [
+                162.81950171788534,
+                305.53793734149076,
+                324.503755569458,
+                403.1604995727539
+              ],
+              "rows": 6,
+              "columns": 10,
+              "text": " |  |  |  |  |  |  |  |  | \n |  |  |  |  |  | • |  | • • | \n | • • | • • |  | • • |  | • • |  |  | \n | • |  |  |  |  | • |  | • | \n | • | • • • |  | • • |  |  |  | • | \n | • • • | • • • |  | • • • |  | • • • |  | • • • | "
+            },
+            {
+              "box": [
+                392.28986403147377,
+                305.53793734149076,
+                553.3810119628906,
+                403.1604995727539
+              ],
+              "rows": 7,
+              "columns": 12,
+              "text": " |  |  |  |  |  |  |  |  |  | • | \n |  |  |  | • • • |  | • • • |  | • • |  | • • | \n\n |  |  |  | • • • |  | • • • |  | • • |  |  | \n |  | • |  |  |  |  |  |  |  | • | \n |  | • • • |  | • • |  | • |  | • |  | • | \n |  | • • • •• • • |  | • |  | • • • |  | • • |  |  | "
+            },
+            {
+              "box": [
+                264.7589935302734,
+                629.7367366154989,
+                334.95299550465177,
+                707.9972413380941
+              ],
+              "rows": 5,
+              "columns": 5,
+              "text": " |  |  |  | \n | • • |  |  | \n | • |  | • • • | \n | • • |  |  | \n | • • • • |  | • • • • | "
+            }
+          ],
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text",
+            "reading_order_relaxed_split"
+          ]
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "2a1b75d1b87cbfd0c1e0d9a5a38041947b63aa1050c7191a1bcdc5e7751bcd68",
+          "characters": 2466,
+          "multiset_sha256": "662fb4fa0edf51713d7b4aa13a6a6d24aa58237a8b30aaeabc3599d3e9936e38",
+          "tables": [
+            {
+              "box": [
+                278.86406510216847,
+                128.12644828110933,
+                471.66636362942785,
+                225.8979847771781
+              ],
+              "rows": 6,
+              "columns": 16,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  | • • |  | \n |  |  |  |  |  | • • |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  |  |  |  |  | • • |  |  | • |  | \n |  |  | • • |  |  | • • • |  |  |  |  |  |  | • • |  | \n |  |  | • • •• • • • |  |  | • • • • |  |  |  | • • • |  |  |  |  | "
+            },
+            {
+              "box": [
+                151.906005859375,
+                305.53793734149076,
+                338.0690002441406,
+                403.1604995727539
+              ],
+              "rows": 7,
+              "columns": 12,
+              "text": " |  |  |  |  |  |  |  |  |  |  | \n\n |  |  |  |  |  |  | • |  | • • |  | •\n |  | • • | • • |  | • • |  | • • |  |  |  | • •\n |  | • |  |  |  |  | • |  | • |  | \n |  | • | • • • |  | • • |  |  |  | • |  | \n |  | • • • | • • • |  | • • • |  | • • • |  | • • • |  | • •"
+            },
+            {
+              "box": [
+                387.8710021972656,
+                305.53793734149076,
+                568.927001953125,
+                403.1604995727539
+              ],
+              "rows": 7,
+              "columns": 14,
+              "text": " |  |  |  |  |  |  |  |  |  | • |  | • •\n |  |  |  | • • • |  | • • • |  | • • |  | • • |  | • •\n\n |  |  |  | • • • |  | • • • |  | • • |  |  |  | \n |  |  | • |  |  |  |  |  |  |  | • |  | •\n |  |  | • • • |  | • • |  | • |  | • |  | • |  | • •\n |  | • • • •• • • |  | • |  | • • • |  | • • |  |  |  | "
+            },
+            {
+              "box": [
+                78.82925033569336,
+                478.16700744628906,
+                211.41620934445316,
+                574.8345067138434
+              ],
+              "rows": 7,
+              "columns": 2,
+              "text": " | \nlow- stor | likelihood, high impact yline, including ice-sheet\n\ninst | ability processes\n | \n | \n | "
+            },
+            {
+              "box": [
+                251.38549327850342,
+                629.7367366154989,
+                349.7664445241292,
+                707.9972413380941
+              ],
+              "rows": 5,
+              "columns": 7,
+              "text": " |  | \n |  | • • |  | \n |  | • |  | • • • |  | \n |  | • • |  |  |  | \n |  | • • • • |  | • • • • |  | • • • •"
+            }
+          ],
+          "warnings": [
+            "duplicate_text_removed",
+            "overlapping_text",
+            "reading_order_relaxed_split"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ipcc-synthesis",
+      "page": 92,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "f4604b21ae4fb6378b5411c9d76286d8c09c9729fef085c7176cdc89fd0cb91a",
+          "characters": 4904,
+          "multiset_sha256": "c9fdb04e2c2594a0dee37fa03d004b6c12f3a9dd64d1f9a15f0d94ee4c9dbe20",
+          "tables": [
+            {
+              "box": [
+                368.51540699005125,
+                151.46849822998047,
+                508.5627498626709,
+                229.71285574776786
+              ],
+              "rows": 5,
+              "columns": 7,
+              "text": " | • |  |  |  |  | \n | • • |  | • • • |  | • • • | \n | • • |  | • |  | • • | \n |  |  | • • |  | • | \n | • • • |  | • • • |  | • • | "
+            },
+            {
+              "box": [
+                368.51540699005125,
+                284.55699412027997,
+                546.315995649858,
+                362.7979997907366
+              ],
+              "rows": 5,
+              "columns": 9,
+              "text": " | • |  |  |  | • |  |  | \n | • • |  | • • |  | • |  | • • | \n | • • • |  | • • • |  | • |  | • • | \n |  |  | • |  | • • |  | • • | \n | • • • |  | • |  | • • • |  |  | "
+            },
+            {
+              "box": [
+                368.51540699005125,
+                419.4635925292969,
+                546.315995649858,
+                497.7095642089844
+              ],
+              "rows": 5,
+              "columns": 9,
+              "text": " |  |  |  |  | • |  |  | \n |  |  | • |  | • |  | • | \n |  |  | • |  | • • |  | • | \n | • • |  | • • |  |  |  | • | \n | • • • • •• • • |  | • • • • |  | • • • |  | • • | "
+            },
+            {
+              "box": [
+                368.51540699005125,
+                568.4031689961752,
+                546.315995649858,
+                646.7035718645368
+              ],
+              "rows": 5,
+              "columns": 9,
+              "text": " |  |  | • • • |  | • |  |  | \n |  |  | • • |  | • |  | • • | \n | • • |  |  |  |  |  | • • | \n | • |  | • • |  |  |  |  | \n | • • • • • |  |  |  | • • |  | • • | "
+            }
+          ],
+          "warnings": [
+            "overlapping_text"
+          ]
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "464187c4ca795db7bea7538552a47f36ff519af6da994428d4aa09f7d340e341",
+          "characters": 4904,
+          "multiset_sha256": "c9fdb04e2c2594a0dee37fa03d004b6c12f3a9dd64d1f9a15f0d94ee4c9dbe20",
+          "tables": [
+            {
+              "box": [
+                352.2510070800781,
+                151.46849822998047,
+                556.3100128173828,
+                229.71285574776786
+              ],
+              "rows": 5,
+              "columns": 9,
+              "text": " |  | • |  |  |  |  |  | \n |  | • • |  | • • • |  | • • • |  | \n |  | • • |  | • |  | • • |  | • • •\n |  |  |  | • • |  | • |  | • •\n |  | • • • |  | • • • |  | • • |  | •"
+            },
+            {
+              "box": [
+                352.2510070800781,
+                284.55699412027997,
+                556.3100128173828,
+                362.7979997907366
+              ],
+              "rows": 5,
+              "columns": 11,
+              "text": " |  | • |  |  |  | • |  |  |  | • •\n |  | • • |  | • • |  | • |  | • • |  | •\n |  | • • • |  | • • • |  | • |  | • • |  | • •\n |  |  |  | • |  | • • |  | • • |  | \n |  | • • • |  | • |  | • • • |  |  |  | • • •"
+            },
+            {
+              "box": [
+                352.2510070800781,
+                419.4635925292969,
+                556.3100128173828,
+                497.7095642089844
+              ],
+              "rows": 5,
+              "columns": 11,
+              "text": " |  |  |  |  |  | • |  | •\n |  |  |  | • |  | • |  | • |  | \n |  |  |  | • |  | • • |  | • |  | • • •\n |  | • • |  | • • |  |  |  | • |  | \n |  | • • • • •• • • |  | • • • • |  | • • • |  | • • |  | • • • •"
+            },
+            {
+              "box": [
+                352.2510070800781,
+                568.4031689961752,
+                556.3100128173828,
+                646.7035718645368
+              ],
+              "rows": 5,
+              "columns": 11,
+              "text": " |  |  |  | • • • |  | • |  |  |  | • •\n |  |  |  | • • |  | • |  | • • |  | \n |  | • • |  |  |  |  |  | • • |  | • •\n |  | • |  | • • |  |  |  |  |  | •\n |  | • • • • • |  |  |  | • • |  | • • |  | • •"
+            }
+          ],
+          "warnings": [
+            "overlapping_text"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "ipcc-synthesis",
+      "page": 96,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "405dd802bde6c651528ddda5278f5fe701cce6bac05bc99b26f08a8c2b0c3b5f",
+          "characters": 1609,
+          "multiset_sha256": "d3bcb842d61e7c6081fe1a8c6ebe6130016d8f51c7060597ed9730caedc21a11",
+          "tables": [
+            {
+              "box": [
+                94.8600565592448,
+                64.2760009765625,
+                537.8897552490234,
+                446.2575170403816
+              ],
+              "rows": 20,
+              "columns": 19,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  | \nthis can be chronic high Unavoidable sea level rise will cause: tide flooding and extreme flooding during storms |  |  |  |  |  | e g n a | \n |  |  |  |  |  | r o i r a n e | \nLosses of coastal Groundwater Flooding and damages |  |  |  |  |  | c s s n o i s s | \necosystems and salinisation to coastal infrastructure ecosystem services |  |  |  |  |  | i m e h g i | \nThese cascade into risks to: livelihoods, settlements, health, well-being, food and water security and cultural values. |  |  |  |  |  | h y r e v | \n\n |  |  |  |  |  |  |  |  | e g n |  | \nBy 2050: | sea level rise by 2100 | likely ranges of sea level rise |  |  |  | a r o i r a n |  | \n\n | Extreme sea level events that 1 billion occured once per century will be |  | depends on the emissions scenario |  |  |  |  |  | e c s s n o i |  | \n |  | \n | people exposed 20-30 times more frequent |  | very high |  |  |  |  |  |  |  | s s i m e | \n\n |  | high intermediate low very low |  |  |  |  |  |  |  |  |  | w o l | \n |  |  |  |  | \nObserved |  |  |  |  | "
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "42bd5241a78d0db9bb21a4de546336406f161fb2c923f56c96ef8251c160969c",
+          "characters": 1609,
+          "multiset_sha256": "d3bcb842d61e7c6081fe1a8c6ebe6130016d8f51c7060597ed9730caedc21a11",
+          "tables": [
+            {
+              "box": [
+                70.25,
+                64.2760009765625,
+                537.8897552490234,
+                446.2575170403816
+              ],
+              "rows": 22,
+              "columns": 20,
+              "text": " |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \n |  |  |  |  |  |  | \nthis can be chronic high Unavoidable sea level rise will cause: tide flooding and extreme 5m flooding during storms Losses of coastal Groundwater Flooding and damages 4m ecosystems and salinisation to coastal infrastructure ecosystem services These cascade into risks to: livelihoods, settlements, health, well-being, food and water security and cultural values. 3m | \n |  |  |  | e g n a | \n |  |  |  | r o i r a n e | \n |  |  |  | c s s n o i s s | \n |  |  |  | i m e h g i | \n |  |  |  | h y r e v | \n\n |  |  |  | e g n |  | \n | \n | By 2050: | sea level rise by 2100 | likely ranges of sea level rise |  |  |  | a r o i r a n |  | \n\n |  | Extreme sea level events that 1 billion occured once per century will be |  | depends on the emissions scenario |  |  |  |  |  | e c s s n o i |  | \n |  |  | \n |  | people exposed 20-30 times more frequent |  | very high |  |  |  |  |  |  |  | s s i m e | \n | \n |  |  | high intermediate low very low |  |  |  |  |  |  |  |  |  | w o l | \n |  |  |  |  |  | \n | Observed |  |  |  |  | "
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "source": "samsung-korean",
+      "page": 9,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "8598d5f6ae724b3012d01aaba5d08df1e7644be0afde4a9b3b83ac02075bdf1f",
+          "characters": 2043,
+          "multiset_sha256": "ce1936aff3be4e30188ac6eda721d1566ccac33b0a6e54345478721ac1d55ed1",
+          "tables": [
+            {
+              "box": [
+                42.52000045776367,
+                410.1898193359375,
+                279.7225036621094,
+                538.9053490956625
+              ],
+              "rows": 8,
+              "columns": 2,
+              "text": "구분 | 평가 기준\n환경/ 사회 영향 | 규모\n범위\n교정가능성\n발생가능성\n재무 위험/ 기회 | 정량적 크기\n정성적 크기\n발생가능성"
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "e438ccacbd228840c04098fc38b8d83920c013b46f3c56ed823519bec7571ad8",
+          "characters": 2043,
+          "multiset_sha256": "ce1936aff3be4e30188ac6eda721d1566ccac33b0a6e54345478721ac1d55ed1",
+          "tables": [
+            {
+              "box": [
+                42.52000045776367,
+                410.1898193359375,
+                279.7225036621094,
+                538.9053490956625
+              ],
+              "rows": 8,
+              "columns": 3,
+              "text": "구분 | 평가 기준\n환경/ 사회 영향 | 규모 | 각 환경/사회 영향의 크기\n범위 | 각 환경/사회 영향이 미치는 지리적/물리적 범위\n교정가능성 | 부정적 환경/사회 영향을 교정하기 위해 소요되는 기간\n발생가능성 | 잠재적 환경/사회 영향이 발생할 것으로 예상되는 기간\n재무 위험/ 기회 | 정량적 크기 | 회사의 매출, 총 자산, 세전이익 등을 고려한 재무 위험/ 기회의 정량적 크기\n정성적 크기 | 최고경영진의 전략 수립 및 의사결정이 예상 또는 실현되는 시기를 고려한 재무 위험/기회의 정성적 크기\n발생가능성 | 재무 위험/기회가 발생할 것으로 예상되는 기간"
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "source": "samsung-korean",
+      "page": 10,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "4ee7c927f4fadd3ca727451e29f5a5401cc825be3497dca883b6dc6d2fb45340",
+          "characters": 1811,
+          "multiset_sha256": "fd4cfd7eb6bcb4ab1219ad16e06dac4f3dd6f4ee9a9d2b4ec716060ebaaa26f9",
+          "tables": [
+            {
+              "box": [
+                42.52000045776367,
+                90.70901489257812,
+                799.93701171875,
+                531.9926572527204
+              ],
+              "rows": 9,
+              "columns": 6,
+              "text": "2024년 중대 주제 | UN SDGs | 추진체계 (거버넌스) | 추진방향 (전략) | 리스크 관리 (정책) | 활동 (주요성과)\n기후변화 및 에너지 |  |  |  |  | \n수자원 |  |  | · DX부문: 2030년까지 용수 사용량 100% 환원 · DS부문: 2030년까지 국내 사업장 취수량 증가 제로화 | · 新환경경영전략 수립 및 이사회 차원의 결의 · 이행과제 실행을 위한 전사 환경경영 TF/ 탄소중립위원회 운영 · 수자원 리스크 평가 및 지역별 대응전략 수립 | \n자원순환 및 폐기물 |  |  | · DX부문: 2050년까지 모든 플라스틱 부품 재생레진 적용 · DS부문: 국내 사업장 폐기물 재활용률 99.9% 달성 | · 新환경경영전략 수립 및 이사회 차원의 결의 · 이행과제 실행을 위한 전사 환경경영 TF/ 탄소중립위원회 운영 | \n임직원 - 근로조건 |  | · 이사회 산하 지속가능경영위원회, CEO 주관 지속가능경영협의체와 노동인권 협의회를 주축으로 자사 임직원과 공급망의 노동인권을 다양한 수준에서 감독하고 관리 | · '인재제일' 경영철학을 바탕으로 인권을 존중하고, 안전한 근로환경 조성을 위한 개선 활동을 지속 추진하며, 일하기 좋은 기업문화 조성 | · 인권 기본 원칙, 고충처리 정책, 환경 안전방침 등 다양한 정책과 기준 수립 · 임직원 소통 장치와 고충처리 채널을 운영하고, 인권 실사 실시 | \n공급망 |  | · 협력회사의 사업 경쟁력 뿐 아니라 노동인권, 안전보건, 인재양성을 지원함으로써 지속가능한 공급망 확보 | · 협력회사 행동규범, 글로벌 구매 행동규범 등 다양한 정책과 기준 수립 · 협력회사 근로자 소통 장치와 고충처리 채널을 제공하고, 근로환경 통합관리 프로세스 운영 | \n정보보호 및 보안 |  | · 개인정보보호팀장이 CPO(Chief Privacy Officer), 정보보호센터장이 CISO(Chief Information Security Officer)로서 컨트롤 타워 역할을 수행하며, 개인정보보호 운영위원회, 보안 협의회 운영 | · 개인정보보호 3대 원칙: '보다 투명하게, 보다 안전하게, 사용자의 선택을 최우선으로' · 사이버 보안 4대 방향성: 'Preventing & Hardening, Prediction, Detection, Response' | · 글로벌 개인정보보호 정책 수립, 삼성 프라이버시 웹사이트 운영 | \n제품 품질 및 안전 |  | · Global CS센터 및 사업부 품질 조직에서 관장 | · '최고의 고객경험을 위한 완벽 품질/서비스 추구'라는 품질 비전에 기반하여 고객 중심, 기본 중심, 프로 의식, 명품 창조, 고객 창출의 품질경영 행동강령을 선포하고 품질 책임주의 실천 | · 품질보증체계 운영 및 사고대응 프로세스 운영 | \n윤리경영 |  |  |  |  | "
+            }
+          ],
+          "warnings": [
+            "overlapping_text"
+          ]
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "a22e99bfbb79ed86be59b17e3e706c3718dcab9ebfe165de00591d761c27f599",
+          "characters": 1811,
+          "multiset_sha256": "fd4cfd7eb6bcb4ab1219ad16e06dac4f3dd6f4ee9a9d2b4ec716060ebaaa26f9",
+          "tables": [
+            {
+              "box": [
+                42.52000045776367,
+                90.70901489257812,
+                799.93701171875,
+                531.9926572527204
+              ],
+              "rows": 9,
+              "columns": 6,
+              "text": "2024년 중대 주제 | UN SDGs | 추진체계 (거버넌스) | 추진방향 (전략) | 리스크 관리 (정책) | 활동 (주요성과)\n기후변화 및 에너지 |  | ‧ 이사회 산하 지속가능경영위원회에서 환경경영을 포함한 지속가능경영 방향성과 이행 성과 감독 실시 ‧ CEO 주관 지속가능경영협의체 및 환경경영 TF(유관조직 간)에서 현안 논의 및 의사결정 · 2030년까지 공정가스 저감, 수자원 보존 등 환경경영 과제에 총 7조원 이상 투자 |  |  | \n수자원 |  | · DX부문: 2030년까지 용수 사용량 100% 환원 · DS부문: 2030년까지 국내 사업장 취수량 증가 제로화 | · 新환경경영전략 수립 및 이사회 차원의 결의 · 이행과제 실행을 위한 전사 환경경영 TF/ 탄소중립위원회 운영 · 수자원 리스크 평가 및 지역별 대응전략 수립 | \n자원순환 및 폐기물 |  | · DX부문: 2050년까지 모든 플라스틱 부품 재생레진 적용 · DS부문: 국내 사업장 폐기물 재활용률 99.9% 달성 | · 新환경경영전략 수립 및 이사회 차원의 결의 · 이행과제 실행을 위한 전사 환경경영 TF/ 탄소중립위원회 운영 | \n임직원 - 근로조건 |  | · 이사회 산하 지속가능경영위원회, CEO 주관 지속가능경영협의체와 노동인권 협의회를 주축으로 자사 임직원과 공급망의 노동인권을 다양한 수준에서 감독하고 관리 | · '인재제일' 경영철학을 바탕으로 인권을 존중하고, 안전한 근로환경 조성을 위한 개선 활동을 지속 추진하며, 일하기 좋은 기업문화 조성 | · 인권 기본 원칙, 고충처리 정책, 환경 안전방침 등 다양한 정책과 기준 수립 · 임직원 소통 장치와 고충처리 채널을 운영하고, 인권 실사 실시 | \n공급망 |  | · 협력회사의 사업 경쟁력 뿐 아니라 노동인권, 안전보건, 인재양성을 지원함으로써 지속가능한 공급망 확보 | · 협력회사 행동규범, 글로벌 구매 행동규범 등 다양한 정책과 기준 수립 · 협력회사 근로자 소통 장치와 고충처리 채널을 제공하고, 근로환경 통합관리 프로세스 운영 | \n정보보호 및 보안 |  | · 개인정보보호팀장이 CPO(Chief Privacy Officer), 정보보호센터장이 CISO(Chief Information Security Officer)로서 컨트롤 타워 역할을 수행하며, 개인정보보호 운영위원회, 보안 협의회 운영 | · 개인정보보호 3대 원칙: '보다 투명하게, 보다 안전하게, 사용자의 선택을 최우선으로' · 사이버 보안 4대 방향성: 'Preventing & Hardening, Prediction, Detection, Response' | · 글로벌 개인정보보호 정책 수립, 삼성 프라이버시 웹사이트 운영 | \n제품 품질 및 안전 |  | · Global CS센터 및 사업부 품질 조직에서 관장 | · '최고의 고객경험을 위한 완벽 품질/서비스 추구'라는 품질 비전에 기반하여 고객 중심, 기본 중심, 프로 의식, 명품 창조, 고객 창출의 품질경영 행동강령을 선포하고 품질 책임주의 실천 | · 품질보증체계 운영 및 사고대응 프로세스 운영 | \n윤리경영 |  | · 이사회, 산하 위원회를 통해 컴플라이언스 감독, 준법감시위원회 활동 |  |  | "
+            }
+          ],
+          "warnings": [
+            "overlapping_text"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "irs-1040-2025",
+      "page": 1,
+      "anchored_reproduces_prior_body": true,
+      "character_multiset_preserved": true,
+      "runs": [
+        {
+          "mode": "anchored",
+          "body_sha256": "17d4df9195e0d61fddba982190733d670c4c04b80a1617e7b092c955a90addba",
+          "characters": 4244,
+          "multiset_sha256": "a42a0ffdcfc928486955f6214352928801f591c9a64d1a9dc26f9aaa148f5396",
+          "tables": [
+            {
+              "box": [
+                36.0,
+                24.0009765625,
+                576.0,
+                204.13305257161457
+              ],
+              "rows": 11,
+              "columns": 25,
+              "text": " |  |  | Department of the Treasury—Internal Revenue Service U.S. Individual Income Tax Return | 2025 | OMB No. 1545-0074 |  |  |  |  |  |  | \nFor the year Jan. 1–Dec. 31, 2025, or other tax year beginning | , 2025, ending | , 20 | See separate instructions.\n |  | \n | Filed pursuant to section 301.9100-2 |  | Combat zone |  |  | Deceased M | M / DD / YYYY | Spouse | MM / DD / YYYY\n | Other |  |  | \nYour first name and middle initial | Last name | Your social security number\nIf joint return, spouse’s first name and middle initial | Last name | Spouse’s social security number\nHome address (number and street). If you have a P.O. box, see instructions. | Apt. no. | Check here if your main home, and your spouse’s if filing a joint return, was in the U.S. for more than half of 2025.\n\nCity, town, or post office. If you have a foreign address, also complete spaces below. | State | ZIP code |  |  |  |  | \nForeign country name | Foreign province/state/county | Foreign postal code |  |  |  |  | "
+            },
+            {
+              "box": [
+                144.0,
+                295.85714285714283,
+                576.0,
+                423.27009721235794
+              ],
+              "rows": 8,
+              "columns": 15,
+              "text": "Dependent 1 | Dependent 2 | Dependent 3 |  |  | \n |  |  | \n |  |  | \n |  |  |  |  |  |  |  |  |  |  | \n |  |  | \n(a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. |  |  | \nFull-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | \nChild tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | "
+            }
+          ],
+          "warnings": [
+            "table_background_edges_ignored"
+          ]
+        },
+        {
+          "mode": "extended",
+          "body_sha256": "3ddc1096c85114a1ad4adab7d69efe275a09bed2d4414da9fdad2ebffb43e819",
+          "characters": 4244,
+          "multiset_sha256": "a42a0ffdcfc928486955f6214352928801f591c9a64d1a9dc26f9aaa148f5396",
+          "tables": [
+            {
+              "box": [
+                36.0,
+                24.0009765625,
+                576.0,
+                204.13305257161457
+              ],
+              "rows": 11,
+              "columns": 25,
+              "text": " |  |  | Department of the Treasury—Internal Revenue Service U.S. Individual Income Tax Return | 2025 | OMB No. 1545-0074 |  |  |  |  |  |  | \nFor the year Jan. 1–Dec. 31, 2025, or other tax year beginning | , 2025, ending | , 20 | See separate instructions.\n |  | \n | Filed pursuant to section 301.9100-2 |  | Combat zone |  |  | Deceased M | M / DD / YYYY | Spouse | MM / DD / YYYY\n | Other |  |  | \nYour first name and middle initial | Last name | Your social security number\nIf joint return, spouse’s first name and middle initial | Last name | Spouse’s social security number\nHome address (number and street). If you have a P.O. box, see instructions. | Apt. no. | Check here if your main home, and your spouse’s if filing a joint return, was in the U.S. for more than half of 2025.\n\nCity, town, or post office. If you have a foreign address, also complete spaces below. | State | ZIP code | Presidential Election Campaign Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund. You Spouse\nForeign country name | Foreign province/state/county | Foreign postal code"
+            },
+            {
+              "box": [
+                92.4744987487793,
+                295.85714285714283,
+                576.0,
+                423.27009721235794
+              ],
+              "rows": 8,
+              "columns": 17,
+              "text": " | Dependent 1 | Dependent 2 | Dependent 3 | Dependent 4\n(1) First name |  |  |  | \n(2) Last name |  |  |  | \n(3) SSN |  |  |  |  |  |  |  |  |  |  |  | \n(4) Relationship |  |  |  | \n(5) Check if lived with you more than half of 2025 | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S. | (a) Yes (b) And in the U.S.\n(6) Check if | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled | Full-time student | Permanently and totally disabled\n(7) Credits | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents | Child tax credit | Credit for other dependents"
+            }
+          ],
+          "warnings": [
+            "table_background_edges_ignored"
+          ]
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "c4b5c10553715299a61039ba7d8dd8e670a6a2a808a6a6775fb9a0cb978ffa38",
+    "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+    "sailing_pdf\\tables.py": "fe52cc3af5fa97ae2f1de22d744c128a5d355435702221d8483a5da005d2823c",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  }
+}

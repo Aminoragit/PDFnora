@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import codecs
 import ctypes
+import io
 import math
 import mmap
 import os
@@ -15,7 +16,7 @@ import re
 import struct
 from bisect import bisect_left
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cached_property
 from itertools import islice
 from operator import attrgetter, itemgetter
@@ -97,6 +98,7 @@ class TextLine:
     bbox: Box
     # Glyph runs of each word; excluded from equality (lines compare by text and position).
     _groups: tuple = field(default=(), compare=False, repr=False)
+    _word_texts: tuple[str, ...] = field(default=(), compare=False, repr=False)
 
     @property
     def y(self) -> float:
@@ -105,7 +107,10 @@ class TextLine:
     @cached_property
     def words(self) -> tuple[Word, ...]:
         # Built on demand: most layout passes only need the line text and box.
-        return tuple(_word(group) for group in self._groups)
+        words = tuple(_word(group) for group in self._groups)
+        if len(self._word_texts) != len(words):
+            return words
+        return tuple(Word(text, word.bbox) for text, word in zip(self._word_texts, words))
 
 
 @dataclass(frozen=True)
@@ -241,6 +246,7 @@ Matrix = tuple[float, float, float, float, float, float]
 
 # Viewers fall back to US Letter when no page box is usable.
 DEFAULT_PAGE_BOX = (0.0, 0.0, 612.0, 792.0)
+MAX_ANNOTATION_OBJECTS = 20_000
 
 
 def _usable(box) -> bool:
@@ -312,23 +318,59 @@ def pdf_box(page, rect: Sequence[float]) -> Box:
     return Box(*apply_rect(visible_matrix(page), rect))
 
 
+MAX_EXPORT_OBJECTS = 100_000  # Includes skipped text/paths, Forms and null handles.
+MAX_EXPORT_DEPTH = 15
+
+
+class _ObjectTraversalLimit(Exception):
+    pass
+
+
 def page_objects(page, types: Sequence[int]):
     """Yield ``(object, matrix)`` for page objects of ``types``, Form XObjects included.
 
     ``matrix`` maps the coordinates PDFium reports for the object (its bounds, or
     the parent space of its own matrix) to native page space, or is None at the
-    top level. PDFium reports nested objects in their form's own space.
+    top level. PDFium reports nested objects in their form's own space. All
+    objects share a count budget, including types skipped by the filter; depth
+    exhaustion is reported rather than silently omitting deeper images.
     """
     wanted = set(types)
-    forms: list[Matrix] = []
-    for obj in page.get_objects(filter=[*types, pdfium_raw.FPDF_PAGEOBJ_FORM]):
-        del forms[obj.level:]
-        parent = forms[-1] if forms else None
-        if obj.type == pdfium_raw.FPDF_PAGEOBJ_FORM:
-            matrix = obj.get_matrix().get()
-            forms.append(multiply(matrix, parent) if parent else matrix)
-        if obj.type in wanted:
-            yield obj, parent
+    remaining = MAX_EXPORT_OBJECTS
+
+    def walk(container=None, level=0, parent=None):
+        nonlocal remaining
+        handle = container.raw if container is not None else page.raw
+        count = (pdfium_raw.FPDFFormObj_CountObjects(handle) if container is not None
+                 else pdfium_raw.FPDFPage_CountObjects(handle))
+        if count < 0:
+            raise pdfium.PdfiumError("Failed to get number of pageobjects.")
+        if count > remaining:
+            raise _ObjectTraversalLimit
+        remaining -= count  # Reserve children before fetching or wrapping any.
+        getter = (pdfium_raw.FPDFFormObj_GetObject if container is not None
+                  else pdfium_raw.FPDFPage_GetObject)
+        for index in range(count):
+            raw_obj = getter(handle, index)
+            if not raw_obj:
+                raise pdfium.PdfiumError("Failed to get pageobject.")
+            kind = pdfium_raw.FPDFPageObj_GetType(raw_obj)
+            is_form = kind == pdfium_raw.FPDF_PAGEOBJ_FORM
+            if kind not in wanted and not is_form:
+                continue  # No wrapper for text/paths skipped during image export.
+            obj = pdfium.PdfObject(raw_obj, page=page, container=container, level=level)
+            if kind in wanted:
+                yield obj, parent
+            if is_form:
+                if level >= MAX_EXPORT_DEPTH - 1:
+                    raise _ObjectTraversalLimit
+                matrix = obj.get_matrix().get()
+                nested = multiply(matrix, parent) if parent is not None else matrix
+                if not all(math.isfinite(value) for value in nested):
+                    raise pdfium.PdfiumError("Invalid Form transformation.")
+                yield from walk(obj, level + 1, nested)
+
+    yield from walk()
 
 
 _NOT_TEXT = frozenset("\x00\ufeff\ufffd")
@@ -420,9 +462,15 @@ def _characters(page, settings: Settings) -> tuple[list[Glyph], list[str]]:
         plain = (a, b, c, d) == (1.0, 0.0, 0.0, -1.0)  # No /Rotate: shift and flip y.
         addresses = _native_addresses() if _native is not None else None
         if addresses is not None:
-            return _native.characters(ctypes.cast(handle, ctypes.c_void_p).value, count,
+            glyphs, chars = _native.characters(ctypes.cast(handle, ctypes.c_void_p).value, count,
                                       *addresses, (a, b, c, d, e, f), plain, width, height,
                                       max_width, max_height, _BULK_CODES, rotation)
+            from ._native_hyphens import restore
+            glyphs, chars = restore(handle, glyphs, chars, (a, b, c, d, e, f), rotation,
+                                    max_width, max_height)
+            from ._native_text_clusters import prepare
+            from ._native_math_encoding import restore as restore_math
+            return restore_math(textpage, prepare(textpage, *_visible_glyphs(glyphs, chars, width, height)))
         codes = _char_codes(handle, count)
         chars = [""] * count
         glyphs: list[Glyph] = []
@@ -508,9 +556,48 @@ def _characters(page, settings: Settings) -> tuple[list[Glyph], list[str]]:
                     visible_angle = (math.degrees(angle) + rotation) % 360
                     glyph.upright = (visible_angle <= UPRIGHT_DEGREES
                                      or visible_angle >= 360 - UPRIGHT_DEGREES)
-        return glyphs, chars
+        from ._native_hyphens import restore
+        glyphs, chars = restore(handle, glyphs, chars, (a, b, c, d, e, f), rotation,
+                                max_width, max_height)
+        from ._native_text_clusters import prepare
+        from ._native_math_encoding import restore as restore_math
+        return restore_math(textpage, prepare(textpage, *_visible_glyphs(glyphs, chars, width, height)))
     finally:
         textpage.close()
+
+
+def _visible_glyphs(glyphs, chars, width, height):
+    """Keep visible bounds and collapse alternate spellings of one PDF glyph.
+
+    Quartz exports sometimes map one character to hyphen, soft hyphen and
+    U+2010. Collapse only neighboring aliases with indistinguishable rectangles;
+    distinct punctuation, mathematical minus signs and repeated dashes survive.
+    """
+    kept = None
+    previous = None
+    for position, glyph in enumerate(glyphs):
+        if (previous is not None and glyph.char in '-\u2010' and previous.char in '-\u2010'
+                and glyph.char != previous.char and 0 < glyph.index - previous.index <= 3
+                and max(abs(glyph.x0 - previous.x0), abs(glyph.y0 - previous.y0),
+                        abs(glyph.x1 - previous.x1), abs(glyph.y1 - previous.y1)) <= 1e-5):
+            if kept is None:
+                kept = glyphs[:position]
+            chars[glyph.index] = ''
+            continue
+        previous = glyph
+        if glyph.x0 < 0 or glyph.y0 < 0 or glyph.x1 > width or glyph.y1 > height:
+            # Old scan text layers can extend beyond the crop box. Keep the
+            # visible part, with the same source index and text in both cores.
+            if kept is None:
+                kept = glyphs[:position]
+            x0, y0 = max(0.0, glyph.x0), max(0.0, glyph.y0)
+            x1, y1 = min(width, glyph.x1), min(height, glyph.y1)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            glyph = Glyph(glyph.index, glyph.char, x0, y0, x1, y1, glyph.upright)
+        if kept is not None:
+            kept.append(glyph)
+    return (glyphs if kept is None else kept), chars
 
 
 def _level_step(first: Glyph, second: Glyph) -> bool:
@@ -580,7 +667,10 @@ def _text_rows(glyphs: Sequence[Glyph]) -> list[list[Glyph]]:
     if _native is not None:
         return _native.text_rows(_as_list(glyphs))
     heights = [g.y1 - g.y0 for g in glyphs if g.y1 - g.y0 >= 2]
-    row_tolerance = max(1.8, min(4.5, (median(heights) if heights else 9.0) * 0.38))
+    if not heights:
+        heights = [g.y1 - g.y0 for g in glyphs if g.y1 > g.y0]
+    typical = median(heights) if heights else 9.0
+    row_tolerance = max(0.1, min(1.8, typical * .5), min(4.5, typical * .38))
     rows: list[list[Glyph]] = []
     row: list[Glyph] = []
     mean, count = 0.0, 0  # Running mean y of the current row.
@@ -618,10 +708,19 @@ def _get_lines(glyphs: Sequence[Glyph], raw: Sequence[str], settings: Settings,
     ``rows`` from :func:`_text_rows` and a ``memo`` dict may be passed to reuse
     rows, row gaps and finished lines across passes over the same glyphs.
     """
+    memo = {} if memo is None else memo
+    # Fragment keys use source indices. Replacement glyphs/raw arrays can keep
+    # those indices while changing text, word boundaries or coordinates. Hold
+    # the objects themselves so allocator id reuse cannot alias an old input.
+    identity = rows if rows is not None else glyphs
+    previous = memo.get("input_identity")
+    if (previous is None or previous[0] is not identity or previous[1] is not raw
+            or previous[2] != settings.line_gap_factor):
+        memo.clear()
+        memo["input_identity"] = (identity, raw, settings.line_gap_factor)
     if not glyphs:
         return []
     splits = (column_split,) if column_split is not None else tuple(column_splits)
-    memo = {} if memo is None else memo
     if _native is not None:
         return _native.lines(_as_list(rows) if rows is not None else _text_rows(glyphs),
                              _as_list(raw), settings.line_gap_factor, maximum_gap, splits,
@@ -845,22 +944,29 @@ def _reads_left_to_right(glyphs: Sequence[Glyph]) -> bool:
     return forward >= 0.6 * (forward + other)
 
 
-def _content_order(page, number: int, settings: Settings) -> LayoutResult:
-    textpage = page.get_textpage()
-    try:
-        if textpage.count_chars() > settings.max_chars_per_page:
-            raise ValueError("char_limit_exceeded")
-        text = textpage.get_text_bounded().replace("\r\n", "\n")
-    finally:
-        textpage.close()
+def _content_order(page, number: int, settings: Settings, prepared=None, *, use_glyph_text=False) -> LayoutResult:
+    text = ''
+    if not use_glyph_text:
+        textpage = page.get_textpage()
+        try:
+            if textpage.count_chars() > settings.max_chars_per_page:
+                raise ValueError("char_limit_exceeded")
+            text = textpage.get_text_bounded().replace("\r\n", "\n")
+        finally:
+            textpage.close()
     # Same characters as the layout path: no control codes or private-use icons.
     text = "".join(char for char in text if char in "\n\t" or char.isprintable()).strip()
-    width, height = page_size(page)
-    blocks = (Paragraph(text, Box(0, 0, width, height)),) if text else ()
+    # Preserve detached lines as well as the fallback string. OCR composition
+    # and word extraction still need these native glyphs on mixed raster pages.
+    glyphs, chars = prepared if prepared is not None else _characters(page, settings)
+    blocks = _side_paragraphs(glyphs, chars)
+    if use_glyph_text:
+        text = '\n\n'.join(block.text for block in blocks)
+    lines = tuple(line for block in blocks for line in block.lines)
     if page.get_rotation():
-        return LayoutResult(number, "unsupported_rotation", None, 0.0, text, (),
+        return LayoutResult(number, "unsupported_rotation", None, 0.0, text, lines,
                             ("rotation_not_supported",), blocks)
-    return LayoutResult(number, "unsupported_text_direction", None, 0.0, text, (),
+    return LayoutResult(number, "unsupported_text_direction", None, 0.0, text, lines,
                         ("text_direction_not_supported",), blocks)
 
 
@@ -874,20 +980,88 @@ def analyze_page(page, number: int, settings: Settings | None = None,
     ``excluded_glyphs`` (preferred: exactly the glyphs placed in table cells),
     is left out of the running text.
     """
-    return _analyze(page, number, settings or Settings(), excluded_boxes, prepared,
-                    excluded_glyphs)
+    settings = settings or Settings()
+    prepared = _characters(page, settings) if prepared is None else prepared
+    font_info = getattr(prepared, 'font_mapping_info', {})
+    font_warnings = font_info.get('warnings', ())
+    memo = {}
+    if hasattr(page, 'render') and hasattr(page, 'raw'):
+        from ._native_visibility import filter_glyphs
+        native_settings = replace(settings, ocr='off') if settings.ocr != 'off' else settings
+        prepared = filter_glyphs(page, prepared, native_settings, memo)
+    result = _analyze(page, number, settings, excluded_boxes, prepared, excluded_glyphs)
+    if result.kind == 'regional' and len(result.paragraphs) > 1:
+        # Extraction applies THR to regional blocks too. Native analysis must
+        # expose that same final order rather than its intermediate region walk.
+        from ._human_order import Element, order_elements
+        ordered = order_elements([Element(i, block.bbox, block.text)
+                                  for i, block in enumerate(result.paragraphs)], *page_size(page))
+        blocks = tuple(result.paragraphs[i] for i in ordered.keys)
+        result = replace(result, markdown='\n\n'.join(block.text for block in blocks), paragraphs=blocks,
+                         lines=tuple(line for block in blocks for line in block.lines),
+                         warnings=tuple(dict.fromkeys((*result.warnings, *ordered.warnings))))
+    warnings = (*memo.get('native_visibility_warnings', ()), *font_warnings)
+    result = replace(result, warnings=(*result.warnings, *warnings)) if warnings else result
+    from ._native_inline_scripts import repair as repair_scripts
+    result = repair_scripts(result, chars=prepared[1])
+    from ._native_math_overlays import repair as repair_overlays
+    result = repair_overlays(result, font_info.get('overlays', ()))
+    from ._native_math_structure import repair as repair_math
+    result = repair_math(page, result, chars=prepared[1], overlays=font_info.get('overlays', ()))
+    from ._native_code import preserve
+    result = preserve(result)
+    from ._native_paragraphs import repair as repair_paragraphs
+    result = repair_paragraphs(result, page_size(page), chars=prepared[1])
+    from ._form_diagnostics import layout_result
+    return layout_result(page, result)
 
 
 def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box] = (),
              prepared=None, excluded_glyphs: Collection[int] | None = None,
-             shared: tuple | None = None) -> LayoutResult:
+             shared: tuple | None = None, *, _normalized: bool = False, geometry=None) -> LayoutResult:
     """analyze_page; ``shared`` is ``(rows, line memo, lines)`` already built over the
     page's upright glyphs, used only when no glyph is left out."""
-    glyphs, chars = prepared if prepared is not None else _characters(page, settings)
+    prepared = prepared if prepared is not None else _characters(page, settings)
+    glyphs, chars = prepared
+    if not _normalized:
+        from ._native_geometry import coordinate_scale, corrected_layout, geometry_candidate
+        if geometry is not None:
+            corrected = corrected_layout(page, number, settings, (glyphs, chars),
+                                         excluded_boxes, excluded_glyphs, frame=geometry)
+            if corrected is not None:
+                return corrected
+        scale = coordinate_scale(glyphs)
+        if geometry_candidate(page, glyphs, scale):
+            corrected = corrected_layout(page, number, settings, (glyphs, chars),
+                                         excluded_boxes, excluded_glyphs, scale=scale)
+            if corrected is not None:
+                return corrected
     if not _reads_left_to_right(glyphs):
-        return _content_order(page, number, settings)
+        from ._native_cjk_vertical import paragraphs as vertical_paragraphs
+        selected = glyphs
+        if excluded_glyphs:
+            selected = [g for g in selected if g.index not in excluded_glyphs]
+        if excluded_boxes:
+            selected = [g for g in selected if not any(
+                b.x0-1 <= (g.x0+g.x1)/2 <= b.x1+1 and b.y0-1 <= g.cy <= b.y1+1
+                for b in excluded_boxes)]
+        vertical_work = {}
+        vertical = vertical_paragraphs(selected,_work=vertical_work)
+        if vertical is not None:
+            lines = tuple(line for block in vertical for line in block.lines)
+            return LayoutResult(number,'native_vertical_cjk',None,.85,
+                                '\n\n'.join(block.text for block in vertical),lines,
+                                ('native_vertical_cjk_order',),vertical)
+        filtered = bool(excluded_glyphs or excluded_boxes)
+        result = _content_order(page, number, settings, (selected if filtered else glyphs, chars),
+                                use_glyph_text=filtered)
+        if vertical_work.get('limited'):
+            result = replace(result,warnings=(*result.warnings,'native_vertical_cjk_limit_exceeded'))
+        return result
     from ._reading_order import clean_glyphs
-    glyphs, duplicates, overlap = clean_glyphs(glyphs)
+    glyphs, duplicates, overlap = clean_glyphs(
+        glyphs, page=page, chars=chars,
+        cluster_metadata=getattr(prepared, 'cluster_metadata', None))
     if duplicates:
         shared = None
     had_glyphs = bool(glyphs)
@@ -899,10 +1073,45 @@ def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box
             b.x0 - 1 <= (g.x0 + g.x1) / 2 <= b.x1 + 1
             and b.y0 - 1 <= g.cy <= b.y1 + 1 for b in excluded_boxes)]
         shared = None
+    from ._native_plot_panels import layout as plot_panel_layout
+    from ._native_curved_lines import find as find_curved_lines
+    curve_work = {}
+    curves = find_curved_lines(glyphs, chars, _work=curve_work)
+    panel_work = {}
+    panels = plot_panel_layout(page, glyphs, chars, settings, curves, panel_work)
+    if panels is not None:
+        lines, blocks = panels
+        warnings = ('native_lettered_panel_order',)
+        if any(id(p) in {id(c) for c in curves} for p in blocks):
+            warnings = (*warnings, 'native_curved_source_lines')
+        if curve_work['limited']:
+            warnings = (*warnings, 'native_curve_limit_exceeded')
+        if panel_work.get('zones', {}).get('limited'):
+            warnings = (*warnings, 'native_panel_zone_limit_exceeded')
+        if duplicates:
+            warnings = (*warnings, 'duplicate_text_removed')
+        if overlap:
+            warnings = (*warnings, 'overlapping_text')
+        return LayoutResult(number, 'native_panels', None, .25 if overlap else .85,
+                            '\n\n'.join(block.text for block in blocks), lines,
+                            warnings, blocks)
+    if curves:
+        curved_ids = {g.index for p in curves for line in p.lines for group in line._groups for g in group}
+        glyphs = [g for g in glyphs if g.index not in curved_ids]
+        shared = None
     upright, turned = _split_upright(glyphs)
-    side = _side_paragraphs(turned, chars) if turned else ()
+    side = (*curves, *(_side_paragraphs(turned, chars) if turned else ()))
     kind, split, confidence, lines, warnings, blocks = _upright_layout(
         upright, chars, settings, page_size(page)[0], *(shared[:2] if shared else ()))
+    if kind in ('two_column', 'unsupported_layout') and len(lines) <= 500:
+        from ._native_panels import panel_layout
+        panels = panel_layout(page, upright, chars, settings)
+        if panels is not None:
+            lines, blocks = panels
+            kind, split, confidence = 'native_panels', None, .85
+            warnings = (*warnings, 'native_panel_order')
+    if kind in ('two_column', 'multi_column'):
+        blocks = _leading_headings(lines, blocks, page_size(page)[0], settings)
     if duplicates:
         warnings = (*warnings, "duplicate_text_removed")
     if overlap:
@@ -912,23 +1121,81 @@ def _analyze(page, number: int, settings: Settings, excluded_boxes: Sequence[Box
         kind, warnings = "single_column", ()
     elif kind == "blank" and had_glyphs and (excluded_boxes or excluded_glyphs):
         kind, warnings = "single_column", ("table_only_page",)
+    if curves:
+        warnings = (*warnings, 'native_curved_source_lines')
+    if curve_work['limited']:
+        warnings = (*warnings, 'native_curve_limit_exceeded')
     # Rotated text has no place in the column flow; it follows the page's text.
     blocks = (*blocks, *side)
+    final_lines = (*lines, *(paragraph.lines[0] for paragraph in side))
+    from ._native_ruby import order_lines as order_ruby
+    ruby_work = {}
+    blocks, final_lines = order_ruby(blocks, final_lines, chars, _work=ruby_work)
+    if ruby_work['moved']:
+        warnings = (*warnings, 'native_ruby_reading_order')
+    if ruby_work['limited']:
+        warnings = (*warnings, 'native_ruby_limit_exceeded')
     return LayoutResult(number, kind, split, confidence,
                         "\n\n".join(block.text for block in blocks),
-                        (*lines, *(paragraph.lines[0] for paragraph in side)), warnings, blocks)
+                        final_lines, warnings, blocks)
 
 
-def _side_paragraphs(glyphs: Sequence[Glyph], raw: Sequence[str]) -> tuple[Paragraph, ...]:
+def _leading_headings(lines, blocks, width, settings):
+    """A prominent centered title above all body text precedes every column.
+
+    A short title can fit completely inside one column or gutter; crossing a
+    column split is not a necessary condition for being the page's heading.
+    """
+    typical = median([line.bbox.height for line in lines])
+    body = [line for line in lines if line.bbox.height <= typical * 1.15]
+    if not body:
+        return blocks
+    top = min(line.bbox.y0 for line in body)
+    headings = [line for line in lines
+                if line.bbox.height >= max(typical * 1.25, typical + 2)
+                and line.bbox.y1 + 2 <= top
+                and abs((line.bbox.x0 + line.bbox.x1 - width) / 2) <= max(3, typical * .5)]
+    if not headings:
+        return blocks
+    chosen = {id(line) for line in headings}
+    output = paragraph_blocks(headings, settings)
+    for block in blocks:
+        remaining = [line for line in block.lines if id(line) not in chosen]
+        output.extend((block,) if len(remaining) == len(block.lines) else paragraph_blocks(remaining, settings))
+    return tuple(output)
+
+
+def _side_paragraphs(glyphs: Sequence[Glyph], raw: Sequence[str], *,
+                     _bridge_budget: int = 65536, _work=None) -> tuple[Paragraph, ...]:
     """Rotated glyphs as paragraphs in content order, one per run of nearby characters."""
     runs: list[list[Glyph]] = []
+    work = {} if _work is None else _work
+    work.update(spent=0, limit=_bridge_budget, limited=False, joined=0)
     for glyph in sorted(glyphs, key=lambda g: g.index):
         if runs:
             previous = runs[-1][-1]
             size = max(previous.x1 - previous.x0, previous.y1 - previous.y0)
             distance = (abs((glyph.x0 + glyph.x1 - previous.x0 - previous.x1) / 2)
                         + abs(glyph.cy - previous.cy))
-            if glyph.index - previous.index <= 6 and distance <= 3 * size:
+            gap = glyph.index - previous.index
+            bridge = False
+            if (distance <= 3 * size and 6 < gap <= 128 and len(runs[-1]) >= 2
+                    and 0 <= previous.index < glyph.index < len(raw)
+                    and len(glyph.char) == 1 and glyph.char in '0123456789'
+                    and 0 < glyph.x1 - glyph.x0 <= (previous.x1 - previous.x0) * .8):
+                before = runs[-1][-2]
+                dy = glyph.cy - previous.cy
+                dx = (glyph.x0 + glyph.x1 - previous.x0 - previous.x1) / 2
+                if ((previous.cy - before.cy) * dy > 0 and 0 < abs(dy) <= size * 1.5
+                        and abs(dx) <= size * .6 and abs(dy) >= abs(dx)):
+                    cost = gap - 1
+                    if work['spent'] + cost > _bridge_budget:
+                        work['limited'] = True
+                    else:
+                        work['spent'] += cost
+                        bridge = all(not c or c.isspace() for c in raw[previous.index+1:glyph.index])
+            if (gap <= 6 or bridge) and distance <= 3 * size:
+                work['joined'] += int(bridge)
                 runs[-1].append(glyph)
                 continue
         runs.append([glyph])
@@ -957,23 +1224,26 @@ def _prose_columns(lines: Sequence[TextLine], page_width: float,
     if len(body) < settings.minimum_column_lines * 2:
         return []
     size = int(math.ceil(page_width)) + 2
-    change = [0] * (size + 1)
+    events: dict[int, int] = {}
     for line in body:
-        change[max(0, min(size, int(line.bbox.x0)))] += 1
-        change[max(0, min(size, int(math.ceil(line.bbox.x1))))] -= 1
+        left = max(0, min(size, int(line.bbox.x0)))
+        right = max(0, min(size, int(math.ceil(line.bbox.x1))))
+        events[left] = events.get(left, 0) + 1
+        events[right] = events.get(right, 0) - 1
+    edges = sorted(events)
     coverage, running = [], 0
-    for step in change[:size]:
-        running += step
-        coverage.append(running)
-    threshold = max(1, 0.15 * max(coverage))
+    for left, right in zip(edges, edges[1:]):
+        running += events[left]
+        coverage.append((left, right, running))
+    threshold = max(1, 0.15 * max((count for _, _, count in coverage), default=0))
     extents: list[list[float]] = []
-    for x, count in enumerate(coverage):
+    for left, right, count in coverage:
         if count <= threshold:
             continue
-        if extents and x - extents[-1][1] < 5:  # a gutter is at least 5 pt wide
-            extents[-1][1] = x + 1
+        if extents and left - extents[-1][1] < 5:  # a gutter is at least 5 pt wide
+            extents[-1][1] = right
         else:
-            extents.append([x, x + 1])
+            extents.append([left, right])
     columns = []
     for x0, x1 in extents:
         members = [line for line in body if x0 <= (line.bbox.x0 + line.bbox.x1) / 2 <= x1]
@@ -1108,16 +1378,18 @@ def _upright_layout(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
             tuple(lines), warnings, tuple(blocks))
 
 
-def _visible_characters(page) -> Counter:
+def _visible_characters(page, settings: Settings) -> Counter:
     textpage = page.get_textpage()
     try:
+        if textpage.count_chars() > settings.max_chars_per_page:
+            raise ValueError("char_limit_exceeded")
         text = textpage.get_text_bounded()
     finally:
         textpage.close()
     return Counter(char for char in text if char.isprintable() and not char.isspace())
 
 
-def _appearance_may_add_text(page) -> bool:
+def _appearance_may_add_text(page, settings: Settings) -> bool:
     """Whether flattening could add characters to the page.
 
     PDFium flattens only annotation appearance streams, never popups. Links without
@@ -1128,7 +1400,12 @@ def _appearance_may_add_text(page) -> bool:
     """
     handle = page.raw
     normal = pdfium_raw.FPDF_ANNOT_APPEARANCEMODE_NORMAL
-    for position in range(pdfium_raw.FPDFPage_GetAnnotCount(handle)):
+    count = pdfium_raw.FPDFPage_GetAnnotCount(handle)
+    if count > MAX_ANNOTATION_OBJECTS:
+        raise ValueError("annotation_object_limit_exceeded")
+    remaining = (settings.max_chars_per_page + 1) * 2
+    object_budget = [MAX_ANNOTATION_OBJECTS - count]
+    for position in range(count):
         annotation = pdfium_raw.FPDFPage_GetAnnot(handle, position)
         if not annotation:
             continue
@@ -1139,27 +1416,41 @@ def _appearance_may_add_text(page) -> bool:
             size = pdfium_raw.FPDFAnnot_GetAP(annotation, normal, None, 0)
             if size <= 2:
                 return True
+            remaining -= size
+            if remaining < 0:
+                raise ValueError("annotation_text_limit_exceeded")
             buffer = (ctypes.c_ushort * (size // 2))()
             pdfium_raw.FPDFAnnot_GetAP(annotation, normal, buffer, size)
             content = bytes(buffer).decode("utf-16-le", "replace")
             if "BT" in content:
                 return True
             # Nested forms (a highlight's transparency group): look for text inside.
-            if "Do" in content and _appearance_objects_have_text(annotation):
+            if "Do" in content and _appearance_objects_have_text(annotation, object_budget):
                 return True
         finally:
             pdfium_raw.FPDFPage_CloseAnnot(annotation)
     return False
 
 
-def _appearance_objects_have_text(annotation) -> bool:
+def _appearance_objects_have_text(annotation, budget=None) -> bool:
     """Whether the parsed normal appearance holds a text object; True if unparsed."""
     count = pdfium_raw.FPDFAnnot_GetObjectCount(annotation)
     if count <= 0:
         return True
-    pending = [pdfium_raw.FPDFAnnot_GetObject(annotation, k) for k in range(count)]
+    # Lazy DFS: a forged count or cyclic Form must not allocate an enormous list
+    # or loop forever before the ordinary page character budget is checked.
+    pending = [(annotation, count, 0, 0)]
+    budget = [MAX_ANNOTATION_OBJECTS] if budget is None else budget
     while pending:
-        obj = pending.pop()
+        parent, count, index, depth = pending.pop()
+        if index >= count:
+            continue
+        budget[0] -= 1
+        if budget[0] < 0 or depth >= 15:
+            raise ValueError("annotation_object_limit_exceeded")
+        pending.append((parent, count, index + 1, depth))
+        obj = (pdfium_raw.FPDFFormObj_GetObject(parent, index) if depth else
+               pdfium_raw.FPDFAnnot_GetObject(parent, index))
         if not obj:
             return True
         kind = pdfium_raw.FPDFPageObj_GetType(obj)
@@ -1169,7 +1460,7 @@ def _appearance_objects_have_text(annotation) -> bool:
             nested = pdfium_raw.FPDFFormObj_CountObjects(obj)
             if nested < 0:
                 return True
-            pending.extend(pdfium_raw.FPDFFormObj_GetObject(obj, k) for k in range(nested))
+            pending.append((obj, nested, 0, depth + 1))
     return False
 
 
@@ -1301,14 +1592,19 @@ class PageLoader:
         page = _load_page(self._pdf, index, text_only)
         use_flat = self._flat.get(index)
         if use_flat is None:
-            use_flat = self._flat[index] = (_appearance_may_add_text(page)
-                                            and self._flatten(page, index))
+            try:
+                use_flat = self._flat[index] = (_appearance_may_add_text(page, self._settings)
+                                                and self._flatten(page, index))
+            except BaseException:
+                page.close()
+                raise
         if not use_flat:
             return page
         page.close()
         return _load_page(self._scratch, index, text_only)
 
     def _flatten(self, page, index: int) -> bool:
+        original = _visible_characters(page, self._settings)
         if self._scratch is None:
             self._scratch = open_pdf(self._source, self._settings, self._password)
         flat = self._scratch[index]
@@ -1320,37 +1616,64 @@ class PageLoader:
             flat.close()
         flat = self._scratch[index]  # PDFium requires reloading a flattened page.
         try:
-            return not _visible_characters(page) - _visible_characters(flat)
+            return not original - _visible_characters(flat, self._settings)
         finally:
             flat.close()
 
     def close(self) -> None:
-        if self._scratch is not None:
-            self._scratch.close()
-            self._scratch = None
+        # A closed Document can outlive its input. Do not keep a second
+        # reference to the entire byte buffer (or memory map) in its loader.
+        self._source, self._password = None, ""
+        self._flat.clear()
+        scratch, self._scratch = self._scratch, None
+        if scratch is not None:
+            scratch.close()
 
 
-def read_source(source, settings: Settings) -> Path | bytes:
+def read_source(source, settings: Settings, *, check=None) -> Path | bytes:
     """Return a checked local path, or the bytes of in-memory/stream input."""
+    if check is not None:
+        check()
     if isinstance(source, ctypes.Array):  # a mapped file, see _map_file
         if len(source) > settings.max_pdf_bytes:
             raise ValueError("pdf_size_limit_exceeded")
         return source
     if isinstance(source, (bytes, bytearray, memoryview)):
+        size = source.nbytes if isinstance(source, memoryview) else len(source)
+        if size > settings.max_pdf_bytes:
+            raise ValueError("pdf_size_limit_exceeded")
         data = bytes(source)
     elif hasattr(source, "read"):
-        data = source.read(settings.max_pdf_bytes + 1)
-        if not isinstance(data, bytes):
-            raise TypeError("pdf_stream_must_be_binary")
+        size = 0
+        with io.BytesIO() as buffer:
+            while True:
+                if check is not None:
+                    check()
+                chunk = source.read(min(65536, settings.max_pdf_bytes + 1 - size))
+                if check is not None:
+                    check()
+                if not isinstance(chunk, bytes):
+                    raise TypeError("pdf_stream_must_be_binary")
+                size += len(chunk)
+                if size > settings.max_pdf_bytes:
+                    raise ValueError("pdf_size_limit_exceeded")
+                if not chunk:
+                    break
+                buffer.write(chunk)
+            data = buffer.getvalue()
     else:
         path = Path(source)
         if not path.is_file():
             raise FileNotFoundError("pdf_not_found")
         if path.stat().st_size > settings.max_pdf_bytes:
             raise ValueError("pdf_size_limit_exceeded")
+        if check is not None:
+            check()
         return path
     if len(data) > settings.max_pdf_bytes:
         raise ValueError("pdf_size_limit_exceeded")
+    if check is not None:
+        check()
     return data
 
 
@@ -1410,7 +1733,14 @@ def analyze_pdf(source: PdfSource, settings: Settings | None = None,
         for index in range(len(pdf)):
             page = loader.load(index, text_only=True)
             try:
-                results.append(analyze_page(page, index + 1, settings))
+                prepared = _characters(page, settings)
+                result = analyze_page(page, index + 1, settings, prepared=prepared)
+                from ._native_visibility import needs_geometry
+                if needs_geometry(page, prepared[0], result, prepared=prepared):
+                    page.close()
+                    page = loader.load(index, text_only=False)
+                    result = analyze_page(page, index + 1, settings, prepared=prepared)
+                results.append(result)
             finally:
                 page.close()
         return results

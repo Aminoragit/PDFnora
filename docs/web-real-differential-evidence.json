@@ -1,0 +1,743 @@
+{
+  "method": "Ablate differential visibility on unchanged official slide PDFs, with visible controls.",
+  "cases": [
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "seconds": 0.17270180000923574,
+      "uniform_removed": 49,
+      "differential_removed": 4,
+      "additional_glyphs": [
+        {
+          "index": 0,
+          "char": "G",
+          "box": [
+            122.17460632324219,
+            492.6932067871094,
+            126.84261322021484,
+            499.3912658691406
+          ]
+        },
+        {
+          "index": 7,
+          "char": "M",
+          "box": [
+            143.63720703125,
+            492.6932067871094,
+            148.63522338867188,
+            499.3912658691406
+          ]
+        },
+        {
+          "index": 41,
+          "char": "g",
+          "box": [
+            122.17460632324219,
+            499.65321350097656,
+            125.51061248779297,
+            506.3512725830078
+          ]
+        },
+        {
+          "index": 52,
+          "char": "a",
+          "box": [
+            156.7261962890625,
+            499.65321350097656,
+            160.06219482421875,
+            506.3512725830078
+          ]
+        }
+      ],
+      "work": {
+        "candidates": 53,
+        "removed": 53,
+        "pixels": 24354,
+        "renders": 59,
+        "differential_candidates": 4,
+        "differential_removed": 4
+      },
+      "differential_frames": [
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        }
+      ],
+      "visible_control_frames": [
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "ccd292ea3700697e3d5c673c58846e17b5f55a50b76b2733773b80a3d2b3a760"
+        },
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "d5cb17ab7e30e124153fc29e5519ec2ec35f17d0b20b223aaa42f31c2696fbc3"
+        },
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "ccd292ea3700697e3d5c673c58846e17b5f55a50b76b2733773b80a3d2b3a760"
+        }
+      ],
+      "page_pixels_unchanged": true,
+      "input_sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "63c9893d2cf5b9d466deeb1ba7b1412a3ab02f555884d84b53cb0a9beb2bae3e",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+        "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+        "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+        "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "seconds": 0.17903709993697703,
+      "uniform_removed": 49,
+      "differential_removed": 4,
+      "additional_glyphs": [
+        {
+          "index": 0,
+          "char": "G",
+          "box": [
+            122.17460632324219,
+            492.6932067871094,
+            126.84261322021484,
+            499.3912658691406
+          ]
+        },
+        {
+          "index": 7,
+          "char": "M",
+          "box": [
+            143.63720703125,
+            492.6932067871094,
+            148.63522338867188,
+            499.3912658691406
+          ]
+        },
+        {
+          "index": 41,
+          "char": "g",
+          "box": [
+            122.17460632324219,
+            499.65321350097656,
+            125.51061248779297,
+            506.3512725830078
+          ]
+        },
+        {
+          "index": 52,
+          "char": "a",
+          "box": [
+            156.7261962890625,
+            499.65321350097656,
+            160.06219482421875,
+            506.3512725830078
+          ]
+        }
+      ],
+      "work": {
+        "candidates": 53,
+        "removed": 53,
+        "pixels": 24354,
+        "renders": 59,
+        "differential_candidates": 4,
+        "differential_removed": 4
+      },
+      "differential_frames": [
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.46260070800781,
+            493.7545928955078,
+            148.20919799804688,
+            498.1859893798828
+          ],
+          "size": [
+            112,
+            26
+          ],
+          "sha256": "2d6dd83a8463d1e77e818274aa4bc4a28afd2488b0718734dfcf0c64b81c6f6e"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        },
+        {
+          "box": [
+            122.3666000366211,
+            501.9018859863281,
+            159.8101806640625,
+            506.3332824707031
+          ],
+          "size": [
+            159,
+            27
+          ],
+          "sha256": "1d5eec31ff53321b2f7f010582a832cb701c8e0527f5b70ca5eaca10f006c2fc"
+        }
+      ],
+      "visible_control_frames": [
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "ccd292ea3700697e3d5c673c58846e17b5f55a50b76b2733773b80a3d2b3a760"
+        },
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "d5cb17ab7e30e124153fc29e5519ec2ec35f17d0b20b223aaa42f31c2696fbc3"
+        },
+        {
+          "box": [
+            634.1038818359375,
+            105.51095581054688,
+            638.0518798828125,
+            110.52001953125
+          ],
+          "size": [
+            25,
+            29
+          ],
+          "sha256": "ccd292ea3700697e3d5c673c58846e17b5f55a50b76b2733773b80a3d2b3a760"
+        }
+      ],
+      "page_pixels_unchanged": true,
+      "input_sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "63c9893d2cf5b9d466deeb1ba7b1412a3ab02f555884d84b53cb0a9beb2bae3e",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+        "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+        "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+        "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "tempo-paired-pdf",
+      "page": 21,
+      "seconds": 0.15619080001488328,
+      "uniform_removed": 5,
+      "differential_removed": 2,
+      "additional_glyphs": [
+        {
+          "index": 5,
+          "char": "1",
+          "box": [
+            77.27884674072266,
+            556.4309539794922,
+            82.85584259033203,
+            569.8619575500488
+          ]
+        },
+        {
+          "index": 6,
+          "char": "4",
+          "box": [
+            82.85364532470703,
+            556.4309539794922,
+            88.43064880371094,
+            569.8619575500488
+          ]
+        }
+      ],
+      "work": {
+        "candidates": 7,
+        "removed": 7,
+        "pixels": 6531,
+        "renders": 10,
+        "differential_candidates": 2,
+        "differential_removed": 2
+      },
+      "differential_frames": [
+        {
+          "box": [
+            78.2138442993164,
+            559.9069595336914,
+            88.11164093017578,
+            566.9249610900879
+          ],
+          "size": [
+            49,
+            37
+          ],
+          "sha256": "65c62686973c86056fd0fc4f06696c6f1d7bf9143b369fc78a53874e9cf78c9e"
+        },
+        {
+          "box": [
+            78.2138442993164,
+            559.9069595336914,
+            88.11164093017578,
+            566.9249610900879
+          ],
+          "size": [
+            49,
+            37
+          ],
+          "sha256": "65c62686973c86056fd0fc4f06696c6f1d7bf9143b369fc78a53874e9cf78c9e"
+        },
+        {
+          "box": [
+            78.2138442993164,
+            559.9069595336914,
+            88.11164093017578,
+            566.9249610900879
+          ],
+          "size": [
+            49,
+            37
+          ],
+          "sha256": "65c62686973c86056fd0fc4f06696c6f1d7bf9143b369fc78a53874e9cf78c9e"
+        }
+      ],
+      "visible_control_frames": [
+        {
+          "box": [
+            224.4250030517578,
+            51.6531982421875,
+            241.5,
+            70.12823486328125
+          ],
+          "size": [
+            77,
+            83
+          ],
+          "sha256": "5f2120ffb6233cd9acef6aa2f2c41c55bd98d39b2c7ecb5fe66f2af73bb3858c"
+        },
+        {
+          "box": [
+            224.4250030517578,
+            51.6531982421875,
+            241.5,
+            70.12823486328125
+          ],
+          "size": [
+            77,
+            83
+          ],
+          "sha256": "02a817665a63566ce82c1cedfab5bf3892d59edf15657b4d468c36f9ddf06486"
+        },
+        {
+          "box": [
+            224.4250030517578,
+            51.6531982421875,
+            241.5,
+            70.12823486328125
+          ],
+          "size": [
+            77,
+            83
+          ],
+          "sha256": "5f2120ffb6233cd9acef6aa2f2c41c55bd98d39b2c7ecb5fe66f2af73bb3858c"
+        }
+      ],
+      "page_pixels_unchanged": true,
+      "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "63c9893d2cf5b9d466deeb1ba7b1412a3ab02f555884d84b53cb0a9beb2bae3e",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+        "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+        "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+        "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    },
+    {
+      "source": "ipcc-synthesis",
+      "page": 1,
+      "seconds": 0.06155460001900792,
+      "uniform_removed": 0,
+      "differential_removed": 1,
+      "additional_glyphs": [
+        {
+          "index": 0,
+          "char": "1",
+          "box": [
+            567.114990234375,
+            760.4150924682617,
+            572.3150024414062,
+            772.3150901794434
+          ]
+        }
+      ],
+      "work": {
+        "candidates": 1,
+        "removed": 1,
+        "pixels": 2325,
+        "renders": 4,
+        "differential_candidates": 1,
+        "differential_removed": 1
+      },
+      "differential_frames": [
+        {
+          "box": [
+            567.9349975585938,
+            762.8350944519043,
+            570.6950073242188,
+            769.8150939941406
+          ],
+          "size": [
+            20,
+            37
+          ],
+          "sha256": "e5416e9a2e722a218d407daa635d9f1148a928699d29dffe9dd20beb898b52f1"
+        },
+        {
+          "box": [
+            567.9349975585938,
+            762.8350944519043,
+            570.6950073242188,
+            769.8150939941406
+          ],
+          "size": [
+            20,
+            37
+          ],
+          "sha256": "e5416e9a2e722a218d407daa635d9f1148a928699d29dffe9dd20beb898b52f1"
+        },
+        {
+          "box": [
+            567.9349975585938,
+            762.8350944519043,
+            570.6950073242188,
+            769.8150939941406
+          ],
+          "size": [
+            20,
+            37
+          ],
+          "sha256": "e5416e9a2e722a218d407daa635d9f1148a928699d29dffe9dd20beb898b52f1"
+        }
+      ],
+      "visible_control_frames": [
+        {
+          "box": [
+            111.45980072021484,
+            221.010009765625,
+            130.85980224609375,
+            248.98480224609375
+          ],
+          "size": [
+            87,
+            120
+          ],
+          "sha256": "2a83abdfcae0faaf14773e0a66581a21bcd75d35e29014f7803bc68ed58d7ae4"
+        },
+        {
+          "box": [
+            111.45980072021484,
+            221.010009765625,
+            130.85980224609375,
+            248.98480224609375
+          ],
+          "size": [
+            87,
+            120
+          ],
+          "sha256": "b17dfa7df5d364e961f0929e725b86077137d154cb7cea51e1bf7090e2e1a595"
+        },
+        {
+          "box": [
+            111.45980072021484,
+            221.010009765625,
+            130.85980224609375,
+            248.98480224609375
+          ],
+          "size": [
+            87,
+            120
+          ],
+          "sha256": "2a83abdfcae0faaf14773e0a66581a21bcd75d35e29014f7803bc68ed58d7ae4"
+        }
+      ],
+      "page_pixels_unchanged": true,
+      "input_sha256": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+      "source_sha256": {
+        "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+        "sailing_pdf\\extraction.py": "63c9893d2cf5b9d466deeb1ba7b1412a3ab02f555884d84b53cb0a9beb2bae3e",
+        "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+        "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+        "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+        "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+        "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+        "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+        "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+        "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+        "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+        "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+        "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+        "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+        "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+        "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+        "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+        "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+        "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+        "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+        "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+        "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+        "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+        "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+        "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+        "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+      }
+    }
+  ],
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "63c9893d2cf5b9d466deeb1ba7b1412a3ab02f555884d84b53cb0a9beb2bae3e",
+    "sailing_pdf\\paper_columnfix.py": "a4fbc420970bcabcddc1d2577fa7489806510aa32455072183aa405f07a80950",
+    "sailing_pdf\\tables.py": "8726c6376b3af5a247b24888f3a0f8b10fc47cd865bddc3f5e2b2445ad00fea2",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "0d78d60766c3128c461e997bfcb01300b0f7b8f3dd9a8b4dabe3045e599b89f1",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_visibility.py": "90502eba46242197882a0c20157f07ffcc4df05ebf3843b836668e929af7d11f",
+    "sailing_pdf\\_ocr.py": "6479800dace95b0e8a1f838dc07e361a93844877131911b3a52940936e17fd01",
+    "sailing_pdf\\_ocr_geometry.py": "3939619ab174a38a75735d36c7f835fda6fdb20a750fe695874529210feabef0",
+    "sailing_pdf\\_ocr_refine.py": "f50a8853b8c71227267a6cf285fff3e7cb9807836a3b4f53e4a899dd20da173b",
+    "sailing_pdf\\_ocr_regions.py": "0cda1b4daa9b798b52007a0a2f2d50556c128f64dfdd4eee065b12c59e2ff4d0",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "limits": {
+    "cpu_affinity": 1,
+    "memory_mb": 512,
+    "worker_timeout": 60
+  },
+  "note": "Uniform-only ablation disables the new probe in memory; original PDF inputs are unchanged. Crop hashes prove the rendering difference and restoration, not complete text accuracy."
+}

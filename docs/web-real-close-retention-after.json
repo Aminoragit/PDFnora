@@ -1,0 +1,15 @@
+{
+  "source": ".venv\\web-real-corpus\\tempo-paired.pdf",
+  "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "selected_pages": [
+    1
+  ],
+  "source_bytes_retained_after_close": 0,
+  "flat_entries_after_close": 0,
+  "traced_retained_bytes": 6535,
+  "seconds": 0.011913300026208162,
+  "runtime_sha256": {
+    "sailing_pdf\\document.py": "52137ec84f5edb3eab4024359ae2a0e9fd9044cbca1508283504597af88d6f04",
+    "sailing_pdf\\paper_columnfix.py": "27d987bfbbe87a31dc3822513bc9854027b432c9846ee4ffa2ddc43ae7f0e8ea"
+  }
+}

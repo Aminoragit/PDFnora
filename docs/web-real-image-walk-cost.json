@@ -1,0 +1,15 @@
+{
+  "source": "irs-1040-2025",
+  "page": 1,
+  "input_sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+  "legacy_helper_wrapper_count": 1649,
+  "bounded_export_wrapper_count": 1,
+  "images": 0,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "runtime_sha256": {
+    "sailing_pdf\\extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557",
+    "sailing_pdf\\paper_columnfix.py": "55150c3f4cf015e733493cef6d989cf559aecee825291c7ae3794d810b709da8"
+  }
+}

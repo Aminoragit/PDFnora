@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.302" timestamp="2026-11-02T12:05:27.300245+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_worker_result_validation" name="test_public_result_geometry_must_match_requested_dpi[different_requested_dpi]" time="0.007"><failure message="Failed: DID NOT RAISE ValueError">tests\test_real_worker_result_validation.py:134: in test_public_result_geometry_must_match_requested_dpi
+    with pytest.raises(ValueError, match="^worker_result_invalid$"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError</failure></testcase></testsuite></testsuites>

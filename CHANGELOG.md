@@ -1,5 +1,164 @@
 # Changelog
 
+## Unreleased
+
+- Read bounded process output while sending input, so full pipes cannot block
+  each other. Share parallel-worker deadlines through process exit, reap partial
+  launch failures and close descendant lifetime boundaries and pipes on all exits.
+  Parallel workers now send JSON through the strict schema/DPI/page-assignment
+  validator rather than returning pickled result objects.
+
+- Invalidate line memo entries when glyph/row or raw-character arrays are replaced,
+  including mapping corrections and coordinate changes. Rebuild upright lines for
+  replaced prepared data and release stale prepared references after visibility
+  filtering; preserve row sharing for unchanged table/layout analysis.
+
+- Preserve automatic external-OCR fallback diagnostics on subsequent pages,
+  native mapping repair and failed/timed-out attempts. Do not retry an already
+  selected external engine after its exit code 77; distinguish unavailable native
+  mapping runtime from an ordinary recognition failure.
+
+- Make Document.settings and Page.number read-only so cached page analysis cannot
+  silently use an earlier configuration or page identity. Change settings by
+  opening another Document; select another page with doc[index].
+
+- Select wheel ABI/platform tags from actual built artifacts. If the optional C
+  extension cannot be built and PDFium is not bundled, produce a pure Python
+  wheel; retain abi3 tags for successful stable-ABI C builds.
+
+- Share the isolation deadline across input preparation, worker execution,
+  result decoding and output publication. Refuse inconsistent worker DPI/pixel
+  geometry and roll back owned output files on publication failure. Running
+  parent stream/file operations are still not forcibly preempted.
+
+- Keep small numeric subscripts in vertical native unit labels when their
+  source slots are separated only by hidden/whitespace records. Require close
+  same-direction vertical geometry and a smaller digit; bound gap inspection
+  and preserve glyph indices, word coordinates and all source characters.
+
+- Recover interior Latin glyphs mapped to nonprinting control codes only when
+  source geometry, central painted ink and two agreeing object-image OCR
+  variants support a unique 1-3 letter replacement with unchanged context.
+  Share native-mapping budgets, retain opt-outs and preserve exact source slots
+  and word coordinates; keep multi-character slots atomic at panel seams.
+
+- Bound native and Python vector traversal by all page/Form objects, including
+  text, images, null handles and empty Forms. Reserve a shared 100,000-object
+  budget before child retrieval, stream Python children and reject negative
+  counts or depth over 15. Discard partial rules with the existing complexity
+  warning while preserving page text.
+
+- Report full XFA forms as `unsupported_xfa` with
+  `xfa_dynamic_content_not_extracted` instead of silently treating a static
+  fallback as the form body. Keep fallback text/words and skip futile forced
+  OCR; propagate the warning through native analysis, table and JSON APIs.
+  Preserve ordinary AcroForms and static XFAF PDF pages.
+
+- Separate verified native panel bodies, external annotations, axis strips and
+  lower legends without splitting original source words. Use repeated physical
+  horizontal rules and aligned numeric labels for inset plot boundaries; share
+  a bounded evidence budget and report exhaustion while preserving text.
+
+- Keep native labels whose baselines bend gradually as complete source lines
+  when they contain both tilted and upright glyphs. Require complete source
+  ownership and continuous monotone advances, retain original coordinates and
+  bound the optional probe; do not add OCR or infer missing characters.
+
+- Read consecutive lettered native figure panels within separate vector
+  backgrounds in panel order. Keep headings with chemical subscripts, local
+  side labels and complete source words across column seams; preserve exact
+  glyph ownership and native/public word order without OCR or rendering.
+
+- Keep native bar-plot grids from splitting vertical labels into table cells.
+  Require four separated source-contiguous labels plus three physical linear
+  numeric axis ticks, preserve exact glyph ownership and share the bounded
+  grid-word evidence budget. Retain tables on incomplete or exhausted evidence.
+
+- Keep ruled plot grids out of native table output when physical strokes split
+  at least four whole words with continuous source records over three rows and
+  two separated rules. Reuse exact
+  cell glyph ownership, preserve text as prose and bound the optional evidence
+  stage; keep merged cells and uncertain grids unchanged.
+
+- Remove nearby repeated native source lines only after exact inactive/restored
+  pixel comparisons. Probe character-per-object exports as one group, retain a
+  complete matching copy, restore every attempted object on failure and share
+  the existing render/pixel deadline. Apply the same cleanup to native analysis,
+  table extraction and public words without adding OCR.
+
+- Recover missing outer sides of native table bands from repeated aligned rows
+  and complete interior dividers, including middle-only side-rule anchors.
+  Keep table header columns and row labels together within the stage work limit.
+
+- Render evidenced merged tables with HTML row/column spans in Markdown and
+  avoid repeating covered slots in plain text. Preserve rectangular rows, cell
+  coordinates and real empty fields; retain ambiguous overlapping layouts.
+
+- Keep broad opaque fill backgrounds from cutting native form labels into
+  unrelated table cells; require repeated crossing text and preserve separately
+  owned strokes. Add untouched official IRS/USCIS forms to the web audit.
+
+- Re-read verified raster plot axis labels in bounded strips, independently
+  confirm enlarged subscript ink, and preserve original word coordinates and
+  label order. Exclude repeated pixel-proven axis stems mistaken for letters;
+  share the region retry budget and retain uncertain or occluded characters.
+
+- Recover scans stored as multiple small image tiles, including tiles below a
+  native text body. Bound raster probing work and preserve its warnings.
+- Replace the native median's quadratic equal-value partitioning with bounded
+  three-way selection; preserve separate rows of very small native text.
+- Check stretched image render sizes and annotation appearance budgets before
+  allocating. Bound annotation traversal, binary-stream reads and asset queues.
+- Correct evidenced raster quarter turns, skew and gray speckle noise within
+  the shared OCR deadline and pixel budget; retain original-page coordinates.
+  Preserve Korean spaces, numeric fragments, table codes and public word order.
+- Recover uniformly rotated native prose and multi-column reading order without
+  rasterization or OCR. Preserve native side stamps when composing scanned bodies.
+- Normalize unusually small or large native coordinate units before duplicate
+  filtering and layout. Keep public text, word and table coordinates on the original page.
+- Detect uniformly quarter-turned native tables, including sparse cells and
+  nonzero CropBox origins, using the same reading frame for glyphs and vector rules.
+- Replace page-width-sized prose-column arrays with a sparse boundary sweep;
+  text-only extraction no longer allocates a grid proportional to physical page width.
+- Add web-published report, slide, poster and scan audits, including a paired
+  original PowerPoint/PDF. Preserve expanded hyphen aliases as one visible mark,
+  separate large slide-title bands from tables, and group repeated vector panels.
+- Recover horizontally ruled tables when repeated short-cell alignment supports
+  their missing verticals; retain ambiguous blank/merged columns as prose.
+- Use automatic OCR segmentation for dense continuous figure/photograph content
+  instead of forcing the texture through a single-paragraph recognizer.
+- Clip partially visible native glyphs to page bounds without discarding their
+  visible text, and preserve reconstructed native paragraphs when adding OCR labels.
+- Confirm uncertain low-resolution word proposals against two resampled line
+  crops with unchanged surrounding tokens, within the existing retry budgets.
+- Reuse exact reconstructed line ownership for hybrid prose word output, keeping
+  overlapping native/OCR boxes from exchanging words between blocks.
+- Recheck evidenced native ligature mapping failures from the original text
+  object's pixels, requiring two agreeing OCR variants and unchanged surrounding
+  characters. Share OCR limits and mark corrected blocks as hybrid.
+- Build native table word output with the cell's own glyph grouping, preserving
+  chemical subscripts and the same order as the cell text.
+- Exclude native text painted over by later opaque rectangles only after
+  checking the final cropped pixels; keep visible text and incomplete probes.
+- Apply bounded visibility checks and final regional reading order to native
+  analysis too. Reload sparse, overpaint and repeated-panel candidates with
+  vector geometry while retaining text-only parsing for ordinary prose.
+- Compare uncertain occlusion crops with their source text object inactive and
+  restored, so unrelated chart/label ink does not retain fully hidden glyphs.
+  Share render, pixel and time budgets; restore page state on probe failures.
+- Use sparse OCR for thin connected graphics on white pages. Recover repeated
+  plot-axis regions and preserve each plot's tick-row order, including tall OCR
+  boxes. Recheck ambiguous short legend codes with repeated code families and
+  two agreeing pixel crops inside the existing region budgets.
+- Make word extraction reuse final prose and cell ownership on both cold and
+  cached calls, avoiding a second layout that can reorder or repeat characters.
+- Skip OCR subprocesses for uniform scans; retain valid initial text when an
+  optional geometry retry fails and flag uncertain orientation explicitly.
+- Add an independent, single-core adversarial corpus, resource controls and
+  regression tests. See [the initial audit](docs/adversarial-review.md) and
+  [the follow-up](docs/quality-hardening-2026-10-29.md) for measurements,
+  limitations and reproducible raw results.
+
 ## 0.5.0 — 2026-10-28
 
 - Include Korean and English OCR in a normal pip installation: require the

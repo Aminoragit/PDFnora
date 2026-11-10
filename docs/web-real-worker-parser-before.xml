@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.438" timestamp="2026-11-02T10:23:04.035673+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_worker_result_validation" name="test_public_worker_json_parser_rejects_ambiguous_payload[invalid_utf8]" time="0.009"><failure message="UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 6: invalid start byte">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D601135E00&gt;
+actual_result = {'dpi': 96, 'pages': [{'number': 1, 'width': 792.0, 'height': 612.0, 'width_px': 1056, ...}], 'engine_version': 'sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing', 'schema_version': 1, ...}
+fault = 'invalid_utf8'
+
+    @pytest.mark.parametrize("fault", ["invalid_utf8", "duplicate_key"])
+    def test_public_worker_json_parser_rejects_ambiguous_payload(monkeypatch, actual_result, fault):
+        payload = json.dumps({"status": "ok", "result": actual_result}).encode()
+        if fault == "invalid_utf8":
+            payload = payload.replace(b'"status"', b'"stat\xffus"', 1)
+            error = RuntimeError
+        else:
+            payload = payload.replace(b'"dpi": 96', b'"dpi": 72, "dpi": 96', 1)
+            error = ValueError
+        monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
+        with pytest.raises(error, match="^worker_result_invalid$"):
+&gt;           sailing_pdf.extract_isolated(ROOT / ".venv/web-real-corpus/tempo-paired.pdf")
+
+tests\test_real_worker_result_validation.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_isolated.py:151: in extract_isolated
+    message = json.loads(payload)
+              ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+s = b'{"stat\xffus": "ok", "result": {"dpi": 96, "pages": [{"number": 1, "width": 792.0, "height": 612.0, "width_px": 1056...g-text-extraction@sailing", "schema_version": 1, "engine": "pdfium", "layout_version": "paper-columnfix-3-sailing-1"}}'
+cls = None, object_hook = None, parse_float = None, parse_int = None
+parse_constant = None, object_pairs_hook = None, array_hook = None, kw = {}
+
+    def loads(s, *, cls=None, object_hook=None, parse_float=None,
+              parse_int=None, parse_constant=None, object_pairs_hook=None,
+              array_hook=None, **kw):
+        """Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance
+        containing a JSON document) to a Python object.
+    
+        ``object_hook`` is an optional function that will be called with the
+        result of any object literal decode (a ``dict``). The return value of
+        ``object_hook`` will be used instead of the ``dict``. This feature
+        can be used to implement custom decoders (e.g. JSON-RPC class hinting).
+    
+        ``object_pairs_hook`` is an optional function that will be called with
+        the result of any object literal decoded with an ordered list of pairs.
+        The return value of ``object_pairs_hook`` will be used instead of the
+        ``dict``.  This feature can be used to implement custom decoders.  If
+        ``object_hook`` is also defined, the ``object_pairs_hook`` takes
+        priority.
+    
+        ``array_hook`` is an optional function that will be called with the
+        result of any literal array decode (a ``list``).  The return value of
+        this function will be used instead of the ``list``.  This feature can
+        be used along ``object_pairs_hook`` to customize the resulting data
+        structure - for example, by setting that to ``frozendict`` and
+        ``array_hook`` to ``tuple``, one can get a deep immutable data structure
+        from any JSON data.
+    
+        ``parse_float``, if specified, will be called with the string
+        of every JSON float to be decoded. By default this is equivalent to
+        float(num_str). This can be used to use another datatype or parser
+        for JSON floats (e.g. decimal.Decimal).
+    
+        ``parse_int``, if specified, will be called with the string
+        of every JSON int to be decoded. By default this is equivalent to
+        int(num_str). This can be used to use another datatype or parser
+        for JSON integers (e.g. float).
+    
+        ``parse_constant``, if specified, will be called with one of the
+        following strings: -Infinity, Infinity, NaN.
+        This can be used to raise an exception if invalid JSON numbers
+        are encountered.
+    
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+        if isinstance(s, str):
+            if s.startswith('\ufeff'):
+                raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                                      s, 0)
+        else:
+            if not isinstance(s, (bytes, bytearray)):
+                raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                                f'not {s.__class__.__name__}')
+&gt;           s = s.decode(detect_encoding(s), 'surrogatepass')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 6: invalid start byte
+
+C:\Python315\Lib\json\__init__.py:365: UnicodeDecodeError</failure></testcase></testsuite></testsuites>

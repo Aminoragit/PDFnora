@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="5" time="0.366" timestamp="2026-11-01T15:07:47.287699+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_overlays" name="test_original_overlay_requires_matching_base_geometry_and_unicode[shifted_base]" time="0.083" /><testcase classname="tests.test_real_math_overlays" name="test_original_overlay_requires_matching_base_geometry_and_unicode[wrong_base_unicode]" time="0.009" /><testcase classname="tests.test_real_math_overlays" name="test_original_digit_six_ink_does_not_confirm_a_negation_slash" time="0.014"><failure message="assert 133 &lt; 128">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000025C005FE8D0&gt;
+borrowed = (&lt;PdfTextPage 0x25c7fda5400&gt;, {'source': 'dino-iccv2021', 'page': 3, 'input_sha256': 'fa218769e59512c0f2ffc73f2280ddfa...arameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652', ...})
+
+    def test_original_digit_six_ink_does_not_confirm_a_negation_slash(
+        monkeypatch, borrowed
+    ):
+        import math
+        from contextlib import closing
+        from PIL import Image
+        from sailing_pdf import _native_mapping
+    
+        textpage, source = borrowed
+        digit = next(g for g in source["glyphs"] if g[0] == 5196)
+        obj = mapping.raw.FPDFText_GetTextObject(textpage.raw, 4521)
+        key = ctypes.cast(obj, ctypes.c_void_p).value
+        owned = []
+        native_ink = _native_mapping._object_ink
+        with closing(
+            Image.open(ROOT / "docs/assets/dino-iccv2021-page3-original.png")
+        ) as page_image:
+            sx, sy = page_image.width / 612, page_image.height / 792
+            box = (
+                math.floor(digit[2] * sx),
+                math.floor(digit[3] * sy),
+                math.ceil(digit[4] * sx),
+                math.ceil(digit[5] * sy),
+            )
+            with closing(page_image.convert("L")) as gray, closing(gray.crop(box)) as six:
+&gt;               assert six.getextrema()[0] &lt; 128
+E               assert 133 &lt; 128
+
+tests\test_real_math_overlays.py:153: AssertionError</failure></testcase><testcase classname="tests.test_real_math_overlays" name="test_actual_pair_composes_with_script_style_and_preserves_missing_source" time="0.002"><failure message="AssertionError: assert ((Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) is (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),))&#10; +  where (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) = LayoutResult(number=3, kind='two_column', split_x=297, confidence=0.85, markdown='x^{′}6= x', lines=(TextLine(text='x^...text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),)).paragraphs&#10; +  and   (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) = LayoutResult(number=3, kind='two_column', split_x=297, confidence=0.85, markdown='x^{′}6= x', lines=(TextLine(text='x^...text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),)).paragraphs">original = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/dino-iccv2021.pdf'), {'source': 'dino-iccv2021', 'page': 3, 'ocr_mo...arameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652', ...})
+
+    def test_actual_pair_composes_with_script_style_and_preserves_missing_source(original):
+        _path, source, _raw = original
+        layout = frozen_equation(source)
+        old = layout.lines[0]
+        styled = replace(old, text="x^{′}6= x", _word_texts=("x^{′}6=", "x"))
+        layout = replace(
+            layout,
+            markdown=styled.text,
+            lines=(styled,),
+            paragraphs=(core.Paragraph(styled.text, styled.bbox, (styled,)),),
+        )
+        pairs = ((4521, 4522, "≠"),)
+        result = overlays.repair(layout, pairs)
+        assert result.markdown == "x^{′}≠ x"
+        assert result.lines[0].words[0].text == "x^{′}≠"
+        assert Counter(id(g) for group in styled._groups for g in group) == Counter(
+            id(g) for group in result.lines[0]._groups for g in group
+        )
+        assert overlays.repair(result, pairs) is result
+        missing = replace(
+            styled,
+            _groups=tuple(
+                tuple(g for g in group if g.index != 4522) for group in styled._groups
+            ),
+        )
+        absent = replace(
+            layout,
+            lines=(missing,),
+            paragraphs=(core.Paragraph(missing.text, missing.bbox, (missing,)),),
+        )
+        refused = overlays.repair(absent, pairs)
+&gt;       assert refused.paragraphs is absent.paragraphs and refused.lines is absent.lines
+E       AssertionError: assert ((Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) is (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),))
+E        +  where (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) = LayoutResult(number=3, kind='two_column', split_x=297, confidence=0.85, markdown='x^{′}6= x', lines=(TextLine(text='x^...text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),)).paragraphs
+E        +  and   (Paragraph(text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),) = LayoutResult(number=3, kind='two_column', split_x=297, confidence=0.85, markdown='x^{′}6= x', lines=(TextLine(text='x^...text='x^{′}6= x', bbox=Box(x0=409.10198974609375, y0=562.0180206298828, x1=428.3030700683594, y1=570.2384338378906)),)).paragraphs
+
+tests\test_real_math_overlays.py:222: AssertionError</failure></testcase><testcase classname="tests.test_real_math_overlays" name="test_actual_overlay_scan_limit_keeps_original_presentation" time="0.003" /></testsuite></testsuites>

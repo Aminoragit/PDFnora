@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.517" timestamp="2026-10-30T23:36:56.188997+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_image_object_limits" name="test_published_slide_image_metadata_and_export_are_preserved[19]" time="0.099" /><testcase classname="tests.test_image_object_limits" name="test_published_form_image_export_faults_are_bounded[top_count]" time="0.042"><failure message="assert 1 &gt;= 2&#10; +  where 1 = len([&lt;ctypes.LP_struct_fpdf_pageobject_t__ object at 0x000002549A72EDE0&gt;])">tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1255/test_published_form_image_expo0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002549A6F29E0&gt;
+defect = 'top_count'
+
+    @pytest.mark.parametrize(
+        "defect", ["top_count", "negative_count", "shared", "cycle", "matrix", "null"]
+    )
+    def test_published_form_image_export_faults_are_bounded(tmp_path, monkeypatch, defect):
+        raw = core.pdfium_raw
+        with sailing_pdf.open(
+            real_pdf("irs-1040-2025"), settings=sailing_pdf.Settings(ocr="off")
+        ) as doc:
+            page = doc._load(0)
+            assets = extraction._Assets(tmp_path, doc.settings)
+            try:
+                forms = [
+                    o
+                    for i in range(raw.FPDFPage_CountObjects(page.raw))
+                    if (o := raw.FPDFPage_GetObject(page.raw, i))
+                    and raw.FPDFPageObj_GetType(o) == raw.FPDF_PAGEOBJ_FORM
+                ]
+&gt;               assert len(forms) &gt;= 2
+E               assert 1 &gt;= 2
+E                +  where 1 = len([&lt;ctypes.LP_struct_fpdf_pageobject_t__ object at 0x000002549A72EDE0&gt;])
+
+tests\test_image_object_limits.py:96: AssertionError</failure></testcase><testcase classname="tests.test_image_object_limits" name="test_published_form_image_export_faults_are_bounded[shared]" time="0.046"><failure message="assert 1 &gt;= 2&#10; +  where 1 = len([&lt;ctypes.LP_struct_fpdf_pageobject_t__ object at 0x000002549BCD4EF0&gt;])">tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1255/test_published_form_image_expo1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002549BCB6D70&gt;
+defect = 'shared'
+
+    @pytest.mark.parametrize(
+        "defect", ["top_count", "negative_count", "shared", "cycle", "matrix", "null"]
+    )
+    def test_published_form_image_export_faults_are_bounded(tmp_path, monkeypatch, defect):
+        raw = core.pdfium_raw
+        with sailing_pdf.open(
+            real_pdf("irs-1040-2025"), settings=sailing_pdf.Settings(ocr="off")
+        ) as doc:
+            page = doc._load(0)
+            assets = extraction._Assets(tmp_path, doc.settings)
+            try:
+                forms = [
+                    o
+                    for i in range(raw.FPDFPage_CountObjects(page.raw))
+                    if (o := raw.FPDFPage_GetObject(page.raw, i))
+                    and raw.FPDFPageObj_GetType(o) == raw.FPDF_PAGEOBJ_FORM
+                ]
+&gt;               assert len(forms) &gt;= 2
+E               assert 1 &gt;= 2
+E                +  where 1 = len([&lt;ctypes.LP_struct_fpdf_pageobject_t__ object at 0x000002549BCD4EF0&gt;])
+
+tests\test_image_object_limits.py:96: AssertionError</failure></testcase></testsuite></testsuites>

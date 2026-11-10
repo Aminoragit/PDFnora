@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.150" timestamp="2026-11-01T17:15:34.359916+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_native_paragraphs" name="test_original_slide_preserves_explicit_paragraphs" time="0.042" /></testsuite></testsuites>

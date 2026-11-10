@@ -1,0 +1,153 @@
+{
+  "method": "Unmodified official paper page and source-aware overlay presentation. Require missing Unicode map, embedded Encoding name, original glyph ink match, adjacent valid equals and tight overlap. No dummy PDF or corpus loops.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "report": "web-real-math-negation-2026-11-01.md",
+  "runtime_sha256": {
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\paper_columnfix.py": "d046d90c7cec08e933f26c77c20caf2a2f111ccf15efd34aa54e025254457228",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_native_math_encoding.py": "ff77286672f9d6edf76744a56d568f9a43594a545b6d862a492375eb979da10c",
+    "sailing_pdf\\_native_math_shapes.py": "5fa09f7498fcab496563f008edf4a8e5a7ed99516d48cb0476cc7bff53d2394a",
+    "sailing_pdf\\_native_mapping.py": "bb7da7678023f7f6f9519b71ea29027b55265fe3cf468087c62f4571c89c40fe",
+    "sailing_pdf\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
+    "sailing_pdf\\_native_math_overlays.py": "08bb09adf4f938436c94dcf9c9d79d3145dc9324c18e1fc8196cb802b4a7b369",
+    "sailing_pdf\\extraction.py": "7ab2bed2827dcc25ea8c1f11caec211095e1824bf369f1cfb6f89277d51e27e9"
+  },
+  "verified_overlay_pair": [
+    4521,
+    4522,
+    "\u2260"
+  ],
+  "source_glyphs_preserved": 4240,
+  "all_source_characters_indices_geometry_orientation_preserved": true,
+  "raw_character_array_preserved": true,
+  "words": 831,
+  "word_changes": [
+    {
+      "before": [
+        409.10198974609375,
+        562.0180206298828,
+        422.4310302734375,
+        570.2384338378906,
+        "x\u20326=",
+        12,
+        6,
+        0
+      ],
+      "after": [
+        409.10198974609375,
+        562.0180206298828,
+        422.4310302734375,
+        570.2384338378906,
+        "x\u2032\u2260",
+        12,
+        6,
+        0
+      ]
+    }
+  ],
+  "all_word_geometry_order_and_metadata_preserved": true,
+  "unaffected_word_records_preserved": 830,
+  "changed_block_indices": [
+    12
+  ],
+  "other_14_block_data_preserved": true,
+  "layout_source_index_ownership_multiset_preserved": true,
+  "legitimate_digit_six_glyphs_preserved": 8,
+  "raw_overlay_carrier_retained_as_extractor_character": "6",
+  "font_mapping_work": {
+    "probes": 33,
+    "operator_probes": 16,
+    "prime_probes": 8,
+    "overlay_probes": 9,
+    "overlays": [
+      [
+        4521,
+        4522,
+        "\u2260"
+      ]
+    ],
+    "fonts": 3,
+    "font_bytes": 22843,
+    "shape_renders": 7,
+    "shape_raster_work": 128376,
+    "changed": [
+      2691,
+      4476,
+      4504,
+      4510,
+      4518,
+      4542
+    ]
+  },
+  "math_overlay_work": {
+    "scanned_glyphs": 4240,
+    "applied": [
+      [
+        4521,
+        4522,
+        "\u2260"
+      ]
+    ],
+    "limited": false
+  },
+  "shape_soft_iou": 0.8340747692224398,
+  "shape_threshold_weakened": false,
+  "shared_font_and_raster_limits_increased": false,
+  "independent_overlay_probe_cap": 32,
+  "presentation_scan_limit": 50000,
+  "presentation_pair_limit": 32,
+  "pytest_execution_counts": {
+    "web-real-negation-before.xml": 1,
+    "web-real-negation-focused.xml": 2,
+    "web-real-negation-guards.xml": 5,
+    "web-real-negation-public.xml": 1,
+    "web-real-negation-pure-text-only.xml": 1
+  },
+  "pytest_executions": 10,
+  "passed_executions": 7,
+  "historical_actual_failures_resolved": 2,
+  "historical_fixture_failures_resolved": 1,
+  "unique_test_names_without_modes": 7,
+  "skipped": 0,
+  "initial_defect": "Not-equal represented as x-prime 6=",
+  "secondary_defect": "Unapplied overlay rebuilt containers/Markdown instead of retaining source result",
+  "fixture_defect": "Original gray footer digit has minimum luminance 133; test incorrectly required below 128",
+  "selected_guards": [
+    "shifted equals box",
+    "wrong base Unicode",
+    "actual digit-six source pixels substituted for slash",
+    "composition with inline-script presentation and absent source glyph",
+    "scan budget"
+  ],
+  "original_page_pytest_fixture_or_public_opens": 5,
+  "standalone_font_metadata_page_reads": 1,
+  "standalone_cpu_page_executions": 1,
+  "original_glyph_rasters_in_metadata_probe": 1,
+  "original_font_shape_glyph_rasters_derived_from_pytest_and_cpu_paths": 45,
+  "other_pipeline_rasters_instrumented": false,
+  "new_actual_ocr_invocations": 0,
+  "new_standalone_page_renders": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "selected_cpu_probe": {
+    "seconds": 0.11330540000926703,
+    "cpu_affinity_count": 1,
+    "memory_limit_mb": 512,
+    "timeout_seconds": 20,
+    "ocr_mode": "auto",
+    "ocr_languages": "eng"
+  },
+  "speedup_claimed": false,
+  "peak_rss_measured": false,
+  "remaining": [
+    "Other overlay operators and fonts",
+    "Overlay pairs excluded from text into table cells or missing ownership; explicit unapplied diagnostic",
+    "Display equation structures and semantic order",
+    "Hyphen semantics, OCR errors, dynamic XFA",
+    "General tail latency and peak memory"
+  ],
+  "apply_patch_context_mismatch_attempts": 1
+}

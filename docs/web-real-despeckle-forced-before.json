@@ -1,0 +1,48 @@
+{
+  "source": "nist-handbook",
+  "page": 41,
+  "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "dpi": 144,
+  "noise_probe_control": "force_admission",
+  "size": [
+    792,
+    1266
+  ],
+  "cpu_affinity_count": 1,
+  "seconds": 0.17958319990430027,
+  "cleaned": false,
+  "input_pixels_sha256": "54dc5ebc0108f8c396b0c03de140c04c185b8c452f128d0761782ec76d9af085",
+  "output_pixels_sha256": null,
+  "allocation_checkpoints": [
+    {
+      "open_owned_sizes": [
+        [
+          39,
+          512
+        ],
+        [
+          39,
+          512
+        ],
+        [
+          39,
+          512
+        ],
+        [
+          39,
+          512
+        ],
+        [
+          792,
+          1266
+        ],
+        [
+          792,
+          1266
+        ]
+      ]
+    }
+  ],
+  "runtime_sha256": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+  "actual_ocr_processes": 0
+}

@@ -1,0 +1,37 @@
+{
+  "method": "Frozen actual 314-word OCR result from one published scan, replayed through public extraction with recognition forbidden. Four controlled metadata guards; native and pure-Python paragraph paths. No generated PDF or new recognition.",
+  "source": "nist-handbook",
+  "page": 41,
+  "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+  "runtime_sha256": {
+    "sailing_pdf/_ocr.py": "c44be009d95d1172c971873e794870d5f800d1fee9c37d84453e48e67df6e8a3",
+    "sailing_pdf/_ocr_paragraphs.py": "2b04e6046f8d49357bdc1388bb5e03ba09d0fd9890382915c8e4b73433945a2b"
+  },
+  "pytest_execution_counts": {
+    "web-real-ocr-ink-size-before.xml": 1,
+    "web-real-ocr-ink-size-public.xml": 1,
+    "web-real-ocr-ink-size-guards.xml": 4,
+    "web-real-ocr-ink-size-pure.xml": 1,
+    "web-real-ocr-ink-size-assembly.xml": 1
+  },
+  "pytest_executions": 8,
+  "passed_executions": 7,
+  "historical_actual_failures_resolved": 1,
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_selected_cases_passed": 6,
+  "original_public_replay_executions_including_failure": 4,
+  "standalone_frozen_word_diagnostics": 2,
+  "new_actual_ocr_invocations": 0,
+  "new_standalone_original_page_renders": 0,
+  "internal_native_geometry_raster_calls_instrumented": false,
+  "words_and_coordinates_and_order_preserved": 314,
+  "additional_wrapped_paragraphs_rejoined": 2,
+  "guard_cases": ["larger word ink height", "large vertical gap", "mixed OCR/native ownership", "insufficient comparable words"],
+  "repeated_merge_copying_removed_by_code_review": true,
+  "last_assembly_recheck_engine": "bundled",
+  "model_errors_remain": true,
+  "general_accuracy_or_speed_or_peak_memory_claimed": false,
+  "report": "web-real-ocr-ink-size-2026-11-01.md",
+  "remaining": ["Other fonts and scripts", "Rotated mixed-source public replay", "Real OCR letter errors", "End-to-end model inference after paragraph-only change not repeated"]
+}

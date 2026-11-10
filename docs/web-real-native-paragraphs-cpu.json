@@ -1,0 +1,53 @@
+{
+  "source": "tempo-paired-pdf",
+  "page": 2,
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "paragraphs": [
+    "Hourly atmospheric pollution from geostationary Earth orbit",
+    "PI: Kelly Chance, Smithsonian Astrophysical Observatory",
+    "Instrument Development: Ball Aerospace",
+    "Project Management: NASA LaRC",
+    "Other Institutions: NASA GSFC, NOAA, EPA, NCAR, Harvard, UC Berkeley, St. Louis U, U Alabama Huntsville, U Nebraska, RT Solutions, Carr Astronautics",
+    "International collaboration: Korea, Europe, Canada, Mexico",
+    "Selected Nov. 2012 as NASA\u2019s first Earth Venture Instrument",
+    "\u2022 Instrument delivery May 2017",
+    "\u2022 NASA will arrange hosting on commercial geostationary communications satellite with launch expected NET 11/2018",
+    "Provides hourly daylight observations to capture rapidly varying emissions & chemistry important for air quality",
+    "\u2022 UV/visible grating spectrometer to measure key elements in tropospheric ozone and aerosol pollution",
+    "\u2022 Exploits extensive measurement heritage from LEO missions",
+    "\u2022 Distinguishes boundary layer from free tropospheric & stratospheric ozone",
+    "Aligned with Earth Science Decadal Survey recommendations",
+    "\u2022 Makes many of the GEO-CAPE atmosphere measurements",
+    "\u2022 Responds to the phased implementation recommendation of GEO-CAPE mission design team",
+    "North American component of an international constellation for air quality observations",
+    "6/17/14"
+  ],
+  "work": {
+    "split_blocks": 5,
+    "bullet_starts": 7,
+    "label_starts": 5,
+    "date_footers": 1,
+    "source_wrap_joins": 1,
+    "glyphs": 1026,
+    "paragraphs_before": 6,
+    "paragraphs_after": 18
+  },
+  "warnings": [
+    "native_paragraph_boundaries_restored"
+  ],
+  "kind": "single_column",
+  "seconds": 0.028259600047022104,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "actual_ocr_invocations": 0,
+  "source_glyphs_preserved": 1079,
+  "word_geometry_text_order_preserved": 165,
+  "raw_character_slots_preserved": 1293,
+  "idempotence_preserves_layout_identity": true,
+  "runtime_sha256": {
+    "sailing_pdf/_native_paragraphs.py": "0dd396c548a1553653cd002869244ae3b5a786a742460f8e0a5a087efe27e03f",
+    "sailing_pdf/paper_columnfix.py": "3c4d1b56f548276878cf820afee7a6b793e28aebd073f3de1d819ebc8454f1c9",
+    "sailing_pdf/extraction.py": "dbe74ef4d04f4aadea15d676f21afdf72247894a8323bef0fbcfadedd53457c8"
+  }
+}

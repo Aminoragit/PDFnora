@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.336" timestamp="2026-11-01T14:21:59.961776+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_inline_scripts" name="test_original_inline_scripts_follow_their_bases_without_ocr" time="0.123"><failure message="AssertionError: assert 'resolution 224^{2} covering' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'&#10; +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...ve_code_layout_preserved', 'native_math_mapping_restored'), reading_order_strategy='paper-columnfix'), image_path=None).text">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001D6BF5DF820&gt;
+
+    def test_original_inline_scripts_follow_their_bases_without_ocr(monkeypatch):
+        source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
+        path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("native inline script repair started OCR")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+            page = document[2]
+            result = page.extract()
+&gt;           assert "resolution 224^{2} covering" in result.text
+E           AssertionError: assert 'resolution 224^{2} covering' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'
+E            +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...ve_code_layout_preserved', 'native_math_mapping_restored'), reading_order_strategy='paper-columnfix'), image_path=None).text
+
+tests\test_real_inline_scripts.py:27: AssertionError</failure></testcase></testsuite></testsuites>

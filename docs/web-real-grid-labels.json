@@ -1,0 +1,31 @@
+{
+  "method": "Ten visible words transcribed from independent Poppler renders of unchanged official IPCC pages, with source-coordinate regions to exclude repeated legend or caption matches. Two selected plot regions must not become tables. Not whole-page reading-order or transcription ground truth.",
+  "cases": [
+    {
+      "id": "ipcc-scenario-plot-whole-native-words",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "present_word_regions": [
+        {
+          "box": [92, 127, 334, 232],
+          "words": ["global", "greenhouse", "Implemented", "Nationally", "Determined", "Contributions"]
+        }
+      ],
+      "no_table_regions": [[90, 125, 337, 365]]
+    },
+    {
+      "id": "ipcc-budget-plot-whole-native-words",
+      "source": "ipcc-synthesis",
+      "page": 99,
+      "ocr": "off",
+      "present_word_regions": [
+        {
+          "box": [395, 205, 490, 255],
+          "words": ["indicates", "maximum", "emissions", "within"]
+        }
+      ],
+      "no_table_regions": [[85, 183, 485, 610]]
+    }
+  ]
+}

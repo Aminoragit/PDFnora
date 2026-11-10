@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "id": "irs-1040-2025",
+      "title": "2025 Form 1040",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "filename": "irs-1040-2025.pdf",
+      "pages": 2,
+      "status": "downloaded",
+      "bytes": 220237,
+      "sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+    },
+    {
+      "id": "tempo-paired-pdf",
+      "title": "TEMPO Status - June 2014",
+      "publisher": "Smithsonian Astrophysical Observatory / NASA TEMPO",
+      "url": "https://www.cfa.harvard.edu/atmosphere/publications/KChance-AQAST-17jun2014.pdf",
+      "landing": "https://tempo.si.edu/presentations.html",
+      "filename": "tempo-paired.pdf",
+      "paired_source": "tempo-paired-pptx",
+      "purpose": "Published PDF paired with original PowerPoint, maps, diagrams and embedded images",
+      "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+      "bytes": 11982988
+    },
+    {
+      "id": "cern-poster",
+      "title": "LHCC 2024 poster",
+      "publisher": "CERN / CMS",
+      "url": "https://indico.cern.ch/event/1474681/contributions/6219670/attachments/2967301/5220954/LHCC_2024_print.pdf",
+      "landing": "https://indico.cern.ch/event/1474681/",
+      "filename": "cern-poster.pdf",
+      "purpose": "Large-format PowerPoint poster with dense technical diagrams and small text",
+      "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+      "bytes": 5264003
+    }
+  ]
+}

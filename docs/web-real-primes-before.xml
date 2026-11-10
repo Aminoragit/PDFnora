@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.347" timestamp="2026-11-01T14:48:32.639515+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_primes" name="test_original_math_primes_change_only_failed_zeros_without_ocr" time="0.135"><failure message="AssertionError: assert [] == [(4510, '0', ...42, '0', '′')]&#10;  &#10;  Right contains 3 more items, first extra item: (4510, '0', '′')&#10;  Use -v to get more diff">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001BBD45CBBB0&gt;
+original = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/dino-iccv2021.pdf'), {'source': 'dino-iccv2021', 'page': 3, 'ocr_mo...arameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652', ...})
+
+    def test_original_math_primes_change_only_failed_zeros_without_ocr(monkeypatch, original):
+        path, before, _raw = original
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("native prime restoration started OCR")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")) as document:
+            page = document[2]
+            result = page.extract()
+            glyphs, chars = page._memo["prepared"]
+            changes = [(g.index, old[1], g.char) for g, old in zip(glyphs, before["glyphs"]) if g.char != old[1]]
+&gt;           assert changes == [(i, "0", "′") for i in PRIMES]
+E           AssertionError: assert [] == [(4510, '0', ...42, '0', '′')]
+E             
+E             Right contains 3 more items, first extra item: (4510, '0', '′')
+E             Use -v to get more diff
+
+tests\test_real_math_primes.py:60: AssertionError</failure></testcase></testsuite></testsuites>

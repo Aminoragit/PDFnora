@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.199" timestamp="2026-11-01T00:15:18.338875+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_ocr_prose_headers" name="test_real_nist_ragged_tails_do_not_turn_body_lines_into_headers" time="0.003"><failure message="assert not True&#10; +  where True = any(&lt;generator object test_real_nist_ragged_tails_do_not_turn_body_lines_into_headers.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001BA7F984D60&gt;)">def test_real_nist_ragged_tails_do_not_turn_body_lines_into_headers():
+        report = json.loads((ROOT / "docs/web-real-ocr-visual-nist-before.json").read_text())
+        case = report["cases"][0]
+        assert case["input_sha256"] == "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41"
+        lines = snapshot_lines(case["evidence"]["words"])
+        result = ordered(lines, 396, 633)
+        paths = dict(zip(result.keys, result.paths))
+        assert result.keys == tuple(range(len(lines)))
+&gt;       assert not any(path.endswith(".header") for path in result.paths)
+E       assert not True
+E        +  where True = any(&lt;generator object test_real_nist_ragged_tails_do_not_turn_body_lines_into_headers.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001BA7F984D60&gt;)
+
+tests\test_real_ocr_prose_headers.py:42: AssertionError</failure></testcase></testsuite></testsuites>

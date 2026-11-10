@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.404" timestamp="2026-10-31T23:58:56.239795+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_ocr_buffer_lifetime" name="test_retry_closes_temporaries_before_recognition[words-ok]" time="0.129"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000022B67937360&gt;
+published_line = (&lt;PIL.Image.Image image mode=L size=792x612 at 0x22B67937230&gt;, TextLine(text='*Aerosol OpFcal Depth', bbox=Box(x0=83.0..., bbox=Box(x0=129.98719787597656, y0=309.07598876953125, x1=165.4652099609375, y1=323.72796630859375)), (792.0, 612.0))
+path = 'words', outcome = 'ok'
+
+    @pytest.mark.parametrize(
+        "path,outcome",
+        [("words", "ok"), ("regions", "ok"), ("context", "ok"), ("context", "timeout")],
+    )
+    def test_retry_closes_temporaries_before_recognition(monkeypatch, published_line, path, outcome):
+        image, line, target, dimensions = published_line
+        temporaries, frames, calls = [], [], []
+        source_pixels = image.tobytes()
+        source_words = [(w.text, w.bbox) for w in line.words]
+    
+        for name in ("crop", "resize", "point"):
+            original = getattr(Image.Image, name)
+    
+            def capture(self, *args, _original=original, **kwargs):
+                result = _original(self, *args, **kwargs)
+                temporaries.append(result)
+                return result
+    
+            monkeypatch.setattr(Image.Image, name, capture)
+        expand = ImageOps.expand
+    
+        def capture_frame(*args, **kwargs):
+            result = expand(*args, **kwargs)
+            frames.append(result)
+            return result
+    
+        monkeypatch.setattr(ImageOps, "expand", capture_frame)
+    
+        def assert_closed(buffers):
+            for buffer in buffers:
+                with pytest.raises(ValueError, match="closed"):
+                    buffer.getpixel((0, 0))
+    
+        def recognize(_command, payload, **_kwargs):
+            calls.append(1)
+            assert temporaries
+            assert_closed(temporaries)
+            assert payload.startswith((b"II*\x00", b"MM\x00*"))
+            for frame in frames:
+                frame.getpixel((0, 0))
+            assert image.tobytes() == source_pixels
+            if outcome == "timeout":
+                raise TimeoutError
+            return 0, b""
+    
+        lines = [line]
+        settings = sailing_pdf.Settings(ocr_languages="eng", ocr_dpi=300)
+        kwargs = dict(run=recognize, settings=settings, env={}, deadline=time.monotonic() + 10)
+        command = ["unused-ocr", "--psm", "6"]
+        if path == "words":
+&gt;           revised, warnings = _ocr_refine.refine_words(
+                image, lines, dimensions, command, low_resolution=True, **kwargs
+            )
+
+tests\test_ocr_buffer_lifetime.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_ocr_refine.py:268: in refine_words
+    code, data = run(retry, payload, timeout=remaining,
+tests\test_ocr_buffer_lifetime.py:80: in recognize
+    assert_closed(temporaries)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+buffers = [&lt;PIL.Image.Image image mode=L size=39x17 at 0x22B67937BB0&gt;, &lt;PIL.Image.Image image mode=L size=117x51 at 0x22B6791BE30&gt;]
+
+    def assert_closed(buffers):
+        for buffer in buffers:
+&gt;           with pytest.raises(ValueError, match="closed"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+tests\test_ocr_buffer_lifetime.py:74: Failed</failure></testcase></testsuite></testsuites>

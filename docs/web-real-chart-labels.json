@@ -1,0 +1,629 @@
+{
+  "method": "Independent visible strings and approximate regions transcribed from the unmodified official NASA slide PDF and its original embedded figure; date ticks are checked in each plot before the next. NFKC plus whitespace normalization only; legend swatch punctuation is excluded from string comparison. Includes failed y-axis labels; not full-page ground truth.",
+  "cases": [
+    {
+      "source": "nasa-geos",
+      "page": 8,
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "box": [
+            74,
+            264,
+            102,
+            277
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 0
+        },
+        {
+          "id": "plot1-5/2022",
+          "box": [
+            110,
+            264,
+            138,
+            277
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 1
+        },
+        {
+          "id": "plot1-7/2022",
+          "box": [
+            145,
+            264,
+            173,
+            277
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 2
+        },
+        {
+          "id": "plot1-9/2022",
+          "box": [
+            181,
+            264,
+            209,
+            277
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 3
+        },
+        {
+          "id": "plot1-11/2022",
+          "box": [
+            216,
+            264,
+            244,
+            277
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 4
+        },
+        {
+          "id": "plot2-3/2022",
+          "box": [
+            74,
+            340,
+            102,
+            355
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 5
+        },
+        {
+          "id": "plot2-5/2022",
+          "box": [
+            110,
+            340,
+            138,
+            355
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 6
+        },
+        {
+          "id": "plot2-7/2022",
+          "box": [
+            145,
+            340,
+            173,
+            355
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 7
+        },
+        {
+          "id": "plot2-9/2022",
+          "box": [
+            181,
+            340,
+            209,
+            355
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 8
+        },
+        {
+          "id": "plot2-11/2022",
+          "box": [
+            216,
+            340,
+            244,
+            355
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 9
+        },
+        {
+          "id": "plot3-3/2022",
+          "box": [
+            74,
+            421,
+            102,
+            436
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 10
+        },
+        {
+          "id": "plot3-5/2022",
+          "box": [
+            110,
+            421,
+            138,
+            436
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 11
+        },
+        {
+          "id": "plot3-7/2022",
+          "box": [
+            145,
+            421,
+            173,
+            436
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 12
+        },
+        {
+          "id": "plot3-9/2022",
+          "box": [
+            181,
+            421,
+            209,
+            436
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 13
+        },
+        {
+          "id": "plot3-11/2022",
+          "box": [
+            216,
+            421,
+            244,
+            436
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 14
+        },
+        {
+          "id": "plot4-3/2022",
+          "box": [
+            74,
+            510,
+            102,
+            521
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 15
+        },
+        {
+          "id": "plot4-5/2022",
+          "box": [
+            110,
+            510,
+            138,
+            521
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 16
+        },
+        {
+          "id": "plot4-7/2022",
+          "box": [
+            145,
+            510,
+            173,
+            521
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 17
+        },
+        {
+          "id": "plot4-9/2022",
+          "box": [
+            181,
+            510,
+            209,
+            521
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 18
+        },
+        {
+          "id": "plot4-11/2022",
+          "box": [
+            216,
+            510,
+            244,
+            521
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 19
+        },
+        {
+          "id": "CFv1",
+          "box": [
+            235,
+            241,
+            258,
+            247
+          ],
+          "text": "CFv1",
+          "kind": "legend"
+        },
+        {
+          "id": "CFv2",
+          "box": [
+            235,
+            247,
+            258,
+            253
+          ],
+          "text": "CFv2",
+          "kind": "legend"
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "box": [
+            20,
+            195,
+            41,
+            254
+          ],
+          "text": "Ozone (ppbv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "box": [
+            20,
+            280,
+            41,
+            335
+          ],
+          "text": "NO₂ (pptv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "CO (ppbv)",
+          "box": [
+            20,
+            360,
+            41,
+            418
+          ],
+          "text": "CO (ppbv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "box": [
+            20,
+            443,
+            41,
+            499
+          ],
+          "text": "SO₂ (ppbv)",
+          "kind": "y_label"
+        }
+      ]
+    },
+    {
+      "source": "nasa-geos",
+      "page": 9,
+      "labels": [
+        {
+          "id": "plot1-3/2022",
+          "box": [
+            74,
+            264,
+            102,
+            277
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 0
+        },
+        {
+          "id": "plot1-5/2022",
+          "box": [
+            110,
+            264,
+            138,
+            277
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 1
+        },
+        {
+          "id": "plot1-7/2022",
+          "box": [
+            145,
+            264,
+            173,
+            277
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 2
+        },
+        {
+          "id": "plot1-9/2022",
+          "box": [
+            181,
+            264,
+            209,
+            277
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 3
+        },
+        {
+          "id": "plot1-11/2022",
+          "box": [
+            216,
+            264,
+            244,
+            277
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 4
+        },
+        {
+          "id": "plot2-3/2022",
+          "box": [
+            74,
+            340,
+            102,
+            355
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 5
+        },
+        {
+          "id": "plot2-5/2022",
+          "box": [
+            110,
+            340,
+            138,
+            355
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 6
+        },
+        {
+          "id": "plot2-7/2022",
+          "box": [
+            145,
+            340,
+            173,
+            355
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 7
+        },
+        {
+          "id": "plot2-9/2022",
+          "box": [
+            181,
+            340,
+            209,
+            355
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 8
+        },
+        {
+          "id": "plot2-11/2022",
+          "box": [
+            216,
+            340,
+            244,
+            355
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 9
+        },
+        {
+          "id": "plot3-3/2022",
+          "box": [
+            74,
+            421,
+            102,
+            436
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 10
+        },
+        {
+          "id": "plot3-5/2022",
+          "box": [
+            110,
+            421,
+            138,
+            436
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 11
+        },
+        {
+          "id": "plot3-7/2022",
+          "box": [
+            145,
+            421,
+            173,
+            436
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 12
+        },
+        {
+          "id": "plot3-9/2022",
+          "box": [
+            181,
+            421,
+            209,
+            436
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 13
+        },
+        {
+          "id": "plot3-11/2022",
+          "box": [
+            216,
+            421,
+            244,
+            436
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 14
+        },
+        {
+          "id": "plot4-3/2022",
+          "box": [
+            74,
+            510,
+            102,
+            521
+          ],
+          "text": "3/2022",
+          "kind": "x_tick",
+          "order": 15
+        },
+        {
+          "id": "plot4-5/2022",
+          "box": [
+            110,
+            510,
+            138,
+            521
+          ],
+          "text": "5/2022",
+          "kind": "x_tick",
+          "order": 16
+        },
+        {
+          "id": "plot4-7/2022",
+          "box": [
+            145,
+            510,
+            173,
+            521
+          ],
+          "text": "7/2022",
+          "kind": "x_tick",
+          "order": 17
+        },
+        {
+          "id": "plot4-9/2022",
+          "box": [
+            181,
+            510,
+            209,
+            521
+          ],
+          "text": "9/2022",
+          "kind": "x_tick",
+          "order": 18
+        },
+        {
+          "id": "plot4-11/2022",
+          "box": [
+            216,
+            510,
+            244,
+            521
+          ],
+          "text": "11/2022",
+          "kind": "x_tick",
+          "order": 19
+        },
+        {
+          "id": "CFv1",
+          "box": [
+            235,
+            241,
+            258,
+            247
+          ],
+          "text": "CFv1",
+          "kind": "legend"
+        },
+        {
+          "id": "CFv2",
+          "box": [
+            235,
+            247,
+            258,
+            253
+          ],
+          "text": "CFv2",
+          "kind": "legend"
+        },
+        {
+          "id": "Ozone (ppbv)",
+          "box": [
+            20,
+            195,
+            41,
+            254
+          ],
+          "text": "Ozone (ppbv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "NO₂ (pptv)",
+          "box": [
+            20,
+            280,
+            41,
+            335
+          ],
+          "text": "NO₂ (pptv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "CO (ppbv)",
+          "box": [
+            20,
+            360,
+            41,
+            418
+          ],
+          "text": "CO (ppbv)",
+          "kind": "y_label"
+        },
+        {
+          "id": "SO₂ (ppbv)",
+          "box": [
+            20,
+            443,
+            41,
+            499
+          ],
+          "text": "SO₂ (ppbv)",
+          "kind": "y_label"
+        }
+      ]
+    }
+  ]
+}

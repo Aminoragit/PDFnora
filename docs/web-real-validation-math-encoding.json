@@ -1,0 +1,112 @@
+{
+  "method": "One official two-column paper page. Reuse frozen pre-math glyph/word/code evidence; failed Unicode mappings require bounded original Type 1 encoding and actual glyph ink confirmation. Focused guards only; no corpus loop.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "source_url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.pdf",
+  "runtime_sha256": {
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\paper_columnfix.py": "8ae027fbac2c916986ccbe764bd040809ae5f0137fe9ecc86fc9323f677723ee",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_native_math_encoding.py": "2fea260e0888a6be93f8f55600d85c2d34d297c4231a2a0aa78774ba71260a04",
+    "sailing_pdf\\_native_math_shapes.py": "0ecfa40126b3bd6f86d2590496d1998a9fe39ad9132e6567296829f2ac283fd6",
+    "sailing_pdf\\extraction.py": "2d934155f9c78ad4ace676ce9d840903333989b935a8fe07c58a565460f42105"
+  },
+  "changes": [
+    [
+      2691,
+      "P",
+      "\u2211"
+    ],
+    [
+      4476,
+      "X",
+      "\u2211"
+    ],
+    [
+      4504,
+      "X",
+      "\u2211"
+    ]
+  ],
+  "glyphs": 4240,
+  "words": 836,
+  "blocks": 15,
+  "all_glyph_indices_geometry_preserved": true,
+  "all_word_geometry_order_and_metadata_preserved": true,
+  "all_code_block_data_preserved": true,
+  "all_block_types_geometry_and_paths_preserved": true,
+  "font_mapping_work": {
+    "probes": 16,
+    "fonts": 1,
+    "font_bytes": 7531,
+    "shape_renders": 3,
+    "shape_raster_work": 55944,
+    "changed": [
+      2691,
+      4476,
+      4504
+    ]
+  },
+  "pytest_execution_counts": {
+    "web-real-math-encoding-alternate.xml": 2,
+    "web-real-math-encoding-auto.xml": 1,
+    "web-real-math-encoding-guards.xml": 6,
+    "web-real-math-encoding-public.xml": 1,
+    "web-real-math-encoding-pure.xml": 1,
+    "web-real-math-shape-alternate-auto.xml": 1,
+    "web-real-math-shape-guards.xml": 5,
+    "web-real-math-shape-public.xml": 1
+  },
+  "pytest_executions": 18,
+  "unique_test_names_excluding_engine_modes": 13,
+  "shape_stage_pytest_executions": 7,
+  "prior_encoding_stage_pytest_executions": 11,
+  "failures": 0,
+  "skipped": 0,
+  "shape_guard_cases": [
+    "different original ordinary P ink",
+    "multi-character object",
+    "oversize expected mask before allocation",
+    "unavailable FreeType font",
+    "render budget exhaustion clears earlier corrections"
+  ],
+  "pre_shape_metadata_guard_evidence_reused": true,
+  "before_shape_pytest_results_are_not_shape_verification": true,
+  "new_actual_ocr_invocations": 0,
+  "actual_pdf_inputs_are_unmodified": true,
+  "dummy_pdfs_created": 0,
+  "selected_cpu_probe": {
+    "seconds": 0.1439855000935495,
+    "cpu_affinity_count": 1,
+    "memory_limit_mb": 512,
+    "timeout_seconds": 20,
+    "actual_ocr_invocations": 0
+  },
+  "previous_font_only_single_probe_seconds": 0.05757629999425262,
+  "shape_confirmation_adds_work": true,
+  "whole_pipeline_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "shape_stage_glyph_renders_derived_from_selected_paths": 11,
+  "prior_two_font_shape_prototypes_glyph_renders": 5,
+  "internal_other_pipeline_rasters_instrumented": false,
+  "template_matching": {
+    "normalized_size": [
+      64,
+      64
+    ],
+    "soft_iou_min": 0.72,
+    "aspect_ratio_range": [
+      0.85,
+      1.18
+    ]
+  },
+  "report": "web-real-math-encoding-2026-11-01.md",
+  "remaining": [
+    "Other original fonts and physical product/integral examples",
+    "Arbitrary PDF Encoding overrides beyond the original wrong-ink fault control",
+    "Mathematical structure, superscripts, primes and semantic reading order",
+    "Current pure-Python shape branch not reexecuted; pre-shape encoding evidence only",
+    "General accuracy, tail latency and peak memory are unproven"
+  ]
+}

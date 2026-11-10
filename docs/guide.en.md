@@ -80,7 +80,7 @@ output/
   document.md          # reading-order text, tables, relative image links
   document.json        # pages, blocks, coordinates, table cells, diagnostics
   page-0001.png        # page previews (render_pages=False / --no-render to skip)
-  image-<sha256>.jpg   # embedded JPEGs, byte for byte
+  image-<sha256>.jpg   # positive axis-aligned, opaque JPEGs, byte for byte
   image-<sha256>.png   # other embedded images (extract_images=False / --no-images to skip)
 ```
 
@@ -91,6 +91,11 @@ output/
 - `document.json` is written page by page, so the whole JSON is never built in memory (peak memory of writing it for a 940-page document: 69 MiB to 1 MiB, byte for byte the same output). Past its limit the write stops at once and the partial file is removed. `to_json()` returns one string and needs memory for all of it.
 
 ## API
+
+`doc.settings` and `page.number` are read-only. Open another document to change
+settings; select another page with `doc[index]`. Bytes-like and stream inputs are
+copied at open. Keep path inputs unchanged while a document is open, then reopen
+after changing the file. See [cache boundary and lifetime checks](web-real-cache-identity-2026-11-02.md).
 
 | API | Behaviour |
 | --- | --- |
@@ -103,9 +108,11 @@ output/
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | text layout only (`LayoutResult`) |
 
-Methods called on one `Page` object share their glyph, line and table work. Results do not depend on the order of the calls, and calling `words`, `text`, `find_tables()` and `markdown` on every page takes 0.38x the time of 0.3.3 on the 9 documents.
+Methods called on one `Page` object share their glyph, line and table work. The development version's `words` reuses the final prose and cell ownership, so its first call may include table detection. Later `text`, `find_tables()` and `markdown` calls reuse that result. Use `analyze_pdf()` or `extract(..., tables=False)` for native prose without table detection.
 
-A table's `rows` and Markdown show merged cells as a rectangular grid with empty positions (a merged cell's text in its first position); the spans are in `Table.cells` and the `row_span` / `column_span` of JSON `blocks[].cells`.
+The development version's `analyze_pdf()` and `analyze_page()` also check covered native glyphs and apply final regional reading order. `analyze_pdf()` and extraction without tables reload vector geometry only for sparse text, overpaint or repeated-panel candidates; ordinary prose retains text-only parsing. Native analysis never runs OCR, regardless of `Settings.ocr`; use `extract()` for scans and OCR-based mapping repair. The [706-page original-document audit](web-real-native-reading-2026-10-29.md) records the scope and limitations.
+
+A table's `rows` remain a rectangular grid, with merged text in its first position; spans are in `Table.cells` and JSON `blocks[].cells`. The development version omits covered positions from plain text and uses HTML `table` with `rowspan`/`colspan` in Markdown when ownership is unambiguous. Genuine empty cells remain. Ambiguous overlapping spans retain the rectangular output.
 
 ```python
 for table in page.find_tables():
@@ -166,7 +173,7 @@ sailing-pdf protected.pdf --ask-password
 
 - Rows, lines and paragraphs come from per-glyph PDFium coordinates. Two columns are detected from repeated lines on both sides of a gutter. Full-width headings and rows split the page into bands, each read **left column top to bottom, right column top to bottom, then the full-width row**. Paragraphs break at vertical gaps, numbered headings and changes of type size (headings, captions, footnotes).
 - Each page is classified independently; a later form or table page cannot change an earlier paper page.
-- `/Rotate` pages are handled the same way when their text reads left to right on screen. Pages dominated by vertical, sideways or right-to-left text keep PDFium's content order.
+- `/Rotate` pages are handled the same way when their text reads left to right on screen. The development version can restore repeated columns of upright vertical CJK glyphs: upper bands first, then right-to-left columns read downward (`native_vertical_cjk`). Short horizontal running headers and page numbers are retained. Ambiguity or a work limit preserves content order. Vertical tables, ruby and arbitrary mixed typesetting remain unsupported ([original-page checks](web-real-cjk-vertical-2026-10-30.md)). Other unsupported directions retain PDFium's content order.
 - Rotated glyphs on a horizontal page (arXiv margin stamps, vertical axis titles, vertical diagram labels) stay out of horizontal lines and follow the page's text as whole paragraphs; inside a table cell they belong to that cell. Glyphs turned one by one on a level baseline, such as some producers' italics, stay in the text.
 - Pages with three or more prose columns (IRS instructions, statistical reports) are `multi_column`: each band under a full-width heading is read column by column, left to right. Pages of short aligned cells (tables) keep row order.
 - Filled form fields and text annotations read in place ("Applicant name: Jane Q Example"). PDFium flattens annotations in a second open copy of the file, and the flattened page is used only if every character of the original survives. The file never changes.
@@ -174,17 +181,62 @@ sailing-pdf protected.pdf --ask-password
 
 ## Diagnostics and warnings
 
-Diagnostic `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unreadable`.
+The development version can recover horizontal comparison tables with repeated paired
+vertical-rule segments when matching endpoints and short text populate at least three
+columns (`native_vertical_rule_table`). Numeric-only ticks, prose and text crossing the
+dividers are rejected. This is not vertical-writing table support
+([original checks](web-real-open-columns-2026-10-30.md)).
 
-Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_extraction_failed`.
+The development version can retain a small kana guide after its whole body line when
+its position above one Han glyph and its source slots both confirm the association
+(`native_ruby_reading_order`). No guide is deleted and no brackets are synthesized.
+Ambiguity or work-budget exhaustion preserves the original result. This is not HTML
+ruby markup or general vertical-ruby support ([original checks](web-real-cjk-ruby-2026-10-30.md)).
+
+`native_panels` with `native_panel_order` means repeated native borders kept each panel's heading with its body. Horizontally ruled tables additionally require repeated short-cell column alignment; ambiguous empty or merged columns remain prose. See the [real web-document audit](web-real-review-2026-10-29.md).
+
+The development version can recheck native text objects when a glyph-width mismatch suggests a broken ligature mapping. Both resampled OCR results must agree while preserving all other letters, digits and punctuation. Corrected blocks use `source="hybrid"` and `native_mapping_refined`. At most 32 objects / 64 frames share the existing OCR deadline and pixel limit. Disable this optional recheck with `ocr="off"` or `ocr_refine=False`. See the [original-document mapping audit](web-real-native-mapping-2026-10-29.md).
+
+An interior lowercase control-mapped slot can also be restored only with source geometry,
+central painted ink and two agreeing 1-3 letter OCR results with exact surrounding text.
+Ambiguous alignments are rejected, sharing the same 32-object/64-frame budget.
+See the [unchanged-original control-mapping audit](web-real-control-mapping-2026-10-30.md).
+
+`native_occluded_text_removed` indicates that a later opaque rectangle covers a native glyph and the final cropped pixels confirm no visible character strokes. This check needs no OCR. Complex nested Forms, large image/vector workloads and partial occlusion remain outside this conservative check; a failed or incomplete probe preserves the original glyphs.
+
+Thin connected chart graphics on mostly white pages use sparse-label OCR. Repeated axes verified in the pixels keep each plot's tick labels together in row order. Ambiguous letter-to-digit legend repairs require repeated code shapes and two agreeing crop readings with a confidence gain; existing digits stay unchanged. They share the region retry's deadline, 64-frame cap and pixel budget. The [real-chart audit](web-real-chart-2026-10-29.md) also records failed vertical labels.
+
+When chart or label ink makes the crop uncertain, the source text object's active state is temporarily changed in memory. A candidate is excluded only if its crop is unchanged while inactive and the restored render exactly matches the initial render. Uniform and differential probes share 64 renders, one million pixels and a two-second page budget. They use no OCR and never save the PDF; unavailable APIs retain uncertain glyphs. See the [original-document pixel and failure-restoration audit](web-real-differential-2026-10-29.md).
+
+Diagnostic `kind`: `two_column`, `single_column`, `blank`, `multi_column`, `regional`, `native_panels`, `rotated_text`, `ocr`, `hybrid_ocr`, `unsupported_layout`, `unsupported_rotation`, `unsupported_text_direction`, `unsupported_xfa`, `unreadable`. `native_panels` with `native_panel_order` groups headings with their bodies inside repeated vector panels. `rotated_text` restores uniformly turned native prose without OCR, using glyph angles and advance directions. Coordinates remain in the original visible page.
+
+Full XFA forms return `unsupported_xfa` and `xfa_dynamic_content_not_extracted`.
+Text, page counts and images may describe only a static fallback, not the dynamic form.
+The XML/script form layout is not executed; even `ocr='force'` skips re-reading that fallback.
+Visible static text is retained, and `find_tables(strict=True)` raises the warning.
+XFAF forms with static PDF pages remain extractable; dynamic calculations and field semantics are not verified.
+Inspect JSON `diagnostics` for completion: plain text output alone does not convey warnings.
+
+Image export shares a per-page budget of 100,000 objects and 15 traversal levels, including filtered-out text, paths and Forms. Exhaustion stops the remaining image traversal on that page with `image_object_limit_exceeded`; previously extracted text and images remain available.
+
+Upright non-JPEG images with unchanged aspect ratio render at exact source dimensions to avoid floating-point upscaling and resampling. Masks and clipping still apply. [Original-image pixel verification](web-real-original-image-pixels-2026-10-30.md).
+
+Ligatures already expanded into correct Unicode characters, such as `ff` and `fi`, are preserved without OCR. Native ownership and origins distinguish shared glyph pieces from duplicate paint; unknown shared combinations survive with an overlap warning. [Native ligature verification](web-real-native-text-clusters-2026-10-31.md).
+
+Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `text_orientation_corrected`, `rotation_not_supported`, `text_direction_not_supported`, `rotated_tables_not_extracted`, `text_direction_tables_not_extracted`, `partially_clipped_table_not_extracted`, `table_detection_failed`, `vector_graphics_too_complex_for_tables`, `text_too_complex_for_tables`, `table_only_page`, `page_load_failed`, `page_not_rendered`, `image_skipped_pixel_limit`, `image_object_limit_exceeded`, `image_extraction_failed`.
+
+Parent-Form and page transforms use exact pixel permutations for axis rotations/reflections and bounded inverse resampling for general angles, skew or unequal scale. Transformed JPEGs export as PNG. Final-size budgets are checked before decoding; oversized output is skipped with `image_skipped_pixel_limit`, and singular/unrepresentable transforms with `image_external_transform_not_applied`. [Verification scope](web-real-image-affine-2026-10-31.md).
+
+Original JPEG bytes are retained only for confirmed DeviceRGB/DeviceGray. Complex or unreadable color spaces, including CMYK and ICC, retain the existing PDF-rendered colors in PNG. Special Decode/EXIF and all-profile color agreement are not guaranteed. [Actual color verification](web-real-jpeg-color-2026-10-31.md).
 
 ## Limitations and limits
 
+- `text_scale_normalized` identifies internal layout normalization for unusually small or large type. Public text, word and table-cell coordinates stay on the original visible page. Native tables with a uniform quarter turn can also be recovered without OCR when glyph-baseline evidence supports the direction.
 - Damaged files PDFium cannot open fail with `pdf_open_failed`: 8 of the 678 files in the pdf.js regression corpus. PyMuPDF recovers content from one of them (Brotli-compressed streams, a new PDF 2.0 filter).
 - Built-in Korean/English OCR and THR handle scans without a usable text layer, including mixed native/scan pages. pip includes the runtime and language data; recognition never downloads models ([configuration](ocr-and-isolation.md)).
 - Regional column changes, overlapping OCR boxes, panels and number fragments are handled; ambiguous free-form layouts and poor scans still require review.
-- The first table row becomes the Markdown header. A really empty cell is a cell with text ""; a position no cell covers (the free corner of an L-shaped table) has no cell. Cells overlap where the drawn rules do. Tables cut by the CropBox are skipped with a warning.
-- JPEGs with an SMask are exported byte for byte, without transparency (as PyMuPDF's `extract_image()` does).
+- The first row of a regular rectangular table becomes the Markdown header. Merged HTML tables do not invent a header row. A really empty cell is a cell with text ""; a position no cell covers (the free corner of an L-shaped table) has no cell. Cells overlap where the drawn rules do. Tables cut by the CropBox are skipped with a warning.
+- JPEGs render within pixel budgets to check alpha. A positive axis-aligned object matrix and opaque output keep the original JPEG bytes. Rotation, reflection, skew or transparency from masks/clipping retain the rendered PNG instead. JPEGs also obey `max_image_pixels` and the total-pixel check before decoding. This adds work compared with the former undecoded copy. [Real mask verification](web-real-jpeg-masks-2026-10-31.md), [original orientation verification](web-real-jpeg-orientation-2026-10-31.md).
 
 ### Default limits
 
@@ -199,7 +251,7 @@ Warnings: `no_text_layer`, `low_column_confidence`, `more_than_two_columns`, `ro
 | DPI | 36–300 |
 
 - Exceeding a document-wide limit fails instead of truncating. A problem with one page or one image (it cannot be loaded, exceeds the render or decode budget, or has no renderable area) skips only that item, with a page warning.
-- Table detection is limited per page to 250,000 path segments, 100,000 rule crossings and 4 million steps per stage (crossing tests, cell search, glyph assignment). Past a limit the page gets no ruled tables and the warning `vector_graphics_too_complex_for_tables` (`text_too_complex_for_tables` for borderless tables); its text stays in the running text. This keeps a dense grid of a few kilobytes from taking tens of seconds and gigabytes; the limits are at least 8 times what real documents need.
+- Table detection limits each page to 100,000 traversed page/Form objects, nesting depth 15, 250,000 path segments, 100,000 rule crossings and 4 million steps per stage (crossing tests, cell search, glyph assignment). Text, images, empty Forms and null handles count toward the shared object budget, reserved before fetching children. Exceeding a limit or a negative object count discards partial rules and emits `vector_graphics_too_complex_for_tables` (`text_too_complex_for_tables` for borderless tables); text remains in the prose. Headroom observed on selected originals is not a guarantee for all PDFs.
 
 ```python
 settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
@@ -221,7 +273,7 @@ python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2 5.14.0)
 ```
 
-- Tests use synthetic PDFs only. The Korean-text test finds Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT` (the test is skipped otherwise).
+- Existing synthetic regression tests are supplemented by `tests/test_web_real.py`, which verifies SHA-256 hashes and reads unmodified PDFs from official publishers. Run `python benchmarks/web_corpus.py --download` to prepare the cache; these tests skip if sources are absent. New real-document accuracy and performance audits do not generate PDF inputs. Korean regression tests use Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT`.
 - `tests/test_native.py` checks that the native core and pure Python give identical results.
 - Run tests locally using the commands above. GitHub Actions runs manually only, with no push, PR or scheduled triggers. Start `release.yml` when platform engines/wheels are needed; manually selecting a `v*` tag attaches them to a release.
 

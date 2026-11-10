@@ -1,0 +1,71 @@
+{
+  "method": "One unchanged official Korean report page with independent visual reference, frozen source boundary checks, a selected public auto path and Python native analysis. No corpus suite or generated PDF.",
+  "report": "web-real-korean-connectors-2026-11-02.md",
+  "reference": "web-real-korean-connectors-reference.json",
+  "source_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+  "pdf_page": 113,
+  "printed_page": 112,
+  "runtime_source": "sailing_pdf/_native_paragraphs.py",
+  "runtime_source_sha256": "4c9210f579b8ac9dffe4754c0cf315bee311e584e537b722e4548a3ce45dec8a",
+  "test_source": "tests/test_real_korean_connectors.py",
+  "test_source_sha256": "21ee8e0feec8bd0be1578819f6f5095f5667f7e9a507cda28ce76558f041be97",
+  "junit_files": [
+    "web-real-korean-connectors-before.xml",
+    "web-real-korean-connectors-component.xml",
+    "web-real-korean-connectors-guards.xml",
+    "web-real-korean-connectors-public.xml",
+    "web-real-korean-connectors-pure-analysis.xml",
+    "web-real-korean-connectors-pure-analysis-fixed.xml"
+  ],
+  "junit_counts": {
+    "tests": 10,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 10,
+  "passed_executions": 8,
+  "historical_actual_failures_resolved": 1,
+  "historical_test_edit_failures_resolved": 1,
+  "distinct_selected_cases": 8,
+  "source_glyph_characters_indices_geometry_orientation_preserved": 660,
+  "source_character_slots_preserved": 830,
+  "all_word_records_preserved": 151,
+  "block_count_types_geometry_paths_order_preserved": 15,
+  "changed_block_indices": [
+    4
+  ],
+  "only_inserted_join_space_removed": true,
+  "source_cr_lf_indices": [
+    211,
+    212
+  ],
+  "word_api_physical_line_fragments_preserved": true,
+  "lexically_ambiguous_hangul_wraps_left_unmodified": true,
+  "idempotence_preserves_layout_identity": true,
+  "python_native_analysis_passed": true,
+  "native_page_extraction_and_analysis_attempts": 4,
+  "new_poppler_page_renders": 1,
+  "other_internal_rasters_instrumented": false,
+  "actual_new_model_batches": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "public_cpu_affinity_count": 1,
+  "public_memory_limit_mb": 512,
+  "public_timeout_seconds": 20,
+  "public_observed_seconds": 0.05414919997565448,
+  "initial_observed_seconds": 0.08857769996393472,
+  "candidate_line_limit": 512,
+  "candidate_glyph_limit": 20000,
+  "apply_patch_context_mismatch_attempts": 2,
+  "normal_public_test_passed_before_test_edit_error": true,
+  "public_test_body_restored_without_rerunning_pdf": true,
+  "general_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Lexical Hangul midword wraps such as \uc0c1\uc2b9 \uc138\uac00 and \uc804\ubd84\uae30 \ubcf4\ub2e4",
+    "Other connectors, mixed scripts, and general list hierarchy semantics",
+    "Remaining OCR errors, white image text, nested math, dynamic XFA and maximum resources"
+  ]
+}

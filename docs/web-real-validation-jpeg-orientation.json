@@ -1,0 +1,32 @@
+{
+  "method": "Fix an actual rotated opaque JPEG in one pinned original poster. One upright byte control, one live-matrix reflection fault, and one alternate-engine original rotation check; no full corpus/suite or OCR.",
+  "source": "cern-poster",
+  "page": 1,
+  "selected_image_index": 8,
+  "input_sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+  "runtime_sha256": {"sailing_pdf/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"},
+  "pytest_execution_counts": {
+    "web-real-jpeg-orientation-initial.xml": 2,
+    "web-real-jpeg-orientation-reflection.xml": 1,
+    "web-real-jpeg-orientation-alternate.xml": 1
+  },
+  "pytest_executions": 4,
+  "pytest_failures": 0,
+  "pytest_skipped": 0,
+  "distinct_bundled_cases": 3,
+  "alternate_cases": 1,
+  "standalone_probes": {"original_page_resource_and_matrix_metadata": 1, "before_export_two_selected_images": 1, "after_export_one_selected_image": 1},
+  "before": {"format": "JPEG", "size": [286, 395], "own_image_rotation_applied_to_file": false},
+  "after": {"format": "PNG", "size": [440, 286], "own_image_rotation_preserved": true},
+  "rgb_mae_correct_direction": [0.20802606484424666, 0.208375715193897, 0.20906706929434202],
+  "rgb_mae_opposite_direction": [62.4417514303878, 62.43003814367451, 62.51308804831532],
+  "new_decode_pass_added": false,
+  "rotated_original_stream_copy_avoided": true,
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "single_image_export_seconds": 0.03017289994750172,
+  "general_speedup_claimed": false,
+  "report": "web-real-jpeg-orientation-2026-10-31.md",
+  "remaining": ["Parent Form and page rotation effects", "General skew/reflection image fidelity", "Decode, ICC, blend and EXIF semantics", "Full-document throughput and resource peaks"]
+}

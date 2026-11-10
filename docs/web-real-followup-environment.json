@@ -1,0 +1,17 @@
+{
+  "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "engine": {
+    "version": "0.5.0",
+    "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+    "bundled_engine": true,
+    "native_core": true,
+    "text_only_parsing": true
+  },
+  "runtime_files": {
+    "sailing_pdf\\_native.pyd": "28f81a0cdb83fdb4ad40e7ee8d9c86c6e32ed885c706106c49f73792191a9368",
+    "sailing_pdf\\tessdata\\eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "sailing_pdf\\tessdata\\kor.traineddata": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2"
+  },
+  "cpu_name": "AMD Ryzen 7 7735HS with Radeon Graphics        "
+}

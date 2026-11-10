@@ -1,0 +1,21 @@
+{
+  "method": "Same unchanged NIST source page; one OCR segmentation probe each; no full-page transcription stored.",
+  "cases": [
+    {
+      "case": "nist-original-scan-p41",
+      "psm": 3,
+      "seconds": 2.593210499966517,
+      "word": "Aecess",
+      "confidence": 92.225098,
+      "correct_anchor": false
+    },
+    {
+      "case": "nist-original-scan-p41",
+      "psm": 6,
+      "seconds": 2.1554936999455094,
+      "word": "Aecess",
+      "confidence": 92.225098,
+      "correct_anchor": false
+    }
+  ]
+}

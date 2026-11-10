@@ -116,7 +116,10 @@ def test_many_form_rules_do_not_exhaust_column_analysis_depth():
 
 
 def test_wide_instructions_do_not_become_headers_over_adjacent_input_labels():
-    entries = [Element(i, Box(20, 40 + i * 20, 390, 50 + i * 20), f"Body {i}") for i in range(4)]
+    # Width 380 exceeds .68 * region width 550; the former width 370 skipped
+    # header eligibility entirely. Four equal right-column starts must count
+    # separately when rejecting these otherwise eligible instructions.
+    entries = [Element(i, Box(20, 40 + i * 20, 400, 50 + i * 20), f"Body {i}") for i in range(4)]
     entries += [Element(4 + i, Box(420, 40 + i * 20, 570, 50 + i * 20), f"Label {i}") for i in range(4)]
     result = order_elements(entries[::-1], 612, 220)
     assert result.keys == tuple(range(8))

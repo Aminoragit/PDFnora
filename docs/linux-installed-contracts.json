@@ -1,0 +1,43 @@
+{
+  "method": "Selected Linux installed-wheel native/isolated API and process-boundary controls. No new OCR. Not a complete OS/ABI matrix.",
+  "engine_info": {
+    "version": "0.5.0",
+    "engine": "pypdfium2 5.14.0",
+    "bundled_engine": false,
+    "native_core": false,
+    "text_only_parsing": false
+  },
+  "cpu_affinity_count": 1,
+  "cases": [
+    {
+      "name": "native_korean_content",
+      "passed": true,
+      "source_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+      "page": 113,
+      "text_sha256": "423096019ed2cb205e0de64b27f13b9398039a90462e425d98327471de227ac9",
+      "words": 151
+    },
+    {
+      "name": "direct_isolated_static_fallback",
+      "passed": true,
+      "source_sha256": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e",
+      "pages": 1,
+      "same_complete_result": true,
+      "dynamic_xfa_recovered": false
+    },
+    {
+      "name": "deadline_kills_descendant",
+      "passed": true,
+      "seconds": 1.002134835999982,
+      "descendant_running": false
+    },
+    {
+      "name": "per_process_address_space_limit",
+      "passed": true,
+      "memory_mb": 64,
+      "attempted_mb": 256,
+      "exit_code": 1,
+      "aggregate_tree_limit_proven": false
+    }
+  ]
+}

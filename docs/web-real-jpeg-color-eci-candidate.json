@@ -1,0 +1,34 @@
+{
+  "id": "eci-altona-documentation",
+  "url": "https://eci.org/lib/exe/altonatestsuite_documentation_eng.pdf",
+  "sha256": "7b9358f8c23fff7a7300fdbecfeee02b539189549be3700fc0ba2995fb1dbf4d",
+  "bytes": 2636909,
+  "pages": 32,
+  "selected_page": 10,
+  "images": [
+    {
+      "path": [
+        "/Im0"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceRGB",
+      "decode": "None",
+      "pixels": [
+        355,
+        355
+      ]
+    },
+    {
+      "path": [
+        "/Im1"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceRGB",
+      "decode": "None",
+      "pixels": [
+        355,
+        355
+      ]
+    }
+  ]
+}

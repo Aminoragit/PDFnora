@@ -12,6 +12,14 @@ TESSDATA = Path(__file__).with_name('tessdata')
 _native_unavailable = False
 
 
+class _Command(list):
+    """Argument prefix with per-selection provenance, without global request state."""
+
+    def __init__(self, arguments, *, fallback=False):
+        super().__init__(arguments)
+        self.fallback = fallback
+
+
 def external_command(command='tesseract'):
     executable = shutil.which(command)
     if executable is None and os.name == 'nt' and command == 'tesseract':
@@ -29,8 +37,9 @@ def command(settings):
     if settings.tesseract_command != 'auto':
         return external_command(settings.tesseract_command)
     if not _native_unavailable and importlib.util.find_spec('tesserocr') is not None:
-        return [sys.executable, str(Path(__file__).with_name('_tesseract.py'))]
-    return external_command()
+        return _Command([sys.executable, str(Path(__file__).with_name('_tesseract.py'))])
+    external = external_command()
+    return _Command(external, fallback=True) if external else None
 
 
 def native_unavailable():

@@ -1,0 +1,66 @@
+{
+  "method": "Three selected unchanged originals, reusing prior independent labels/anchors with OCR off; no generated accuracy PDFs.",
+  "cases": [
+    {
+      "id": "irs-native-header-labels-order",
+      "source": "irs-1040-2025",
+      "page": 1,
+      "ocr": "off",
+      "contains": [
+        "For the year Jan. 1–Dec. 31, 2025, or other tax year beginning",
+        "Filed pursuant to section 301.9100-2",
+        "Your first name and middle initial",
+        "If joint return, spouse’s first name and middle initial",
+        "Home address (number and street). If you have a P.O. box, see instructions.",
+        "City, town, or post office. If you have a foreign address, also complete spaces below.",
+        "Foreign country name"
+      ],
+      "anchors": [
+        "Dependent 1",
+        "Dependent 2",
+        "Dependent 3",
+        "Dependent 4",
+        "(1) First name",
+        "(2) Last name",
+        "(3) SSN",
+        "(4) Relationship",
+        "(5) Check if lived with you more than half of 2025",
+        "(6) Check if",
+        "(7) Credits"
+      ]
+    },
+    {
+      "id": "tempo-team-table-order",
+      "source": "tempo-paired-pdf",
+      "page": 19,
+      "ocr": "off",
+      "anchors": [
+        "TEMPO science team",
+        "Team Member",
+        "K. Chance",
+        "X. Liu",
+        "J. Al-Saadi",
+        "J. Carr"
+      ],
+      "table_shape": [
+        30,
+        4
+      ]
+    },
+    {
+      "id": "cern-poster-sections",
+      "source": "cern-poster",
+      "page": 1,
+      "ocr": "off",
+      "anchors": [
+        "Abstract",
+        "Why the ME0 detector?",
+        "Mechanical design and Construction",
+        "Validation procedure for ME0 PCBs",
+        "Validation Tests at Production site",
+        "Acknowledgement",
+        "Bibliography"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "method": "Unmodified paired slide14 XML paragraph text and explicit levels; visually checked against independent Poppler render before implementation.",
+  "pptx_sha256": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e",
+  "member": "ppt/slides/slide14.xml",
+  "page": 14,
+  "paragraphs": [
+    {
+      "text": "TEMPO Summary",
+      "level": null,
+      "bullet": false
+    },
+    {
+      "text": "TEMPO is a pathfinder for NASA",
+      "level": 0,
+      "bullet": true
+    },
+    {
+      "text": "The first mission under the stringently cost-capped Earth Venture Instrument program",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "First use of a competitively selected commercial host satellite",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "Currently on-schedule and on-budget",
+      "level": 0,
+      "bullet": true
+    },
+    {
+      "text": "Passed System Requirements Review and Mission Definition Review in November 2013",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "Passed KDP-B April 2014, now in Phase B",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "Most technical issues solved at the preliminary design level, following technical interchange meeting at Ball, April 2014",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "PDR scheduled for late July 2014",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "Commercial satellite host selection and Instrument CDR summer 2015",
+      "level": 0,
+      "bullet": true
+    },
+    {
+      "text": "TEMPO operating longitude and launch date are not known until after host selection",
+      "level": 1,
+      "bullet": true
+    },
+    {
+      "text": "Instrument delivery 05/2017 for launch no earlier than 11/2018",
+      "level": 0,
+      "bullet": true
+    },
+    {
+      "text": "6/17/14",
+      "level": null,
+      "bullet": false
+    }
+  ]
+}

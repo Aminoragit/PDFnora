@@ -29,6 +29,40 @@ def response(text, score=96, page=1):
             f'5\t{page}\t1\t1\t1\t12\t12\t30\t10\t{score}\t{text}\n').encode()
 
 
+@pytest.mark.parametrize('first,second,expected', [
+    (('A1', 88), ('A1', 80), 'A1'),
+    (('A1', 99), ('A7', 99), 'Al'),
+    (('A7', 99), ('A7', 99), 'Al'),
+    (('A1', 84), ('A1', 80), 'Al'),
+    (('A1', 99), ('A1', 74), 'Al'),
+    (('B1', 99), ('B1', 99), 'Al'),
+])
+def test_table_code_repair_needs_peer_format_two_crops_and_confidence(first, second, expected):
+    original = word('Al', (20, 50, 40, 70), 56)
+    lines = [line([word('Code', (20, 10, 60, 30), 96)]), line([original]),
+             line([word('B2', (20, 90, 40, 110), 96)]), line([word('C3', (20, 130, 40, 150), 96)])]
+    groups = [[(0, row * 40, 100, (row + 1) * 40) for row in range(4)]]
+    def recognition(_command, payload, **_kwargs):
+        with Image.open(io.BytesIO(payload)) as frames:
+            assert frames.n_frames == 2
+        return 0, response(*first) + response(*second, page=2).split(b'\n', 1)[1]
+    with Image.new('L', (200, 180), 255) as image:
+        revised, _warnings = refine_regions(image, lines, image.size, groups, ['tesseract', '--psm', '6'],
+            run=recognition, settings=Settings(ocr_languages='eng'), env={}, deadline=time.monotonic() + 2)
+    assert [w.text for current in revised for w in current.words] == ['Code', expected, 'B2', 'C3']
+    assert original.text == 'Al'
+
+
+def test_table_code_repair_does_not_infer_a_format_from_one_peer():
+    lines = [line([word('Al', (20, 10, 40, 30), 56)]), line([word('B2', (20, 50, 40, 70), 96)])]
+    groups = [[(0, row * 40, 100, (row + 1) * 40) for row in range(2)]]
+    with Image.new('L', (200, 100), 255) as image:
+        revised, warnings = refine_regions(image, lines, image.size, groups, ['tesseract', '--psm', '6'],
+            run=lambda *a, **k: pytest.fail('format guessed from one peer'),
+            settings=Settings(ocr_languages='eng'), env={}, deadline=time.monotonic() + 2)
+    assert revised is lines and not warnings
+
+
 @pytest.mark.parametrize('source,retry,score,expected', [
     ('torces', 'forces', 96, 'forces'),
     ('equatio:', 'equation:', 96, 'equation:'),

@@ -1,0 +1,76 @@
+{
+  "method": "One actual TEMPO PDF page with independent paired PPTX paragraph/level reference and Poppler visual check. Frozen actual glyphs for guards; existing selected code/flat-list controls. CommonMark parse on the saved output, no repeated extraction.",
+  "report": "web-real-nested-lists-2026-11-02.md",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "selected_pages": [
+    14
+  ],
+  "runtime_source_sha256": {
+    "sailing_pdf/_native_paragraphs.py": "26c52fb4a7ffbe0f6e359220e5b5f7da99ce0d1c1c7ce31c6b8c11dc7c338bf8",
+    "sailing_pdf/_native_code.py": "f56ced8810f97d84fa61f7bc77a1d8ef7bebb5ac56342c64b90fd77eb145d406"
+  },
+  "test_source": "tests/test_real_nested_lists.py",
+  "test_source_sha256": "0d1407ce3f8fefb8b10a26c81eab32dc3af1a859377bfc57775c8abf243c8d6e",
+  "reference": "web-real-nested-list-reference.json",
+  "reference_sha256": "1ca6e6079f999d3343f3b2aab95394eab7810f730caaef20383e15ffc7fd05c0",
+  "junit_files": [
+    "web-real-nested-list-before.xml",
+    "web-real-nested-list-after.xml",
+    "web-real-nested-list-controls.xml"
+  ],
+  "junit_counts": {
+    "tests": 8,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 8,
+  "passed_executions": 7,
+  "historical_actual_failures_resolved": 1,
+  "unique_selected_cases": 7,
+  "paragraphs_before": 3,
+  "paragraphs_after": 13,
+  "native_list_items": 11,
+  "top_level_items": 4,
+  "nested_items": 7,
+  "commonmark_parsed_list_levels": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+  ],
+  "commonmark_levels_match_pptx": true,
+  "preserved_source_glyphs": 632,
+  "preserved_word_text_boxes_and_order": 117,
+  "word_block_metadata_preserved": false,
+  "line_objects_and_idempotence_verified": true,
+  "actual_pdf_page_extractions": 3,
+  "actual_pdf_page_extractions_note": "One initial diagnostic plus before/after public pytest. Controls reuse frozen records.",
+  "independent_poppler_page_renders": 1,
+  "actual_new_model_batches": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "static_checks": {
+    "ruff_E9_F": "passed",
+    "git_diff_check": "passed"
+  },
+  "peak_rss_measured": false,
+  "throughput_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "More than two levels, other bullet glyphs, numbered and markerless lists are not supported by this rule",
+    "Ambiguous or singleton indentation is left unchanged",
+    "No general reading-order, accuracy, resource or throughput proof",
+    "Small white poster OCR, general math semantics and dynamic XFA remain incomplete"
+  ]
+}

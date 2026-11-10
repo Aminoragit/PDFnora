@@ -267,14 +267,15 @@ def test_worker_output_is_data_not_code(payload, capsys):
 
 
 def test_worker_errors_keep_their_kind_and_code():
-    import pickle
+    import json
     from sailing_pdf._worker import report
     from sailing_pdf.extraction import _worker_result
     for error, expected in ((ValueError("image_limit_exceeded"), ValueError),
                             (FileNotFoundError("missing"), OSError),
                             (sailing_pdf._engine.PdfiumError("pdfium"), RuntimeError),
                             (LookupError("other"), RuntimeError)):
-        status, rebuilt = _worker_result(pickle.dumps(("error", report(error))))
+        kind, code = report(error)
+        status, rebuilt = _worker_result(json.dumps(dict(status="error", kind=kind, code=code)).encode())
         assert status == "error" and type(rebuilt) is expected and str(rebuilt) == str(error)
 
 

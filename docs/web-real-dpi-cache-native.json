@@ -1,0 +1,19 @@
+{
+  "source_sha256": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+  "page": 113,
+  "analysis_calls": 1,
+  "document_loads": [
+    [
+      112,
+      false
+    ]
+  ],
+  "requested_dpi": [
+    144,
+    96
+  ],
+  "blocks_preserved": 15,
+  "full_word_records_preserved": 151,
+  "pixel_coordinates_match_source_points": true,
+  "text_markdown_diagnostics_and_source_block_fields_preserved": true
+}

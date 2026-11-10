@@ -1,0 +1,326 @@
+{
+  "validated_at": "2026-10-30T00:51:44.985261+00:00",
+  "method": "Untouched official web PDFs and paired original PPTX. Native/auto same-code feature ablations are not a complete previous runtime. Existing generated regression inputs and metadata fault injection are not independent accuracy evidence.",
+  "tests": {
+    "full": {
+      "passed": 622,
+      "seconds": 225.95,
+      "raw_output": "web-real-grid-pytest.txt",
+      "sha256": "1b7079355dacb9a54b96263945406f93143163794b768d0b56e3176c4c5694b7"
+    },
+    "pure_python_related": {
+      "passed": 37,
+      "seconds": 3.28,
+      "raw_output": "web-real-grid-pure-python.txt",
+      "sha256": "7ff220375c53f00018c6a85dcd998774ddade26ffab155b31d1a8e5058aa79b2"
+    },
+    "pypdfium2_related": {
+      "passed": 37,
+      "seconds": 2.61,
+      "raw_output": "web-real-grid-pypdfium2.txt",
+      "sha256": "38f648a34dbe10bba5de0ac6099dc53b132b9fb82528bd6400dcc307292052bf"
+    }
+  },
+  "original_pdf_tests": 206,
+  "new_original_pdf_tests": 14,
+  "independent_cases": {
+    "total": 22,
+    "passed": 22
+  },
+  "new_selected_words": 10,
+  "pptx": {
+    "shape_paragraphs": 147,
+    "shape_paragraphs_found": 132,
+    "tables": 5,
+    "exact_tables": 5,
+    "exact_structures": 5,
+    "matching_cells": 230,
+    "expected_cells": 230
+  },
+  "native_ablation": {
+    "pages": 712,
+    "all_exact_character_multisets_preserved": true,
+    "table_and_sequence_changes": [
+      {
+        "source": "ipcc-synthesis",
+        "page": 38,
+        "tables_before": [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "tables_after": [
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 99,
+        "tables_before": [
+          [
+            19,
+            7
+          ]
+        ],
+        "tables_after": []
+      }
+    ]
+  },
+  "word_api": {
+    "pages": 712,
+    "sequence_matches": 712,
+    "multiset_matches": 712,
+    "invalid_word_boxes": 0,
+    "normalized_sequence_changes_vs_overprint": [
+      {
+        "source": "ipcc-synthesis",
+        "page": 38,
+        "characters": 1459
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 99,
+        "characters": 2404
+      }
+    ],
+    "all_version_character_multisets_preserved": true
+  },
+  "native_api": {
+    "pages": 712,
+    "exact_native_no_table_matches": 712
+  },
+  "stage": {
+    "limit": 250000,
+    "observed_max_spent": 54045,
+    "stages": 274,
+    "groups_checked": 13,
+    "rejected": 2,
+    "no_limit_warnings": true,
+    "total_stage_wall_seconds": 0.2664615008980036,
+    "max_page_stage_wall_seconds": 0.0033086000476032495,
+    "timing_scope": "OCR off, parser/layout excluded, single-CPU workers; not an end-to-end speedup claim"
+  },
+  "benchmark": {
+    "documents": [
+      {
+        "source": "ipcc-synthesis",
+        "pages": 186,
+        "seconds": [
+          4.031616299995221,
+          3.864444899954833
+        ],
+        "peak_tree_rss_mib": 116.33
+      },
+      {
+        "source": "samsung-korean",
+        "pages": 83,
+        "seconds": [
+          15.70377730007749,
+          15.849754799972288
+        ],
+        "peak_tree_rss_mib": 199.48
+      },
+      {
+        "source": "boe-stability",
+        "pages": 100,
+        "seconds": [
+          14.037800699938089,
+          11.429780500009656
+        ],
+        "peak_tree_rss_mib": 179.6
+      },
+      {
+        "source": "tempo-paired-pdf",
+        "pages": 24,
+        "seconds": [
+          30.174044899991713,
+          29.948918199981563
+        ],
+        "peak_tree_rss_mib": 217.52
+      },
+      {
+        "source": "nasa-geos",
+        "pages": 10,
+        "seconds": [
+          9.773156800074503,
+          9.724645199952647
+        ],
+        "peak_tree_rss_mib": 196.5
+      },
+      {
+        "source": "nasa-eclipse",
+        "pages": 47,
+        "seconds": [
+          19.41198820003774,
+          18.8997997000115
+        ],
+        "peak_tree_rss_mib": 165.95
+      },
+      {
+        "source": "cern-poster",
+        "pages": 1,
+        "seconds": [
+          0.0960697999689728,
+          0.09490959998220205
+        ],
+        "peak_tree_rss_mib": 52.04
+      },
+      {
+        "source": "nist-handbook",
+        "pages": 74,
+        "seconds": [
+          39.78505190007854,
+          40.72130189999007
+        ],
+        "peak_tree_rss_mib": 147.08
+      },
+      {
+        "source": "kdi-outlook",
+        "pages": 181,
+        "seconds": [
+          6.004663600004278,
+          7.603706700028852
+        ],
+        "peak_tree_rss_mib": 210.34
+      },
+      {
+        "source": "irs-1040-2025",
+        "pages": 2,
+        "seconds": [
+          0.15612910001073033,
+          0.1601880999514833
+        ],
+        "peak_tree_rss_mib": 51.12
+      },
+      {
+        "source": "uscis-i9",
+        "pages": 4,
+        "seconds": [
+          0.1476223999634385,
+          0.16094980004709214
+        ],
+        "peak_tree_rss_mib": 64.11
+      }
+    ],
+    "complete_page_runs": 1424,
+    "cpu_affinity": 1,
+    "ocr_threads": 1,
+    "memory_limit_mib": 512,
+    "document_timeout_seconds": 180,
+    "peak_tree_rss_mib": 217.52,
+    "total_seconds_per_repeat": [
+      139.322,
+      138.458
+    ],
+    "stable_text_and_modes": true,
+    "ocr_modes_unchanged_from_previous": true,
+    "invalid_boxes": 0,
+    "out_of_page_boxes": 0,
+    "plain_text_changes_vs_overprint": [
+      {
+        "source": "ipcc-synthesis",
+        "page": 38
+      },
+      {
+        "source": "ipcc-synthesis",
+        "page": 99
+      }
+    ]
+  },
+  "source_sha256": {
+    "sailing_pdf\\document.py": "4e5830e54d19a0329c9909b50ca148ea11651ad9968b1db001d132912d520dee",
+    "sailing_pdf\\extraction.py": "622f7f1be33ec11a8d1062783d2ff20a709a43efd7e64bae23f4c66c9b36bb96",
+    "sailing_pdf\\paper_columnfix.py": "1320bf07c88f569c29d18167de3b8754f4f04b6d5f57413c0fc8c0e9a4f78998",
+    "sailing_pdf\\tables.py": "2eb5361869fb989a5e6ded33b90540b8f0654f89ff2d6f3b6eab329bd9ac5fd1",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "3578946181157224f62035a5f2f51d20c7e1d770e6cbf122a07f0f836be3f2f7",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "7f9edb168e9c07006fce2afe58ad3d5764924a670ec0885df36fb333c901b6b6",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "fa79256f52383c05256e785d8bfe0ca5caa8b20bf048d73af24c0afc4df5695b",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "ipcc-synthesis": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+    "samsung-korean": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+    "boe-stability": "92d2f525e03a101f67cc29614551dbcae9491155cf61e623ab8f325bd8f97b92",
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
+    "nasa-eclipse": "f33b1711e50f5a333bdcd504a8618c07bffb3bc1f8798a4d46a482feaafac691",
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+    "nist-handbook": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
+    "kdi-outlook": "74150c4daad59d0e0cc54b84c75bbe3c36980bcf198c603d7d92df5078627b05",
+    "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+    "uscis-i9": "780f348c34df694bb0b4dbbfaf9f22b99b9757b80d16a37ba89aadf069597281"
+  },
+  "evidence_sha256": {
+    "web-real-grid-native-ablation.json": "179a6405db8b94706bf2f49bc32fe486362c9061c732938b26f67624387fa31e",
+    "web-real-words-grid-all.json": "bae10d632277a9dc40817c82d057164d885566222c54c190483a433b1f6e9ccf",
+    "web-real-native-reading-grid-all.json": "108c5d50287ed5dc87f144cc6dc94a7e2cbb3c2e3e97a91647f882484c3eaf03",
+    "web-real-manual-grid-all.json": "7b3defc9c4fbecb625db4a09a3134ad8f73e9a482b97cda0e505e48873e68c5f",
+    "web-real-grid-pptx-quality.json": "8b91d541dfedc9b7263a0d320eb5a2ebb3de10b50ec69faf1a6ee898c19e8660",
+    "web-real-grid-stage-cost.json": "9c2e262cc4c30c4f01c8fee7757faf06668315c3edc8101dd0b7e1f754a9c47c",
+    "web-real-grid-auto-ablation.json": "0e6eb94d879dea6a5bf913558871a86bcd2c94b11d70c6aa44498f307c094eca",
+    "web-real-benchmark-grid-all.json": "ee0e5a9fea10a7279482ea272429be001f5db31a67e400662b036264d876d371"
+  },
+  "artifact_sha256": {
+    "docs/web-real-grid-2026-10-30.md": "70a186d3c2c02f88d6a43d9164fc4ca35ed3a527e9e818ed0bf00ed0599e3b8b",
+    "docs/web-real-grid-labels.json": "12b94c55c5d21129c1473626c2fc35963ba49b3ee9523fc6dde12d7257aec4c0",
+    "docs/assets/web-real-grid-ipcc38-original.png": "e0d0db462ef9cf27c654e5fc861dae555080f035562a37b212b91675c8dbd3b6",
+    "docs/assets/web-real-grid-ipcc99-original.png": "d346ae58a59d835082d3f7e7a640eb4ce40cb56e310a3508a712c4d0790763a5",
+    "tests/test_web_real.py": "2390ae87954c112370d5cff61d778b8034a45d6f1bb8afc6f7ac4dbc7fe70c35",
+    "tests/test_tables.py": "2eb090555744973516dddab31d4ca62a9dc9721c8f8a319467efb0cc2d427bd2",
+    "benchmarks/web_quality.py": "846d78a0be88bad3aa9c8d3a31e3ec9fd569eb4036ed9f2724b00a5928a291ae",
+    "CHANGELOG.md": "a36e140edc1853afce74425a32739cb7f88d5412f4e29c17ef9c4210615a7825"
+  },
+  "native_binary_sha256": {
+    "_native.pyd": "28f81a0cdb83fdb4ad40e7ee8d9c86c6e32ed885c706106c49f73792191a9368"
+  },
+  "environment": {
+    "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "engine": {
+      "version": "0.5.0",
+      "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+      "bundled_engine": true,
+      "native_core": true,
+      "text_only_parsing": true
+    }
+  },
+  "limitations": [
+    "One native 7x7 bar-chart false table remains on IPCC 38; rotated labels, curved text and panel order remain incomplete.",
+    "Native word preservation, API agreement and selected ten-word references are not full-document transcription or semantic chart accuracy.",
+    "Sparse plots, fewer crossings, physically missing rules and over-budget evidence conservatively retain prior tables.",
+    "Complex formulas, actual occlusion, transparency and dynamic XFA are not complete.",
+    "Nonexclusive-host timings are not causal speedup claims; 10ms RSS sampling may miss short peaks."
+  ]
+}

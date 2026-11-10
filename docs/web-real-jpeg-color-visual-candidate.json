@@ -1,0 +1,375 @@
+{
+  "id": "eci-altona-visual",
+  "url": "https://eci.org/lib/exe/altona_visual_1v2a_x3.pdf",
+  "sha256": "6b73ff0186bbc19b8896eff545d4102216987bb34af62794fa0844b611031727",
+  "bytes": 12245550,
+  "pages": 1,
+  "selected_page": 1,
+  "images": [
+    {
+      "path": [
+        "/Fm1",
+        "/Im0"
+      ],
+      "filter": "/FlateDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1135,
+        443
+      ]
+    },
+    {
+      "path": [
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Indexed', IndirectObject(27, 0, 1629648705520), 255, IndirectObject(73, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1223,
+        1188
+      ]
+    },
+    {
+      "path": [
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Indexed', IndirectObject(27, 0, 1629648705520), 255, IndirectObject(69, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        101,
+        101
+      ]
+    },
+    {
+      "path": [
+        "/Im3"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/DeviceN', ['/Black'], '/DeviceCMYK', IndirectObject(67, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        969,
+        1184
+      ]
+    },
+    {
+      "path": [
+        "/Im4"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1203,
+        1203
+      ]
+    },
+    {
+      "path": [
+        "/Im5"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1239,
+        1203
+      ]
+    },
+    {
+      "path": [
+        "/Im6"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1219,
+        1203
+      ]
+    },
+    {
+      "path": [
+        "/Im7"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        358,
+        444
+      ]
+    },
+    {
+      "path": [
+        "/Im8"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        444,
+        493
+      ]
+    },
+    {
+      "path": [
+        "/Im9"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        402,
+        501
+      ]
+    },
+    {
+      "path": [
+        "/Im10"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        403,
+        503
+      ]
+    },
+    {
+      "path": [
+        "/Im11"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Indexed', IndirectObject(38, 0, 1629648705520), 255, IndirectObject(72, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        7,
+        7
+      ]
+    },
+    {
+      "path": [
+        "/Im12"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Indexed', IndirectObject(42, 0, 1629648705520), 255, IndirectObject(68, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        7,
+        7
+      ]
+    },
+    {
+      "path": [
+        "/Fm3",
+        "/Im0"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1216,
+        1200
+      ]
+    },
+    {
+      "path": [
+        "/Fm4",
+        "/Im1"
+      ],
+      "filter": "/DCTDecode",
+      "color": "['/ICCBased', IndirectObject(166, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        230,
+        230
+      ]
+    },
+    {
+      "path": [
+        "/Fm5",
+        "/Im0"
+      ],
+      "filter": "/DCTDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "path": [
+        "/Fm6",
+        "/Im1"
+      ],
+      "filter": "/DCTDecode",
+      "color": "['/ICCBased', IndirectObject(189, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        230,
+        230
+      ]
+    },
+    {
+      "path": [
+        "/Fm7",
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(197, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm7",
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "/DeviceCMYK",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm8",
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(205, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm8",
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Lab', {'/WhitePoint': [0.9642, 1, 0.82491], '/Range': [-128, 127, -128, 127]}]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm9",
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Lab', {'/WhitePoint': [0.9642, 1, 0.82491], '/Range': [-128, 127, -128, 127]}]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm9",
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/Lab', {'/WhitePoint': [0.9642, 1, 0.82491], '/Range': [-128, 127, -128, 127]}]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm10",
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(221, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm10",
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(221, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm10",
+        "/Im3"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(223, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm10",
+        "/Im4"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(223, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm11",
+        "/Im1"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(233, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    },
+    {
+      "path": [
+        "/Fm11",
+        "/Im2"
+      ],
+      "filter": "/FlateDecode",
+      "color": "['/ICCBased', IndirectObject(233, 0, 1629648705520)]",
+      "decode": "None",
+      "pixels": [
+        1,
+        9
+      ]
+    }
+  ]
+}

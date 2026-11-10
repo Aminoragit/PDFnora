@@ -1,0 +1,22 @@
+{
+  "source": "dinov2-v2",
+  "page": 2,
+  "visited_resources": 1,
+  "images": [
+    {
+      "path": [
+        "/Im1"
+      ],
+      "object": [
+        199,
+        0
+      ],
+      "pixels": [
+        2925,
+        1214
+      ],
+      "mask": "None",
+      "filter": "/DCTDecode"
+    }
+  ]
+}

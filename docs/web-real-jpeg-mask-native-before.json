@@ -1,0 +1,304 @@
+[
+  {
+    "source": "nasa-geos",
+    "page": 8,
+    "images": [
+      {
+        "index": 0,
+        "pixels": [
+          2278,
+          2030
+        ],
+        "transparency": false,
+        "clip_paths": 2,
+        "jpeg_returned": true
+      },
+      {
+        "index": 1,
+        "pixels": [
+          850,
+          750
+        ],
+        "transparency": false,
+        "clip_paths": 2,
+        "jpeg_returned": true
+      },
+      {
+        "index": 2,
+        "pixels": [
+          862,
+          750
+        ],
+        "transparency": false,
+        "clip_paths": 2,
+        "jpeg_returned": true
+      }
+    ]
+  },
+  {
+    "source": "cern-poster",
+    "page": 1,
+    "images": [
+      {
+        "index": 0,
+        "pixels": [
+          325,
+          325
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 1,
+        "pixels": [
+          225,
+          225
+        ],
+        "transparency": false,
+        "clip_paths": -1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 2,
+        "pixels": [
+          915,
+          611
+        ],
+        "transparency": false,
+        "clip_paths": -1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 3,
+        "pixels": [
+          882,
+          531
+        ],
+        "transparency": false,
+        "clip_paths": -1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 4,
+        "pixels": [
+          1459,
+          817
+        ],
+        "transparency": false,
+        "clip_paths": -1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 5,
+        "pixels": [
+          517,
+          1000
+        ],
+        "transparency": false,
+        "clip_paths": -1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 6,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 7,
+        "pixels": [
+          1576,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 8,
+        "pixels": [
+          286,
+          395
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 9,
+        "pixels": [
+          438,
+          398
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 10,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 11,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 12,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 13,
+        "pixels": [
+          1152,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 14,
+        "pixels": [
+          2048,
+          1536
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 15,
+        "pixels": [
+          1232,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 16,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 17,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 18,
+        "pixels": [
+          2048,
+          1152
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 19,
+        "pixels": [
+          1536,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 20,
+        "pixels": [
+          525,
+          388
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 21,
+        "pixels": [
+          690,
+          388
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 22,
+        "pixels": [
+          1152,
+          2048
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 23,
+        "pixels": [
+          808,
+          627
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 24,
+        "pixels": [
+          419,
+          379
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      },
+      {
+        "index": 25,
+        "pixels": [
+          419,
+          379
+        ],
+        "transparency": false,
+        "clip_paths": 1,
+        "jpeg_returned": true
+      }
+    ]
+  }
+]

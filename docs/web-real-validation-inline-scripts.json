@@ -1,0 +1,203 @@
+{
+  "method": "Unmodified official two-column paper page plus frozen original glyph/paragraph metadata guards. No generated PDFs, full suites or OCR models.",
+  "source": "dino-iccv2021",
+  "page": 3,
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "runtime_sha256": {
+    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "sailing_pdf\\paper_columnfix.py": "1ae55240b91cccbac151c3bf47d0415acc830e88b7d1c9730b306addeb26a2e3",
+    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "sailing_pdf\\_native_math_encoding.py": "2fea260e0888a6be93f8f55600d85c2d34d297c4231a2a0aa78774ba71260a04",
+    "sailing_pdf\\_native_math_shapes.py": "b5ca5b49df5bae287d3d52593c533e2230e38a22ce808ccbb5c568c49c43a6d5",
+    "sailing_pdf\\_native_inline_scripts.py": "f086615ad6b22e0e5a98d6df0fa306a0f1b0dc43d58054fa32fdcfbb04da9b6d",
+    "sailing_pdf\\extraction.py": "a8b3bda70554ff4e89ee4a20b133734cfb0cdd8ce0fccce185ae29bc66c77938"
+  },
+  "report": "web-real-inline-scripts-2026-11-01.md",
+  "restored_detached_glyph_indices": [
+    2325,
+    2378,
+    3715,
+    4726,
+    4846
+  ],
+  "inline_script_work": {
+    "scanned_glyphs": 1773,
+    "joined": [
+      2325,
+      2378,
+      3715,
+      4726,
+      4846
+    ],
+    "limited": false
+  },
+  "glyph_count": 4240,
+  "source_glyph_characters_indices_geometry_preserved": true,
+  "raw_character_array_preserved": true,
+  "words_before": 836,
+  "words_after": 831,
+  "original_word_records_consumed": 10,
+  "merged_script_word_records": 5,
+  "unaffected_word_text_geometry_order_preserved": 826,
+  "block_count": 15,
+  "block_types_rectangles_paths_preserved": true,
+  "changed_block_indices": [
+    4,
+    9,
+    13
+  ],
+  "code_content_markdown_source_line_groups_preserved": true,
+  "original_removed_word_records": [
+    [
+      147.22000122070312,
+      591.2609558105469,
+      155.7657470703125,
+      601.0219268798828,
+      "g\u03b8"
+    ],
+    [
+      155.76699829101562,
+      597.208984375,
+      159.10446166992188,
+      601.6323699951172,
+      "s"
+    ],
+    [
+      114.75,
+      603.2159576416016,
+      129.54183959960938,
+      612.9779205322266,
+      "g\u03b8,"
+    ],
+    [
+      123.2969970703125,
+      609.1639862060547,
+      126.10147094726562,
+      613.5873718261719,
+      "t"
+    ],
+    [
+      344.7300109863281,
+      322.8699645996094,
+      359.6214599609375,
+      332.63189697265625,
+      "g\u03b8,"
+    ],
+    [
+      353.2770080566406,
+      328.8179626464844,
+      356.08148193359375,
+      333.2413635253906,
+      "t"
+    ],
+    [
+      540.8409423828125,
+      606.2581787109375,
+      544.8090209960938,
+      612.4509124755859,
+      "2"
+    ],
+    [
+      525.89697265625,
+      607.7989501953125,
+      540.8408813476562,
+      616.6457366943359,
+      "224"
+    ],
+    [
+      540.8410034179688,
+      630.1681823730469,
+      544.80908203125,
+      636.3609161376953,
+      "2"
+    ],
+    [
+      530.8779907226562,
+      631.7089538574219,
+      540.8406372070312,
+      640.5557403564453,
+      "96"
+    ]
+  ],
+  "new_script_word_records": [
+    [
+      147.22000122070312,
+      591.2609558105469,
+      159.10446166992188,
+      601.6323699951172,
+      "g_{\u03b8_{s}}"
+    ],
+    [
+      114.75,
+      603.2159576416016,
+      129.54183959960938,
+      613.5873718261719,
+      "g_{\u03b8_{t}},"
+    ],
+    [
+      344.7300109863281,
+      322.8699645996094,
+      359.6214599609375,
+      333.2413635253906,
+      "g_{\u03b8_{t}},"
+    ],
+    [
+      525.89697265625,
+      606.2581787109375,
+      544.8090209960938,
+      616.6457366943359,
+      "224^{2}"
+    ],
+    [
+      530.8779907226562,
+      630.1681823730469,
+      544.80908203125,
+      640.5557403564453,
+      "96^{2}"
+    ]
+  ],
+  "pytest_execution_counts": {
+    "web-real-inline-scripts-api.xml": 3,
+    "web-real-inline-scripts-before.xml": 1,
+    "web-real-inline-scripts-guards.xml": 5,
+    "web-real-inline-scripts-public.xml": 1,
+    "web-real-inline-scripts-pure.xml": 1
+  },
+  "pytest_executions": 11,
+  "passed_executions": 10,
+  "historical_actual_failures_resolved": 1,
+  "unique_test_names_without_modes": 8,
+  "skipped": 0,
+  "guards": [
+    "wrong source adjacency",
+    "wrong physical position",
+    "different paragraph",
+    "shared scan limit after prior candidate block",
+    "source ownership conservation and idempotence"
+  ],
+  "original_page_pytest_executions": 5,
+  "standalone_cpu_page_executions": 1,
+  "new_actual_ocr_invocations": 0,
+  "new_standalone_page_renders": 0,
+  "new_downloads": 0,
+  "font_shape_glyph_renders_derived_from_selected_paths": 15,
+  "other_pipeline_rasters_instrumented": false,
+  "selected_cpu_probe": {
+    "seconds": 0.102446100092493,
+    "cpu_affinity_count": 1,
+    "memory_limit_mb": 512,
+    "timeout_seconds": 20
+  },
+  "speedup_claimed": false,
+  "peak_rss_measured": false,
+  "text_only_math_shape_owner_reference_fixed": true,
+  "current_pure_python_math_shape_branch_executed": true,
+  "old_math_and_code_conservation_tests_isolate_later_script_repair": true,
+  "remaining": [
+    "Display equations and nonadjacent source encodings",
+    "Existing inline scripts that were not detached rows",
+    "Rotated prose and short table cells",
+    "General math semantics, native dehyphenation, OCR errors and dynamic XFA",
+    "General tail latency and peak memory"
+  ]
+}

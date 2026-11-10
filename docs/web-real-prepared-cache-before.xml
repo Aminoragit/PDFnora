@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.277" timestamp="2026-11-02T16:11:43.414682+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_prepared_cache" name="test_native_line_memo_rebuilds_after_actual_mapping_replacement" time="0.016"><failure message="AssertionError: assert [TextLine(tex...296875)), ...] == [TextLine(tex...296875)), ...]&#10;  &#10;  At index 0 diff: TextLine(text='Data Product DefiniKons', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625)) != TextLine(text='Data Product Definitions', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625))&#10;  Use -v to get more diff">prepared = ([&lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAA37140&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x000...A37230&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAA37280&gt;, ...], ['D', 'a', 't', 'a', '\t', '\r', ...])
+
+    def test_native_line_memo_rebuilds_after_actual_mapping_replacement(prepared):
+        assert core._native is not None, "selected native path must execute"
+        settings = sailing_pdf.Settings(ocr="off")
+        old_glyphs, old_raw = prepared
+        glyphs, raw = _corrected(prepared)
+        memo = {}
+        old = core._get_lines(old_glyphs, old_raw, settings, memo=memo)
+        expected = core._get_lines(glyphs, raw, settings)
+        result = core._get_lines(glyphs, raw, settings, memo=memo)
+        assert [line.text for line in expected] != [line.text for line in old]
+&gt;       assert result == expected
+E       AssertionError: assert [TextLine(tex...296875)), ...] == [TextLine(tex...296875)), ...]
+E         
+E         At index 0 diff: TextLine(text='Data Product DefiniKons', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625)) != TextLine(text='Data Product Definitions', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625))
+E         Use -v to get more diff
+
+tests\test_real_prepared_cache.py:50: AssertionError</failure></testcase><testcase classname="tests.test_real_prepared_cache" name="test_python_line_memo_rebuilds_for_nonadjacent_raw_character_change" time="0.015"><failure message="StopIteration">prepared = ([&lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAB94E90&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x000...B94FD0&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAB95020&gt;, ...], ['D', 'a', 't', 'a', '\t', '\r', ...])
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000125BA9E22C0&gt;
+
+    def test_python_line_memo_rebuilds_for_nonadjacent_raw_character_change(prepared, monkeypatch):
+        glyphs, raw = prepared
+        monkeypatch.setattr(core, "_native", None)
+        settings = sailing_pdf.Settings(ocr="off")
+        rows = core._text_rows(glyphs)
+&gt;       pair = next(
+            (a, b) for row in rows for a, b in zip(row, row[1:])
+            if 1 &lt; b.index - a.index &lt;= 6 and raw[a.index + 1:b.index] == [" "]
+            and b.x0 - a.x1 &lt; 1 and b.char.isalnum() and a.char.isalnum()
+        )
+E       StopIteration
+
+tests\test_real_prepared_cache.py:59: StopIteration</failure></testcase><testcase classname="tests.test_real_prepared_cache" name="test_upright_line_cache_follows_prepared_replacement" time="0.015"><failure message="AssertionError: assert [TextLine(tex...296875)), ...] == [TextLine(tex...296875)), ...]&#10;  &#10;  At index 0 diff: TextLine(text='Data Product DefiniKons', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625)) != TextLine(text='Data Product Definitions', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625))&#10;  Use -v to get more diff">prepared = ([&lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAA50350&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x000...A50260&gt;, &lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000125BAA50210&gt;, ...], ['D', 'a', 't', 'a', '\t', '\r', ...])
+
+    def test_upright_line_cache_follows_prepared_replacement(prepared):
+        settings = sailing_pdf.Settings(ocr="off")
+        memo = {}
+        old = extraction.upright_lines(prepared, settings, memo)
+        assert extraction.upright_lines(prepared, settings, memo) is old
+        revised = _corrected(prepared)
+        result = extraction.upright_lines(revised, settings, memo)
+        expected = extraction.upright_lines(revised, settings, {})
+        assert [line.text for line in old[2]] != [line.text for line in expected[2]]
+&gt;       assert result[2] == expected[2]
+E       AssertionError: assert [TextLine(tex...296875)), ...] == [TextLine(tex...296875)), ...]
+E         
+E         At index 0 diff: TextLine(text='Data Product DefiniKons', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625)) != TextLine(text='Data Product Definitions', bbox=Box(x0=272.5078125, y0=37.0472412109375, x1=591.2086181640625, y1=76.11920166015625))
+E         Use -v to get more diff
+
+tests\test_real_prepared_cache.py:83: AssertionError</failure></testcase></testsuite></testsuites>

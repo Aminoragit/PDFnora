@@ -1,0 +1,430 @@
+{
+  "method": "Published native words with interior capitals; compare loose advance width with Unicode round-trip font width transformed to the page. Diagnostic only; no runtime correction.",
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "cases": [
+    {
+      "page": 17,
+      "word": "*ImplementaFon",
+      "glyphs": [
+        {
+          "character": "I",
+          "index": 1189,
+          "actual_width": 3.2039794921875,
+          "unicode_width": 3.203999876976013,
+          "ratio": 0.9999936377062123,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "F",
+          "index": 1199,
+          "actual_width": 7.01995849609375,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.2745022925496443,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 17,
+      "word": "unFl",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1285,
+          "actual_width": 7.02001953125,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.2745133737329035,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 17,
+      "word": "aKer",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 1294,
+          "actual_width": 7.6319580078125,
+          "unicode_width": 7.631999731063843,
+          "ratio": 0.9999945331167698,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 17,
+      "word": "sFll",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1460,
+          "actual_width": 7.02001953125,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.2745133737329035,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 17,
+      "word": "OpFcal",
+      "glyphs": [
+        {
+          "character": "O",
+          "index": 510,
+          "actual_width": 8.112014770507812,
+          "unicode_width": 8.111999988555908,
+          "ratio": 1.0000018222327325,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "F",
+          "index": 512,
+          "actual_width": 7.019989013671875,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.274507833141274,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 19,
+      "word": "McLinden",
+      "glyphs": [
+        {
+          "character": "M",
+          "index": 1813,
+          "actual_width": 6.66400146484375,
+          "unicode_width": 6.664000034332275,
+          "ratio": 1.000000214662585,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "L",
+          "index": 1815,
+          "actual_width": 4.447998046875,
+          "unicode_width": 4.447999954223633,
+          "ratio": 0.9999995711896015,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 19,
+      "word": "McElroy",
+      "glyphs": [
+        {
+          "character": "M",
+          "index": 2103,
+          "actual_width": 6.66400146484375,
+          "unicode_width": 6.664000034332275,
+          "ratio": 1.000000214662585,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "E",
+          "index": 2105,
+          "actual_width": 5.33599853515625,
+          "unicode_width": 5.335999965667725,
+          "ratio": 0.9999997319131402,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 22,
+      "word": "OpFcal",
+      "glyphs": [
+        {
+          "character": "O",
+          "index": 584,
+          "actual_width": 8.11199951171875,
+          "unicode_width": 8.111999988555908,
+          "ratio": 0.9999999412182989,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "F",
+          "index": 586,
+          "actual_width": 7.0200042724609375,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.2745106034370888,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 22,
+      "word": "spaFal",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 922,
+          "actual_width": 9.3599853515625,
+          "unicode_width": 7.343999862670898,
+          "ratio": 1.274507833141274,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 22,
+      "word": "distribuFons",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1187,
+          "actual_width": 9.3599853515625,
+          "unicode_width": 7.343999862670898,
+          "ratio": 1.274507833141274,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 22,
+      "word": "GeolocaFon",
+      "glyphs": [
+        {
+          "character": "G",
+          "index": 1248,
+          "actual_width": 10.192001342773438,
+          "unicode_width": 10.192000389099121,
+          "ratio": 1.0000000935708673,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "F",
+          "index": 1255,
+          "actual_width": 9.360000610351562,
+          "unicode_width": 7.343999862670898,
+          "ratio": 1.274509910863135,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 22,
+      "word": "duraFon,",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1333,
+          "actual_width": 9.360000610351562,
+          "unicode_width": 7.343999862670898,
+          "ratio": 1.274509910863135,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 23,
+      "word": "DefiniKons",
+      "glyphs": [
+        {
+          "character": "D",
+          "index": 19,
+          "actual_width": 19.67999267578125,
+          "unicode_width": 19.68000030517578,
+          "ratio": 0.9999996123275197,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "K",
+          "index": 25,
+          "actual_width": 17.823974609375,
+          "unicode_width": 17.823999404907227,
+          "ratio": 0.9999986088682083,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "aKer",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 213,
+          "actual_width": 7.6319580078125,
+          "unicode_width": 7.631999731063843,
+          "ratio": 0.9999945331167698,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "DescripFon",
+      "glyphs": [
+        {
+          "character": "D",
+          "index": 92,
+          "actual_width": 7.55999755859375,
+          "unicode_width": 7.559999942779541,
+          "ratio": 0.9999996846315068,
+          "mapping_error_flag": 0
+        },
+        {
+          "character": "F",
+          "index": 99,
+          "actual_width": 7.019989013671875,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.274507833141274,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 23,
+      "word": "iniFal",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 169,
+          "actual_width": 7.02001953125,
+          "unicode_width": 5.507999897003174,
+          "ratio": 1.2745133737329035,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 23,
+      "word": "producKon",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 688,
+          "actual_width": 6.68402099609375,
+          "unicode_width": 6.68399977684021,
+          "ratio": 1.0000031746340887,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "aVer",
+      "glyphs": [
+        {
+          "character": "V",
+          "index": 827,
+          "actual_width": 7.39202880859375,
+          "unicode_width": 7.391999959945679,
+          "ratio": 1.0000039026850958,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "compleKon",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 840,
+          "actual_width": 6.68402099609375,
+          "unicode_width": 6.68399977684021,
+          "ratio": 1.0000031746340887,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "accumulaKon",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 871,
+          "actual_width": 6.68402099609375,
+          "unicode_width": 6.68399977684021,
+          "ratio": 1.0000031746340887,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "observaFon",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 968,
+          "actual_width": 11.70001220703125,
+          "unicode_width": 9.179999828338623,
+          "ratio": 1.2745111574962518,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 23,
+      "word": "scienFfic",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1083,
+          "actual_width": 11.699981689453125,
+          "unicode_width": 9.179999828338623,
+          "ratio": 1.274507833141274,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    },
+    {
+      "page": 23,
+      "word": "soKware,",
+      "glyphs": [
+        {
+          "character": "K",
+          "index": 1131,
+          "actual_width": 12.720001220703125,
+          "unicode_width": 12.719999551773071,
+          "ratio": 1.0000001312051976,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": false
+    },
+    {
+      "page": 23,
+      "word": "compleFon",
+      "glyphs": [
+        {
+          "character": "F",
+          "index": 1370,
+          "actual_width": 11.70001220703125,
+          "unicode_width": 9.179999828338623,
+          "ratio": 1.2745111574962518,
+          "mapping_error_flag": 0
+        }
+      ],
+      "suspected": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "method": "Deadline faults and actual PIL/native buffer ownership on one real text object from an unchanged published PPTX-paired PDF. Controlled candidate/evidence selection, virtual clock and mocked OCR response. No generated PDF, full suite/corpus or actual OCR.",
+  "source": "tempo-paired-pdf",
+  "page": 17,
+  "source_group": "OpFcal",
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "runtime_sha256": {"sailing_pdf/_native_mapping.py": "e86aec5bf406316ec19d0cd6eecf41059210a9890870fef3a7950c735c4ddb88"},
+  "pytest_execution_counts": {
+    "web-real-mapping-deadline-before.xml": 1,
+    "web-real-mapping-deadline-reproduction.xml": 1,
+    "web-real-mapping-deadline-after.xml": 4,
+    "web-real-mapping-deadline-buffer-recheck.xml": 3,
+    "web-real-mapping-deadline-view-closure.xml": 2,
+    "web-real-mapping-deadline-crop.xml": 1
+  },
+  "pytest_executions": 12,
+  "passed_executions": 7,
+  "historical_failures": 5,
+  "failure_classification": {"test_setup_local_import": 1, "actual_expired_tiff_preparation": 1, "actual_memory_image_closure": 3},
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_final_cases_passed": 6,
+  "cases": ["expired before runtime initialization", "expiry after first frame", "expiry before TIFF encoding", "expiry during resize", "within-deadline preparation and all tracked buffers closed", "real central glyph crop ownership"],
+  "source_native_geometry_and_pixels_used": true,
+  "prepared_identity_preserved": true,
+  "actual_ocr_processes": 0,
+  "independent_model_accuracy_claimed": false,
+  "new_standalone_original_probes": 0,
+  "performance_or_peak_memory_reduction_claimed": false,
+  "report": "web-real-mapping-deadline-2026-10-31.md",
+  "remaining": ["Actual OCR accuracy and throughput", "Preemption inside already-started native/Pillow calls", "General full-document resource peaks", "Host-blocked built-in tesserocr inference"]
+}

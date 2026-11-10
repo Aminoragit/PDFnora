@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.526" timestamp="2026-11-01T00:25:49.087892+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_ocr_prose_headers" name="test_real_nist_ragged_tails_do_not_turn_body_lines_into_headers" time="0.005" /><testcase classname="tests.test_real_ocr_prose_headers" name="test_real_dinov2_two_column_header_and_payload_order_are_preserved" time="0.006"><failure message="AssertionError: assert ('root.band:0...:1.leaf', ...) == ('root.band:0...:1.leaf', ...)&#10;  &#10;  At index 8 diff: 'root.band:1.band:0.leaf' != 'root.band:1.header'&#10;  Use -v to get more diff">def test_real_dinov2_two_column_header_and_payload_order_are_preserved():
+        source = ROOT / "docs/web-real-hyphen-recovery-after.json"
+        control = json.loads((ROOT / "docs/web-real-prose-header-control-before.json").read_text())
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == control["snapshot_sha256"]
+        case = json.loads(source.read_text())
+        assert case["input_sha256"] == "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+        result = ordered(snapshot_lines(case["words"]), 612, 792)
+        assert result.keys == tuple(control["keys"])
+&gt;       assert result.paths == tuple(control["paths"])
+E       AssertionError: assert ('root.band:0...:1.leaf', ...) == ('root.band:0...:1.leaf', ...)
+E         
+E         At index 8 diff: 'root.band:1.band:0.leaf' != 'root.band:1.header'
+E         Use -v to get more diff
+
+tests\test_real_ocr_prose_headers.py:55: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,357 @@
+{
+  "source": "dinov2-v2",
+  "page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "images": [
+    {
+      "path": [
+        "/Im3",
+        "/Im14"
+      ],
+      "box_error_points": 2.2909863332643e-05,
+      "pixels": [
+        323,
+        322
+      ],
+      "export": "image-c270f376b72d66e71ea9fa0acdcf62f449d638fcb73e166ec5686977c68594e0.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im19"
+      ],
+      "box_error_points": 2.2909863332643e-05,
+      "pixels": [
+        323,
+        322
+      ],
+      "export": "image-c270f376b72d66e71ea9fa0acdcf62f449d638fcb73e166ec5686977c68594e0.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im25"
+      ],
+      "box_error_points": 2.2909863332643e-05,
+      "pixels": [
+        323,
+        322
+      ],
+      "export": "image-c270f376b72d66e71ea9fa0acdcf62f449d638fcb73e166ec5686977c68594e0.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im3"
+      ],
+      "box_error_points": 2.2912695385457482e-05,
+      "pixels": [
+        323,
+        322
+      ],
+      "export": "image-c270f376b72d66e71ea9fa0acdcf62f449d638fcb73e166ec5686977c68594e0.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im2"
+      ],
+      "box_error_points": 2.5272949187638005e-05,
+      "pixels": [
+        249,
+        249
+      ],
+      "export": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im12"
+      ],
+      "box_error_points": 2.520781254133908e-05,
+      "pixels": [
+        249,
+        249
+      ],
+      "export": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im17"
+      ],
+      "box_error_points": 2.520781254133908e-05,
+      "pixels": [
+        249,
+        249
+      ],
+      "export": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im23"
+      ],
+      "box_error_points": 2.520781254133908e-05,
+      "pixels": [
+        249,
+        249
+      ],
+      "export": "image-e2f242a0186b89bc18a73d5f2b7c7fa3c2a4abdbf6f3dff248dcce6dae4355a9.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im13"
+      ],
+      "box_error_points": 2.29464844778704e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im18"
+      ],
+      "box_error_points": 2.29464844778704e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im24"
+      ],
+      "box_error_points": 2.29464844778704e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im4"
+      ],
+      "box_error_points": 2.2909082076694176e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im11"
+      ],
+      "box_error_points": 2.298955087098875e-05,
+      "pixels": [
+        146,
+        146
+      ],
+      "export": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im16"
+      ],
+      "box_error_points": 2.298955087098875e-05,
+      "pixels": [
+        146,
+        146
+      ],
+      "export": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im22"
+      ],
+      "box_error_points": 2.298955087098875e-05,
+      "pixels": [
+        146,
+        146
+      ],
+      "export": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im1"
+      ],
+      "box_error_points": 2.294980470196606e-05,
+      "pixels": [
+        146,
+        146
+      ],
+      "export": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im10"
+      ],
+      "box_error_points": 2.3007519530438003e-05,
+      "pixels": [
+        298,
+        298
+      ],
+      "export": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im15"
+      ],
+      "box_error_points": 2.3007519530438003e-05,
+      "pixels": [
+        298,
+        298
+      ],
+      "export": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im21"
+      ],
+      "box_error_points": 2.3007519530438003e-05,
+      "pixels": [
+        298,
+        298
+      ],
+      "export": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im0"
+      ],
+      "box_error_points": 2.2939062432669743e-05,
+      "pixels": [
+        298,
+        298
+      ],
+      "export": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im8"
+      ],
+      "box_error_points": 2.299658206084132e-05,
+      "pixels": [
+        146,
+        146
+      ],
+      "export": "image-4961d58facbc74e5f79f32315203e1698bf26830ad48578e85ecef465c08bf41.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im7"
+      ],
+      "box_error_points": 2.297929688666045e-05,
+      "pixels": [
+        298,
+        298
+      ],
+      "export": "image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im9"
+      ],
+      "box_error_points": 2.388063967373455e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im20"
+      ],
+      "box_error_points": 2.388063967373455e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im5"
+      ],
+      "box_error_points": 2.386838377788081e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    },
+    {
+      "path": [
+        "/Im3",
+        "/Im6"
+      ],
+      "box_error_points": 2.386237792961765e-05,
+      "pixels": [
+        309,
+        309
+      ],
+      "export": "image-e8d24b15618f4cb8d1fde46db1027ad9063aae4fc9bf87dd1975af45a34b9294.png",
+      "rgb_matches_source": true
+    }
+  ],
+  "unique_export_files": 5,
+  "text_characters": 3508,
+  "warnings": [
+    "duplicate_text_removed",
+    "overlapping_text"
+  ],
+  "seconds": 0.20708349999040365,
+  "output_dir": "D:\\sailing_pdf\\.venv\\web-real-qa\\dinov2-exact-pixels-rycz4zdr",
+  "cpu_affinity_count": 1,
+  "runtime_sha256": {
+    "sailing_pdf\\extraction.py": "558b35f6aaaae6b4870ca2a5bd4740c6210aa935d59db7cb1ff5d8c4b420c21b"
+  }
+}

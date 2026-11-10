@@ -1,0 +1,21 @@
+{
+  "method": "Two different actual native paths after successful Linux C compilation: Korean prose and full table result. No OCR; same original frozen references.",
+  "engine_info": {
+    "version": "0.5.0",
+    "engine": "pypdfium2 5.14.0",
+    "bundled_engine": false,
+    "native_core": true,
+    "text_only_parsing": false
+  },
+  "native_module": "/work/site-compiled/sailing_pdf/_native.abi3.so",
+  "native_binary_sha256": "887707cd5a702a696d40dd90555c86c88643c187812e622c53927c32cbebed6b",
+  "native_source_sha256": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+  "korean_page": 113,
+  "korean_words": 151,
+  "korean_text_sha256": "423096019ed2cb205e0de64b27f13b9398039a90462e425d98327471de227ac9",
+  "table_page": 23,
+  "table_result_fields_match": true,
+  "actual_pdf_page_extractions": 2,
+  "actual_ocr_calls": 0,
+  "cpu_affinity_count": 1
+}

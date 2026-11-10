@@ -1,0 +1,92 @@
+{
+  "method": "One real official selected native word for normal/fault buffer lifecycle with prior actual OCR word replay; one actual public PDF/PPTX OCR; selected real TEMPO/NASA retry pixels and budget accounting. No generated PDFs or corpus suite.",
+  "report": "web-real-encoded-frame-release-2026-11-01.md",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e",
+    "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
+  },
+  "selected_pdf_pages": {
+    "tempo-paired-pdf": [
+      17,
+      23
+    ],
+    "nasa-geos": [
+      8
+    ]
+  },
+  "runtime_sha256": {
+    "sailing_pdf/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66",
+    "sailing_pdf/_native_mapping.py": "9e5bdf09b96401606a56e8dfd33d86f1a0f94d51b4248d37186e4b50dc1b8a38",
+    "sailing_pdf/_ocr_refine.py": "5899c7222634f6b589e7b31db17b6cb4adabb8782dee21872f896da73794cc53",
+    "sailing_pdf/_ocr_regions.py": "1849948bc08a598f7f2d88c3cc855d07d8920184565e8d30e324c6a4f17760fe",
+    "sailing_pdf/_ocr_axes.py": "49b60e9c6a58c6fa5376e5c9fa7e27e7af40ffaa6afdd4138a13f268168aac0c"
+  },
+  "test_sha256": {
+    "tests/test_real_mapping_early_release.py": "166a3324cbb0e826b0137ffe4e2b5cd37ef30b85d89cbd1e623a16564c5ecfb4",
+    "tests/test_ocr_buffer_lifetime.py": "5c96a8eec5aa42a2d0c61053aaed41031c573f29f3f49f96c86621c38302140c",
+    "tests/test_real_axis_buffer_lifetime.py": "615d7efd879cf715d0b4242a32c97eb29ea053fb2c9a44fdf41174d61439d948",
+    "tests/test_real_initial_ligatures.py": "d2750546f843e3846f4be7781dcc09e79ab80c28a3fe981362c78c2b8d776835"
+  },
+  "junit_files": [
+    "web-real-mapping-release-before.xml",
+    "web-real-mapping-release-after.xml",
+    "web-real-mapping-release-faults.xml",
+    "web-real-mapping-release-public.xml",
+    "web-real-encoded-retry-release.xml"
+  ],
+  "junit_counts": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 11,
+  "passed_executions": 10,
+  "historical_actual_failures_resolved": 1,
+  "unique_selected_cases": 10,
+  "actual_new_model_batches": 1,
+  "public_work": "web-real-mapping-release-public-work.json",
+  "public_result": "web-real-tempo-prose-early-release.json",
+  "public_all_output_fields_same_as": "web-real-tempo-prose-after.json",
+  "public_all_word_records_preserved": 174,
+  "public_shape_paragraphs_matched": 4,
+  "public_pptx_table_cells_matched": 20,
+  "public_frame_count": 22,
+  "public_prepared_frame_pixels": 5217200,
+  "public_live_frame_pixel_buffers_at_model_call": 0,
+  "public_tiff_input_bytes": 1082256,
+  "public_cpu_affinity_count": 1,
+  "public_memory_limit_mb": 512,
+  "public_timeout_seconds": 30,
+  "frozen_word_frame_count": 2,
+  "frozen_word_frame_pixels": 58056,
+  "frozen_word_normal_timeout_and_fallback_preserve_lifecycle": true,
+  "retry_paths": [
+    "native_mapping",
+    "words",
+    "regions",
+    "context",
+    "axes"
+  ],
+  "context_remaining_frame_budget_verified": 62,
+  "usage_accounting_and_caller_source_pixels_preserved": true,
+  "component_native_page_loads": 3,
+  "component_actual_word_object_renders": 4,
+  "public_actual_mapping_object_renders": 11,
+  "retry_fixture_full_page_renders": 2,
+  "other_internal_rasters_instrumented": false,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "public_model_test_precedes_common_metadata_helper_extraction": true,
+  "common_helper_and_remaining_retry_paths_verified_by_six_related_selected_cases": true,
+  "general_speedup_claimed": false,
+  "peak_rss_measured": false,
+  "pre_encoding_peak_memory_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Full maximum process-tree memory and latency distributions",
+    "Other actual OCR model languages and failure outputs on the released retry paths",
+    "Existing OCR errors, mathematical structures, dynamic XFA and broad reading-order correctness"
+  ]
+}

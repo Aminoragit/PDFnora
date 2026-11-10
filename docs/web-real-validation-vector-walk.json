@@ -1,0 +1,109 @@
+{
+  "method": "Diverse small original-page metadata fault injection and limited relevant reinforcement. Six unchanged pinned originals; no full-suite/corpus run or huge object allocation stress.",
+  "source_sha256": {
+    "sailing_pdf\\document.py": "6e21cf7bcb106e787f5e22ae71f0137d3ff59a81013b1a1a53a9d770648afcaf",
+    "sailing_pdf\\extraction.py": "1e8a4eb314e05f88220818aa307de0baab7bd516a770660025075da643ea49b9",
+    "sailing_pdf\\paper_columnfix.py": "d81ed6581abcabd9a574b3414cdafe0c7fc8232c55453baa4e5b42358d9237d9",
+    "sailing_pdf\\tables.py": "b71a4bd88f782a5120daa0d294beffeb039df8a7a346f1ef1db1f9fb65e9a743",
+    "sailing_pdf\\_engine.py": "62f6e9437ed9b6ee0a1fd5f2a16cf99bb5afc53d2665984b9e1ad57c051a1210",
+    "sailing_pdf\\_form_diagnostics.py": "2b0bd7d040eeafe717267148cbcbd066eeda44b17310121a2321c5cf1f1527c2",
+    "sailing_pdf\\_horizontal_tables.py": "60bcb46cb08c2d8d45aedc84bc0d1747bc3bb18c2fc1dd220def1900deb28d9b",
+    "sailing_pdf\\_human_order.py": "99166f73f9d59baaa11a84e140b754318b78a4ff77c7cce4636e8e02a542ed2a",
+    "sailing_pdf\\_isolated.py": "4d208922230345cde35711d0e60d9b7de36a31d6b191901a7c652354ecfa1cf2",
+    "sailing_pdf\\_lock.py": "5db0992f9f8406beedc1cc3e5fdeda7a5c3a87bf50118ffe5829f841dd8ed815",
+    "sailing_pdf\\_native.c": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
+    "sailing_pdf\\_native.pyd": "1b5e8146d628651e76885581e94c72c58bb3980ab0b206561c64cc3f5f3f9c86",
+    "sailing_pdf\\_native_curved_lines.py": "aee94da9e8c0d56e3f0ef592db27a9ee184f1e313e56e271d657a8b48a8e85e4",
+    "sailing_pdf\\_native_geometry.py": "ddc933521f45fc375f077a206b1c8ecfe4a33c2164e56c96fae967d3cb8452b9",
+    "sailing_pdf\\_native_grid_words.py": "ea093216adb97d4b4d013cff5d6e91762a2022bb5501db475a83a7ede19c87c0",
+    "sailing_pdf\\_native_mapping.py": "23e071ee865107997380e31cfce1fcab621275e359f129f217f6378ad30eefbd",
+    "sailing_pdf\\_native_overprints.py": "df36c9f320eba17525c9ae406dd8320e7977764e07ced1dec662d1e146f85b2a",
+    "sailing_pdf\\_native_panels.py": "134618641188177d36647b0a1df3c4bdd6db884f309009fbbd12e9d8b86085e8",
+    "sailing_pdf\\_native_panel_zones.py": "6bced256dc7bd068d0acfd1c1b32de759fc0d2f8d65282544784cba8d8b72884",
+    "sailing_pdf\\_native_plot_panels.py": "2ced44fe75cc9895916fb1f8511cbb494c7e4d802695c14a5def1a8284b025e2",
+    "sailing_pdf\\_native_table_sides.py": "5968688e38d630396deb18a5f8a94e5c68cc3e7e39b8a384c4afb32bcf1f2662",
+    "sailing_pdf\\_native_visibility.py": "b3145f848ef62b0a0db958105678bdb16c3997385f70f022faf7e2885a53a86a",
+    "sailing_pdf\\_ocr.py": "6931ebb4cf3eeeddeb9fdda79826759dbe9a412c8c8d91c71006086fb6d7c5a3",
+    "sailing_pdf\\_ocr_axes.py": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
+    "sailing_pdf\\_ocr_geometry.py": "38ae23f3a5c890b78e63c6ae26a145b06d7da46984dc74ee1e9633a37f7d98a2",
+    "sailing_pdf\\_ocr_refine.py": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
+    "sailing_pdf\\_ocr_regions.py": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
+    "sailing_pdf\\_ocr_runtime.py": "0c89a88780928c6ed36ba312ef0df8cd51916961cdc42bbbb0c02f7affda0a88",
+    "sailing_pdf\\_ocr_tables.py": "852b5d56e34bb2f056093d4ac112339138a67ef38ed3a5fa4dd71587d25cfdd4",
+    "sailing_pdf\\_process.py": "0b7029edfd99850aeaf3c53de9a65c6e2281c98f4d6740d72f49e8ec4418f4c4",
+    "sailing_pdf\\_reading_order.py": "fb9088fe76f859a42bfa1813ad8a28057d25ff1a0a870e616a6eeff44ff6e9a8",
+    "sailing_pdf\\_table_backgrounds.py": "80e90912e5768a34b374b1d93738c77675115ea7ab5bb15a890c68ab0e9e0ebb",
+    "sailing_pdf\\_tesseract.py": "bf5fd350605e61806a6ff1ae40e1cdf66efa92cac5e98f6ab386e24f2ac531f2",
+    "sailing_pdf\\_worker.py": "d0518a1890f5fea4e51a6a8131f7b6c977178a5d4e1e76ff3c7a663d229f62c6",
+    "sailing_pdf\\__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "sailing_pdf\\__main__.py": "2a23c66349c67e7a3626df07524ea969a931ede2140b21b03507518f47f6b22a"
+  },
+  "input_sha256": {
+    "ipcc-synthesis": "f5258cf9434fd8887848e334197b6397ad6e107a6f06ddf21a00b2bce3f5dee6",
+    "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "samsung-korean": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
+    "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610"
+  },
+  "tests": {
+    "related": 15,
+    "tables": 18,
+    "pure": 9,
+    "pypdfium2": 15
+  },
+  "pytest_case_executions_including_failures_and_retries": 86,
+  "selected_original_pages": 6,
+  "before_and_after_rule_calls": 24,
+  "before_and_after_public_page_extractions": 12,
+  "additional_same_process_rule_calls": 24,
+  "exact_selected_preservation": {
+    "rules": 6,
+    "word_coordinates_and_order": 6,
+    "character_counters": 6,
+    "table_cells": 6,
+    "warnings": 6
+  },
+  "bounds": {
+    "shared_page_objects": 100000,
+    "max_form_nesting_depth": 15,
+    "counts_reserved_before_child_fetch": true,
+    "python_child_enumeration_streamed": true,
+    "partial_rules_discarded": true
+  },
+  "native_build": {
+    "current_sha256": "1b5e8146d628651e76885581e94c72c58bb3980ab0b206561c64cc3f5f3f9c86",
+    "previous_sha256": "28f81a0cdb83fdb4ad40e7ee8d9c86c6e32ed885c706106c49f73792191a9368",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "engine": {
+      "version": "0.5.0",
+      "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+      "bundled_engine": true,
+      "native_core": true,
+      "text_only_parsing": true
+    }
+  },
+  "evidence_sha256": {
+    "web-real-vector-walk-before.json": "4d1183147ba221a75f5b6500e07619e29b645af2395125f110eac20dbf245f8b",
+    "web-real-vector-walk-after.json": "1dba62f5b579a3d2a6fd9689902939e3415c00fb5221580d3db51d49fb0b5ac9",
+    "web-real-vector-stage-cost.json": "7a987fa3a5802fb4de09907feb221ec6dae4655da34c1c501b233b0e8a8c7310",
+    "web-real-vector-walk-related.txt": "2c6347ca340b1cfd5e6feecd43e604dd8f45c401103a6b40d41e2b9da4c3fed4",
+    "web-real-vector-walk-tables.txt": "3f1676572421f2aa06db7b84ddd4b01921d4f9562288cddca92e0f86785dc1b6",
+    "web-real-vector-walk-pure.txt": "86989d16f4110d34016d1c842621979d8304ae07c3a72b45560c76d78f3f8341",
+    "web-real-vector-walk-pypdfium2.txt": "e0da113737ec7b2cfd77d8301fda824ab536546bb12f9756cfcce45dc25b3d90",
+    "web-real-vector-walk-2026-10-30.md": "229e57fda69bf97bb09414ebd7e3c2b4ad521640e8aed762d66a2f74cc34dc12"
+  },
+  "artifact_sha256": {
+    "benchmarks\\web_vector_sample.py": "5e39b51a3df2b350499d78ef4b775ddc28693a3a9b25d2391a0f4df7e5fd9d81",
+    "tests\\test_web_real.py": "6cf3420616cc5fb78bb7c76b8b00c780dfb6afcab0a4f1ce8be7a66fc01d542e",
+    "docs\\guide.md": "c330cfa6b1bc192982e95fc2d641e3952f8d376a9d276581925a30d70ecc66dd",
+    "docs\\guide.en.md": "412fbd8600d0f0c3fac429f7bc431751917b7e4449126deb886a5c8033c6bec0",
+    "docs\\guide.ja.md": "f3d8971f5f1c1d08c3dfaaf01b7d24052aa2a033c356f5763d73c28adff80921",
+    "docs\\guide.zh-CN.md": "a9aada41d44560f829ef50c3f21a16c4fec70d3605742ea1527c95c29a355fa2"
+  },
+  "limitations": [
+    "Budget bounds traversal after PDFium page loading, not all native parse/decompression cost.",
+    "One-call stage timings on a nonexclusive host are not statistical or whole-document speedup evidence.",
+    "Selected originals only; other platforms and whole-suite/corpus were not rerun.",
+    "Dynamic XFA recovery and complete chart/formula semantics remain incomplete."
+  ]
+}

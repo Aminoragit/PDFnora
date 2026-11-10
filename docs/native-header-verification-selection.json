@@ -1,0 +1,58 @@
+{
+  "status": "completed_six_related_units_and_three_original_pages_passed",
+  "initial_unit_selection": [
+    {
+      "file": "tests/test_human_order.py",
+      "function": "test_thr_column_completion_survives_shuffled_or_overlapping_boxes",
+      "expanded_cases": 4
+    },
+    {
+      "file": "tests/test_human_order.py",
+      "function": "test_spanning_midpage_header_finishes_upper_columns_first",
+      "expanded_cases": 1
+    },
+    {
+      "file": "tests/test_human_order.py",
+      "function": "test_wide_instructions_do_not_become_headers_over_adjacent_input_labels",
+      "expanded_cases": 1
+    }
+  ],
+  "expanded_initial_unit_cases": 6,
+  "subsequent_original_reference_pages": [
+    {
+      "source": "irs-1040-2025",
+      "page": 1,
+      "filename": "irs-1040-2025.pdf",
+      "sha256": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982",
+      "ocr": "off"
+    },
+    {
+      "source": "tempo-paired-pdf",
+      "page": 19,
+      "filename": "tempo-paired.pdf",
+      "sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+      "ocr": "off"
+    },
+    {
+      "source": "cern-poster",
+      "page": 1,
+      "filename": "cern-poster.pdf",
+      "sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
+      "ocr": "off"
+    }
+  ],
+  "original_page_count": 3,
+  "method": "Run the six directly related unit cases first; fix failures before original reference checks. Do not execute the OCR suite or full corpus.",
+  "estimated_cost": "Unit cases have metadata only and no OCR; original checks would use one CPU, 512 MiB and a bounded worker per selected page. This estimate is not a measured run.",
+  "test_file_sha256": "226c3fb65c4e57631becf42836bd3b9b20609cf1090c4994a609eae1e859cfff",
+  "additional_executed_cases": 9,
+  "coverage_gap_fixed": {
+    "original_body_width": 370,
+    "required_header_width": 374,
+    "revised_body_width": 380,
+    "repeated_right_starts": 4
+  },
+  "conditional_ocr_recheck_reserve_repurposed": false,
+  "policy_scope_clarified": true,
+  "final_report": "native-header-validation-2026-10-30.json"
+}

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.323" timestamp="2026-10-31T23:35:29.459729+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_jpeg_color" name="test_original_complex_jpeg_colors_use_rendered_png[9-3]" time="0.110" /></testsuite></testsuites>

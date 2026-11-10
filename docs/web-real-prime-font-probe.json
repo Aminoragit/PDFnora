@@ -1,0 +1,99 @@
+{
+  "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+  "page": 3,
+  "records": [
+    {
+      "index": 1235,
+      "char": "0",
+      "map_error": 0
+    },
+    {
+      "index": 2739,
+      "char": "0",
+      "map_error": 0
+    },
+    {
+      "index": 3413,
+      "char": "0",
+      "map_error": 0
+    },
+    {
+      "index": 4510,
+      "char": "0",
+      "map_error": 1,
+      "font_bytes": 7297,
+      "embedded": 1,
+      "glyph_name": "prime",
+      "object_text_bytes": 4,
+      "source_ink_size": [
+        5,
+        9
+      ],
+      "soft_iou": 0.42364569482244874,
+      "actual_aspect": 0.625,
+      "expected_aspect": 0.5588235294117647
+    },
+    {
+      "index": 4518,
+      "char": "0",
+      "map_error": 1,
+      "font_bytes": 7297,
+      "embedded": 1,
+      "glyph_name": "prime",
+      "object_text_bytes": 4,
+      "source_ink_size": [
+        5,
+        9
+      ],
+      "soft_iou": 0.42364569482244874,
+      "actual_aspect": 0.625,
+      "expected_aspect": 0.5588235294117647
+    },
+    {
+      "index": 4542,
+      "char": "0",
+      "map_error": 1,
+      "font_bytes": 8015,
+      "embedded": 1,
+      "glyph_name": "prime",
+      "object_text_bytes": 4,
+      "source_ink_size": [
+        6,
+        12
+      ],
+      "soft_iou": 0.4140514009846815,
+      "actual_aspect": 0.4166666666666667,
+      "expected_aspect": 0.5
+    },
+    {
+      "index": 4773,
+      "char": "0",
+      "map_error": 0
+    },
+    {
+      "index": 4899,
+      "char": "0",
+      "map_error": 0
+    }
+  ],
+  "fonts": [
+    {
+      "bytes": 7297,
+      "names": {
+        "48": "prime"
+      },
+      "header": "%!PS-AdobeFont-1.0: CMSY5 003.002\n%%Title: CMSY5\n%Version: 003.002\n%%CreationDate: Mon Jul 13 16:17:00 2009\n%%Creator: David M. Jones\n%Copyright: Copyright (c) 1997, 2009 American Mathematical Society\n%Copyright: (<http://www.ams.org>), with Reserved Font Name CMSY5.\n% This Font Software is licensed under the SIL Open Font License, Version 1.1.\n% This license is in the accompanying file OFL.txt, and is also\n% available with a FAQ at: http://scripts.sil.org/OFL.\n%%EndComments\nFontDirectory/CMSY5 known{/CMSY5 findfont dup/UniqueID known{dup\n/UniqueID get 5096646 eq exch/FontType get 1 eq and}{pop false}ifelse\n{save true}{false}ifelse}{false}ifelse\n11 dict begin\n/FontType 1 def\n/FontMatrix [0.001 0 0 0.001 0 0 ]readonly def\n/FontName /EXPITJ+CMSY5 def\n/FontBBox {21 -944 1448 791 }readonly def\n/PaintType 0 def\n/FontInfo 9 dict dup begin\n/version (003.002) readonly def\n/Notice (Copyright \\050c\\051 1997, 2009 American Mathematical Society \\050<http://www.ams.org>\\051, with Reserved Font Name CMSY5.) readonly def\n/FullName (CMSY5) readonly def\n/FamilyName (Computer Modern) readonly def\n/Weight (Medium) readonly def\n/ItalicAngle -14.04 def\n/isFixedPitch false def\n/UnderlinePosition -100 def\n/UnderlineThickness 50 def\nend readonly def\n/Encoding 256 array\n0 1 255 {1 index exch /.notdef put} for\ndup 48 /prime put\nreadonly def\ncurrentdict end\ncurrentfile eexec"
+    },
+    {
+      "bytes": 8015,
+      "names": {
+        "102": "braceleft",
+        "103": "braceright",
+        "50": "element",
+        "54": "negationslash",
+        "48": "prime"
+      },
+      "header": "%!PS-AdobeFont-1.0: CMSY7 003.002\n%%Title: CMSY7\n%Version: 003.002\n%%CreationDate: Mon Jul 13 16:17:00 2009\n%%Creator: David M. Jones\n%Copyright: Copyright (c) 1997, 2009 American Mathematical Society\n%Copyright: (<http://www.ams.org>), with Reserved Font Name CMSY7.\n% This Font Software is licensed under the SIL Open Font License, Version 1.1.\n% This license is in the accompanying file OFL.txt, and is also\n% available with a FAQ at: http://scripts.sil.org/OFL.\n%%EndComments\nFontDirectory/CMSY7 known{/CMSY7 findfont dup/UniqueID known{dup\n/UniqueID get 5096648 eq exch/FontType get 1 eq and}{pop false}ifelse\n{save true}{false}ifelse}{false}ifelse\n11 dict begin\n/FontType 1 def\n/FontMatrix [0.001 0 0 0.001 0 0 ]readonly def\n/FontName /UFQZGQ+CMSY7 def\n/FontBBox {-15 -951 1251 782 }readonly def\n/PaintType 0 def\n/FontInfo 9 dict dup begin\n/version (003.002) readonly def\n/Notice (Copyright \\050c\\051 1997, 2009 American Mathematical Society \\050<http://www.ams.org>\\051, with Reserved Font Name CMSY7.) readonly def\n/FullName (CMSY7) readonly def\n/FamilyName (Computer Modern) readonly def\n/Weight (Medium) readonly def\n/ItalicAngle -14.04 def\n/isFixedPitch false def\n/UnderlinePosition -100 def\n/UnderlineThickness 50 def\nend readonly def\n/Encoding 256 array\n0 1 255 {1 index exch /.notdef put} for\ndup 102 /braceleft put\ndup 103 /braceright put\ndup 50 /element put\ndup 54 /negationslash put\ndup 48 /prime put\nreadonly def\ncurrentdict end\ncurrentfile eexec"
+    }
+  ]
+}

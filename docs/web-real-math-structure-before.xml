@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.366" timestamp="2026-11-01T15:33:55.599660+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_math_structure" name="test_original_numbered_equations_keep_fraction_and_operator_limits" time="0.172"><failure message="AssertionError: assert 'P_{s}(x)^{(i)} = \\frac{exp(g_{θ_{s}}(x)^{(i)}/τ_{s})}{∑_{k=1}^{K}exp(g_{θ_{s}}(x)^{(k)}/τ_{s})}, (1)' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'&#10; +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...e_math_mapping_restored', 'native_math_overlay_confirmed'), reading_order_strategy='paper-columnfix'), image_path=None).text">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000028C9720F950&gt;
+
+    def test_original_numbered_equations_keep_fraction_and_operator_limits(monkeypatch):
+        source = json.loads((ROOT / "docs/web-real-two-column-negation.json").read_text())
+        path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("native equation structure started OCR")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")) as document:
+            page = document[2]
+            result = page.extract()
+            for expected in EXPECTED:
+&gt;               assert expected in result.text
+E               AssertionError: assert 'P_{s}(x)^{(i)} = \\frac{exp(g_{θ_{s}}(x)^{(i)}/τ_{s})}{∑_{k=1}^{K}exp(g_{θ_{s}}(x)^{(k)}/τ_{s})}, (1)' in 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652'
+E                +  where 'loss and uses the exact same architecture for the student and the teacher. That way, our work completes the interpret...ts of parameters θs and θt. We learn the parameters θs by minimizing Eq. (3) with stochastic gradient descent.\n\n9652' = PageResult(number=3, width=612.0, height=792.0, width_px=816, height_px=1056, rotation=0, title='', blocks=(Block(type...e_math_mapping_restored', 'native_math_overlay_confirmed'), reading_order_strategy='paper-columnfix'), image_path=None).text
+
+tests\test_real_math_structure.py:33: AssertionError</failure></testcase></testsuite></testsuites>

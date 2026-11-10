@@ -1,0 +1,47 @@
+{
+  "source": "dinov2-v2",
+  "page": 4,
+  "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds": 20,
+  "cases": [
+    {
+      "case": "reflection",
+      "warnings": [],
+      "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\external-image-90y1yho5\\image-9e4bf04d75472ea233f7d66ae12c9f93f26a96a720737756cddb96df70fbf432.png",
+      "seconds": 0.03615379997063428,
+      "source_pixels_accounted": 88804,
+      "block_box": [
+        419.79615020751953,
+        146.7769775390625,
+        437.1303253173828,
+        164.11115264892578
+      ],
+      "unreflected_source_rgb_sha256": "d76f31b727a3dbc3105527db9e57b741cd91edd3c4960bb646fc088ebe6d0333",
+      "size": [
+        298,
+        298
+      ]
+    },
+    {
+      "case": "shear",
+      "warnings": [
+        "image_external_transform_not_applied"
+      ],
+      "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\external-image-hjfrb36f\\image-77b456d75379e0548c5dc714854adcd7a49cd3e56cb32c9c66dc68a2d72405c8.png",
+      "seconds": 0.010149999987334013,
+      "source_pixels_accounted": 88804,
+      "block_box": [
+        106.8716812133789,
+        133.72576332092285,
+        124.20585632324219,
+        155.39348220825195
+      ]
+    }
+  ],
+  "runtime_sha256": {
+    "sailing_pdf\\extraction.py": "746782652a02c4b42fa985623c9c14929057ae88a4aff20bdb4392c82128da3c",
+    "sailing_pdf\\_image_orientation.py": "a24737bc25c508a2e1038cba9227e44c0b6d7c2d1921831746ce83620b423c2f"
+  }
+}

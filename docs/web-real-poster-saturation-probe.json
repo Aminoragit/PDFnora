@@ -1,0 +1,91 @@
+{
+  "method": "RGB max-minus-min saturation, autocontrast, invert; no pixel painting or word dictionary",
+  "bounds": [
+    18,
+    95,
+    265,
+    217
+  ],
+  "scale": 3,
+  "resampling": "BILINEAR",
+  "psm": 6,
+  "seconds": 0.2636870000278577,
+  "lines": [
+    "Tropospheric Emissions:",
+    "Monitoring of Pollution"
+  ],
+  "words": [
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "1",
+      "left": "27",
+      "top": "28",
+      "width": "289",
+      "height": "40",
+      "conf": "90.922745",
+      "text": "Tropospheric"
+    },
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "1",
+      "word_num": "2",
+      "left": "336",
+      "top": "28",
+      "width": "237",
+      "height": "32",
+      "conf": "96.359253",
+      "text": "Emissions:"
+    },
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "2",
+      "word_num": "1",
+      "left": "30",
+      "top": "79",
+      "width": "230",
+      "height": "40",
+      "conf": "96.593689",
+      "text": "Monitoring"
+    },
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "2",
+      "word_num": "2",
+      "left": "278",
+      "top": "79",
+      "width": "41",
+      "height": "32",
+      "conf": "96.788582",
+      "text": "of"
+    },
+    {
+      "level": "5",
+      "page_num": "1",
+      "block_num": "1",
+      "par_num": "1",
+      "line_num": "2",
+      "word_num": "3",
+      "left": "337",
+      "top": "79",
+      "width": "191",
+      "height": "32",
+      "conf": "95.483315",
+      "text": "Pollution"
+    }
+  ],
+  "tsv": "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n1\t1\t0\t0\t0\t0\t0\t0\t761\t386\t-1\t\n2\t1\t1\t0\t0\t0\t27\t28\t546\t91\t-1\t\n3\t1\t1\t1\t0\t0\t27\t28\t546\t91\t-1\t\n4\t1\t1\t1\t1\t0\t27\t28\t546\t40\t-1\t\n5\t1\t1\t1\t1\t1\t27\t28\t289\t40\t90.922745\tTropospheric\n5\t1\t1\t1\t1\t2\t336\t28\t237\t32\t96.359253\tEmissions:\n4\t1\t1\t1\t2\t0\t30\t79\t498\t40\t-1\t\n5\t1\t1\t1\t2\t1\t30\t79\t230\t40\t96.593689\tMonitoring\n5\t1\t1\t1\t2\t2\t278\t79\t41\t32\t96.788582\tof\n5\t1\t1\t1\t2\t3\t337\t79\t191\t32\t95.483315\tPollution\n",
+  "input_png_sha256": "152f033d961ab0fc6f76dbcb59ce4ab81cd74448ddc3e9ad4e16cee29b0a70c9"
+}

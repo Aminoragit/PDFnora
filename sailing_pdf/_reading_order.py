@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from .paper_columnfix import Paragraph, median, paragraph_blocks
 
+MAX_GLYPH_COMPARISONS = 4_000_000
+
 
 def _gap(lines, axis):
     start, end = ("x0", "x1") if axis == "x" else ("y0", "y1")
@@ -80,11 +82,13 @@ def changing_columns(lines, settings):
     return None
 
 
-def clean_glyphs(glyphs):
+def clean_glyphs(glyphs, *, page=None, chars=(), cluster_metadata=None):
     """Remove only same-character overprints within 0.3 pt; preserve other overlaps.
 
     Neighboring spatial hash cells avoid quadratic comparisons and handle text
     drawn twice (synthetic bold, duplicated hidden layers), in any content order.
+    With a native page, shared-origin Unicode pieces survive; known ligatures
+    do not count as ambiguous overlap. Ownership queries are lazy and bounded.
     """
     # Ordinary PDFs avoid the neighborhood pass and its temporary objects.
     seen = set()
@@ -96,15 +100,35 @@ def clean_glyphs(glyphs):
     else:
         return glyphs, 0, False
     del seen
+    if page is None:
+        return _clean_nearby(glyphs)
+    from ._native_text_clusters import SharedGlyphs
+    with SharedGlyphs(page, chars, metadata=cluster_metadata) as clusters:
+        return _clean_nearby(glyphs, clusters)
+
+
+def _clean_nearby(glyphs, clusters=None):
     cells, kept, duplicates, overlap = {}, [], 0, False
+    budget = MAX_GLYPH_COMPARISONS
     for glyph in glyphs:
         x, y = round(glyph.x0), round(glyph.y0)
-        near = [other for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-                for other in cells.get((x + dx, y + dy), ())]
+        buckets = [cells.get((x + dx, y + dy), ())
+                   for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+        budget -= sum(len(bucket) for bucket in buckets)
+        if budget < 0:
+            # Bound cumulative neighborhood work on dense overlapping glyphs.
+            # Preserve the input and flag the ambiguous overlap.
+            return glyphs, 0, True
+        near = [other for bucket in buckets for other in bucket]
         duplicate = False
         for other in near:
             if max(abs(glyph.x0 - other.x0), abs(glyph.y0 - other.y0),
                    abs(glyph.x1 - other.x1), abs(glyph.y1 - other.y1)) <= 0.3:
+                cluster = clusters(glyph, other) if clusters is not None else 0
+                if cluster:
+                    if cluster == 1:
+                        overlap = True
+                    continue
                 if glyph.char == other.char:
                     duplicate = True
                     break

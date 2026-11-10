@@ -1,0 +1,30 @@
+{
+  "method": "Owned image lifetime on one real word/line from an unchanged, hash-pinned published slide PDF. Controlled confidence and proposal, mocked OCR. No generated PDF or actual recognition process.",
+  "source": "tempo-paired-pdf",
+  "page": 17,
+  "source_line": "*Aerosol OpFcal Depth",
+  "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+  "runtime_sha256": {
+    "sailing_pdf/_ocr_refine.py": "ac16eece9c2cea712af316881e8ec4a7e1689c22b976cb63f1f6637a1b6b9a0c",
+    "sailing_pdf/_ocr_regions.py": "a602effc52c2eda4cb121f63500396d8835f321379008af270b44ae84d326791"
+  },
+  "pytest_execution_counts": {
+    "web-real-ocr-buffer-before.xml": 1,
+    "web-real-ocr-buffer-after.xml": 4
+  },
+  "pytest_executions": 5,
+  "passed_executions": 4,
+  "resolved_actual_buffer_lifetime_failures": 1,
+  "unresolved_failures": 0,
+  "skipped": 0,
+  "distinct_final_cases_passed": 4,
+  "cases": ["word retry", "region retry", "context retry", "context OCR timeout cleanup"],
+  "temporaries_closed_before_mocked_recognition": true,
+  "final_frames_open_during_mocked_recognition": true,
+  "final_frames_closed_after_return": true,
+  "caller_pixels_and_original_words_and_boxes_preserved": true,
+  "actual_ocr_processes": 0,
+  "general_accuracy_or_performance_or_peak_memory_claimed": false,
+  "report": "web-real-ocr-buffer-lifetime-2026-10-31.md",
+  "remaining": ["Other OCR module image lifetimes", "Actual model accuracy and CPU throughput", "Full document process memory peaks", "Preemption of already-started image operations"]
+}

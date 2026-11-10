@@ -1,0 +1,65 @@
+[
+  {
+    "source": "cern-poster",
+    "page": 1,
+    "key": "/Image4",
+    "pixels": [
+      325,
+      325
+    ],
+    "mask_pixels": [
+      325,
+      325
+    ],
+    "mask_color": "/DeviceGray",
+    "mask_bits": 8,
+    "mask_range": [
+      0,
+      255
+    ],
+    "mask_sha256": "3b6af7fc215a21835d871eead8298a1bd12a0649ec7c5f3bf185d2b455fb5963",
+    "mask_nonopaque_pixels": 29848
+  },
+  {
+    "source": "cern-poster",
+    "page": 1,
+    "key": "/Image11",
+    "pixels": [
+      517,
+      1000
+    ],
+    "mask_pixels": [
+      517,
+      1000
+    ],
+    "mask_color": "/DeviceGray",
+    "mask_bits": 8,
+    "mask_range": [
+      0,
+      127
+    ],
+    "mask_sha256": "cbc3baae398128ae371ba35d0b4362f02608208d2de4c88ef10072af1abfec72",
+    "mask_nonopaque_pixels": 517000
+  },
+  {
+    "source": "nasa-geos",
+    "page": 8,
+    "key": "/Im18",
+    "pixels": [
+      850,
+      750
+    ],
+    "mask_pixels": [
+      850,
+      750
+    ],
+    "mask_color": "/DeviceGray",
+    "mask_bits": 8,
+    "mask_range": [
+      0,
+      255
+    ],
+    "mask_sha256": "34583f9043e29163d11e2349f5033c2186185a0640350866fc6b37e7ddd23562",
+    "mask_nonopaque_pixels": 1599
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "source_crop": ".venv\\web-real-qa\\nist-access-context.png",
+  "sha256": "263f6a7ed53eb01f75796a0ccb565b6db08f441c3a933d6b70ab59189eb1d70e",
+  "code": 0,
+  "rows": [
+    {
+      "text": "Aecess",
+      "confidence": 89.649605
+    },
+    {
+      "text": "to",
+      "confidence": 95.654343
+    },
+    {
+      "text": "the",
+      "confidence": 96.807678
+    },
+    {
+      "text": "journals",
+      "confidence": 96.478531
+    },
+    {
+      "text": "in",
+      "confidence": 96.482597
+    },
+    {
+      "text": "the",
+      "confidence": 96.746658
+    },
+    {
+      "text": "collections",
+      "confidence": 95.833992
+    },
+    {
+      "text": "of",
+      "confidence": 95.833992
+    },
+    {
+      "text": "the",
+      "confidence": 96.870621
+    }
+  ]
+}

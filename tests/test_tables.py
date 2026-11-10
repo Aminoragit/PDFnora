@@ -218,9 +218,9 @@ def test_glyph_assignment_is_limited_across_the_page_tables(pdf, monkeypatch):
     document.save()
     budgets, real = [], extraction.cell_rows
 
-    def recording(cells, glyphs, raw, taken, budget):
+    def recording(cells, glyphs, raw, taken, budget, owners=None):
         budgets.append(budget)
-        return real(cells, glyphs, raw, taken, budget)
+        return real(cells, glyphs, raw, taken, budget, owners=owners)
 
     monkeypatch.setattr(extraction, "cell_rows", recording)
     with sailing_pdf.open(pdf) as opened:
@@ -228,9 +228,9 @@ def test_glyph_assignment_is_limited_across_the_page_tables(pdf, monkeypatch):
     assert len(budgets) == 2 and budgets[0] is budgets[1]  # one budget for the page
     needed = tables.MAX_TABLE_STEPS - budgets[0][0]  # both tables' glyph assignment
 
-    def short(cells, glyphs, raw, taken, budget):
+    def short(cells, glyphs, raw, taken, budget, owners=None):
         budget[0] = min(budget[0], needed - 1)  # enough for the first table only
-        return real(cells, glyphs, raw, taken, budget)
+        return real(cells, glyphs, raw, taken, budget, owners=owners)
 
     monkeypatch.setattr(extraction, "cell_rows", short)
     with sailing_pdf.open(pdf) as opened:
@@ -342,13 +342,24 @@ def test_find_tables_tells_no_tables_from_tables_not_extracted(pdf, monkeypatch)
     document.drawPath(shape)
     for text, x, y in (("North", 60, 200), ("East", 160, 200), ("South", 60, 100), ("West", 160, 100)):
         document.drawString(x, y, text)
+    document.showPage()
+    document.setPageRotation(90)
+    document.translate(150, 150)
+    document.rotate(15)  # Text baselines are not a supported uniform quarter turn.
+    document.translate(-150, -150)
+    document.drawPath(shape)
+    for text, x, y in (("North", 60, 200), ("East", 160, 200), ("South", 60, 100), ("West", 160, 100)):
+        document.drawString(x, y, text)
     document.save()
     with sailing_pdf.open(pdf) as document:
         assert document[0].find_tables(strict=True) == ()
         rotated = document[1].find_tables()
-        assert rotated == () and rotated.warnings == ("rotated_tables_not_extracted",)
+        assert rotated[0].rows == (("North", "East"), ("South", "West"))
+        assert not rotated.warnings and document[1].find_tables(strict=True) == rotated
+        unsupported = document[2].find_tables()
+        assert unsupported == () and unsupported.warnings == ("rotated_tables_not_extracted",)
         with pytest.raises(ValueError, match="rotated_tables_not_extracted"):
-            document[1].find_tables(strict=True)
+            document[2].find_tables(strict=True)
     grid_page(pdf.with_name("grid.pdf"), 30)
     monkeypatch.setattr(tables, "MAX_RULE_CROSSINGS", 200)
     with sailing_pdf.open(pdf.with_name("grid.pdf")) as document:

@@ -385,29 +385,62 @@ static void insertion_sort_doubles(double *v, Py_ssize_t n) {
     }
 }
 
-/* The k-th smallest of v[0:n] (quickselect; reorders v so that v[0:k] <= v[k]). */
+/* In-place O(n log n) fallback for adversarial quickselect partitions. */
+static void sift_doubles(double *v, Py_ssize_t root, Py_ssize_t n) {
+    while (root < n / 2) {
+        Py_ssize_t child = root * 2 + 1;
+        if (child + 1 < n && v[child] < v[child + 1])
+            child++;
+        if (!(v[root] < v[child]))
+            return;
+        double t = v[root]; v[root] = v[child]; v[child] = t;
+        root = child;
+    }
+}
+
+static void heap_sort_doubles(double *v, Py_ssize_t n) {
+    for (Py_ssize_t root = n / 2; root > 0; root--)
+        sift_doubles(v, root - 1, n);
+    for (Py_ssize_t end = n - 1; end > 0; end--) {
+        double t = v[0]; v[0] = v[end]; v[end] = t;
+        sift_doubles(v, 0, end);
+    }
+}
+
+/* Three-way introselect: identical glyph heights must not take quadratic time. */
 static double select_kth(double *v, Py_ssize_t n, Py_ssize_t k) {
     Py_ssize_t lo = 0, hi = n - 1;
+    Py_ssize_t budget = n <= PY_SSIZE_T_MAX / 8 ? n * 8 : PY_SSIZE_T_MAX;
     while (hi - lo > 16) {
+        if (hi - lo + 1 > budget) {
+            heap_sort_doubles(v + lo, hi - lo + 1);
+            return v[k];
+        }
+        budget -= hi - lo + 1;
         Py_ssize_t mid = lo + (hi - lo) / 2;
         /* Median of three as pivot, moved to v[hi]. */
         if (v[mid] < v[lo]) { double t = v[mid]; v[mid] = v[lo]; v[lo] = t; }
         if (v[hi] < v[lo]) { double t = v[hi]; v[hi] = v[lo]; v[lo] = t; }
         if (v[mid] < v[hi]) { double t = v[mid]; v[mid] = v[hi]; v[hi] = t; }
         double pivot = v[hi];
-        Py_ssize_t store = lo;
-        for (Py_ssize_t i = lo; i < hi; i++)
+        Py_ssize_t first = lo, i = lo, last = hi;
+        while (i <= last) {
             if (v[i] < pivot) {
-                double t = v[i]; v[i] = v[store]; v[store] = t;
-                store++;
+                double t = v[i]; v[i] = v[first]; v[first] = t;
+                first++; i++;
+            } else if (v[i] > pivot) {
+                double t = v[i]; v[i] = v[last]; v[last] = t;
+                last--;
+            } else {
+                i++;
             }
-        double t = v[store]; v[store] = v[hi]; v[hi] = t;
-        if (k == store)
-            return v[k];
-        if (k < store)
-            hi = store - 1;
+        }
+        if (k < first)
+            hi = first - 1;
+        else if (k > last)
+            lo = last + 1;
         else
-            lo = store + 1;
+            return v[k];
     }
     insertion_sort_doubles(v + lo, hi - lo + 1);
     return v[k];
@@ -793,10 +826,18 @@ static PyObject *text_rows(PyObject *self, PyObject *glyphs) {
         entries[i].tie = i;
         entries[i].item = (PyObject *)g;
     }
+    if (!count) {
+        for (Py_ssize_t i = 0; i < n; i++) {
+            GlyphObject *g = G(PyList_GET_ITEM(glyphs, i));
+            if (g->y1 > g->y0)
+                heights[count++] = g->y1 - g->y0;
+        }
+    }
     double typical = count ? median(heights, count) : 9.0;
     double scaled = typical * 0.38;
     double inner = 4.5 <= scaled ? 4.5 : scaled; /* min(4.5, scaled) keeps the first */
-    double tolerance = 1.8 >= inner ? 1.8 : inner;   /* max(1.8, inner) keeps the first */
+    double floor = fmax(0.1, fmin(1.8, typical * 0.5));
+    double tolerance = floor >= inner ? floor : inner;
     if (sort_entries(entries, n) < 0)
         goto error;
     double mean = 0.0;
@@ -1815,6 +1856,7 @@ typedef struct {
     int path_type, form_type, lineto, moveto;
     int max_path_segments;
     long long budget;
+    long long object_budget;
     double aligned;
     PyObject *horizontal, *vertical;
 } PathScan;
@@ -1923,6 +1965,9 @@ static int path_rules_of(PathScan *scan, void *handle, Affine parent) {
 /* tables._path_objects, walking Form XObjects up to depth 15. */
 static int walk_objects(PathScan *scan, void *container, int is_form, Affine parent, int depth) {
     int total = is_form ? scan->form_count(container) : scan->count_objects(container);
+    if (total < 0 || (long long)total > scan->object_budget)
+        return 1;
+    scan->object_budget -= total; /* Reserve before fetching any children. */
     for (int k = 0; k < total; k++) {
         void *handle = is_form ? scan->form_object(container, (unsigned long)k)
                                : scan->get_object(container, k);
@@ -1932,7 +1977,9 @@ static int walk_objects(PathScan *scan, void *container, int is_form, Affine par
         int status = 0;
         if (kind == scan->path_type) {
             status = path_rules_of(scan, handle, parent);
-        } else if (kind == scan->form_type && depth < 15) {
+        } else if (kind == scan->form_type) {
+            if (depth >= 15)
+                return 1;
             Affine own;
             if (object_matrix(scan, handle, &own))
                 status = walk_objects(scan, handle, 1, affine_multiply(own, parent), depth + 1);
@@ -1943,7 +1990,8 @@ static int walk_objects(PathScan *scan, void *container, int is_form, Affine par
     return 0;
 }
 
-/* path_rules(page, visible, functions, kinds, max_path_segments, page_budget, aligned)
+/* path_rules(page, visible, functions, kinds, max_path_segments, page_budget, aligned,
+ *            object_budget=100000)
  *   -> (horizontal, vertical, over_budget)
  * As tables._python_ruling_edges. ``functions`` are the addresses of tables.PATH_FUNCTIONS,
  * ``kinds`` the PDFium constants (path object, form object, line-to, move-to). */
@@ -1951,10 +1999,12 @@ static PyObject *path_rules(PyObject *self, PyObject *args) {
     PyObject *page_obj, *functions;
     Affine visible;
     PathScan scan = {0};
-    if (!PyArg_ParseTuple(args, "O(dddddd)O(iiii)iLd", &page_obj, &visible.a, &visible.b,
+    scan.object_budget = 100000;
+    if (!PyArg_ParseTuple(args, "O(dddddd)O(iiii)iLd|L", &page_obj, &visible.a, &visible.b,
                           &visible.c, &visible.d, &visible.e, &visible.f, &functions,
                           &scan.path_type, &scan.form_type, &scan.lineto, &scan.moveto,
-                          &scan.max_path_segments, &scan.budget, &scan.aligned))
+                          &scan.max_path_segments, &scan.budget, &scan.aligned,
+                          &scan.object_budget))
         return NULL;
     void *slots[12];
     if (!PyTuple_Check(functions) || PyTuple_GET_SIZE(functions) != 12) {

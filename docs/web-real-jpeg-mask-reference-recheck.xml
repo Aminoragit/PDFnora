@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.400" timestamp="2026-10-31T23:09:05.843724+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_jpeg_masks" name="test_original_jpeg_mask_matches_independent_alpha[0-/Image4]" time="0.079" /></testsuite></testsuites>

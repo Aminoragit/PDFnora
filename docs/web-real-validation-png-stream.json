@@ -1,0 +1,48 @@
+{
+  "method": "Reuse existing actual TEMPO image and KDI page JUnit evidence; final scoped static checks only. No repeated passed tests.",
+  "report": "web-real-png-stream-2026-11-02.md",
+  "runtime_source_sha256": {
+    "sailing_pdf/document.py": "cc04e48ee44a9731e4094f3d046f922545cff3f032627ecadf62e49cf83b8cf2",
+    "sailing_pdf/extraction.py": "ef369c0ff770abd99aad9da41388aaa7c98864f6a9932a3cd36a320eaf2fd063"
+  },
+  "test_source": "tests/test_real_png_stream_lifetime.py",
+  "test_source_sha256": "6ddcee94c55088d1fc83505f3d1aadcb245250a30e8a3428cfcda38803c13b09",
+  "junit_files": [
+    "web-real-png-stream-before.xml",
+    "web-real-png-stream-after.xml",
+    "web-real-png-stream-paths.xml",
+    "web-real-png-stream-public.xml"
+  ],
+  "junit_counts": {"tests": 7, "failures": 1, "errors": 0, "skipped": 0},
+  "pytest_executions": 7,
+  "passed_executions": 6,
+  "historical_actual_failures_resolved": 1,
+  "unique_selected_cases": 6,
+  "test_executions_during_report_finalization": 0,
+  "input_evidence": "web-real-poster-image-evidence.json",
+  "public_result": "web-real-png-stream-public.json",
+  "selected_pages": {"tempo-paired-pdf": [2], "kdi-outlook": [113]},
+  "encoding_stream_closed_on_normal_and_exception_paths": true,
+  "asset_owned_image_closed_before_destination_write": true,
+  "caller_pixmap_preserved_after_encoding_failure": true,
+  "detached_pixels_and_png_survive_document_and_pixmap_close": true,
+  "public_size": [595, 841],
+  "public_png_bytes": 112608,
+  "public_pixels_sha256": "a3e81006c65af02f1845e8727eb7414a316b50a19546e45fbef74299bf2ec32c",
+  "static_checks": {
+    "ruff_E9_F_three_changed_files": "passed",
+    "git_diff_check_three_changed_files": "passed",
+    "other_inventory_source_hashes_matching": 51
+  },
+  "actual_new_model_batches": 0,
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "peak_rss_measured": false,
+  "throughput_measured": false,
+  "completion_proven": false,
+  "remaining": [
+    "Other encoded image formats are not exhaustively checked",
+    "No general peak-resource or throughput benchmark",
+    "Small white poster OCR, general reading order, mathematical semantics and dynamic XFA remain incomplete"
+  ]
+}

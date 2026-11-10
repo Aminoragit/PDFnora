@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.281" timestamp="2026-10-31T23:47:26.137772+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_mapping_deadline" name="test_real_mapping_preparation_respects_deadline_and_releases_frames[before_encode]" time="0.026"><failure message="AssertionError: expired mapping began TIFF compression&#10;assert 2 &lt; 1">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002069C2E1350&gt;
+case = 'before_encode'
+
+    @pytest.mark.parametrize(
+        "case", ["before_command", "after_first_frame", "before_encode", "within_deadline"]
+    )
+    def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
+        clock = {"now": 2 if case == "before_command" else 0}
+        frames, inks, commands, runs = [], [], [], []
+        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+            page = document._load(16)
+            try:
+                prepared = core._characters(page, settings)
+                # Keep one actual suspicious source group; no generated PDF or
+                # invented glyphs. Exercise its real native font/geometry/ink.
+                candidates = mapping._candidates(prepared[0])
+                group = next(g for g in candidates if "OpFcal" in "".join(c.char for c in g))
+                monkeypatch.setattr(mapping, "_candidates", lambda *_: [group])
+                monkeypatch.setattr(mapping, "_width_mismatch", lambda *_: True)
+                monkeypatch.setattr(mapping, "time", SimpleNamespace(monotonic=lambda: clock["now"]))
+    
+                def command(_settings):
+                    commands.append(1)
+                    assert case != "before_command", "expired mapping initialized OCR runtime"
+                    return ["unused-ocr"]
+    
+                monkeypatch.setattr(_ocr_runtime, "command", command)
+                ink = mapping._object_ink
+    
+                def captured_ink(*args):
+                    assert clock["now"] &lt; 1, "expired mapping rendered text pixels"
+                    result = ink(*args)
+                    assert isinstance(result, Image.Image)
+                    inks.append(result)
+                    return result
+    
+                monkeypatch.setattr(mapping, "_object_ink", captured_ink)
+                expand = ImageOps.expand
+    
+                def captured_expand(*args, **kwargs):
+                    assert clock["now"] &lt; 1, "expired mapping prepared another frame"
+                    result = expand(*args, **kwargs)
+                    frames.append(result)
+                    if (case == "after_first_frame" and len(frames) == 1) or (
+                        case == "before_encode" and len(frames) == 2
+                    ):
+                        clock["now"] = 2
+                    return result
+    
+                monkeypatch.setattr(ImageOps, "expand", captured_expand)
+                save = Image.Image.save
+    
+                def checked_save(image, *args, **kwargs):
+                    assert clock["now"] &lt; 1, "expired mapping began TIFF compression"
+                    return save(image, *args, **kwargs)
+    
+                monkeypatch.setattr(Image.Image, "save", checked_save)
+    
+                def run(*args, **kwargs):
+                    assert case == "within_deadline" and clock["now"] &lt; 1
+                    runs.append(1)
+                    return 0, b""
+    
+                monkeypatch.setattr(_process, "run_bounded", run)
+                monkeypatch.setattr(_ocr_regions, "_frame_words", lambda *_: {})
+                memo = {"ocr_deadline": 1}
+&gt;               result = mapping.repair(page, prepared, settings, memo)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_mapping_deadline.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+sailing_pdf\_native_mapping.py:274: in repair
+    frames[0].save(stream, format='TIFF', save_all=True, append_images=frames[1:], compression='tiff_lzw')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+image = &lt;PIL.Image.Image image mode=L size=708x84 at 0x2069C2C78A0&gt;
+args = (&lt;_io.BytesIO object at 0x000002069C30ACF0&gt;,)
+kwargs = {'format': 'TIFF', 'save_all': True, 'append_images': [&lt;PIL.Image.Image image mode=L size=708x84 at 0x2069C186650&gt;], 'compression': 'tiff_lzw'}
+
+    def checked_save(image, *args, **kwargs):
+&gt;       assert clock["now"] &lt; 1, "expired mapping began TIFF compression"
+E       AssertionError: expired mapping began TIFF compression
+E       assert 2 &lt; 1
+
+tests\test_mapping_deadline.py:68: AssertionError</failure></testcase></testsuite></testsuites>

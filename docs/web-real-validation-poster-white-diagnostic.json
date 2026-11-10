@@ -1,0 +1,104 @@
+{
+  "method": "Static independent-transcription comparison, NFKC + casefold, whitespace removed for characters and whitespace tokens for words; punctuation retained. No new OCR execution.",
+  "reference": "web-real-poster-white-reference.json",
+  "source_evidence": "web-real-poster-image-evidence.json",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
+  },
+  "cases": [
+    {
+      "method": "raw_invert",
+      "lines": [
+        "TEMPO\u2019S concurrent high temporal (hourly) and spatial",
+        "resqlution measurements from geostationary orbit of",
+        "tropospheric ozone, aerosols, their precursors, and",
+        "clouds create a revolutionary dataset that provides",
+        "understanding and improves prediction of air quality",
+        "and climate forcing in Greater North America."
+      ],
+      "character_edits": 1,
+      "reference_character_count": 269,
+      "word_edits": 1,
+      "reference_word_count": 40,
+      "casefolded_exact_lines": 5,
+      "exact_lines": 4,
+      "wrong_resolution_tokens": [
+        "resqlution"
+      ],
+      "minimum_word_confidence": 61.91576
+    },
+    {
+      "method": "threshold_160",
+      "lines": [
+        "TEMPO\": concurrent high temporil (hourly) and spatial",
+        "resQlution measurements fram genstalinnary arbit nd",
+        "frppospheric ozone, scrasols, iaeir precursaes, sind",
+        "clouds crevslis is revolutoniury datasct thal provides:",
+        "understanding ane improves prediction of air quality",
+        "and clinval\u00e9 forcing in Greater North America."
+      ],
+      "character_edits": 40,
+      "reference_character_count": 269,
+      "word_edits": 20,
+      "reference_word_count": 40,
+      "casefolded_exact_lines": 0,
+      "exact_lines": 0,
+      "wrong_resolution_tokens": [
+        "resQlution"
+      ],
+      "minimum_word_confidence": 0.0
+    },
+    {
+      "method": "cached_best_same_crop",
+      "lines": [
+        "TEMPO\u2019s concurrent high temporal (hourly) and spatial",
+        "resqglution measurements from geostationary orbit of",
+        "tropospheric ozone, aerosols, their precursors, and",
+        "clouds create a revolutionary dataset that provides",
+        "understanding and improves prediction of air quality",
+        "and climate forcing in Greater North America."
+      ],
+      "character_edits": 2,
+      "reference_character_count": 269,
+      "word_edits": 1,
+      "reference_word_count": 40,
+      "casefolded_exact_lines": 5,
+      "exact_lines": 5,
+      "wrong_resolution_tokens": [
+        "resqglution"
+      ],
+      "minimum_word_confidence": 63.31459
+    }
+  ],
+  "fast_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "best_model_sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+  "runtime_changed": false,
+  "actual_model_batches": 2,
+  "actual_frames": 3,
+  "source_region_bounds": [
+    20,
+    135,
+    258,
+    216
+  ],
+  "cpu_affinity_count": 1,
+  "memory_limit_mb": 512,
+  "timeout_seconds_per_batch": 10,
+  "new_downloads": 0,
+  "new_pdf_loads": 0,
+  "new_pdf_renders": 0,
+  "dummy_pdfs_created": 0,
+  "completion_proven": false,
+  "report": "web-real-poster-white-diagnostic-2026-11-02.md",
+  "actual_new_pytest_executions": 0,
+  "general_accuracy_proven": false,
+  "raw_probe": "web-real-poster-white-probe.json",
+  "best_probe": "web-real-poster-white-best-probe.json",
+  "evidence_sha256": {
+    "web-real-poster-white-reference.json": "c4a7102ae6ec98277e5e7293d3f92a3718cf0f0c16590ecefb1548ae0363f671",
+    "web-real-poster-image-evidence.json": "d29b53cbcabf9641ff8326b944eba88481d2d5ccf01f6888901c492b51d49bca",
+    "web-real-poster-white-probe.json": "1e87cad7da130e7141d7fdc91d493ea7cc1d9ed2d186535b95bbcfdd4c5bef0a",
+    "web-real-poster-white-best-probe.json": "b95a118fe9c25510f321ebc65a14a891d46cd0be03275ce199452f28184be406"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "index": 4510,
+    "scale": 12,
+    "ink_size": [
+      17,
+      32
+    ],
+    "soft_iou": 0.8176087481776892,
+    "actual_aspect": 0.53125,
+    "expected_aspect": 0.5588235294117647
+  },
+  {
+    "index": 4518,
+    "scale": 12,
+    "ink_size": [
+      18,
+      32
+    ],
+    "soft_iou": 0.8175776743175927,
+    "actual_aspect": 0.53125,
+    "expected_aspect": 0.5588235294117647
+  },
+  {
+    "index": 4542,
+    "scale": 12,
+    "ink_size": [
+      22,
+      44
+    ],
+    "soft_iou": 0.8596449614826874,
+    "actual_aspect": 0.4772727272727273,
+    "expected_aspect": 0.5
+  }
+]

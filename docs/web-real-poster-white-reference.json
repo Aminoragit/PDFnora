@@ -1,0 +1,14 @@
+{
+  "method": "Manually transcribed six visible white body lines from the unchanged poster image, pixel-identical to the paired PPTX member, before the new recognition experiment.",
+  "source_image": "assets/tempo-poster-pdf-original.png",
+  "source_image_sha256": "0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b",
+  "page": 2,
+  "lines": [
+    "TEMPO\u2019s concurrent high temporal (hourly) and spatial",
+    "resolution measurements from geostationary orbit of",
+    "tropospheric ozone, aerosols, their precursors, and",
+    "clouds create a revolutionary dataset that provides",
+    "understanding and improves prediction of air quality",
+    "and climate forcing in Greater North America."
+  ]
+}

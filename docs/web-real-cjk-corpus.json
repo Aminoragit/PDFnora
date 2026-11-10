@@ -1,0 +1,32 @@
+{
+  "method": "Unmodified primary-publisher originals found on the web; only selected pages processed.",
+  "sources": [
+    {
+      "id": "jp-constitution-vertical",
+      "filename": "jp-constitution-vertical.pdf",
+      "pages": 16,
+      "url": "https://hou-bun.com/01main/01_04_siryo_pdf_02.pdf",
+      "landing": "https://hou-bun.com/01main/01_04.html",
+      "bytes": 913270,
+      "sha256": "fe5591354a4569a39ebc608c570a1f63ab30082a29f020cf3de2deeccf7f5f24"
+    },
+    {
+      "id": "jp-senate-bill",
+      "filename": "jp-senate-bill.pdf",
+      "pages": 3,
+      "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/pdf/t1002160022160.pdf",
+      "landing": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/216/gian.htm",
+      "bytes": 45249,
+      "sha256": "a9153ffc1d07f4ee982140e07f097ed757abb9ccfbbb68d2042d20cb26d73fcd"
+    },
+    {
+      "id": "jp-romanization",
+      "filename": "jp-romanization.pdf",
+      "pages": 7,
+      "bytes": 615641,
+      "sha256": "8eade8ea202ed69bac25b779028360b25702513d6ada6e433059dc73ce0e0077",
+      "url": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/94303201_01.pdf",
+      "landing": "https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index2.html"
+    }
+  ]
+}

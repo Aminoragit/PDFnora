@@ -1,0 +1,16 @@
+{
+  "method": "One additional official original selected for two-column body, pseudocode and math; no generated PDF.",
+  "sources": [
+    {
+      "id": "dino-iccv2021",
+      "filename": "dino-iccv2021.pdf",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/papers/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.pdf",
+      "landing": "https://openaccess.thecvf.com/content/ICCV2021/html/Caron_Emerging_Properties_in_Self-Supervised_Vision_Transformers_ICCV_2021_paper.html",
+      "sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
+      "bytes": 14105648,
+      "pages": 11,
+      "selected_pages": [3],
+      "selected_risks": ["two-column completion", "pseudocode indentation", "equations and subscripts", "floating algorithm with caption"]
+    }
+  ]
+}

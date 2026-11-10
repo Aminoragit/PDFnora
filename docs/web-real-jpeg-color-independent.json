@@ -1,0 +1,45 @@
+{
+  "source": "eci-altona-visual",
+  "page": 1,
+  "image_index": 9,
+  "reference": "docs\\assets\\eci-cmyk-original-crop.png",
+  "reference_sha256": "cbd8e92bb2514237ced978fedbd7b601ac3273de1f19163a406caeaa16842522",
+  "dpi": 144,
+  "crop_pixels": [
+    686,
+    1378,
+    147,
+    185
+  ],
+  "image_box": [
+    341.6099548339844,
+    687.8799285888672,
+    417.7689514160156,
+    782.9369354248047
+  ],
+  "errors_against_poppler": {
+    "raw_jpeg": [
+      136.42415885273027,
+      71.48038242323956,
+      136.86975546975546
+    ],
+    "pdf_render": [
+      37.39264570693142,
+      40.515057915057916,
+      38.10505607648465
+    ]
+  },
+  "gaussian_blur_radius_for_low_frequency_color": 2,
+  "low_frequency_color_mae": {
+    "raw_jpeg": [
+      136.46173929031073,
+      65.21459827174112,
+      136.9110130538702
+    ],
+    "pdf_render": [
+      3.872145615002758,
+      11.10406324692039,
+      6.0194521051663905
+    ]
+  }
+}

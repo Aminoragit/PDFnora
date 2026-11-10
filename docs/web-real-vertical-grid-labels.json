@@ -1,0 +1,15 @@
+{
+  "method": "Six vertical bar-plot labels independently read from the preserved Poppler render of unchanged IPCC page 38. Original-coordinate word centers and absence of a table in the plot are checked. Selected labels only, not whole-chart semantics or panel-order accuracy.",
+  "cases": [
+    {
+      "id": "ipcc-bar-plot-vertical-source-labels",
+      "source": "ipcc-synthesis",
+      "page": 38,
+      "ocr": "off",
+      "present_word_regions": [
+        {"box": [375, 490, 523, 534], "words": ["comparison", "IMP-Neg", "IMP-GS", "IMP-Ren", "IMP-LD", "IMP-SP"]}
+      ],
+      "no_table_regions": [[375, 414, 524, 535]]
+    }
+  ]
+}

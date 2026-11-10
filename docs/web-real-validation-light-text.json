@@ -1,0 +1,111 @@
+{
+  "method": "Actual paired TEMPO six-line white prose and title graphic-fragment fault with independent transcription and original pixels. Native-grid page render matches original pixels. Actual-model body evidence is reused for final symbol cleanup and DPI cache through decoded frame pixel hashes; no new model runs for cleanup/cache.",
+  "report": "web-real-light-text-2026-11-02.md",
+  "task_ids": [
+    "REF-01",
+    "REF-06",
+    "REF-07",
+    "ORD-04"
+  ],
+  "task_status": "REF-01 complete for the specified six-line body and spurious title token; general requirements remain open",
+  "source_sha256": {
+    "tempo-paired-pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
+    "source_poster_png": "0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b"
+  },
+  "selected_pages": [
+    2
+  ],
+  "runtime_source_sha256": {
+    "sailing_pdf/_ocr.py": "b5061342d60f5476f0a3e1482efcb06bda9cb6d6a3f7661841537586c4241057",
+    "sailing_pdf/_ocr_color_text.py": "171dddeffc20f84ec7a7ec748f4b554e08f9c78605d122df076158ad24dc7aa8",
+    "sailing_pdf/_ocr_light_text.py": "e115575c27a04192e165711b405bf844a7bad7ea73f102b5df449c5ca84a940e"
+  },
+  "test_source": "tests/test_real_light_text.py",
+  "test_source_sha256": "7d0f43cb84380d3597415bb3dd1db986423105493b7550bad081056eff469e76",
+  "related_test_sources_sha256": {
+    "tests/test_real_color_text.py": "a3265e6b744ec1c878dfca842326f5f81b2ad33ac0f638472afd8e9c69e9efd2",
+    "tests/test_real_page_dpi_cache.py": "82eff3a4e970a0062bdeb323750584a576998e809a1b3341d0393e3e9c47d4f0"
+  },
+  "reference": "web-real-poster-white-reference.json",
+  "reference_sha256": "c4a7102ae6ec98277e5e7293d3f92a3718cf0f0c16590ecefb1548ae0363f671",
+  "public_result": "web-real-light-text-symbol-final.json",
+  "public_result_sha256": "df954161d29997026cd0bee175f0304f1aa79e62e7199ed6b2f9a2fad7500e3a",
+  "junit_files": [
+    "web-real-light-text-controls.xml",
+    "web-real-light-text-dpi.xml",
+    "web-real-light-text-proposals.xml",
+    "web-real-light-text-public-aligned.xml",
+    "web-real-light-text-public-final.xml",
+    "web-real-light-text-public-initial.xml",
+    "web-real-light-text-public-ordered-final.xml",
+    "web-real-light-text-public-ordered.xml",
+    "web-real-light-text-symbol-dpi.xml",
+    "web-real-light-text-symbol-final.xml"
+  ],
+  "junit_counts": {
+    "tests": 23,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pytest_executions": 23,
+  "passed_executions": 19,
+  "resolved_failed_executions": 4,
+  "failure_classification": {
+    "integration_resampling": 1,
+    "integration_confidence_admission": 1,
+    "integration_prose_order": 1,
+    "replay_container_hash_precondition": 1
+  },
+  "unique_final_cases": 14,
+  "white_body_lines_restored": 6,
+  "white_body_words_restored": 40,
+  "white_body_exact_case_and_punctuation": true,
+  "native_glyphs_preserved": 1079,
+  "native_word_text_boxes_order_preserved": 165,
+  "aligned_painted_page_rgb_sha256": "97a7a1a72b290834f8fe10e5bad7546e34cc78926d0c3c0ad756ebd8bcc08076",
+  "white_stage_pixels": 1428251,
+  "white_stage_frames": 4,
+  "existing_color_stage_pixels": 750391,
+  "existing_color_stage_frames": 2,
+  "signal_and_encoded_frames_closed_before_model": true,
+  "diagnostic_ocr_process_calls": 3,
+  "diagnostic_input_frames": 6,
+  "invalid_tsv_setup_calls": 1,
+  "invalid_tsv_setup_input_frames": 2,
+  "actual_pipeline_ocr_calls": 10,
+  "actual_pipeline_ocr_frames": 25,
+  "all_new_ocr_process_calls": 13,
+  "all_new_ocr_input_frames": 31,
+  "valid_new_ocr_output_batches": 12,
+  "valid_new_ocr_output_frames": 29,
+  "final_public_actual_batches": 0,
+  "final_public_actual_frames": 0,
+  "final_public_replayed_batches": 3,
+  "final_public_replayed_frames": 7,
+  "dpi_replayed_batches": 3,
+  "dpi_replayed_frames": 7,
+  "actual_full_page_analysis_executions": 8,
+  "metadata_only_page_loads": 1,
+  "alignment_diagnostic_page_loads": 2,
+  "direct_refinement_control_page_loads": 3,
+  "internal_render_count_fully_instrumented": false,
+  "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "external_executable_sha256": "babb405f4366b480d02cd8ff2bac8d497170f6c1711ce6f3d5d8bf0fb7fa6ed9",
+  "new_downloads": 0,
+  "dummy_pdfs_created": 0,
+  "peak_tree_rss_measured": false,
+  "throughput_measured": false,
+  "static_checks": {
+    "ruff_E9_F": "passed",
+    "scoped_whitespace_check": "passed"
+  },
+  "completion_proven": false,
+  "remaining": [
+    "Independent other originals, one-line and mixed-direction recovery are not proven",
+    "General OCR/reading-order, dynamic XFA and whole-process resource guarantees remain open"
+  ],
+  "graphic_probe_pixels": 6237,
+  "removed_graphic_words": 1,
+  "actual_model_success_prior_to_symbol_cleanup": "web-real-light-text-public-ordered-final.json"
+}

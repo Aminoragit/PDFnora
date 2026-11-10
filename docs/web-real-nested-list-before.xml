@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.342" timestamp="2026-11-02T09:49:06.482298+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_nested_lists" name="test_original_nested_list_matches_pptx_and_preserves_native_records" time="0.047"><failure message="AssertionError: assert ['TEMPO Summa...8', '6/17/14'] == ['TEMPO Summa...er 2013', ...]&#10;  &#10;  At index 1 diff: '• TEMPO is a pathfinder for NASA • The first mission under the stringently cost-capped Earth Venture Instrument program • First use of a competitively selected commercial host satellite • Currently on-schedule and on-budget • Passed System Requirements Review and Mission Definition Review in November 2013 • Passed KDP-B April 2014, now in Phase B • Most technical issues solved at the preliminary design level, following technical interchange meeting at Ball, April 2014 • PDR scheduled for late July 2014 • Commercial satellite host selection and Instrume...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019726886FD0&gt;
+
+    def test_original_nested_list_matches_pptx_and_preserves_native_records(monkeypatch):
+        source = _read("web-real-nested-list-before.json")
+        path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source_sha256"]
+    
+        def forbidden(*_args, **_kwargs):
+            raise AssertionError("native nested list started OCR")
+    
+        monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+        monkeypatch.setattr(_process, "run_bounded", forbidden)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+            page = document[13]
+            result = page.extract()
+            blocks = [b for b in result.blocks if b.type == "text"]
+            content, markdown = _expected()
+&gt;           assert [b.content for b in blocks] == content
+E           AssertionError: assert ['TEMPO Summa...8', '6/17/14'] == ['TEMPO Summa...er 2013', ...]
+E             
+E             At index 1 diff: '• TEMPO is a pathfinder for NASA • The first mission under the stringently cost-capped Earth Venture Instrument program • First use of a competitively selected commercial host satellite • Currently on-schedule and on-budget • Passed System Requirements Review and Mission Definition Review in November 2013 • Passed KDP-B April 2014, now in Phase B • Most technical issues solved at the preliminary design level, following technical interchange meeting at Ball, April 2014 • PDR scheduled for late July 2014 • Commercial satellite host selection and Instrume...
+E             
+E             ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests\test_real_nested_lists.py:51: AssertionError</failure></testcase></testsuite></testsuites>

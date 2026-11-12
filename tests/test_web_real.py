@@ -607,7 +607,7 @@ def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without
     # side panel titles and axis labels, a footnote beside a table row; checked on the
     # renders, docs/row-order-fix-2026-11-11.md). The characters are the same.
     repinned = {
-        ('ipcc-synthesis', 33): '1169ee5c14b50ff4ef81e5b366daec8dcd4d8c8f816f9a32b6a26fefd83128a8',
+        ('ipcc-synthesis', 33): '19f53f5fa49ce8c6b2acfe31ccbf39aaf71d061a90a8923d5f809095dc4818b3',
         ('ipcc-synthesis', 96): 'd4ff236def99e5a029b7c0f5316428487e9a5e1306c3ec94ca5fb80a621463ab',
         ('samsung-korean', 10): '0b620a2c946ba2ec4dd9467049709fb523fe8a287014c12b9f2e105d4fe55238',
     }
@@ -618,11 +618,13 @@ def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without
     # warning. The characters match PyMuPDF's words up to expanded ligatures (ﬁ -> fi)
     # and removed duplicate labels (docs/test-failures-2026-11-11.md).
     updated = {
-        ('ipcc-synthesis', 38): ('2269560efcc05307c97dea897ba9f6fe88064ee442066049727320c83a18a2c8', 1554),
+        ('ipcc-synthesis', 38): ('0b50b6f9f98ea3c8619276f83d942c902e788f3c40742bfb94ccd051442772e6', 1554),
         ('ipcc-synthesis', 91): ('51a75089edd1e6ebb62fc2265ff7220ee1241ab52a5068c57631ea2c921e3967', 2466),
         ('ipcc-synthesis', 92): ('de59cb50c080cf4e4e61148428a72e781ecea6d2dffb33da5024332d32e49011', 4906),
         ('samsung-korean', 9): ('2824c91b859d34a7bc61455304e05822c892effb9ebec8e66988a31db9c7ae6a', 2044),
     }
+    # On p33 and p38, the gutter pass completes chart panels and their text before
+    # the neighboring panels. The original ink and pin changes are in the re-audit.
     from sailing_pdf import _native_table_sides
     support = _native_table_sides.support
     runs = []

@@ -86,8 +86,8 @@ def test_table_rows_read_left_to_right():
 
 def test_side_by_side_chart_titles_read_left_to_right():
     texts = block_texts("kdi-outlook.pdf", 19)
-    # The right title is 0.04 pt higher than the left one.
-    assert "국내 주요 시장금리 실질구매력과 실질임금 증가율 추이" in texts
+    # The right title is 0.04 pt higher. Each title now stays with its own chart.
+    assert texts.index("국내 주요 시장금리") < texts.index("실질구매력과 실질임금 증가율 추이")
 
 
 def test_analyze_lines_keep_a_visual_row_together_left_to_right():

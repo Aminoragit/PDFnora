@@ -994,6 +994,45 @@ def _insert_visuals(blocks: list[Block], visuals: list[Block], columns: bool = T
     return blocks
 
 
+def _parallel_table_blocks(blocks: list[Block], width: float) -> list[Block]:
+    """Complete each run of tables before entering a neighboring table run."""
+    tables = [block for block in blocks if block.type == 'table' and block.rect.width >= width * .24]
+    if not 2 <= len(tables) <= 32:
+        return blocks
+    tables.sort(key=lambda b: b.rect.x0)
+    reach = tables[0].rect.x1
+    cuts = []
+    for table in tables[1:]:
+        if table.rect.x0 - reach >= width * .015:
+            cuts.append((reach + table.rect.x0) / 2)
+        reach = max(reach, table.rect.x1)
+    if len(cuts) != 1:
+        return blocks
+    cut = cuts[0]
+    left = [b for b in tables if b.rect.x1 <= cut]
+    right = [b for b in tables if b.rect.x0 >= cut]
+    if not left or not right:
+        return blocks
+    top = min(b.rect.y0 for b in tables)
+    # The two independent runs must begin side by side.
+    if abs(min(b.rect.y0 for b in left) - min(b.rect.y0 for b in right)) > 6:
+        return blocks
+    positions = [i for i, block in enumerate(blocks) if block in tables]
+    first, last = positions[0], positions[-1] + 1
+    table_bottom = max(b.rect.y1 for b in tables)
+    # Keep a nearby trailing table note in the same run. A spanning footer or
+    # section break ends the scope of this local reorder.
+    while last < len(blocks):
+        box = blocks[last].rect
+        if blocks[last].type != 'text' or box.x0 < cut < box.x1 or box.y0 - table_bottom > 12:
+            break
+        last += 1
+    band = blocks[first:last]
+    if any(b.rect.x0 < cut < b.rect.x1 or b.rect.y0 < top - 6 or b.type == 'image' for b in band):
+        return blocks
+    return blocks[:first] + sorted(band, key=lambda b: (b.rect.x0 >= cut, b.rect.y0, b.rect.x0)) + blocks[last:]
+
+
 def _unreadable_page(document: Document, index: int, dpi: int) -> PageResult:
     """Placeholder for a page PDFium cannot load (a broken page tree, for example)."""
     try:
@@ -1178,12 +1217,28 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         layout = preserve(layout, memo)
         from ._native_paragraphs import repair as repair_paragraphs
         layout = repair_paragraphs(layout, (width, height), chars=prepared[1], memo=memo)
+        form_dividers = ()
+        form_notes = ()
+        if (tables and layout.kind == 'two_column'
+                and sum(p.bbox.width > width * .58 for p in layout.paragraphs) >= 3):
+            horizontal, _vertical, too_complex = ruling_edges(page)
+            dividers = [y for y, left, right in _tables.merge_edges(horizontal)
+                        if right - left >= width * .75]
+            if not too_complex and len(dividers) >= 3:
+                from ._native_forms import has_widgets, paragraphs as form_paragraphs
+                revised = (form_paragraphs(layout, prepared[1], settings, width)
+                           if has_widgets(document._pdf, index) else None)
+                if revised is not None:
+                    revised, form_notes = revised
+                    form_dividers = tuple(dividers)
+                    layout = replace(layout, paragraphs=tuple(revised),
+                                     lines=tuple(l for p in revised for l in p.lines))
         if tables:
             memo["extracted_tables"] = found
             memo["extracted_table_warnings"] = tuple(w for w in warnings if w != "ocr_tables_reconstructed")
         memo['text_block_lines'] = {(paragraph.text, paragraph.bbox): paragraph.lines
                                     for paragraph in layout.paragraphs}
-        memo['word_source_lines'] = (tuple(native_layout.lines if settings.ocr != 'force' else ())
+        memo['word_source_lines'] = (tuple((layout if form_dividers else native_layout).lines if settings.ocr != 'force' else ())
                                      + tuple(memo.get('ocr_lines', ((), 0))[0]))
         order_size = pixel_size((width, height), ORDER_DPI, settings, enforce_limit=False)
         corrected = memo.get('native_mapping_indices', ())
@@ -1212,8 +1267,12 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         if assets is not None and extract_images:
             visuals.extend(_image_blocks(page, index + 1, ORDER_DPI, order_size, assets, warnings))
         blocks = _insert_visuals(blocks, visuals, layout.split_x is not None)
+        if layout.kind == 'single_column' and len(found) >= 2:
+            blocks = _parallel_table_blocks(blocks, width)
         native_frame = memo.get('native_geometry') if 'ocr_lines' not in memo else None
         human_strategy = layout.kind in ("ocr", "hybrid_ocr", "regional") or bool(native_frame and found)
+        if form_dividers:
+            human_strategy = True
         if (not human_strategy and tables and layout.kind == "two_column"
                 and sum(b.type == "text" and b.rect.width > width * .58 for b in blocks) >= 3):
             horizontal, _vertical, too_complex = ruling_edges(page)
@@ -1245,10 +1304,15 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                         return exterior
                 return frame.to_reading(block.rect)
             reading_size = frame.size if frame else (width, height)
-            ordered = order_elements([Element(i, reading_bounds(b), b.content, b.type)
-                                      for i, b in enumerate(foreground)], *reading_size,
-                                     horizontal=horizontal, vertical=vertical, containers=containers,
-                                     row_containers=memo.get('human_row_containers', ()))
+            elements = [Element(i, reading_bounds(b), b.content, b.type)
+                        for i, b in enumerate(foreground)]
+            if form_dividers:
+                from ._native_forms import order as order_form
+                ordered = order_form(elements, form_dividers, *reading_size, margin_boxes=form_notes)
+            else:
+                ordered = order_elements(elements, *reading_size,
+                                         horizontal=horizontal, vertical=vertical, containers=containers,
+                                         row_containers=memo.get('human_row_containers', ()))
             blocks = [replace(foreground[key], reading_zone_path=path)
                       for key, path in zip(ordered.keys, ordered.paths)]
             blocks.extend(replace(b, reading_zone_path="root.background") for b in background)

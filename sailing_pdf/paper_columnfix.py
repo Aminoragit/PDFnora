@@ -952,11 +952,12 @@ def _same_row(a: TextLine, b: TextLine) -> bool:
 
 
 def _two_column_blocks(lines: Sequence[TextLine], split: float,
-                       settings: Settings) -> list[Paragraph]:
+                       settings: Settings, segment=None) -> list[Paragraph]:
     """Read each band left column, right column, then the full-width row below it.
 
     Every line lands in exactly one band or row. A line level with a full-width
     row (a side label, a third fragment) is read with that row, left to right.
+    ``segment(column_lines)`` may return a column's paragraphs (None: one column).
     """
     rows: list[list[TextLine]] = []
     for line in sorted((line for line in lines
@@ -986,11 +987,63 @@ def _two_column_blocks(lines: Sequence[TextLine], split: float,
         right = [line for line in band if line.bbox.x0 >= split]
         ambiguous = [line for line in band if line.bbox.x0 < split < line.bbox.x1]
         for column in (left, right, ambiguous):
-            output.extend(paragraph_blocks(column, settings))
+            paragraphs = (segment(column) if segment is not None and column is not ambiguous
+                          and len(column) > 1 else None)
+            output.extend(paragraph_blocks(column, settings) if paragraphs is None else paragraphs)
         if number < len(rows):
             output.extend(Paragraph(line.text, line.bbox, (line,))
                           for line in sorted(rows[number], key=lambda line: line.bbox.x0))
     return output
+
+
+def _gutter_columns(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Settings,
+                    rows: Sequence, memo: dict, lines: Sequence[TextLine], split: float,
+                    page_width: float) -> tuple | None:
+    """``(lines, paragraphs)`` of a two-column page whose sides hold columns of their own.
+
+    A side can hold two prose columns (a three-column spread split between its second
+    and third column) or a prose column beside a sparse sidebar; then that side is
+    read column by column too. Gutters come from glyph rows (a 12 pt gutter is inside
+    one line otherwise); rows are re-cut there, and the side is cut where the line
+    boxes leave a gap that ``_native_regions.column_evidence`` accepts. None (keep the
+    two-column reading) when no side has such a gutter.
+    """
+    from ._native_regions import channels, column_evidence, cut, reline
+    work: dict = {}
+    factor = settings.line_gap_factor
+    found = [*channels(rows, hi=split, line_gap_factor=factor, work=work),
+             *channels(rows, lo=split, line_gap_factor=factor, work=work)]
+    if not found:
+        return None
+    candidate = reline(lines, found, chars, settings)
+    accepted = []
+
+    def accept(left, right, _gap):
+        return column_evidence(left, right, settings, page_width)
+
+    def segment(column):
+        groups = cut(column, accept)
+        if groups is None:
+            return None
+        accepted.append(len(groups))
+        return [paragraph for group in groups for paragraph in paragraph_blocks(group, settings)]
+
+    blocks = _two_column_blocks(candidate, split, settings, segment)
+    return (candidate, blocks) if accepted else None
+
+
+def _numeric_panels(chars, settings, rows, lines):
+    from ._native_regions import channels, cut, has_numeric_axis, panel_evidence, reline
+    if not has_numeric_axis(lines):
+        return None
+    found = channels(rows, line_gap_factor=settings.line_gap_factor)
+    if not found:
+        return None
+    candidate = reline(lines, found, chars, settings)
+    groups = cut(candidate, panel_evidence, headings=True)
+    if groups is None:
+        return None
+    return candidate, [p for group in groups for p in paragraph_blocks(group, settings)]
 
 
 def _reads_left_to_right(glyphs: Sequence[Glyph]) -> bool:
@@ -1418,6 +1471,13 @@ def _upright_layout(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
     from ._reading_order import changing_columns
     regional = changing_columns(lines, settings)
     if regional is not None:
+        from ._native_regions import channels, regional_blocks, reline
+        found = channels(text_rows, line_gap_factor=settings.line_gap_factor)
+        candidate = reline(lines, found, chars, settings)
+        if len(candidate) != len(lines):
+            blocks = regional_blocks(candidate, found, settings)
+            if blocks is not None:
+                return ("native_panels", None, .75, tuple(candidate), (), tuple(blocks))
         return ("regional", None, 0.75, tuple(lines), (), tuple(regional))
 
     if _wide_rows(lines, settings.minimum_line_characters) >= settings.minimum_column_lines:
@@ -1447,8 +1507,13 @@ def _upright_layout(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
         refined_split, refined_confidence = _column_split(lines, page_width, settings)
         if refined_split is not None:
             split, confidence = refined_split, refined_confidence
-    blocks = (_two_column_blocks(lines, split, settings) if split is not None
-              else paragraph_blocks(lines, settings))
+    segmented = (_gutter_columns(glyphs, chars, settings, text_rows, memo, lines, split, page_width)
+                 if split is not None else _numeric_panels(chars, settings, text_rows, lines))
+    if segmented is not None:
+        lines, blocks = segmented
+    else:
+        blocks = (_two_column_blocks(lines, split, settings) if split is not None
+                  else paragraph_blocks(lines, settings))
     warnings = ("low_column_confidence",) if split is None and confidence > 0 else ()
     return ("two_column" if split is not None else "single_column", split, confidence,
             tuple(lines), warnings, tuple(blocks))

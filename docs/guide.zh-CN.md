@@ -69,6 +69,24 @@ python tools/install_wheel.py --show                   # 只打印此 Python 需
 
 引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](../pdfium/README.md)。
 
+### Python 版本
+
+CPython 3.10–3.15 运行同一套代码和 API，无需按版本配置。发布版 wheel 每个平台只有一个 `cp310-abi3`（C 核心使用稳定 ABI），可安装到所有版本。
+
+- import 时选择引擎（内置引擎，没有则用 pypdfium2）并加载 C 核心；C 核心无法加载时，运行结果相同的纯 Python 代码。结果见 `sailing_pdf.engine_info()` 的 `engine`、`bundled_engine`、`text_only_parsing`、`native_core`。
+- OCR 运行时在首次 OCR 时选择：在单独进程中使用 pip 安装的 tesserocr；无法加载时改用已安装的 `tesseract` 可执行文件，并记录 `ocr_runtime_fallback` 警告。`engine_info()` 不显示 OCR 运行时。
+- free-threaded 构建（3.13t 及以后）不接受 abi3 wheel，也不加载 abi3 C 核心：从源码安装并使用 pypdfium2 引擎，由纯 Python 路径在关闭 GIL 的情况下给出相同结果。有编译器时，源码安装会为该构建编译 C 核心；结果相同，但导入时会重新启用 GIL（RuntimeWarning）。
+- 以下环境没有 tesserocr 2.12.0 的 wheel：Windows ARM64、macOS 14 及更早版本、glibc 低于 2.27、musllinux aarch64、free-threaded 3.13t。在这些环境中 pip 会从源码构建 tesserocr，缺少 Tesseract、Leptonica 开发文件和编译器时安装失败。
+- 六个版本的结果相同（2026-11-11 比较的文档逐字节一致，[检查记录](python-versions-2026-11-11.md)）。设计上保留的差异：晚于解释器 Unicode 版本才分配的字符被视为不可打印而丢弃；OCR 文本取决于 Tesseract 构建。
+
+`tools/check_python_versions.py` 在每个解释器上以 C 核心、纯 Python 和 pypdfium2 三种模式运行相同的提取，并逐字节比较结果（有差异时退出码为 1）：
+
+```bash
+python tools/check_python_versions.py        # Windows 用 py -0p，其他系统用 python3.10 … python3.15
+python tools/check_python_versions.py --python venv310/Scripts/python.exe --pdf "document.pdf:1-3"
+python tools/check_python_versions.py --installed --python venv/bin/python   # 检查已安装的包
+```
+
 ## 导出结果
 
 ```python
@@ -151,9 +169,14 @@ sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/图片
 sailing-pdf big.pdf -o output --workers 8        # 多进程处理
 sailing-pdf big.pdf --format text --no-tables --workers 8   # 最快的纯文本
 sailing-pdf protected.pdf --ask-password
+sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 在隔离进程树中把整个文档限制为 30 秒、1 GiB
 ```
 
 - 自动化场景可用 `--password-stdin` 读取一行 UTF-8 密码；密码不作为命令行参数。
+- `--isolated` 从打开 PDF 开始，在一次性进程树中运行整个提取，超过期限即终止整棵进程树（默认 60 秒、512 MiB）。这是对崩溃、时间和内存的隔离，不是文件系统或网络沙箱。
+- `--timeout 秒`（整个文档的期限）和 `--memory-mb MiB`（Windows 为整棵进程树合计，POSIX 为每个进程）由该隔离进程树执行，因此只指定其中之一也会启用 `--isolated`。不可信的上传文件需要可靠的处理时间上限时，请使用这一方式。
+- `--worker-timeout 秒` 是 `--workers` 为 2 及以上时 worker 进程的时间限制（`Settings.worker_timeout`，默认不限时）：从 worker 启动开始计时，超时即以 `worker_timeout` 失败。页数较少、不使用 worker 的文档不受其限制，它也不会启用隔离。
+- `--timeout`、`--worker-timeout` 的 0 及以下值、`inf`、`nan`，以及 `--memory-mb` 的 0 及以下值，会以 `invalid_settings`（退出码 `1`）失败。
 - 退出码：成功 `0`，提取失败 `1`，用法错误 `2`。
 - 失败时 stderr 只输出 `{"ok": false, "error": {"code": "..."}}`，不含文档内容、密码或路径。导出成功时 stdout 为 `{"ok": true, "pages": N}`。
 
@@ -162,7 +185,7 @@ sailing-pdf protected.pdf --ask-password
 - 即使是不同文档，PDFium 也不是线程安全的。sailing_pdf 用进程级锁串行化所有 PDFium 调用，因此线程池（FastAPI 等）不会使其崩溃，但多线程不会提速。需要吞吐量时请用 `workers=N`。
 - 工作进程以普通 Python 子进程（而非 multiprocessing）启动，因此无需 `if __name__ == "__main__":` 保护；页数较少时会自动顺序处理以避免启动开销。
 - 同一进程中直接调用 pypdfium2 的代码不受此锁保护。
-- `workers` 为 2 及以上时，可用 `Settings(worker_timeout=秒)` 限制 worker 进程的总时间（默认不限时）：超时后停止 worker，删除本次调用创建的文件（包括 worker 已写出的文件），并抛出 `TimeoutError("worker_timeout")`。运行中被中断（Ctrl+C）时同样清理。
+- `workers` 为 2 及以上时，可用 `Settings(worker_timeout=秒)`（命令行：`--worker-timeout`）限制 worker 进程的总时间（默认不限时）：超时后停止 worker，删除本次调用创建的文件（包括 worker 已写出的文件），并抛出 `TimeoutError("worker_timeout")`。运行中被中断（Ctrl+C）时同样清理。它只计算 worker 阶段；需要整个文档的期限时请使用隔离方式。
 - worker 返回的结果合计不得超过 `max_json_bytes`，超过时停止 worker 并抛出 `output_limit_exceeded`。结果传输时约为其 JSON 大小的一半，因此 JSON 上限内的结果都能通过。
 - worker 的结果只还原为 sailing_pdf 的结果类型，因此即使 worker 中的解析器被攻破，也不能在调用进程中执行代码。
 
@@ -238,7 +261,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-不可信 PDF 可使用 `extract(..., isolated=True)` / `extract_isolated()`：从打开 PDF 开始隔离，默认限制 60 秒、512 MiB，并终止子进程树。这不是操作系统权限沙箱（[详情](ocr-and-isolation.md)）。
+不可信 PDF 可使用 `extract(..., isolated=True)` / `extract_isolated()`（命令行：`--isolated`、`--timeout`、`--memory-mb`）：从打开 PDF 开始隔离，默认限制 60 秒、512 MiB，并终止子进程树。限制整个文档处理时间的设置只有这一方式的 `isolation_timeout`（`worker_timeout` 只限制 worker 阶段）。这不是操作系统权限沙箱（[详情](ocr-and-isolation.md)）。
 
 ## 开发
 

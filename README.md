@@ -32,7 +32,7 @@ sailing_pdf는 보고서·논문·업무 양식의 내용을 **검색·RAG·문�
 
 ## 설치
 
-CPython **3.10–3.15**. 현재 버전은 GitHub에서 설치합니다.
+CPython **3.10–3.15**에서 같은 코드·API로 동작합니다([Python 버전](docs/guide.md#python-버전)). 현재 버전은 GitHub에서 설치합니다.
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
@@ -100,12 +100,25 @@ output/
 
 ## 속도 비교
 
-실제 공공 문서 **9건·1,987쪽**을 처리한 내장 엔진 벤치마크입니다. 아래 값은 전체 문서의 합계 초이며, 낮을수록 빠릅니다.
+문서 묶음과 측정 조건에 따라 결과가 다르므로, 수치마다 출처와 조건을 함께 적습니다.
+
+**공개 문서 12건** ([2026-11-11 성능 감사](docs/performance-audit-2026-11-11.md)): 0.5.0 작업 트리·내장 엔진·C 코어, Windows·Python 3.15, `workers=1`, OCR 끔. 문서마다 새 프로세스 3회 경과 시간의 중앙값을 더했습니다. 다른 작업과 함께 쓰던 PC에서 같은 날의 속도 개선 전에 쟀습니다.
+
+| 작업 (PyMuPDF 1.28.2 / sailing_pdf) | PyMuPDF | sailing_pdf | 결과 |
+| --- | ---: | ---: | --- |
+| 텍스트만: `get_text()` / `analyze_pdf` | **2.02초** | 7.15초 | 12건 모두 PyMuPDF가 빠름 |
+| 텍스트 + 표: `get_text("blocks")`·`find_tables()` / `extract()` | 71.1초 | **11.0초** | sailing_pdf 6.5배 |
+| 페이지 PNG·이미지 내보내기 (2건) | 14.0초 | **2.7초** | sailing_pdf 5.3배 |
+| 최대 메모리(프로세스 트리 RSS), 텍스트 + 표 | 56–382 MB | **37–74 MB** | 문서별 범위 |
+
+`analyze_pdf`는 읽기 순서를 분석하고 PyMuPDF `get_text()`는 하지 않습니다. 기본값 `ocr="auto"`는 이미지 위주 쪽을 OCR하므로 텍스트 + 표 합계가 149.6초입니다(PyMuPDF는 OCR하지 않음). 그 뒤 결과를 바꾸지 않는 속도 개선으로 `extract()`는 kdi-outlook에서 42%, `analyze_pdf`는 ipcc-synthesis에서 34% 줄었으며([변경 기록](docs/performance-changes-2026-11-11.md)), 12건 비교는 다시 재지 않았습니다.
+
+**비공개 문서 9건** (이전 기록, 2026년 10월·0.2.0): 공개하지 않은 공공 문서 9건·1,987쪽의 합계 초이며 아래 그림의 배수도 이 묶음의 값입니다. 텍스트만 추출할 때 PyMuPDF보다 빨랐던 결과(1.8배)는 위 공개 문서 12건에서 재현되지 않았습니다.
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
-  <img src="docs/assets/benchmark-light.svg" width="680" alt="실문서 9건 속도 비교: 텍스트 sailing_pdf 2.80초 대 PyMuPDF 5.06초, 텍스트와 표 18.4초 대 197.5초, 이미지 포함 내보내기 79.0초 대 288.8초">
+  <img src="docs/assets/benchmark-light.svg" width="680" alt="비공개 문서 9건(2026년 10월, 0.2.0)의 합계 시간: 텍스트 sailing_pdf 2.80초 대 PyMuPDF 5.06초, 텍스트와 표 18.4초 대 197.5초, 이미지 포함 내보내기 79.0초 대 288.8초">
 </picture>
 </p>
 
@@ -118,7 +131,7 @@ output/
 Windows 11·Python 3.15·16 논리 코어·내장 PDFium 엔진과 C 코어, PyMuPDF 1.28.2에서 측정했습니다. 텍스트는 새 프로세스 5회 중 최소 CPU 시간, 표·내보내기는 경과 시간입니다. OCR 속도 비교가 아니며, 소스 설치의 pypdfium2 대체 엔진은 성능이 다릅니다. [측정 방법·전체 결과](docs/benchmarks.md)
 
 <details>
-<summary><strong>문서별 속도 비교: 텍스트 + 표</strong></summary>
+<summary><strong>비공개 문서 9건의 문서별 속도: 텍스트 + 표</strong></summary>
 
 | 문서 | PyMuPDF | sailing_pdf | sailing_pdf · 8 workers |
 | --- | ---: | ---: | ---: |

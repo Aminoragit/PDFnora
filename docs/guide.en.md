@@ -69,6 +69,24 @@ Current installations require `Pillow>=10.0` and `tesserocr==2.12.0`. pip instal
 
 Building the engine, its patch and wheels that bundle it: [pdfium/README.md](../pdfium/README.md).
 
+### Python versions
+
+CPython 3.10–3.15 run the same code and API; nothing is set up per version. Release wheels are one `cp310-abi3` wheel per platform (the C core uses the stable ABI) that installs on every version.
+
+- At import the package picks its engine (the bundled one, else pypdfium2) and loads the C core; if the C core cannot load, the pure-Python code runs with identical results. `sailing_pdf.engine_info()` reports the outcome: `engine`, `bundled_engine`, `text_only_parsing`, `native_core`.
+- The OCR runtime is chosen when OCR first runs: the pip-installed tesserocr in a helper process or, if it cannot load, an installed `tesseract` executable, with the warning `ocr_runtime_fallback`. `engine_info()` does not report it.
+- Free-threaded builds (3.13t and later) neither take the abi3 wheel nor load the abi3 C core: they install from source with the pypdfium2 engine and run the pure-Python path, with the GIL off and the same results. With a compiler, a source install builds a C core for such a build; it gives the same results but turns the GIL back on when imported (RuntimeWarning).
+- tesserocr 2.12.0 has no wheel for Windows ARM64, macOS 14 and earlier, glibc older than 2.27, musllinux aarch64 or free-threaded 3.13t. There pip builds tesserocr from source, which fails without the Tesseract and Leptonica development files and a compiler.
+- Results are the same on all six versions (byte for byte on the documents compared on 2026-11-11, [record](python-versions-2026-11-11.md)). Differences that remain by design: a character assigned after the interpreter's Unicode version is dropped as non-printable, and OCR text depends on the Tesseract build.
+
+`tools/check_python_versions.py` runs the same extraction on each interpreter in the C-core, pure-Python and pypdfium2 modes and compares the results byte for byte (exit status 1 on any difference):
+
+```bash
+python tools/check_python_versions.py        # py -0p on Windows, python3.10 … python3.15 elsewhere
+python tools/check_python_versions.py --python venv310/Scripts/python.exe --pdf "document.pdf:1-3"
+python tools/check_python_versions.py --installed --python venv/bin/python   # the installed package
+```
+
 ## Export output
 
 ```python
@@ -154,9 +172,14 @@ sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/images
 sailing-pdf big.pdf -o output --workers 8        # several processes
 sailing-pdf big.pdf --format text --no-tables --workers 8   # fastest plain text
 sailing-pdf protected.pdf --ask-password
+sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # isolated tree: 30 s and 1 GiB for the whole document
 ```
 
 - For automation, `--password-stdin` reads one UTF-8 password line; passwords are never command-line arguments.
+- `--isolated` runs the whole extraction, PDF opening included, in a disposable process tree that is killed at its deadline (defaults 60 s, 512 MiB). It contains crashes, run time and memory; it is not a filesystem or network sandbox.
+- `--timeout SECONDS` (whole-document deadline) and `--memory-mb MIB` (Windows: whole tree, POSIX: each process) are enforced by that tree, so either one implies `--isolated`. Use this path when untrusted uploads need a hard time limit.
+- `--worker-timeout SECONDS` is `Settings.worker_timeout` for `--workers` of 2 or more (no limit by default): counted from the workers' start, past it they are stopped and the run fails with `worker_timeout`. It does not apply to documents too small for workers and does not imply `--isolated`.
+- `0` or less, `inf` and `nan` for `--timeout` / `--worker-timeout`, and `0` or less for `--memory-mb`, fail with `invalid_settings` (exit code `1`).
 - Exit codes: `0` success, `1` extraction failure, `2` invalid usage.
 - On failure stderr carries only `{"ok": false, "error": {"code": "..."}}`, without document text, passwords or paths. A successful export prints `{"ok": true, "pages": N}`.
 
@@ -165,7 +188,7 @@ sailing-pdf protected.pdf --ask-password
 - PDFium is not thread-safe, even across documents. sailing_pdf serializes every PDFium call with a process-wide lock, so thread pools (FastAPI and similar) cannot crash it, but threads do not add speed. For throughput use `workers=N`.
 - Workers start as plain Python subprocesses, not multiprocessing, so no `if __name__ == "__main__":` guard is needed; small documents run sequentially to avoid the start-up cost.
 - Direct pypdfium2 calls in the same process are outside this lock.
-- With `workers` of 2 or more, `Settings(worker_timeout=seconds)` bounds the worker processes (no limit by default): past it they are stopped, the files of the call are removed, including those the workers already wrote, and `TimeoutError("worker_timeout")` is raised. An interrupt (Ctrl+C) cleans up the same way.
+- With `workers` of 2 or more, `Settings(worker_timeout=seconds)` (CLI: `--worker-timeout`) bounds the worker processes (no limit by default): past it they are stopped, the files of the call are removed, including those the workers already wrote, and `TimeoutError("worker_timeout")` is raised. An interrupt (Ctrl+C) cleans up the same way. It times the worker phase only; for a whole-document limit use the isolated path.
 - The workers' results together may not exceed `max_json_bytes`; past it the workers are stopped and `output_limit_exceeded` is raised. Results travel at about half their JSON size, so any result within the JSON limit passes.
 - Worker results are read back as sailing_pdf result types only, so a subverted parser in a worker cannot run code in the calling process.
 
@@ -258,7 +281,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-Use `extract(..., isolated=True)` / `extract_isolated()` for untrusted PDFs. Even opening happens in the child, with a default 60 s deadline, 512 MiB budget and process-tree cleanup. This is not an OS permission sandbox ([details](ocr-and-isolation.md)).
+Use `extract(..., isolated=True)` / `extract_isolated()` (CLI: `--isolated`, `--timeout`, `--memory-mb`) for untrusted PDFs. Even opening happens in the child, with a default 60 s deadline, 512 MiB budget and process-tree cleanup. This path's `isolation_timeout` is the only whole-document time limit; `worker_timeout` covers the worker phase only. This is not an OS permission sandbox ([details](ocr-and-isolation.md)).
 
 ## Development
 

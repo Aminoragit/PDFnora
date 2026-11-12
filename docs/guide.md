@@ -69,6 +69,24 @@ python tools/install_wheel.py --show                   # 이 Python이 받을 wh
 
 엔진 빌드·패치·wheel 포함 방법은 [pdfium/README.md](../pdfium/README.md)에 있습니다.
 
+### Python 버전
+
+CPython 3.10–3.15는 같은 코드와 API로 동작하며 버전별로 설정할 것이 없습니다. 릴리스 wheel은 플랫폼마다 `cp310-abi3` 하나이고(C 코어가 안정 ABI 사용) 모든 버전에 설치됩니다.
+
+- import할 때 엔진(내장 엔진, 없으면 pypdfium2)을 고르고 C 코어를 불러옵니다. C 코어를 불러오지 못하면 결과가 같은 순수 파이썬 코드로 동작합니다. `sailing_pdf.engine_info()`의 `engine`·`bundled_engine`·`text_only_parsing`·`native_core`가 그 결과입니다.
+- OCR 런타임은 처음 OCR할 때 고릅니다. pip로 설치된 tesserocr를 별도 프로세스에서 쓰고, 불러오지 못하면 설치된 `tesseract` 실행 파일로 대신하며 `ocr_runtime_fallback` 경고를 남깁니다. `engine_info()`에는 나타나지 않습니다.
+- free-threaded 빌드(3.13t 이후)는 abi3 wheel을 받지 않고 abi3 C 코어도 불러오지 않습니다. 소스로 설치해 pypdfium2 엔진을 쓰고, 순수 파이썬 경로가 GIL 없이 같은 결과를 냅니다. 컴파일러가 있으면 소스 설치가 그 빌드용 C 코어를 만드는데, 결과는 같지만 불러올 때 GIL을 다시 켭니다(RuntimeWarning).
+- tesserocr 2.12.0 wheel이 없는 환경: Windows ARM64, macOS 14 이하, glibc 2.27 미만, musllinux aarch64, free-threaded 3.13t. 이곳에서는 pip가 tesserocr를 소스로 빌드하므로 Tesseract·Leptonica 개발 파일과 컴파일러가 없으면 설치에 실패합니다.
+- 결과는 여섯 버전에서 같습니다(2026-11-11에 비교한 문서에서 바이트 단위로 일치, [확인 기록](python-versions-2026-11-11.md)). 설계상 남는 차이: 인터프리터의 Unicode 버전보다 나중에 지정된 문자는 출력할 수 없는 문자로 보고 빼고, OCR 텍스트는 Tesseract 빌드에 따라 다릅니다.
+
+`tools/check_python_versions.py`는 인터프리터마다 C 코어·순수 파이썬·pypdfium2 모드로 같은 추출을 실행하고 결과를 바이트 단위로 비교합니다(차이가 있으면 종료 코드 1).
+
+```bash
+python tools/check_python_versions.py        # Windows는 py -0p, 그 밖에는 python3.10 … python3.15
+python tools/check_python_versions.py --python venv310/Scripts/python.exe --pdf "문서.pdf:1-3"
+python tools/check_python_versions.py --installed --python venv/bin/python   # 설치된 패키지 검사
+```
+
 ## 내보내기 결과
 
 ```python
@@ -164,9 +182,14 @@ sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/이미�
 sailing-pdf big.pdf -o output --workers 8        # 여러 프로세스로 처리
 sailing-pdf big.pdf --format text --no-tables --workers 8   # 가장 빠른 텍스트 전용
 sailing-pdf protected.pdf --ask-password
+sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 격리 트리에서 문서 전체 30초·1 GiB 제한
 ```
 
 - 자동화에서는 `--password-stdin`으로 UTF-8 비밀번호 한 줄을 전달합니다(명령행 인자로는 받지 않음).
+- `--isolated`는 PDF 열기부터 전체 추출을 일회용 프로세스 트리에서 실행하고 기한이 지나면 트리 전체를 종료합니다(기본 60초·512 MiB). 충돌·시간·메모리를 가두는 격리이며 파일 시스템·네트워크 샌드박스는 아닙니다.
+- `--timeout 초`(문서 전체 기한)와 `--memory-mb MiB`(Windows는 트리 전체 합계, POSIX는 프로세스별)는 이 격리 트리가 적용하므로 둘 중 하나만 줘도 `--isolated`가 켜집니다. 신뢰할 수 없는 업로드에 확실한 처리 시간 상한이 필요하면 이 경로를 쓰세요.
+- `--worker-timeout 초`는 `--workers` 2 이상에서 worker 프로세스의 제한 시간(`Settings.worker_timeout`, 기본값은 제한 없음)입니다. worker 시작부터 재고 넘으면 `worker_timeout`으로 실패합니다. 쪽 수가 적어 worker를 쓰지 않는 문서에는 적용되지 않으며 격리를 켜지 않습니다.
+- `--timeout`·`--worker-timeout`의 0 이하·`inf`·`nan`과 `--memory-mb`의 0 이하 값은 `invalid_settings`(종료 코드 `1`)로 실패합니다.
 - 종료 코드는 성공 `0`, 추출 실패 `1`, 잘못된 사용 `2`입니다.
 - 실패 시 stderr에는 `{"ok": false, "error": {"code": "..."}}`만 출력하며 문서 내용·비밀번호·경로를 넣지 않습니다. 내보내기 성공 시 stdout은 `{"ok": true, "pages": N}`입니다.
 
@@ -175,7 +198,7 @@ sailing-pdf protected.pdf --ask-password
 - PDFium은 문서가 달라도 스레드에 안전하지 않습니다. sailing_pdf는 모든 PDFium 호출을 프로세스 전역 락으로 직렬화하므로 스레드풀(FastAPI 등)에서 호출해도 크래시하지 않지만 병렬로 빨라지지는 않습니다. 처리량이 필요하면 `workers=N`을 쓰세요.
 - 작업 프로세스는 multiprocessing이 아닌 별도 파이썬 하위 프로세스로 시작하므로 `if __name__ == "__main__":` 가드가 필요 없습니다. 쪽 수가 적으면 시작 비용을 피하려고 자동으로 순차 처리합니다.
 - 같은 프로세스에서 pypdfium2를 직접 호출하는 코드는 이 락 밖에 있습니다.
-- `workers`가 2 이상이면 `Settings(worker_timeout=초)`로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다(기본값은 제한 없음). 넘으면 worker를 종료하고 이 호출이 만든 파일(worker가 이미 쓴 파일 포함)을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. 실행 중 중단(Ctrl+C)도 같은 방식으로 정리합니다.
+- `workers`가 2 이상이면 `Settings(worker_timeout=초)`(CLI는 `--worker-timeout`)로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다(기본값은 제한 없음). 넘으면 worker를 종료하고 이 호출이 만든 파일(worker가 이미 쓴 파일 포함)을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. 실행 중 중단(Ctrl+C)도 같은 방식으로 정리합니다. worker 단계만 재므로 문서 전체 기한이 필요하면 격리 경로를 쓰세요.
 - worker가 보내는 결과는 합쳐서 `max_json_bytes`를 넘을 수 없고, 넘으면 worker를 멈추고 `output_limit_exceeded`를 냅니다. 결과는 JSON의 절반 정도 크기로 전달되므로 JSON 한도 안의 결과는 모두 통과합니다.
 - worker의 결과는 sailing_pdf 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
 
@@ -328,7 +351,7 @@ settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
 result = sailing_pdf.extract("document.pdf", settings=settings)
 ```
 
-신뢰할 수 없는 PDF에는 `extract(..., isolated=True)` 또는 `extract_isolated()`를 사용하세요. PDF 열기부터 별도 프로세스에서 실행하고 기본 60초·512 MiB 제한과 프로세스 트리 종료를 적용합니다. OS 권한 샌드박스와는 다릅니다([상세](ocr-and-isolation.md)).
+신뢰할 수 없는 PDF에는 `extract(..., isolated=True)` 또는 `extract_isolated()`(CLI는 `--isolated`·`--timeout`·`--memory-mb`)를 사용하세요. PDF 열기부터 별도 프로세스에서 실행하고 기본 60초·512 MiB 제한과 프로세스 트리 종료를 적용합니다. 문서 전체 처리 시간을 제한하는 설정은 이 경로의 `isolation_timeout`뿐입니다(`worker_timeout`은 worker 단계만 제한). OS 권한 샌드박스와는 다릅니다([상세](ocr-and-isolation.md)).
 
 ## 개발
 

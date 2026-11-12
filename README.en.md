@@ -15,15 +15,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
-    <img alt="Total time over 9 real documents: text extraction 2.80 s (PyMuPDF 5.06 s), text and tables 18.4 s (197.5 s), export 79.0 s (288.8 s)" src="docs/assets/benchmark-light.svg" width="640">
+    <img alt="Private set of 9 documents, October 2026 (0.2.0), total time: text extraction 2.80 s (PyMuPDF 5.06 s), text and tables 18.4 s (197.5 s), export 79.0 s (288.8 s)" src="docs/assets/benchmark-light.svg" width="640">
   </picture>
 </p>
 
-<p align="center"><sub>Total seconds over 9 real public-sector documents (9–940 pages); lower is better. <a href="docs/benchmarks.en.md">Method and per-document results →</a></sub></p>
+<p align="center"><sub>Private set: 9 public-sector documents (9–940 pages), measured in October 2026 with version 0.2.0; total seconds, lower is better (<a href="docs/benchmarks.en.md">method</a>). On 12 published documents (<a href="docs/performance-audit-2026-11-11.md">2026-11-11 audit</a>) PyMuPDF was faster for plain text, and sailing_pdf was 6.5x faster with tables.</sub></p>
 
 ## Highlights
 
-- ⚡ **Fast**: 1.8x faster than PyMuPDF for text alone, 10.7x with tables (23x with `workers=8`).
+- ⚡ **Fast with tables**: on 12 published documents, `extract()` took 11.0 s against 71.1 s for PyMuPDF `get_text("blocks")` + `find_tables()` (6.5x; OCR off, one process, code before that day's speed-ups, [2026-11-11 audit](docs/performance-audit-2026-11-11.md)). For plain text PyMuPDF `get_text()` was faster on all 12: 2.02 s against 7.15 s for `analyze_pdf`, which also orders the text.
 - 📖 **Reading order from geometry**: two- and three-column papers, rotated pages and filled form values read in place, judged from glyph positions.
 - 📊 **Tables, cell by cell**: ruled and borderless tables, with merged cells as `row_span` / `column_span`.
 - 🛡️ **Robust**: no crashes or hangs on the 678-file pdf.js regression corpus; safe to call from threads.
@@ -34,7 +34,7 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 
 ## Installation
 
-Requires CPython 3.10–3.15. Install version 0.5.0 from GitHub `main`:
+Requires CPython 3.10–3.15; every version runs the same code and API ([Python versions](docs/guide.en.md#python-versions)). Install version 0.5.0 from GitHub `main`:
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"

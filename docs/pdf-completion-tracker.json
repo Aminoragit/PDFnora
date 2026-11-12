@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "as_of": "2026-11-02",
+  "as_of": "2026-11-11",
   "goal": "Complete the 143 documented sailing_pdf requirements with applicable evidence",
   "contract": "pdf-completion-contract.md",
   "contract_sha256": "a9d9d7e7acf172e678284d1681fed40ec831acece8e676797e07a51631f6a62c",
   "checklist": "pdf-100-percent-checklist.md",
   "checklist_sha256": "94ffe391f68945e7c03eacf4d45e2515b6e16e54f250faa643b5aaf87f58c32b",
   "status_counts": {
-    "in_progress": 13,
-    "complete": 22,
-    "open": 108
+    "in_progress": 15,
+    "complete": 23,
+    "open": 105
   },
   "counts_are_task_tracking_not_quality_percent": true,
   "tasks": [
@@ -162,16 +162,17 @@
       "kind": "검증",
       "title": "엔진 경로의 차이 명세화.",
       "requirement": "내장 엔진과 pypdfium2 대체 경로의 기능 차이·진단·텍스트 전용 파싱 유무를 기록하고 차이가 있는 실행 경로만 선택 확인.",
-      "status": "open",
+      "status": "complete",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "../pdfium/README.md",
+        "../tests/test_engine_parity.py",
+        "python-versions-2026-11-11.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
-      "remaining": [
-        "내장 엔진과 pypdfium2 대체 경로의 기능 차이·진단·텍스트 전용 파싱 유무를 기록하고 차이가 있는 실행 경로만 선택 확인."
-      ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "remaining": [],
+      "completion_scope": "pdfium/README.md 'Engine paths' records the differences: text-only parsing exists only on the bundled (patched) engine, engine_info()/engine_version name the engine, and speed differs; results do not. tests/test_engine_parity.py runs the differing paths on both engines (bundled sailing-pdfium and stock pypdfium2 5.14.0, both PDFium 156.0.8076.0): 13 documents, 31 pages, 8 APIs including text-only loads and 36 DPI exports, identical apart from the engine string; 105 passed on each of CPython 3.10-3.15 on Windows x64 (python-versions-2026-11-11.md). The manual release workflow is set to run it on every bundled-engine wheel; that run has not happened yet. Source hashes not recorded: uncommitted 2026-11-11 working tree on HEAD 3983b65."
     },
     {
       "id": "ENG-05",
@@ -2074,14 +2075,17 @@
       "requirement": "작업자 수에 따라 프레임·픽셀·출력·큐·프로세스 수가 예산 밖으로 증폭되지 않는지 경계 사례로 확인.",
       "status": "in_progress",
       "evidence": [
-        "web-real-validation-process-boundary.json"
+        "web-real-validation-process-boundary.json",
+        "../tests/test_parallel_resources.py",
+        "python-versions-2026-11-11.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "작업자 수에 따라 프레임·픽셀·출력·큐·프로세스 수가 예산 밖으로 증폭되지 않는지 경계 사례로 확인."
+        "Boundary cases across worker counts are still missing for OCR frame and pixel budgets, queues and the number of processes started (workers and their OCR helpers)",
+        "The input-size and peak-RSS figures come from one document on Windows x64"
       ],
-      "partial_evidence_scope": "Selected Windows/Linux duplex, EOF deadline, partial spawn, descendant stop, strict parallel JSON, cancellation/output cleanup; full requirement remains incomplete"
+      "partial_evidence_scope": "Selected Windows/Linux duplex, EOF deadline, partial spawn, descendant stop, strict parallel JSON, cancellation/output cleanup. 2026-11-11: in-memory input reaches the workers as one private file or one shared streamed view instead of a copy per worker (kdi-outlook as bytes, 22.4 MiB, workers=4, OCR off: 93,897,138 to 4,390 bytes written to worker stdins, peak process-tree RSS 446 to 267 MiB); the first failure stops the other workers; page-render pixels are checked against max_total_pixels before any output or worker exists (tests/test_parallel_resources.py, 30 cases, passed on CPython 3.10-3.15). Full requirement remains incomplete"
     },
     {
       "id": "RES-08",
@@ -2405,16 +2409,20 @@
       "kind": "검증",
       "title": "현재 C/Python 경로의 의미 동치 확인.",
       "requirement": "변경이 영향을 준 실제 레이아웃·정렬·표/벡터·Unicode 경로의 결과를 비교하고 예상 차이와 좌표 반올림 기준 기록.",
-      "status": "open",
+      "status": "in_progress",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "native-core-2026-11-11.md",
+        "row-order-fix-2026-11-11.md",
+        "python-versions-2026-11-11.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "변경이 영향을 준 실제 레이아웃·정렬·표/벡터·Unicode 경로의 결과를 비교하고 예상 차이와 좌표 반올림 기준 기록."
+        "No whole-corpus comparison of the C core with pure Python on the current binary: the 2026-11-11 row-order corpus run used the C core; C/Python real-document checks cover 7 documents and the traced row-order pages",
+        "characters and path_rules are compared only on the synthetic PDFs of tests/test_native.py"
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: seeded differential fuzzing of every geometry and text function against the pure-Python reference, floats compared bit for bit (float.hex), also at 20 iterations on the current source; four mismatches fixed; expected difference recorded: NaN/inf coordinates, which PDFium output never produces. Real documents: C core and pure Python byte-identical on 7 documents in 3 modes on each of CPython 3.10-3.15 with the current binary, and on the row-order pages traced in both cores"
     },
     {
       "id": "CORE-02",
@@ -2455,14 +2463,16 @@
       "requirement": "배포/실행 C 바이너리의 소스·컴파일 옵션·ABI·해시를 기록하고, 소스만 바뀐 상태를 현재 바이너리 검증으로 세지 않음.",
       "status": "in_progress",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "native-core-2026-11-11.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "배포/실행 C 바이너리의 소스·컴파일 옵션·ABI·해시를 기록하고, 소스만 바뀐 상태를 현재 바이너리 검증으로 세지 않음."
+        "Release-wheel binaries (Windows, Linux, macOS) have not been built from the current source; record their source hash, flags, ABI tag and binary hashes when the manual workflow builds them",
+        "The Windows record is stale after any further change to _native.c (rebuild with python setup.py build_ext --inplace and compare outside the PE timestamps)"
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: the in-place Windows x64 _native.pyd (SHA-256 16901300348e123962dad92017071b4cbf33950c9e0c76c3418d4d4fa7df8da4, imports python3.dll) is the build of _native.c f5c57baaa79bb1b7ced620ac30cda495a29ca31b1f04238f5981a11eb1a5aec3 with the setup.py flags: a rebuild differs only in 6 PE timestamp bytes. Flags, toolchain and compiler warnings recorded"
     },
     {
       "id": "CORE-05",
@@ -2471,16 +2481,19 @@
       "kind": "검증",
       "title": "지원 ABI·아키텍처 확인.",
       "requirement": "abi3와 일반 확장/선택한 free-threaded 정책에서 import·C 호출·핸들 수명이 맞는지, 새로운 위험을 대표하는 최소 조합으로 확인.",
-      "status": "open",
+      "status": "in_progress",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "python-versions-2026-11-11.md",
+        "native-core-2026-11-11.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "abi3와 일반 확장/선택한 free-threaded 정책에서 import·C 호출·핸들 수명이 맞는지, 새로운 위험을 대표하는 최소 조합으로 확인."
+        "Free-threaded policy not settled: the full-API build re-enables the GIL because _native.c uses single-phase init without Py_mod_gil; declaring Py_MOD_GIL_NOT_USED needs a thread-safety audit (borrowed list items, static state)",
+        "Not run: the current source under the sanitizers, and the abi3 core on Linux aarch64, macOS and Windows ARM64"
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: one abi3 _native.pyd (Py_LIMITED_API 0x030A0000, imports python3.dll) loads and matches pure Python on CPython 3.10-3.15 on Windows x64; pip accepts the cp310-abi3 wheel for cp310-cp315 and rejects it for free-threaded cp313t/cp314t; on 3.14.10t the abi3 core does not load and pure Python runs with the GIL off, and a full-API build loads with identical results but turns the GIL back on. ASan/UBSan on Linux x64 (gcc 14.2, Python 3.12, abi3 build of the fixed source): no report"
     },
     {
       "id": "CORE-06",

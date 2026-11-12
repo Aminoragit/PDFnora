@@ -76,6 +76,11 @@
   `test_text_extraction_does_not_load_pillow` when the interpreter preloads
   Pillow.
 
+- Add audits of reading order, performance and Python 3.10-3.15 support:
+  [reading order](docs/reading-order-audit-2026-11-11.md),
+  [performance](docs/performance-audit-2026-11-11.md),
+  [Python versions](docs/python-versions-2026-11-11.md).
+
 - Read bounded process output while sending input, so full pipes cannot block
   each other. Share parallel-worker deadlines through process exit, reap partial
   launch failures and close descendant lifetime boundaries and pipes on all exits.

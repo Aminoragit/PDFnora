@@ -15,15 +15,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
-    <img alt="実文書 9 件の合計時間: テキスト抽出 2.80 秒（PyMuPDF 5.06 秒）、テキスト+表 18.4 秒（197.5 秒）、エクスポート 79.0 秒（288.8 秒）" src="docs/assets/benchmark-light.svg" width="640">
+    <img alt="非公開の 9 文書（2026 年 10 月、0.2.0）の合計時間: テキスト抽出 2.80 秒（PyMuPDF 5.06 秒）、テキスト+表 18.4 秒（197.5 秒）、エクスポート 79.0 秒（288.8 秒）" src="docs/assets/benchmark-light.svg" width="640">
   </picture>
 </p>
 
-<p align="center"><sub>実際の公共文書 9 件（9–940 ページ）の合計秒数、短いほど良い結果です。<a href="docs/benchmarks.ja.md">計測方法と文書ごとの結果 →</a></sub></p>
+<p align="center"><sub>非公開の文書セット: 公共文書 9 件（9–940 ページ）を 2026 年 10 月にバージョン 0.2.0 で計測した合計秒数で、短いほど良い結果です（<a href="docs/benchmarks.ja.md">計測方法</a>）。公開文書 12 件（<a href="docs/performance-audit-2026-11-11.md">2026-11-11 の監査</a>）では、テキストのみは PyMuPDF が速く、表を含む抽出は sailing_pdf が 6.5 倍速でした。</sub></p>
 
 ## 特長
 
-- ⚡ **高速**: テキストのみなら PyMuPDF より 1.8 倍、表を含めると 10.7 倍（`workers=8` で 23 倍）速いです。
+- ⚡ **表を含む抽出が高速**: 公開文書 12 件で `extract()` は 11.0 秒、PyMuPDF の `get_text("blocks")` + `find_tables()` は 71.1 秒でした（6.5 倍。OCR オフ・1 プロセス・同日の高速化前のコード、[2026-11-11 の監査](docs/performance-audit-2026-11-11.md)）。テキストのみでは 12 件すべてで PyMuPDF `get_text()` が速く、2.02 秒に対して、読み順も解析する `analyze_pdf` は 7.15 秒でした。
 - 📖 **正確な読み順**: グリフ座標で判定し、2 段・3 段の論文、回転ページ、入力済みのフォーム値もその場所で読みます。
 - 📊 **表をセル単位で復元**: 罫線あり・なしの表に対応し、結合セルは `row_span`・`column_span` で返します。
 - 🛡️ **堅牢**: 678 件の pdf.js 回帰コーパスでクラッシュ・ハングは 0 件。スレッドから呼んでも安全です。
@@ -34,7 +34,7 @@
 
 ## インストール
 
-CPython 3.10–3.15 に対応します。GitHub `main` の 0.5.0 をインストールします。
+CPython 3.10–3.15 に対応し、どのバージョンでも同じコードと API で動作します（[Python のバージョン](docs/guide.ja.md#python-のバージョン)）。GitHub `main` の 0.5.0 をインストールします。
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"

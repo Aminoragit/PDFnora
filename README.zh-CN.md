@@ -15,15 +15,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-dark.svg">
-    <img alt="9 份真实文档合计用时：文本提取 2.80 秒（PyMuPDF 5.06 秒），文本+表格 18.4 秒（197.5 秒），导出 79.0 秒（288.8 秒）" src="docs/assets/benchmark-light.svg" width="640">
+    <img alt="非公开的 9 份文档（2026 年 10 月，0.2.0）合计用时：文本提取 2.80 秒（PyMuPDF 5.06 秒），文本+表格 18.4 秒（197.5 秒），导出 79.0 秒（288.8 秒）" src="docs/assets/benchmark-light.svg" width="640">
   </picture>
 </p>
 
-<p align="center"><sub>9 份真实公共文档（9–940 页）的合计秒数，越短越好。<a href="docs/benchmarks.zh-CN.md">测量方法与各文档结果 →</a></sub></p>
+<p align="center"><sub>非公开文档集：9 份公共文档（9–940 页），2026 年 10 月用 0.2.0 版测得的合计秒数，越短越好（<a href="docs/benchmarks.zh-CN.md">测量方法</a>）。在 12 份公开文档上（<a href="docs/performance-audit-2026-11-11.md">2026-11-11 审计</a>），纯文本是 PyMuPDF 更快，含表格提取则 sailing_pdf 快 6.5 倍。</sub></p>
 
 ## 特点
 
-- ⚡ **快**：纯文本提取比 PyMuPDF 快 1.8 倍，含表格时快 10.7 倍（`workers=8` 时 23 倍）。
+- ⚡ **含表格提取快**：在 12 份公开文档上，`extract()` 用时 11.0 秒，PyMuPDF `get_text("blocks")` + `find_tables()` 用时 71.1 秒（6.5 倍；关闭 OCR、单进程、当天提速前的代码，[2026-11-11 审计](docs/performance-audit-2026-11-11.md)）。纯文本时 12 份都是 PyMuPDF `get_text()` 更快：2.02 秒，而同时分析阅读顺序的 `analyze_pdf` 为 7.15 秒。
 - 📖 **准确的阅读顺序**：按字形坐标判断，双栏、三栏论文、旋转页面和已填写的表单值都在原位置读出。
 - 📊 **按单元格还原表格**：支持有线和无线表格，合并单元格以 `row_span` / `column_span` 返回。
 - 🛡️ **稳健**：在 678 个文件的 pdf.js 回归语料上无崩溃、无挂起；可在多线程中安全调用。
@@ -34,7 +34,7 @@
 
 ## 安装
 
-支持 CPython 3.10–3.15。从 GitHub `main` 安装 0.5.0：
+支持 CPython 3.10–3.15，各版本运行同一套代码和 API（[Python 版本](docs/guide.zh-CN.md#python-版本)）。从 GitHub `main` 安装 0.5.0：
 
 ```bash
 python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"

@@ -127,6 +127,40 @@ def _formatted(group, inserted, chars=()):
 
 
 def repair(layout, memo=None, *, chars=()):
+    """Restore detached inline scripts; glyphs are kept, never added or dropped.
+
+    Scripts of lines set larger than the page's body text come first and read
+    plainly (``_native_script_markers``); body-size prose follows in ``_prose``.
+    """
+    if layout.kind not in ("single_column", "two_column", "multi_column", "regional"):
+        return layout
+    if len(layout.lines) > 10000:
+        return layout
+    from ._native_script_markers import attach
+
+    restored, large, limited = attach(layout, chars)
+    previous = None if memo is None else memo.get("native_inline_script_work")
+    result = _prose(restored, memo, chars=chars)
+    if not large and not limited:
+        return result
+    if memo is not None:
+        work = memo.get("native_inline_script_work")
+        if work is None or work is previous:
+            work = memo["native_inline_script_work"] = dict(
+                scanned_glyphs=0, joined=(), bridged=(), limited=False
+            )
+        work["joined"] = tuple(sorted({*work["joined"], *large}))
+        work["large_type"] = large
+        work["limited"] = work["limited"] or limited
+    warning = (
+        "native_inline_scripts_restored" if large else "native_inline_scripts_limit_exceeded"
+    )
+    if warning in result.warnings:
+        return result
+    return replace(result, warnings=(*result.warnings, warning))
+
+
+def _prose(layout, memo=None, *, chars=()):
     """Keep physical glyphs; require same-paragraph prose and source adjacency.
 
     This is not a display-equation parser. Formula blocks and short table cells

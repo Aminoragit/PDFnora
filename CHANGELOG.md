@@ -19,6 +19,12 @@
   sizes (6.4 ms for a 181-page document). This error now comes before output
   directory errors.
 
+- Make the CLI's `--timeout` and `--memory-mb` imply `--isolated` (without it
+  they were silently ignored) and add `--worker-timeout`. Invalid limits fail
+  as `invalid_settings` before any password prompt. Report 12 more library
+  error codes instead of `pdf_extraction_failed`; tests/test_cli.py checks that
+  every code the library raises is reported or listed as unreachable.
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

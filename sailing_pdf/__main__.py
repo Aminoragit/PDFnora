@@ -10,6 +10,10 @@ from pathlib import Path
 
 from . import Settings, __version__, extract
 
+# Error codes the library can raise on a path this CLI reaches. Any other error is
+# reported as pdf_extraction_failed, so messages never carry paths or document text.
+# tests/test_cli.py fails when the library raises a code that is neither here nor
+# listed there as unreachable from the CLI.
 ERROR_CODES = {
     "pdf_not_found", "pdf_password_required", "pdf_password_invalid", "pdf_open_failed",
     "pdf_size_limit_exceeded", "page_limit_exceeded", "char_limit_exceeded",
@@ -21,6 +25,16 @@ ERROR_CODES = {
     "invalid_isolation", "isolation_timeout", "isolated_process_failed",
     "process_limits_unavailable", "worker_timeout", "ocr_unavailable", "ocr_failed",
     "ocr_timeout", "ocr_no_text", "ocr_pixel_limit_exceeded",
+    # Worker processes (--workers > 1), isolated results and the shared export budget.
+    "worker_process_failed", "worker_result_invalid", "asset_budget_unavailable",
+    "invalid_asset_reservation",
+    # Annotation budgets checked while loading a page.
+    "annotation_object_limit_exceeded", "annotation_text_limit_exceeded",
+    # PDFium object state that could not be restored after a temporary change.
+    "image_matrix_restore_failed", "native_visibility_restore_failed",
+    "native_visibility_restore_unconfirmed", "native_overprint_restore_failed",
+    # Reading-order output contract.
+    "reading_order_invalid", "reading_order_zone_reentered",
 }
 
 
@@ -48,15 +62,38 @@ def main(argv: list[str] | None = None) -> int:
                         help="Disable image-grounded word/punctuation/spacing refinement")
     parser.add_argument("--tesseract", default="auto", help="Optional external Tesseract path; default uses the pip runtime")
     parser.add_argument("--tessdata-dir", help="Optional custom language data; Korean+English are bundled")
-    parser.add_argument("--isolated", action="store_true", help="Parse in a disposable process tree")
-    parser.add_argument("--timeout", type=float, default=60, help="Isolation deadline in seconds")
-    parser.add_argument("--memory-mb", type=int, default=512, help="Isolated memory limit in MiB")
+    limits = parser.add_argument_group(
+        "isolation and time limits",
+        "--timeout and --memory-mb are enforced by the isolated process tree, so either one "
+        "implies --isolated. Isolation contains crashes, run time and memory use; it is not a "
+        "filesystem or network sandbox.")
+    limits.add_argument("--isolated", action="store_true",
+                        help="Run the whole extraction, PDF opening included, in a disposable "
+                             "process tree that is killed at its deadline (defaults: 60 s, 512 MiB)")
+    limits.add_argument("--timeout", type=float, metavar="SECONDS",
+                        help="Hard deadline for the whole document; implies --isolated "
+                             "(default 60 with --isolated)")
+    limits.add_argument("--memory-mb", type=int, metavar="MIB",
+                        help="Memory limit of the isolated process tree (Windows: whole tree, "
+                             "POSIX: each process); implies --isolated (default 512 with --isolated)")
+    limits.add_argument("--worker-timeout", type=float, metavar="SECONDS",
+                        help="Limit for the worker processes of --workers > 1, counted from their "
+                             "start; they are killed when it passes (default: none). Applies only "
+                             "when the document has enough pages for workers and does not imply "
+                             "--isolated; use --timeout for a whole-document limit")
     passwords = parser.add_mutually_exclusive_group()
     passwords.add_argument("--ask-password", action="store_true", help="Read a password interactively")
     passwords.add_argument("--password-stdin", action="store_true", help="Read one UTF-8 line from stdin")
     parser.add_argument("--version", action="version", version=__version__)
     args = parser.parse_args(argv)
+    isolated = args.isolated or args.timeout is not None or args.memory_mb is not None
+    given = {"isolation_timeout": args.timeout, "isolation_memory_mb": args.memory_mb}
     try:
+        # Checked before any password prompt: a bad limit fails as invalid_settings.
+        settings = Settings(ocr=args.ocr, ocr_languages=args.ocr_languages, ocr_psm=args.ocr_psm,
+                            ocr_refine=not args.no_ocr_refine, tesseract_command=args.tesseract,
+                            tessdata_dir=args.tessdata_dir, worker_timeout=args.worker_timeout,
+                            **{name: value for name, value in given.items() if value is not None})
         password = ""
         if args.ask_password:
             password = getpass.getpass("PDF password: ")
@@ -67,14 +104,8 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("invalid_password")
         result = extract(args.pdf, args.output_dir, dpi=args.dpi, password=password,
                          render_pages=not args.no_render, extract_images=not args.no_images,
-                         workers=args.workers, tables=not args.no_tables, isolated=args.isolated,
-                         settings=Settings(ocr=args.ocr, ocr_languages=args.ocr_languages,
-                                           ocr_psm=args.ocr_psm,
-                                           ocr_refine=not args.no_ocr_refine,
-                                           tesseract_command=args.tesseract,
-                                           tessdata_dir=args.tessdata_dir,
-                                           isolation_timeout=args.timeout,
-                                           isolation_memory_mb=args.memory_mb))
+                         workers=args.workers, tables=not args.no_tables, isolated=isolated,
+                         settings=settings)
         if args.output_dir is not None:
             payload = json.dumps({"ok": True, "pages": len(result.pages)}, ensure_ascii=False)
         elif args.format == "json":

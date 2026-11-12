@@ -11,6 +11,23 @@ from sailing_pdf import Box
 from sailing_pdf._human_order import Element, order_elements
 
 
+def test_filled_raster_run_cannot_split_a_crossing_text_box():
+    elements = [Element(0, Box(20, 20, 380, 40), 'Upper row'),
+                Element(1, Box(20, 60, 380, 80), 'Lower row'),
+                Element(2, Box(30, 120, 90, 140), 'Left note'),
+                Element(3, Box(300, 120, 380, 140), 'Right note')]
+    expected = order_elements(elements, 400, 300)
+    actual = order_elements(elements, 400, 300, vertical=tuple(range(100, 251)))
+    assert actual.keys == expected.keys
+    assert actual.paths == expected.paths
+
+
+def test_genuine_vertical_rule_still_orders_both_columns():
+    elements = columns((30, 380), title=False)
+    result = order_elements(elements[::-1], 720, 540, vertical=(350,))
+    assert result.keys == tuple(e.key for e in elements)
+
+
 def columns(starts, *, overlapping=False, title=True):
     elements = [Element(0, Box(20, 10, 690, 45), "Spanning title")] if title else []
     key = 1

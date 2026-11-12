@@ -123,6 +123,23 @@ def _supported_starts(entries):
     return second_left, second_right
 
 
+def _rule_edges(positions, width, height):
+    """Cut candidates from raster rule hints: the edges of each run of ink columns.
+
+    A hint marks one ink-dense pixel column, so a filled picture, map or colour
+    bar arrives as a run of adjacent columns. Its interior separates nothing;
+    only a run's edges (one position for a thin rule) can bound text.
+    """
+    link = max(width, height) / 400
+    runs = []
+    for x in sorted(x for x in positions if math.isfinite(x)):
+        if runs and x - runs[-1][1] <= link:
+            runs[-1][1] = x
+        else:
+            runs.append([x, x])
+    return [x for first, last in runs for x in ((first,) if last == first else (first, last))]
+
+
 def _anchor_numbers(entries):
     """Tie isolated number fragments to a nearby title without changing text."""
     anchors = {}
@@ -182,6 +199,7 @@ def order_elements(elements, width, height, *, horizontal=(), vertical=(), conta
         attached[target].append(by_key[key])
     del by_key  # Do not retain the lookup through recursive region analysis.
     entries = [e for e in elements if e.key not in number_anchors]
+    rules = _rule_edges(vertical, width, height)
 
     def emit(region, path, *, top_aligned=False):
         if top_aligned:
@@ -260,10 +278,21 @@ def order_elements(elements, width, height, *, horizontal=(), vertical=(), conta
             visit(below, path + ".band:1", depth + 1)
             return
         # Visible vertical rules take precedence over a weak center estimate.
-        for x in vertical:
+        # A rule hint has no vertical extent. It separates two sides only where
+        # both hold text, and only if no box crosses it there (beyond a small
+        # OCR spill); a title above or a caption below may still span it.
+        spill = max(2, width * .004)
+        for x in rules:
+            if not bounds.x0 < x < bounds.x1:
+                continue
             left = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 < x]
             right = [e for e in region if (e.bbox.x0 + e.bbox.x1) / 2 >= x]
-            if len(left) >= 2 and len(right) >= 2 and bounds.x0 < x < bounds.x1:
+            if len(left) < 2 or len(right) < 2:
+                continue
+            top = max(min(e.bbox.y0 for e in left), min(e.bbox.y0 for e in right))
+            bottom = min(max(e.bbox.y1 for e in left), max(e.bbox.y1 for e in right))
+            if top < bottom and not any(e.bbox.x0 < x - spill and e.bbox.x1 > x + spill
+                                        and e.bbox.y1 > top and e.bbox.y0 < bottom for e in region):
                 visit(left, path + ".col:0", depth + 1)
                 visit(right, path + ".col:1", depth + 1)
                 return

@@ -15,6 +15,7 @@ import sailing_pdf
 from sailing_pdf import extraction
 from sailing_pdf import _process
 from sailing_pdf._asset_budget import SharedAssetBudget
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +25,7 @@ def poster(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-nested-image-reference.json").read_text(encoding="utf-8"))
     expected = source["images"][0]
     reference = dict(size=expected["pixels"], rgb_pixels_sha256=expected["source_rgb_sha256"])
-    path = ROOT / ".venv/web-real-corpus/dinov2-v2.pdf"
+    path = cached("web-real-corpus/dinov2-v2.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
         page = document._load(3)
@@ -176,7 +177,7 @@ def test_busy_deadline_then_killed_transaction_releases_file_lock(tmp_path):
 
 
 def test_actual_worker_render_uses_budget_and_removes_private_state(tmp_path, monkeypatch):
-    path = ROOT / ".venv/web-real-corpus/ircc-imm5257e.pdf"
+    path = cached("web-real-corpus/ircc-imm5257e.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     )
@@ -208,7 +209,7 @@ def test_actual_worker_render_uses_budget_and_removes_private_state(tmp_path, mo
 
 
 def test_two_real_workers_share_image_limit_and_rollback_output(tmp_path, monkeypatch):
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
     )

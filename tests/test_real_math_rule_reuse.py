@@ -8,6 +8,7 @@ from pathlib import Path
 import sailing_pdf
 from sailing_pdf import _ocr, _process, extraction, tables
 from sailing_pdf import _table_backgrounds
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +17,7 @@ def _check_original_rule_reuse(monkeypatch, *, filter_fraction_for_tables=False)
     reference = json.loads(
         (ROOT / "docs/web-real-two-column-structure-final.json").read_text()
     )
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == reference["input_sha256"]
     native_rules, reads = tables.ruling_edges, []
 

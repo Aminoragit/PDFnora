@@ -11,6 +11,7 @@ import pytest
 from sailing_pdf.paper_columnfix import Glyph
 from sailing_pdf._vertical_rule_tables import cell_groups
 from sailing_pdf.tables import TooComplex, cell_rows
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -112,9 +113,7 @@ def test_original_public_matrix_matches_independent_cells_and_keeps_every_word(m
 
     manifest = json.loads((ROOT / "docs/web-real-cjk-corpus.json").read_text(encoding="utf-8"))
     source = next(s for s in manifest["sources"] if s["id"] == "jp-romanization")
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     baseline = json.loads((ROOT / "docs/web-cjk-ruby-final.json").read_text(encoding="utf-8"))
     expected = json.loads(

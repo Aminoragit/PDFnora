@@ -14,6 +14,7 @@ import pytest
 
 import sailing_pdf
 from sailing_pdf import document as facade, extraction
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -127,7 +128,7 @@ def test_actual_pixmap_encoding_closes_stream_and_keeps_caller_pixels(
 
 def test_real_pdf_pixmap_remains_usable_after_native_document_closes(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus" / source["source"]["filename"]
+    path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source"]["sha256"]
     streams = _streams(monkeypatch, facade)
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:

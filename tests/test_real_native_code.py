@@ -10,6 +10,7 @@ from sailing_pdf import paper_columnfix as core
 from sailing_pdf import _native_code, _native_inline_scripts, _native_math_encoding
 from sailing_pdf import _native_math_structure as structure
 import pytest
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +29,7 @@ def test_real_algorithm_preserves_grid_and_both_columns_without_changing_words(
     source = json.loads((ROOT / "docs/web-real-two-column-corpus.json").read_text())[
         "sources"
     ][0]
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     before = json.loads((ROOT / "docs/web-real-two-column-before.json").read_text())
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
@@ -57,7 +58,7 @@ def test_native_analysis_formats_real_algorithm_without_font_queries(monkeypatch
     source = json.loads((ROOT / "docs/web-real-two-column-corpus.json").read_text())[
         "sources"
     ][0]
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
 
     def forbidden(*args, **kwargs):

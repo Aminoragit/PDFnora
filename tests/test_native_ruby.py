@@ -13,6 +13,7 @@ import pytest
 from sailing_pdf import Settings
 from sailing_pdf.paper_columnfix import Glyph, Paragraph, TextLine, _upright_layout
 from sailing_pdf._native_ruby import order_lines
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -137,9 +138,7 @@ def test_published_ruby_word_api_and_native_layout_share_the_reordered_line(monk
 
     manifest = json.loads((ROOT / "docs/web-real-cjk-corpus.json").read_text(encoding="utf-8"))
     item = next(s for s in manifest["sources"] if s["id"] == "jp-romanization")
-    path = ROOT / ".venv/web-real-corpus" / item["filename"]
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus", item["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
     monkeypatch.setattr(
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("ruby order started OCR")

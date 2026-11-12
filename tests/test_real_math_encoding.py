@@ -13,6 +13,7 @@ from sailing_pdf import _native_math_shapes as shapes
 from sailing_pdf import _native_inline_scripts as scripts
 from sailing_pdf import _native_math_structure as structure
 from sailing_pdf import paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGED = (2691, 4476, 4504)
@@ -21,7 +22,7 @@ CHANGED = (2691, 4476, 4504)
 @pytest.fixture(scope="module")
 def original():
     source = json.loads((ROOT / "docs/web-real-two-column-after.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     return path, source
 

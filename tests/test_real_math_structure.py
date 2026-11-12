@@ -11,6 +11,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _ocr, _process
 from sailing_pdf import _native_math_structure as math_layout, paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = (
@@ -22,7 +23,7 @@ EXPECTED = (
 
 def test_original_numbered_equations_keep_fraction_and_operator_limits(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-two-column-negation.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
 
     def forbidden(*_args, **_kwargs):
@@ -221,7 +222,7 @@ def test_selected_text_only_page_loads_fraction_geometry_once(monkeypatch):
     monkeypatch.setattr(
         _native_visibility, "needs_geometry", lambda *_args, **_kwargs: False
     )
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     source = json.loads((ROOT / "docs/web-real-two-column-negation.json").read_text())
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:

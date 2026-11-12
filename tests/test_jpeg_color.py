@@ -13,6 +13,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import extraction, paper_columnfix as core
 from test_web_real import real_pdf
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,9 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def original():
     source = json.loads((ROOT / "docs/web-real-color-corpus.json").read_text())["sources"][1]
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     return path
 

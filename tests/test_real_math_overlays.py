@@ -16,6 +16,7 @@ from sailing_pdf import (
     _native_math_encoding as mapping,
     _native_math_overlays as overlays,
 )
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def original():
     source = json.loads((ROOT / "docs/web-real-two-column-primes.json").read_text())
     raw = json.loads((ROOT / "docs/web-real-two-column-after.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert (
         hashlib.sha256(path.read_bytes()).hexdigest()
         == source["input_sha256"]

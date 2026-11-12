@@ -15,6 +15,7 @@ import sailing_pdf
 from sailing_pdf import Settings
 from sailing_pdf.paper_columnfix import Glyph, _analyze
 from sailing_pdf._native_cjk_vertical import paragraphs
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -133,9 +134,7 @@ def test_vertical_exclusions_do_not_reintroduce_raw_fallback_text(original_geome
 def source(identifier):
     manifest = json.loads((ROOT / "docs/web-real-cjk-corpus.json").read_text(encoding="utf-8"))
     item = next(s for s in manifest["sources"] if s["id"] == identifier)
-    path = ROOT / ".venv/web-real-corpus" / item["filename"]
-    if not path.is_file():
-        pytest.skip("Published CJK original is not cached")
+    path = cached("web-real-corpus", item["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
     return path
 

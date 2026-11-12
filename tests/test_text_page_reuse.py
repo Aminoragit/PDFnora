@@ -12,15 +12,14 @@ import pytest
 import sailing_pdf
 from sailing_pdf import paper_columnfix as core
 from sailing_pdf._native_text_clusters import PreparedCharacters, prepare, SharedGlyphs
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
 def original():
-    path = ROOT / ".venv/web-real-corpus/dinov2-v2.pdf"
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus/dinov2-v2.pdf")
     assert (
         hashlib.sha256(path.read_bytes()).hexdigest()
         == "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"

@@ -11,6 +11,7 @@ import pytest
 
 import sailing_pdf
 from sailing_pdf.paper_columnfix import _map_file
+from cache_files import cached
 
 
 @pytest.fixture
@@ -18,9 +19,7 @@ def original():
     root = Path(__file__).resolve().parents[1]
     manifest = json.loads((root / "docs/web-real-corpus.json").read_text(encoding="utf-8"))
     source = next(s for s in manifest["sources"] if s["id"] == "tempo-paired-pdf")
-    path = root / ".venv/web-real-corpus" / source["filename"]
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     return path
 

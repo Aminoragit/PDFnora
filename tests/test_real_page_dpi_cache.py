@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 import sailing_pdf
 from sailing_pdf import document as facade, _ocr, _process
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,7 +21,7 @@ def test_original_native_page_analyzed_once_across_dpi_and_formats(monkeypatch):
         (ROOT / "docs/web-real-korean-connectors-after.json").read_text()
     )
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus" / source["source"]["filename"]
+    path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before["source_sha256"]
     analyze = facade.extract_page
     analyses = []
@@ -107,7 +108,7 @@ def test_original_native_page_analyzed_once_across_dpi_and_formats(monkeypatch):
 def test_cached_result_does_not_accept_a_float_dpi_alias(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
     with sailing_pdf.open(
-        ROOT / ".venv/web-real-corpus" / source["source"]["filename"],
+        cached("web-real-corpus", source["source"]["filename"]),
         settings=sailing_pdf.Settings(ocr="off"),
     ) as document:
         page = document[112]
@@ -129,7 +130,7 @@ def test_cached_result_does_not_accept_a_float_dpi_alias(monkeypatch):
 
 def test_original_table_cells_and_source_points_survive_dpi_reuse(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-tempo-prose-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     analyses = []
     original = facade.extract_page
@@ -165,7 +166,7 @@ def test_original_hybrid_page_reuses_actual_ocr_snapshot_across_dpi(monkeypatch)
     from sailing_pdf import _ocr_runtime
 
     source = json.loads((ROOT / "docs/web-real-light-text-symbol-final.json").read_text(encoding="utf-8"))
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     analyses = []
     models = []

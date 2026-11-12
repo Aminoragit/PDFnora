@@ -16,6 +16,7 @@ import sailing_pdf
 from sailing_pdf import extraction, paper_columnfix as core
 from sailing_pdf._image_orientation import orientation
 from test_web_real import real_pdf
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,9 +29,7 @@ def test_live_external_direction_matches_independent_source_pixels(tmp_path, mon
         source = json.loads((ROOT / "docs/web-real-nested-images-corpus.json").read_text())[
             "sources"
         ][0]
-        path = ROOT / ".venv/web-real-corpus" / source["filename"]
-        if not path.is_file():
-            pytest.skip("Published original is not cached")
+        path = cached("web-real-corpus", source["filename"])
         assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
         page_index, image_index = 3, 0
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as doc:

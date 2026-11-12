@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import pytest
 import sailing_pdf
 from sailing_pdf import _isolated, extraction
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -110,7 +111,7 @@ def test_actual_isolated_export_never_opens_pdf_in_parent_and_cleans_staging(mon
     from PIL import Image
     from contextlib import closing
 
-    source = ROOT / ".venv/web-real-corpus/ircc-imm5257e.pdf"
+    source = cached("web-real-corpus/ircc-imm5257e.pdf")
     assert hashlib.sha256(source.read_bytes()).hexdigest() == (
         "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     )

@@ -62,10 +62,11 @@ def test_results_name_the_engine(pdf):
 
 TEXT_ONLY = """
 import json, sys
+preloaded = "PIL" in sys.modules  # already imported at startup, by sitecustomize or a .pth file
 sys.path.insert(0, sys.argv[1])
 import sailing_pdf
 pages = sailing_pdf.analyze_pdf(sys.argv[2])
-print(json.dumps({"pages": len(pages), "pillow": "PIL" in sys.modules}))
+print(json.dumps({"preloaded": preloaded, "pages": len(pages), "pillow": "PIL" in sys.modules}))
 """
 
 
@@ -76,7 +77,11 @@ def test_text_extraction_does_not_load_pillow(pdf):
     process = subprocess.run([sys.executable, "-c", TEXT_ONLY, PACKAGE_ROOT, str(pdf)],
                              capture_output=True, text=True, timeout=60)
     assert process.returncode == 0, process.stderr
-    assert json.loads(process.stdout) == {"pages": 1, "pillow": False}
+    result = json.loads(process.stdout)
+    if result.pop("preloaded"):
+        pytest.skip("this interpreter imports Pillow at startup (sitecustomize or a .pth file), "
+                    "before sailing_pdf, so it cannot show whether sailing_pdf loads it")
+    assert result == {"pages": 1, "pillow": False}
 
 
 def test_engine_info_reports_the_running_setup():

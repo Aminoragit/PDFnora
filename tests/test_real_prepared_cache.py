@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 import sailing_pdf
 from sailing_pdf import extraction, paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def prepared():
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     before = json.loads((ROOT / "docs/web-real-tempo-prose-before.json").read_text(encoding="utf-8"))
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
     # These source-array snapshots were captured before/after actual mapping
@@ -88,7 +89,7 @@ def test_upright_line_cache_follows_prepared_replacement(prepared):
 def test_shared_actual_page_rows_keep_line_objects_and_full_public_output(monkeypatch):
     reference = json.loads((ROOT / "docs/web-real-korean-connectors-after.json").read_text(encoding="utf-8"))
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text(encoding="utf-8"))["source"]
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == reference["source_sha256"]
     lines, calls = core._get_lines, []
 
@@ -132,7 +133,7 @@ def test_visibility_prepared_replacement_drops_dependent_cache_references(prepar
         memo[key] = object()
     revised = (prepared[0][1:], list(prepared[1]))
     monkeypatch.setattr(_native_visibility, "filter_glyphs", lambda *_args: revised)
-    with sailing_pdf.open(ROOT / ".venv/web-real-corpus/tempo-paired.pdf", settings=settings) as document:
+    with sailing_pdf.open(cached("web-real-corpus/tempo-paired.pdf"), settings=settings) as document:
         page = document._load(22)
         try:
             assert extraction.page_glyphs(page, settings, memo) is revised

@@ -10,13 +10,14 @@ import time
 import pytest
 import sailing_pdf
 from sailing_pdf import _isolated, _process, extraction
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def actual_files():
-    pdf = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    pdf = cached("web-real-corpus/tempo-paired.pdf")
     result = ROOT / "docs/web-real-worker-result-reference.json"
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == (
         "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
@@ -162,7 +163,7 @@ def test_worker_timeout_reaps_grandchildren(actual_files, monkeypatch, tmp_path)
 def test_real_single_page_worker_result_matches_direct_api():
     manifest = json.loads((ROOT / "docs/web-real-xfa-corpus.json").read_text(encoding="utf-8"))
     source = next(s for s in manifest["sources"] if "ircc" in s["id"])
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     settings = sailing_pdf.Settings(ocr="off", worker_timeout=5)
     with sailing_pdf.open(path, settings=settings) as document:

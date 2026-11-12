@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 import sailing_pdf
 from sailing_pdf import _isolated
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,7 +26,7 @@ def reference():
 
 @pytest.fixture
 def real_input():
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
     )

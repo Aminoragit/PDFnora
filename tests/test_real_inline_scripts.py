@@ -12,6 +12,7 @@ import sailing_pdf
 from sailing_pdf import _native_inline_scripts as scripts, _ocr, _process
 from sailing_pdf import paper_columnfix as core
 from sailing_pdf import _native_math_structure as structure
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_original_inline_scripts_follow_their_bases_without_ocr(monkeypatch):
     monkeypatch.setattr(structure, "repair", lambda _page, layout, **_kwargs: layout)
     source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
 
     def forbidden(*_args, **_kwargs):
@@ -154,7 +155,7 @@ def test_frozen_actual_inline_script_rejection_guards(
 
 
 def test_native_analysis_preserves_nested_script_representation():
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
@@ -182,7 +183,7 @@ def test_text_only_native_path_restores_math_and_inline_scripts_without_ocr(
     from sailing_pdf.extraction import extract_page
 
     source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
 
     def forbidden(*_args, **_kwargs):

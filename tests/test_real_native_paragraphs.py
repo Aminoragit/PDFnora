@@ -13,6 +13,7 @@ import unicodedata
 import pytest
 import sailing_pdf
 from sailing_pdf import _ocr, _process, paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +27,7 @@ def test_original_slide_preserves_explicit_paragraphs(monkeypatch):
     reference = json.loads(
         (ROOT / "docs/web-real-paragraph-reference.json").read_text()
     )
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
 
     def forbidden(*_args, **_kwargs):
@@ -203,7 +204,7 @@ def test_native_analysis_preserves_the_same_original_paragraphs():
         (ROOT / "docs/web-real-paragraph-reference.json").read_text()
     )
     source = json.loads((ROOT / "docs/web-real-tempo-bullets-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
         page = document._load(1)

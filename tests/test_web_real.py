@@ -6,12 +6,12 @@ import hashlib
 import csv
 import io
 import json
-import os
 from pathlib import Path
 
 import pytest
 
 import sailing_pdf
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,9 +20,7 @@ def real_pdf(identifier):
     sources = [item for manifest in ('web-real-corpus.json', 'web-real-forms-corpus.json', 'web-real-xfa-corpus.json')
                for item in json.loads((ROOT / 'docs' / manifest).read_text(encoding='utf-8'))['sources']]
     source = next(item for item in sources if item['id'] == identifier)
-    path = Path(os.environ.get('SAILING_PDF_WEB_CORPUS', ROOT / '.venv/web-real-corpus')) / source['filename']
-    if not path.is_file():
-        pytest.skip('Download the published corpus with benchmarks/web_corpus.py --download')
+    path = cached('web-real-corpus', source['filename'])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source['sha256']
     return path
 

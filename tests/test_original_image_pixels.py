@@ -13,6 +13,7 @@ import pytest
 
 import sailing_pdf
 from sailing_pdf import extraction, paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,9 +23,7 @@ def original():
     reference = json.loads(
         (ROOT / "docs/web-real-nested-image-reference.json").read_text(encoding="utf-8")
     )
-    path = ROOT / ".venv/web-real-corpus/dinov2-v2.pdf"
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus/dinov2-v2.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == reference["input_sha256"]
     return path, reference["images"]
 

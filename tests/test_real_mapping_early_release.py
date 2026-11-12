@@ -15,6 +15,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _native_mapping as mapping, _ocr_regions, _ocr_runtime, _process
 from sailing_pdf.paper_columnfix import Glyph
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def original_word():
     source = json.loads((ROOT / "docs/web-real-tempo-prose-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
     prepared = ([Glyph(*g) for g in source["glyphs"]], source["raw_chars"])
     group = next(

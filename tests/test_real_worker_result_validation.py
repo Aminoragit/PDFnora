@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 import sailing_pdf
 from sailing_pdf import _isolated
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_SHA256 = "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
@@ -54,9 +55,10 @@ def test_public_isolation_rejects_bad_geometry_before_publishing(
     payload = json.dumps({"status": "ok", "result": actual_result}).encode()
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
     output = tmp_path / "output"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
         sailing_pdf.extract_isolated(
-            ROOT / ".venv/web-real-corpus/tempo-paired.pdf", output,
+            path, output,
             settings=sailing_pdf.Settings(ocr="off"), render_pages=False,
             extract_images=False,
         )
@@ -64,7 +66,7 @@ def test_public_isolation_rejects_bad_geometry_before_publishing(
 
 
 def test_actual_single_page_isolated_result_keeps_xfa_diagnostic():
-    source = ROOT / ".venv/web-real-corpus/ircc-imm5257e.pdf"
+    source = cached("web-real-corpus/ircc-imm5257e.pdf")
     assert hashlib.sha256(source.read_bytes()).hexdigest() == (
         "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     )
@@ -111,14 +113,15 @@ def test_public_worker_json_parser_rejects_ambiguous_payload(monkeypatch, actual
         payload = json.dumps({"status": "ok", "result": actual_result}).encode()
         error = ValueError
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
+    path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(error, match="^worker_result_invalid$"):
-        sailing_pdf.extract_isolated(ROOT / ".venv/web-real-corpus/tempo-paired.pdf")
+        sailing_pdf.extract_isolated(path)
 
 
 def test_public_worker_json_parser_preserves_actual_table_result(monkeypatch, actual_result):
     payload = json.dumps({"status": "ok", "result": actual_result}).encode()
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
-    result = sailing_pdf.extract_isolated(ROOT / ".venv/web-real-corpus/tempo-paired.pdf")
+    result = sailing_pdf.extract_isolated(cached("web-real-corpus/tempo-paired.pdf"))
     assert json.loads(result.to_json()) == actual_result
 
 
@@ -131,7 +134,8 @@ def test_public_result_geometry_must_match_requested_dpi(monkeypatch, actual_res
         actual_result["pages"][0]["width_px"] += 1
     payload = json.dumps({"status": "ok", "result": actual_result}).encode()
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
+    path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
         sailing_pdf.extract_isolated(
-            ROOT / ".venv/web-real-corpus/tempo-paired.pdf", dpi=requested,
+            path, dpi=requested,
         )

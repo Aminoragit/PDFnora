@@ -14,6 +14,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _native_mapping as mapping
 from sailing_pdf.paper_columnfix import Glyph
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +31,7 @@ def test_original_initial_ligature_matches_paired_slide():
     paths = {}
     for name in ("tempo-paired-pdf", "tempo-paired-pptx"):
         source = sources[name]
-        path = ROOT / ".venv/web-real-corpus" / source["filename"]
+        path = cached("web-real-corpus", source["filename"])
         assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
         paths[name] = path
     before = json.loads((ROOT / "docs/web-real-tempo-prose-before.json").read_text())

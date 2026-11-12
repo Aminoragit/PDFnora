@@ -11,13 +11,14 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _ocr, _ocr_runtime
 from test_real_mapping_early_release import original_word as original_word
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def scan():
-    path = ROOT / ".venv/web-real-corpus/nist-handbook.pdf"
+    path = cached("web-real-corpus/nist-handbook.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41"
     )
@@ -188,7 +189,7 @@ def test_native_word_repair_external_provenance_survives_worker_json(original_wo
     assert revised is prepared if outcome == "error" else revised is not prepared
     memo["prepared"] = revised
     with sailing_pdf.open(
-        ROOT / ".venv/web-real-corpus/tempo-paired.pdf", settings=sailing_pdf.Settings(ocr="off"),
+        cached("web-real-corpus/tempo-paired.pdf"), settings=sailing_pdf.Settings(ocr="off"),
     ) as document:
         result = extract_page(document, 22, memo=memo)
     assert result.diagnostics.warnings.count("ocr_runtime_fallback") == 1

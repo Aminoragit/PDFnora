@@ -11,6 +11,7 @@ import sailing_pdf
 from sailing_pdf import _native_math_encoding as mapping, _native_math_shapes as shapes
 from sailing_pdf import _ocr, _process, paper_columnfix as core
 from sailing_pdf import _native_math_structure as structure
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIMES = (4510, 4518, 4542)
@@ -23,7 +24,7 @@ def original():
         (ROOT / "docs/web-real-two-column-inline-breaks.json").read_text()
     )
     raw = json.loads((ROOT / "docs/web-real-two-column-after.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/dino-iccv2021.pdf"
+    path = cached("web-real-corpus/dino-iccv2021.pdf")
     assert (
         hashlib.sha256(path.read_bytes()).hexdigest()
         == before["input_sha256"]

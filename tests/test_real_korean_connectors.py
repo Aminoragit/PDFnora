@@ -12,6 +12,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _native_paragraphs as paragraphs, _ocr, _process
 from sailing_pdf import paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = "전기⋅수도⋅가스의 상승폭이 축소되며"
@@ -84,7 +85,7 @@ def test_original_compound_boundary_rejects_unverified_sources(
 
 def test_original_korean_report_public_compound_repair(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus" / source["source"]["filename"]
+    path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source"]["sha256"]
 
     def forbidden(*_args, **_kwargs):
@@ -148,7 +149,7 @@ def test_original_korean_report_public_compound_repair(monkeypatch):
 
 def test_original_korean_native_analysis_repairs_the_same_connector():
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus" / source["source"]["filename"]
+    path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source"]["sha256"]
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
         page = document._load(112)

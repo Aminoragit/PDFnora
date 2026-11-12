@@ -8,10 +8,10 @@ import json
 from pathlib import Path
 
 from PIL import Image
-import pytest
 
 import sailing_pdf
 from sailing_pdf import extraction
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,9 +23,7 @@ def test_original_form_image_placements_match_independent_content_stream(tmp_pat
     reference = json.loads(
         (ROOT / "docs/web-real-nested-image-reference.json").read_text(encoding="utf-8")
     )
-    path = ROOT / ".venv/web-real-corpus" / source["filename"]
-    if not path.is_file():
-        pytest.skip("Published original is not cached")
+    path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     assert reference["input_sha256"] == source["sha256"]
     assert len(reference["images"]) == 26

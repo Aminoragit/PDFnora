@@ -17,6 +17,7 @@ from sailing_pdf._ocr_runtime import external_command
 from sailing_pdf import Box, Word
 from test_real_color_text import _lines
 from test_real_color_text import original_page as original_page
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,7 +75,7 @@ def test_original_poster_white_body_is_recovered_with_native_records_preserved(m
 
     before = _read("web-real-tempo-bullets-before.json")
     reference = _read("web-real-poster-white-reference.json")
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
     prefix = external_command()
     assert prefix, "existing external OCR runtime required for actual inference"

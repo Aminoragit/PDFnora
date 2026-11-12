@@ -12,6 +12,7 @@ import sailing_pdf
 from sailing_pdf import _native_paragraphs as paragraphs, _ocr, _process
 from sailing_pdf import paper_columnfix as core
 from sailing_pdf._native_code import paragraph_markdown
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +36,7 @@ def _expected():
 
 def test_original_nested_list_matches_pptx_and_preserves_native_records(monkeypatch):
     source = _read("web-real-nested-list-before.json")
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source_sha256"]
 
     def forbidden(*_args, **_kwargs):

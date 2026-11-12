@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Skip, instead of erroring, tests whose real documents are absent from the
+  git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
+  pointed at an empty directory simulates a fresh checkout: 0 errors). Skip
+  `test_text_extraction_does_not_load_pillow` when the interpreter preloads
+  Pillow.
+
 - Read bounded process output while sending input, so full pipes cannot block
   each other. Share parallel-worker deadlines through process exit, reap partial
   launch failures and close descendant lifetime boundaries and pipes on all exits.

@@ -18,6 +18,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _ocr, _ocr_color_text as color
 from sailing_pdf.paper_columnfix import Box, Glyph, TextLine, Word
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,7 +51,7 @@ def test_original_color_labels_match_independent_reference(monkeypatch):
         (ROOT / "docs/web-real-tempo-mixed-reference.json").read_text()
     )
     native = json.loads((ROOT / "docs/web-real-paragraph-reference.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == before["input_sha256"]
     calls, frames = [], []
     run = _ocr.run_bounded
@@ -192,7 +193,7 @@ def original_page():
     before = json.loads((ROOT / "docs/web-real-tempo-bullets-before.json").read_text())
     baseline = json.loads((ROOT / "docs/web-real-tempo-mixed-before.json").read_text())
     with sailing_pdf.open(
-        ROOT / ".venv/web-real-corpus/tempo-paired.pdf",
+        cached("web-real-corpus/tempo-paired.pdf"),
         settings=sailing_pdf.Settings(ocr="off"),
     ) as document:
         page = document._load(1)

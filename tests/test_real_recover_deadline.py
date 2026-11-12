@@ -13,6 +13,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import _ocr, _ocr_geometry, _ocr_runtime, _ocr_tables
 from sailing_pdf import paper_columnfix as core
+from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def mixed_slide():
     native = json.loads((ROOT / "docs/web-real-tempo-bullets-before.json").read_text())
     original = json.loads((ROOT / "docs/web-real-tempo-mixed-before.json").read_text())
-    path = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
+    path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == native["input_sha256"]
     prepared = ([core.Glyph(*g) for g in native["glyphs"]], native["raw_chars"])
     with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:

@@ -92,10 +92,17 @@ def test_actual_public_math_symbols_use_one_embedded_font_read(
         assert result.text.count("∑") == 3
         assert "native_math_mapping_restored" in result.diagnostics.warnings
         boxes = {tuple(row[2:6]) for row in before["glyphs"] if row[0] in CHANGED}
-        assert [tuple(word[:5]) for word in page.get_text("words")] == [
+        expected = [
             (*word[:4], "∑" if tuple(word[:4]) in boxes else word[4])
             for word in before["words"]
         ]
+        # The row-order fix reads the subscript row of Eq. (1) left to right: θs (under
+        # g, x 178) before s (after τ, x 218); the snapshot has them the other way round
+        # (centres 0.27 pt apart; docs/row-order-fix-2026-11-11.md).
+        k = next(k for k, word in enumerate(expected) if (round(word[0], 2), word[4]) == (218.4, "s"))
+        assert (round(expected[k + 1][0], 2), expected[k + 1][4]) == (177.95, "θs")
+        expected[k], expected[k + 1] = expected[k + 1], expected[k]
+        assert [tuple(word[:5]) for word in page.get_text("words")] == expected
         old_code = next(
             b["text"] for b in before["blocks"] if b["markdown"].startswith("```\n")
         )

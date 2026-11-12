@@ -698,6 +698,63 @@ def text_block(glyphs: Sequence[Glyph], raw: Sequence[str]) -> str:
                      for row in _text_rows(glyphs))
 
 
+# Lines share a visual row when their centres differ by at most 0.5 pt and by at most 0.15
+# of the smaller line height. Fragments of one text row differ there by font metrics or
+# float noise; consecutive lines of a paragraph and raised scripts sit much further apart,
+# and boxes staggered by more (map labels, chart ticks) keep their top-to-bottom order.
+# Corpus distributions: docs/row-order-fix-2026-11-11.md.
+_ROW_SHARE, _ROW_CAP = 0.15, 0.5
+_LINE_X0 = attrgetter("bbox.x0")
+
+
+def _row_ends(ordered: Sequence[TextLine]) -> list[int]:
+    """End positions of the visual rows in ``ordered``, lines sorted by (y, x0).
+
+    A row starts at a line and takes the lines after it whose centre lies within the
+    row limit of that first line's centre, so it never reaches further than the limit.
+    """
+    ends = []
+    start, count = 0, len(ordered)
+    while start < count:
+        first = ordered[start]
+        top, height = first.y, first.bbox.height
+        end = start + 1
+        while end < count:
+            line = ordered[end]
+            if line.y - top > min(_ROW_CAP, _ROW_SHARE * min(height, line.bbox.height)):
+                break
+            end += 1
+        ends.append(end)
+        start = end
+    return ends
+
+
+def _row_keys(row: list[tuple]) -> list[tuple]:
+    """Entries ``((y, x0), line)`` of one text row, left to right, each keyed by the
+    first line of its visual row instead, so the lines of a visual row sort together."""
+    order = sorted(range(len(row)), key=lambda k: row[k][0])
+    keyed, start = row[:], 0
+    for end in _row_ends([row[k][1] for k in order]):
+        key = row[order[start]][0]
+        for k in order[start + 1:end]:
+            keyed[k] = (key, row[k][1])
+        start = end
+    return keyed
+
+
+def _left_to_right(ordered: list[TextLine]) -> list[TextLine]:
+    """``ordered`` (lines sorted by (y, x0)) with each visual row read left to right."""
+    ends = _row_ends(ordered)
+    if len(ends) == len(ordered):
+        return ordered
+    result, start = [], 0
+    for end in ends:
+        result.extend(sorted(ordered[start:end], key=_LINE_X0) if end - start > 1
+                      else ordered[start:end])
+        start = end
+    return result
+
+
 def _get_lines(glyphs: Sequence[Glyph], raw: Sequence[str], settings: Settings,
                column_split: float | None = None, maximum_gap: float | None = None,
                rows: Sequence[Sequence[Glyph]] | None = None,
@@ -705,8 +762,10 @@ def _get_lines(glyphs: Sequence[Glyph], raw: Sequence[str], settings: Settings,
                column_splits: Sequence[float] = (), gutter_gap: float = 15.0) -> list[TextLine]:
     """Lines: visual rows split at wide gaps (and at known column gutters).
 
-    ``rows`` from :func:`_text_rows` and a ``memo`` dict may be passed to reuse
-    rows, row gaps and finished lines across passes over the same glyphs.
+    Lines come top to bottom by centre, the lines of one text row that share a visual
+    row (see _row_ends) together and left to right. ``rows`` from :func:`_text_rows`
+    and a ``memo`` dict may be passed to reuse rows, row gaps and finished lines across
+    passes over the same glyphs.
     """
     memo = {} if memo is None else memo
     # Fragment keys use source indices. Replacement glyphs/raw arrays can keep
@@ -751,6 +810,7 @@ def _get_lines(glyphs: Sequence[Glyph], raw: Sequence[str], settings: Settings,
                     fragments.append([glyph])
                 else:
                     fragments[-1].append(glyph)
+        start = len(entries)
         for fragment in fragments:
             # A contiguous slice of an x-ordered row is identified by its ends and length.
             key = (fragment[0].index, fragment[-1].index, len(fragment))
@@ -763,6 +823,9 @@ def _get_lines(glyphs: Sequence[Glyph], raw: Sequence[str], settings: Settings,
                                 groups)
                 entry = memo[key] = ((line.y, line.bbox.x0), line)
             entries.append(entry)
+        if len(entries) - start > 1:
+            # A centre a hair lower must not put the right part of a visual row first.
+            entries[start:] = _row_keys(entries[start:])
     entries.sort(key=_FIRST)
     return [line for _order, line in entries]
 
@@ -846,7 +909,8 @@ def paragraph_blocks(lines: Sequence[TextLine], settings: Settings) -> list[Para
         return []
     if _native is not None:
         return _native.paragraph_blocks(lines, settings.paragraph_gap_factor)
-    ordered = sorted(lines, key=lambda line: (line.y, line.bbox.x0))
+    # Top to bottom; lines of one visual row (as _get_lines keeps them) left to right.
+    ordered = _left_to_right(sorted(lines, key=lambda line: (line.y, line.bbox.x0)))
     normal_gap = max(3.0, median([max(2.0, line.bbox.height) for line in ordered])
                      * settings.paragraph_gap_factor)
     sizes = {id(line): _type_size(line) for line in ordered}

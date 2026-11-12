@@ -105,6 +105,12 @@ def test_original_math_primes_change_only_failed_zeros_without_ocr(
             expected.append(
                 (*word[:4], word[4].replace("0", "′") if contains else word[4])
             )
+        # The row-order fix reads the subscript row of Eq. (1) left to right: θs (under
+        # g, x 178) before s (after τ, x 218); the snapshot has them the other way round
+        # (centres 0.27 pt apart; docs/row-order-fix-2026-11-11.md).
+        k = next(k for k, word in enumerate(expected) if (round(word[0], 2), word[4]) == (218.4, "s"))
+        assert (round(expected[k + 1][0], 2), expected[k + 1][4]) == (177.95, "θs")
+        expected[k], expected[k + 1] = expected[k + 1], expected[k]
         assert [tuple(word[:5]) for word in words] == expected
         old_code = next(
             b["text"] for b in before["blocks"] if b["markdown"].startswith("```\n")

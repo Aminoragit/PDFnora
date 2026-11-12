@@ -84,10 +84,19 @@ def test_original_not_equal_changes_presentation_without_losing_source_glyphs(
             (4521, 4522, "≠"),
         )
         words = page.get_text("words")
-        assert words == [
+        expected = [
             (*word[:4], "x′≠" if word[4] == "x′6=" else word[4], *word[5:])
             for word in source["words"]
         ]
+        # The row-order fix reads the subscript row of Eq. (1) left to right: θs (under
+        # g, x 178) before s (after τ, x 218); the snapshot has them the other way round
+        # (centres 0.27 pt apart; docs/row-order-fix-2026-11-11.md). Block, line and
+        # word numbers follow the output position.
+        k = next(k for k, word in enumerate(expected) if (round(word[0], 2), word[4]) == (218.4, "s"))
+        assert (round(expected[k + 1][0], 2), expected[k + 1][4]) == (177.95, "θs")
+        expected[k], expected[k + 1] = ((*expected[k + 1][:5], *expected[k][5:]),
+                                        (*expected[k][:5], *expected[k + 1][5:]))
+        assert words == expected
         old_code = next(
             block["text"]
             for block in source["blocks"]

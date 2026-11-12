@@ -1181,8 +1181,52 @@ static PyObject *line_groups(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t
     return (PyObject *)runs;
 }
 
+/* Lines share a visual row when their centres differ by at most ROW_CAP points and by at
+ * most ROW_SHARE of the smaller line height: paper_columnfix._ROW_SHARE, _ROW_CAP. */
+#define ROW_SHARE 0.15
+#define ROW_CAP 0.5
+
+/* Box.height: max(0.0, y1 - y0). */
+static inline double box_height(double y0, double y1) {
+    double height = y1 - y0;
+    return 0.0 >= height ? 0.0 : height;
+}
+
+/* How far below the centre of a row's first line (height `first`) the centre of a line
+ * of height `other` may lie: min(ROW_CAP, ROW_SHARE * min(first, other)), Python's min. */
+static inline double row_limit(double first, double other) {
+    double share = ROW_SHARE * (other < first ? other : first);
+    return share < ROW_CAP ? share : ROW_CAP;
+}
+
+/* _row_keys: entries[0:m] are the lines of one text row left to right, keyed (y, x0),
+ * heights[0:m] their box heights; key each line by the first line of its visual row
+ * (_row_ends over the row in (y, x0) order). tmp holds m entries. */
+static int row_keys(SortEntry *entries, const double *heights, Py_ssize_t m, SortEntry *tmp) {
+    for (Py_ssize_t i = 0; i < m; i++) {
+        tmp[i].primary = entries[i].primary;
+        tmp[i].secondary = entries[i].secondary;
+        tmp[i].tie = i; /* the position: sorted() over range(m) is stable */
+        tmp[i].item = NULL;
+    }
+    if (sort_entries(tmp, m) < 0)
+        return -1;
+    for (Py_ssize_t start = 0, end; start < m; start = end) {
+        double top = tmp[start].primary, height = heights[tmp[start].tie];
+        for (end = start + 1; end < m; end++)
+            if (tmp[end].primary - top > row_limit(height, heights[tmp[end].tie]))
+                break;
+        for (Py_ssize_t j = start + 1; j < end; j++) {
+            entries[tmp[j].tie].primary = tmp[start].primary;
+            entries[tmp[j].tie].secondary = tmp[start].secondary;
+        }
+    }
+    return 0;
+}
+
 /* lines(rows, raw, line_gap_factor, maximum_gap, splits, gutter_gap, memo, Box, TextLine)
- * -> lines sorted by (y, x0), as _get_lines. Boxes are of the configure()d Box class. */
+ * -> lines sorted by (y, x0), each visual row of a text row together and left to right,
+ * as _get_lines. Boxes are of the configure()d Box class. */
 static PyObject *lines(PyObject *self, PyObject *args) {
     PyObject *rows, *raw, *maximum_obj, *splits_obj, *memo, *box_class, *line_type;
     double factor, gutter_gap;
@@ -1233,8 +1277,10 @@ static PyObject *lines(PyObject *self, PyObject *args) {
     /* Lines in build order with their (y, x0) sort keys; memo holds the references. */
     Py_ssize_t nfound = 0, capacity = 64;
     SortEntry *found = PyMem_Malloc(sizeof(SortEntry) * (size_t)capacity);
+    double *heights = PyMem_Malloc(sizeof(double) * (size_t)capacity); /* found's box heights */
+    SortEntry *row_order = PyMem_Malloc(sizeof(SortEntry) * (size_t)(largest + 1));
     double largest_kept = -INFINITY; /* widest gap that did not end a line */
-    if (!scratch || !cuts || !bounds || !found) {
+    if (!scratch || !cuts || !bounds || !found || !heights || !row_order) {
         PyErr_NoMemory();
         goto error;
     }
@@ -1270,6 +1316,7 @@ static PyObject *lines(PyObject *self, PyObject *args) {
                 largest_kept = gap;
         }
         cuts[ncuts] = n;
+        Py_ssize_t row_start = nfound;
         for (Py_ssize_t k = 0; k < ncuts; k++) {
             Py_ssize_t start = cuts[k], end = cuts[k + 1];
             GlyphObject *first = G(PyList_GET_ITEM(row, start));
@@ -1289,10 +1336,17 @@ static PyObject *lines(PyObject *self, PyObject *args) {
                     goto error;
                 }
                 found = grown;
+                double *taller = PyMem_Realloc(heights, sizeof(double) * (size_t)capacity);
+                if (!taller) {
+                    PyErr_NoMemory();
+                    goto error;
+                }
+                heights = taller;
             }
             found[nfound].primary = (y0 + y1) / 2; /* TextLine.y */
             found[nfound].secondary = first->x0;   /* its bbox.x0 */
             found[nfound].tie = nfound;
+            heights[nfound] = box_height(y0, y1);
             /* A contiguous slice of an x-ordered row is identified by its ends and length;
              * one int keeps the key out of the garbage collector (indices in [0, 2**21)). */
             Py_ssize_t length = end - start;
@@ -1331,6 +1385,10 @@ static PyObject *lines(PyObject *self, PyObject *args) {
                 goto error;
             found[nfound++].item = line;
         }
+        /* A centre a hair lower must not put the right part of a visual row first. */
+        if (nfound - row_start > 1 &&
+            row_keys(found + row_start, heights + row_start, nfound - row_start, row_order) < 0)
+            goto error;
     }
     if (!has_maximum && nsplits == 0) {
         /* A narrower split gap changes no line unless some kept gap exceeds it. */
@@ -1356,6 +1414,8 @@ static PyObject *lines(PyObject *self, PyObject *args) {
     PyMem_Free(cuts);
     PyMem_Free(bounds);
     PyMem_Free(found);
+    PyMem_Free(heights);
+    PyMem_Free(row_order);
     return result;
 error:
     PyMem_Free(splits);
@@ -1363,6 +1423,8 @@ error:
     PyMem_Free(cuts);
     PyMem_Free(bounds);
     PyMem_Free(found);
+    PyMem_Free(heights);
+    PyMem_Free(row_order);
     return NULL;
 }
 
@@ -1685,6 +1747,37 @@ static double line_type_size(LineInfo *info) {
     return value;
 }
 
+/* _left_to_right: order[0:n] holds the lines sorted by (y, x0) (tie: info index); read
+ * each visual row (_row_ends) left to right, stable by x0. run and moved hold n each. */
+static int left_to_right(SortEntry *order, const LineInfo *info, Py_ssize_t n, SortEntry *run,
+                         Py_ssize_t *moved) {
+    for (Py_ssize_t start = 0, end; start < n; start = end) {
+        const LineInfo *first = &info[order[start].tie];
+        double height = box_height(first->y0, first->y1);
+        for (end = start + 1; end < n; end++) {
+            const LineInfo *line = &info[order[end].tie];
+            if (line->y - first->y > row_limit(height, box_height(line->y0, line->y1)))
+                break;
+        }
+        Py_ssize_t m = end - start;
+        if (m < 2)
+            continue;
+        for (Py_ssize_t j = 0; j < m; j++) {
+            run[j].primary = info[order[start + j].tie].x0;
+            run[j].secondary = 0.0;
+            run[j].tie = j; /* sorted() keeps the (y, x0) order of equal x0 */
+            run[j].item = NULL;
+        }
+        if (sort_entries(run, m) < 0)
+            return -1;
+        for (Py_ssize_t j = 0; j < m; j++)
+            moved[j] = order[start + run[j].tie].tie;
+        for (Py_ssize_t j = 0; j < m; j++)
+            order[start + j].tie = moved[j];
+    }
+    return 0;
+}
+
 /* paragraph_blocks(lines, paragraph_gap_factor) -> list[Paragraph], as paper_columnfix. */
 static PyObject *paragraph_blocks(PyObject *self, PyObject *args) {
     PyObject *lines_obj;
@@ -1704,7 +1797,9 @@ static PyObject *paragraph_blocks(PyObject *self, PyObject *args) {
     SortEntry *order = PyMem_Malloc(sizeof(SortEntry) * ((size_t)n + 1));
     double *work = PyMem_Malloc(sizeof(double) * ((size_t)n + 1));
     Py_ssize_t *starts = PyMem_Malloc(sizeof(Py_ssize_t) * ((size_t)n + 2));
-    if (!result || !info || !order || !work || !starts) {
+    SortEntry *run = PyMem_Malloc(sizeof(SortEntry) * ((size_t)n + 1));
+    Py_ssize_t *moved = PyMem_Malloc(sizeof(Py_ssize_t) * ((size_t)n + 1));
+    if (!result || !info || !order || !work || !starts || !run || !moved) {
         PyErr_NoMemory();
         goto error;
     }
@@ -1725,7 +1820,8 @@ static PyObject *paragraph_blocks(PyObject *self, PyObject *args) {
         order[i].tie = i;
         order[i].item = NULL;
     }
-    if (sort_entries(order, n) < 0)
+    /* Top to bottom; lines of one visual row (as lines() keeps them) left to right. */
+    if (sort_entries(order, n) < 0 || left_to_right(order, info, n, run, moved) < 0)
         goto error;
     for (Py_ssize_t i = 0; i < n; i++) {
         LineInfo *line = &info[order[i].tie];
@@ -1819,6 +1915,8 @@ done:
     PyMem_Free(order);
     PyMem_Free(work);
     PyMem_Free(starts);
+    PyMem_Free(run);
+    PyMem_Free(moved);
     Py_DECREF(seq);
     return result;
 error:

@@ -42,10 +42,15 @@ def test_real_algorithm_preserves_grid_and_both_columns_without_changing_words(
         assert len(code[0].content.splitlines()) >= 20
         # A later encoding fix restores three independently confirmed sums.
         sums = {tuple(g[2:6]) for g in before["glyphs"] if g[0] in (2691, 4476, 4504)}
-        assert [tuple(word[:5]) for word in page.get_text("words")] == [
-            (*word[:4], "∑" if tuple(word[:4]) in sums else word[4])
-            for word in before["words"]
-        ]
+        expected = [(*word[:4], "∑" if tuple(word[:4]) in sums else word[4])
+                    for word in before["words"]]
+        # The row-order fix reads the subscript row of Eq. (1) left to right: θs (under
+        # g, x 178) before s (after τ, x 218); the snapshot has them the other way round
+        # (centres 0.27 pt apart; docs/row-order-fix-2026-11-11.md).
+        k = next(k for k, word in enumerate(expected) if (round(word[0], 2), word[4]) == (218.4, "s"))
+        assert (round(expected[k + 1][0], 2), expected[k + 1][4]) == (177.95, "θs")
+        expected[k], expected[k + 1] = expected[k + 1], expected[k]
+        assert [tuple(word[:5]) for word in page.get_text("words")] == expected
         blocks = list(result.blocks)
         index = blocks.index(code[0])
         assert all(block.rect.x1 < 300 for block in blocks[: index - 1])

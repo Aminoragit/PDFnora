@@ -40,6 +40,14 @@
   apart from the engine name. The manual release workflow also runs it on the
   bundled-engine wheels.
 
+- Read the fragments of one visual row left to right, in Python and C: running
+  headers such as `Bank of England … Page 4`, contents rows, table rows. On 818
+  corpus pages 396 change order only (on 38 of them paragraph breaks move with
+  the reordered fragments) and one more merges two paragraphs; text, tables,
+  page kinds and column splits are unchanged on every page. Scores of the
+  reading-order audit rose on 3 of its 21 reference pages (a fourth by 0.0002)
+  and fell on none. [Details](docs/row-order-fix-2026-11-11.md).
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

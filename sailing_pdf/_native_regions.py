@@ -22,6 +22,7 @@ MAX_CUT_DEPTH = 32
 # Lines in one region cut; larger pages keep their previous order.
 MAX_CUT_LINES = 4_000
 _NUMBER = re.compile(r'^[+\-\u2212]?[0-9]+(?:\.[0-9]+)?$')
+_LETTER = re.compile(r'[A-Za-z\u00c0-\u024f\u0370-\u052f\u3041-\u30ff\u3400-\u9fff\uac00-\ud7a3]')
 
 
 def has_numeric_axis(side):
@@ -260,7 +261,7 @@ def cut(lines, accept, *, headings=False, heading_share=.68, guides=()) -> list[
                 for side, other in ((left, right), (right, left)):
                     edge = max(l.bbox.y1 for l in other)
                     notes = [l for l in side if l.bbox.y0 > edge
-                             and sum(c.isalpha() for c in l.text) >= 8
+                             and len(_LETTER.findall(l.text)) >= 8
                              and not any('0' <= c <= '9' for c in l.text)]
                     if len(notes) == 1:
                         trailing.extend(notes)
@@ -323,7 +324,7 @@ def panel_evidence(left, right, gap):
             return False
         numeric = [l for l in side if len(l.text) <= 32
                    and any('0' <= c <= '9' for c in l.text)
-                   and sum(c.isalpha() for c in l.text) <= 6]
+                   and len(_LETTER.findall(l.text)) <= 6]
         if len(numeric) < 3 or not has_numeric_axis(side):
             return False
         top = min(l.y for l in side)
@@ -334,7 +335,7 @@ def panel_evidence(left, right, gap):
                    for l in side)
     def prose(side):
         long = [l for l in side if len(l.text.split()) >= 4
-                and sum(c.isalpha() for c in l.text) >= 15]
+                and len(_LETTER.findall(l.text)) >= 15]
         return len(long) >= 3 and len(long) * 2 >= len(side)
 
     a, b = panel(left), panel(right)

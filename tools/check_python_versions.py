@@ -364,7 +364,7 @@ def groups(values: dict[str, str | None]) -> list[list[str]]:
 
 
 def compare(targets: list[dict], reports: dict, documents: list[str],
-            modes: list[str]) -> tuple[list[str], bool]:
+            modes: list[str], *, workers: bool = True) -> tuple[list[str], bool]:
     lines, ok = [], True
     for target in targets:
         native, pure = reports[target["label"], "native"], reports[target["label"], "pure"]
@@ -377,7 +377,7 @@ def compare(targets: list[dict], reports: dict, documents: list[str],
     if ok:
         lines.append("  native == pure-Python on every interpreter and document")
     for mode in modes:
-        for name in documents + ["workers"]:
+        for name in documents + (["workers"] if workers else []):
             values = {}
             for target in targets:
                 report = reports[target["label"], mode]
@@ -417,6 +417,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dump", help="directory for the canonical JSON of every result")
     parser.add_argument("--tesseract", default="auto",
                         help="Settings.tesseract_command for OCR pages (default: auto)")
+    parser.add_argument("--skip-workers", action="store_true",
+                        help="reuse existing worker evidence and compare selected layouts only")
     parser.add_argument("--json", help="write the full report to this file")
     parser.add_argument("--jobs", type=int, default=3, help="interpreters checked at once")
     parser.add_argument("--timeout", type=float, default=1800, help="seconds per child")
@@ -451,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
     documents += [parse_pdf(spec) for spec in args.pdf]
     job = {"repo": None if args.installed else str(ROOT), "documents": documents,
            "compile": [] if args.installed else [str(ROOT / d) for d in SOURCE_DIRS if (ROOT / d).is_dir()],
-           "workers": True, "dump": str(Path(args.dump).resolve()) if args.dump else None,
+           "workers": not args.skip_workers, "dump": str(Path(args.dump).resolve()) if args.dump else None,
            "tesseract": args.tesseract}
     run_modes = [mode for mode in MODES if mode in modes]
     if "pure" not in run_modes:
@@ -505,7 +507,8 @@ def main(argv: list[str] | None = None) -> int:
         if interpreter.get("free_threaded") and reports[target["label"], "native"].get("gil_after_import"):
             print(f"  {'':8} free-threaded build: importing sailing_pdf turned the GIL on "
                   "(the native core does not declare Py_mod_gil)")
-    lines, same = compare(targets, reports, [spec["name"] for spec in documents], run_modes)
+    lines, same = compare(targets, reports, [spec["name"] for spec in documents], run_modes,
+                          workers=not args.skip_workers)
     print("\ncomparisons:")
     print("\n".join(lines))
     ok = ok and same

@@ -280,7 +280,7 @@ OCR은 쪽 단위로 처리하고 이미지·버퍼는 사용 후 닫습니다. 
 확인한 경우에만 짧은 도식 기호 오독을 제거하며 `ocr_graphic_fragment_removed`를 남깁니다.
 
 - OCR: `ocr_applied`, `ocr_unavailable`, `ocr_failed`, `ocr_timeout`, `ocr_no_text`,
-  `ocr_low_confidence`, `ocr_pixel_limit_exceeded`, `ocr_low_resolution`, `ocr_upscaled`,
+  `ocr_low_confidence`, `ocr_pixel_limit_exceeded`, `ocr_low_resolution`, `ocr_upscaled`, `ocr_noise_words_removed`,
   `ocr_object_limit_exceeded`, `ocr_object_scan_failed`, `ocr_orientation_uncertain`.
   방향 불확실 경고는 옆으로 길게 인식된 단어 좌표를 감지한 것이며, 자동 방향 복원이나
   모든 회전 오류 탐지를 보장하지 않습니다. 높은 평균 신뢰도에서도 본문·순서 오류가

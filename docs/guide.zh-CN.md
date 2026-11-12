@@ -75,6 +75,7 @@ CPython 3.10–3.15 运行同一套代码和 API，无需按版本配置。发�
 
 - import 时选择引擎（内置引擎，没有则用 pypdfium2）并加载 C 核心；C 核心无法加载时，运行结果相同的纯 Python 代码。结果见 `sailing_pdf.engine_info()` 的 `engine`、`bundled_engine`、`text_only_parsing`、`native_core`。
 - OCR 运行时在首次 OCR 时选择：在单独进程中使用 pip 安装的 tesserocr；无法加载时改用已安装的 `tesseract` 可执行文件，并记录 `ocr_runtime_fallback` 警告。`engine_info()` 不显示 OCR 运行时。
+- `ocr_noise_words_removed` 表示页面排除了经装饰条纹、字符形状或与原有文本遮罩的重叠判定为噪声的 OCR 词项。
 - free-threaded 构建（3.13t 及以后）不接受 abi3 wheel，也不加载 abi3 C 核心：从源码安装并使用 pypdfium2 引擎，由纯 Python 路径在关闭 GIL 的情况下给出相同结果。有编译器时，源码安装会为该构建编译 C 核心；结果相同，但导入时会重新启用 GIL（RuntimeWarning）。
 - 以下环境没有 tesserocr 2.12.0 的 wheel：Windows ARM64、macOS 14 及更早版本、glibc 低于 2.27、musllinux aarch64、free-threaded 3.13t。在这些环境中 pip 会从源码构建 tesserocr，缺少 Tesseract、Leptonica 开发文件和编译器时安装失败。
 - 六个版本的结果相同（2026-11-11 比较的文档逐字节一致，[检查记录](python-versions-2026-11-11.md)）。设计上保留的差异：晚于解释器 Unicode 版本才分配的字符被视为不可打印而丢弃；OCR 文本取决于 Tesseract 构建。

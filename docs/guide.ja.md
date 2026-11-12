@@ -75,6 +75,7 @@ CPython 3.10–3.15 は同じコードと API で動作し、バージョンご�
 
 - import 時にエンジン（内蔵エンジン、なければ pypdfium2）を選び、C コアを読み込みます。C コアを読み込めない場合は同じ結果の純 Python コードで動作します。結果は `sailing_pdf.engine_info()` の `engine`・`bundled_engine`・`text_only_parsing`・`native_core` に表れます。
 - OCR ランタイムは最初の OCR 時に選びます。pip で入れた tesserocr を別プロセスで使い、読み込めなければインストール済みの `tesseract` 実行ファイルで代替して `ocr_runtime_fallback` 警告を残します。`engine_info()` には表れません。
+- `ocr_noise_words_removed` は、装飾の縞、文字の形、または既存テキストのマスクとの重なりから誤認識と判断した OCR 語を除外したことを示します。
 - free-threaded ビルド（3.13t 以降）は abi3 wheel を受け付けず、abi3 の C コアも読み込みません。ソースからインストールして pypdfium2 エンジンを使い、純 Python の経路が GIL なしで同じ結果を返します。コンパイラがあればソースインストールがそのビルド用の C コアを作りますが、結果は同じでも import 時に GIL を再び有効にします（RuntimeWarning）。
 - tesserocr 2.12.0 の wheel がない環境: Windows ARM64、macOS 14 以前、glibc 2.27 未満、musllinux aarch64、free-threaded 3.13t。ここでは pip が tesserocr をソースからビルドするため、Tesseract・Leptonica の開発ファイルとコンパイラがないとインストールに失敗します。
 - 結果は 6 つのバージョンで同じです（2026-11-11 に比較した文書でバイト単位まで一致、[確認記録](python-versions-2026-11-11.md)）。設計上残る差: インタープリターの Unicode バージョンより後に割り当てられた文字は表示できない文字として除外され、OCR テキストは Tesseract のビルドによって変わります。

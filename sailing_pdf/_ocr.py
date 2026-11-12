@@ -550,6 +550,8 @@ def recover(page, layout, glyphs, settings, memo):
         extra = (warning,) if warning and warning not in layout.warnings else ()
         if memo.get('ocr_runtime_fallback') and 'ocr_runtime_fallback' not in layout.warnings:
             extra = (*extra, 'ocr_runtime_fallback')
+        if memo.get('ocr_noise_removed'):
+            extra = (*extra, 'ocr_noise_words_removed')
         result = replace(layout, warnings=(*layout.warnings, *extra, code))
         if memo.get("ocr_source_dpi", 300) < 120:
             result = replace(result, warnings=(*result.warnings, "ocr_low_resolution"))
@@ -829,6 +831,16 @@ def recover(page, layout, glyphs, settings, memo):
         from ._ocr_geometry import to_source
         lines = to_source(lines, frame)
         memo['ocr_frame'] = frame
+    from ._ocr_noise import rejected, without_words
+    removed = rejected(lines, glyphs, masked=settings.ocr != 'force')
+    if removed:
+        memo['ocr_noise_removed'] = tuple(
+            (word.text, word.bbox, getattr(word, 'confidence', None), removed[id(word)])
+            for line in lines for word in line.words if id(word) in removed
+        )
+        lines = without_words(lines, removed)
+        if not lines:
+            return failed('ocr_no_text')
     memo["ocr_lines"] = (lines, confidence)
     return _compose(page, layout, settings, memo, lines, confidence)
 
@@ -956,6 +968,8 @@ def _compose(page, layout, settings, memo, lines, confidence):
         warnings.append("ocr_runtime_fallback")
     warnings.extend(memo.get("ocr_refinement_warnings", ()))
     warnings.extend(memo.get('ocr_geometry_warnings', ()))
+    if memo.get('ocr_noise_removed'):
+        warnings.append('ocr_noise_words_removed')
     probe_warning = memo.get('ocr_probe_warning')
     if probe_warning and probe_warning not in warnings:
         warnings.append(probe_warning)

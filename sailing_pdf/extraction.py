@@ -1337,28 +1337,41 @@ def _worker_result(output: bytes, settings=None, *, dpi=96, expected_pages=None)
         raise ValueError("worker_result_invalid")
 
 
+# How _worker.main's compact JSON starts on success. JSON whitespace is allowed, so an
+# equivalent report is never taken for a failure; anything else is checked in full later.
+_REPORTED_OK = re.compile(rb'\s*\{\s*"status"\s*:\s*"ok"\s*,')
+
+
 class _WorkerOutputs:
     """Reads the workers' results side by side against one byte budget for all of them.
 
     The shared budget bounds JSON result bytes and small per-worker envelopes;
-    past it every worker is stopped instead of buffering without bound.
+    past it every worker is stopped instead of buffering without bound. The first
+    complete output that is not a success report (``failed``) stops them as well:
+    its error decides the call, so the other workers' pages are no longer needed.
     """
 
     def __init__(self, processes: list, limit: int):
         self.processes, self.limit = processes, limit
         self.size = 0
         self.exceeded = False
+        self.stopped = False
+        self.failed = None
         self._lock = threading.Lock()
         self._stop_lock = threading.Lock()
         self.jobs = []
         self.own_groups = set()
 
-    def exchange(self, process, job: bytes) -> bytes:
-        """Send ``job`` to one worker and return all it writes back (empty once stopped)."""
+    def exchange(self, process, job) -> bytes:
+        """Send ``job`` (bytes, or buffers sent one after another) to one worker and
+        return all it writes back (nothing once the shared limit is passed)."""
         def send():
             try:
                 with process.stdin:
-                    process.stdin.write(job)
+                    for piece in (job,) if isinstance(job, (bytes, bytearray, memoryview)) else job:
+                        view = memoryview(piece)  # Slices of shared input are not copies.
+                        for start in range(0, len(view), 1 << 20):
+                            process.stdin.write(view[start:start + (1 << 20)])
             except OSError:
                 pass  # A closed input pipe is reported by the worker's output.
 
@@ -1377,13 +1390,24 @@ class _WorkerOutputs:
                     if exceeded:
                         return b""
                     chunks.append(chunk)
+                output = b"".join(chunks)
+                with self._lock:
+                    # Output cut off by a stop, or past the shared limit, is not a failure
+                    # of this worker's own.
+                    first = (self.failed is None and not (self.stopped or self.exceeded)
+                             and not _REPORTED_OK.match(output))
+                    if first:
+                        self.failed = process
+                if first:
+                    self.stop()
                 sent.result()
-                return b"".join(chunks)
+                return output
             except BaseException:
                 self.stop()  # Unblock a writer before joining its executor.
                 raise
 
     def stop(self) -> None:
+        self.stopped = True  # Set before any kill: output cut off from here on is no failure.
         with self._stop_lock:
             for job in self.jobs:
                 job.close()  # Descendants may outlive an already-exited worker.
@@ -1413,59 +1437,105 @@ def _adopt_unreported(assets: _Assets) -> None:
     assets.created.extend(found)
 
 
+def _time_left(deadline: float | None) -> float | None:
+    """Seconds left of the shared worker deadline; ``worker_timeout`` once it has passed."""
+    if deadline is None:
+        return None
+    value = deadline - time.monotonic()
+    if value <= 0:
+        raise TimeoutError("worker_timeout")
+    return value
+
+
+def _spill(data, target: Path, check: Callable[[], object]) -> Path:
+    """Write in-memory PDF bytes once to the new file ``target`` in 1 MiB slices of one
+    view, calling ``check`` (a deadline) before each; a failed copy is removed again."""
+    view = memoryview(data).cast("B")
+    stream = target.open("xb")  # A file already there is neither written nor removed.
+    try:
+        with stream:
+            for start in range(0, len(view), 1 << 20):
+                check()
+                stream.write(view[start:start + (1 << 20)])
+    except BaseException:
+        try:
+            target.unlink(missing_ok=True)
+        except OSError:
+            pass  # Its private directory is removed later; report the original error.
+        raise
+    return target
+
+
 def _run_workers(document: Document, workers: int, dpi: int, assets: _Assets | None,
                  render_pages: bool, extract_images: bool, tables: bool) -> list[PageResult]:
-    """Share cumulative export reservations for the whole worker lifetime."""
+    """Share one deadline, one copy of in-memory input and cumulative export reservations
+    for the whole worker lifetime, in a private directory removed again on every exit."""
     deadline = (time.monotonic() + document.settings.worker_timeout
                 if document.settings.worker_timeout is not None else None)
-    if assets is None:
-        return _run_worker_group(document, workers, dpi, assets, render_pages, extract_images,
-                                 tables, deadline=deadline)
-    from ._asset_budget import SharedAssetBudget
+    with tempfile.TemporaryDirectory(prefix="sailing-pdf-workers-",
+                                     ignore_cleanup_errors=True) as directory:
+        source = document._source
+        if not isinstance(source, Path):
+            # One file the workers read lazily, not a pickled copy per worker (held by the
+            # parent and each worker at once). Writing it counts against worker_timeout.
+            try:
+                source = _spill(source, Path(directory) / "input.pdf", lambda: _time_left(deadline))
+            except TimeoutError:
+                raise
+            except OSError:
+                pass  # A full temporary disk: the bytes follow each worker's job instead.
+        budget_path = None
+        if assets is not None:
+            from ._asset_budget import SharedAssetBudget
 
-    with tempfile.TemporaryDirectory(prefix="sailing-pdf-budget-") as directory:
-        budget_path = Path(directory) / "assets.sqlite"
-        SharedAssetBudget.create(budget_path, pixels=assets.settings.max_total_pixels - assets.pixels,
-                                 images=assets.settings.max_images - assets.images)
+            budget_path = Path(directory) / "assets.sqlite"
+            SharedAssetBudget.create(budget_path, pixels=assets.settings.max_total_pixels - assets.pixels,
+                                     images=assets.settings.max_images - assets.images)
         return _run_worker_group(document, workers, dpi, assets, render_pages, extract_images,
-                                 tables, deadline=deadline, budget_path=budget_path)
+                                 tables, deadline=deadline, budget_path=budget_path, source=source)
 
 
 def _run_worker_group(document: Document, workers: int, dpi: int, assets: _Assets | None,
                       render_pages: bool, extract_images: bool, tables: bool, *,
-                      deadline=None, budget_path=None) -> list[PageResult]:
+                      deadline=None, budget_path=None, source=None) -> list[PageResult]:
     """Extract pages in ``workers`` processes, each with its own PDFium instance.
 
-    Pages are dealt round-robin for balance. Workers write assets straight into
-    the output directory; the parent adopts their files for cleanup and applies
-    the document-wide image and pixel budgets. Workers that time out, are
-    interrupted or send more than ``max_json_bytes`` are stopped and their files removed.
+    Pages are dealt round-robin for balance. ``source`` (by default the document's) is
+    a path the workers open, or bytes that follow each worker's job on its input pipe.
+    Workers write assets straight into the output directory; the parent adopts their
+    files for cleanup and applies the document-wide image and pixel budgets. Workers
+    that time out, are interrupted or send more than ``max_json_bytes`` are stopped and
+    their files removed; so are all of them once one fails, and its error is raised.
     """
     count = len(document)
 
     def remaining():
-        if deadline is None:
-            return None
-        value = deadline - time.monotonic()
-        if value <= 0:
-            raise TimeoutError("worker_timeout")
-        return value
+        return _time_left(deadline)
     # Import this very copy of the package (also when run from a source tree),
     # without moving an installed site-packages ahead of the standard library.
     launcher = ("import sys\nroot = {!r}\nif root not in sys.path:\n    sys.path.insert(0, root)\n"
                 "from sailing_pdf._worker import main\nmain()\n"
                 ).format(str(Path(__file__).resolve().parent.parent))
-    jobs = [pickle.dumps({"source": document._source, "password": document._password,
+    source = document._source if source is None else source
+    if isinstance(source, Path):
+        view, handoff = None, {"source": source}
+    else:  # One view written to each worker in turn: no copy of the PDF per worker.
+        view = memoryview(source).cast("B")
+        handoff = {"source": None, "source_size": len(view)}
+    jobs = [pickle.dumps({**handoff, "password": document._password,
                           "settings": document.settings, "pages": list(range(k, count, workers)),
                           "dpi": dpi, "render_pages": render_pages,
                           "extract_images": extract_images, "tables": tables,
                           "asset_budget": budget_path, "deadline": deadline,
                           "directory": assets.directory if assets is not None else None})
             for k in range(workers)]
+    if view is not None:
+        jobs = [(job, view) for job in jobs]
     processes = []
     reader = _WorkerOutputs(processes, document.settings.max_json_bytes + 4096 * workers)
     pool = None
     completed = False
+    report = None  # the output of the worker whose failure stopped the others
     try:
         own_group = os.name != "nt" and os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp())
         for _ in jobs:
@@ -1486,13 +1556,17 @@ def _run_worker_group(document: Document, workers: int, dpi: int, assets: _Asset
         # All workers start together: one deadline.
         if wait(futures, timeout=remaining()).not_done:
             raise TimeoutError("worker_timeout")
-        outputs = [future.result() for future in futures]
-        for process in processes:
-            try:
-                process.wait(timeout=remaining())
-            except subprocess.TimeoutExpired:
-                raise TimeoutError("worker_timeout") from None
-        completed = not reader.exceeded
+        if reader.failed is not None:
+            # The others were stopped, mid-page: only the failed worker's report counts.
+            report = futures[processes.index(reader.failed)].result()
+        else:
+            outputs = [future.result() for future in futures]
+            for process in processes:
+                try:
+                    process.wait(timeout=remaining())
+                except subprocess.TimeoutExpired:
+                    raise TimeoutError("worker_timeout") from None
+            completed = not reader.exceeded
     finally:
         # Also close descendant lifetime boundaries on normal worker exit.
         reader.stop()
@@ -1504,6 +1578,13 @@ def _run_worker_group(document: Document, workers: int, dpi: int, assets: _Asset
             process.stdout.close()
         if not completed and assets is not None:
             _adopt_unreported(assets)
+    if report is not None:
+        # A complete error report counts even if the stop then cut that worker's exit short.
+        try:
+            status, value = _worker_result(report, document.settings, dpi=dpi)
+        except Exception:
+            status, value = "error", RuntimeError("worker_process_failed")
+        raise value if status == "error" else RuntimeError("worker_process_failed")
     if reader.exceeded:
         raise ValueError("output_limit_exceeded")
     pages: list[PageResult] = []
@@ -1543,6 +1624,24 @@ def _run_worker_group(document: Document, workers: int, dpi: int, assets: _Asset
     return pages
 
 
+def _check_render_pixels(document: Document, dpi: int) -> None:
+    """``total_pixel_limit_exceeded`` before any output exists when the page renders
+    alone pass the budget. Sizes come from the page tree, without parsing any content;
+    pages extract_page leaves unrendered (unloadable, without area, over
+    ``max_page_pixels``) are not counted."""
+    settings, total = document.settings, 0
+    for index in range(len(document)):
+        try:
+            width, height = pixel_size(document._pdf.get_page_size(index), dpi, settings,
+                                       enforce_limit=False)
+        except (PdfiumError, ValueError):  # page_load_failed, invalid_page_size
+            continue
+        if width * height <= settings.max_page_pixels:
+            total += width * height
+            if total > settings.max_total_pixels:
+                raise ValueError("total_pixel_limit_exceeded")
+
+
 @serialized
 def extract_document(document: Document, output_dir: str | Path | None = None, *, dpi: int = 96,
                      render_pages: bool = True, extract_images: bool = True,
@@ -1553,6 +1652,8 @@ def extract_document(document: Document, output_dir: str | Path | None = None, *
         raise ValueError("invalid_workers")
     # Validate before creating any output, including for an empty document.
     pixel_size((1.0, 1.0), dpi, document.settings)
+    if output_dir is not None and render_pages:
+        _check_render_pixels(document, dpi)
     directory = None
     assets = None
     created_directories: list[Path] = []  # deepest first

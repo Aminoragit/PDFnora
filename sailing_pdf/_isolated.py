@@ -156,10 +156,11 @@ def extract_isolated(source, output_dir=None, *, dpi=96, password="", settings=N
     PDF parsing/rendering and OCR stay in a disposable process tree. Windows uses
     an aggregate-memory Job Object; POSIX uses RLIMIT_AS per process and RLIMIT_CPU.
     This provides fault/resource containment, not filesystem or network sandboxing.
+    In-memory input is written once to a private temporary file the child reads.
     Parent input/serialization/publication check the same deadline between steps;
     a currently running caller stream/file operation is not forcibly interrupted.
     """
-    from .extraction import _json_pieces, pixel_size
+    from .extraction import _json_pieces, _spill, pixel_size
     settings = settings or Settings()
     deadline = time.monotonic() + settings.isolation_timeout
     pixel_size((1.0, 1.0), dpi, settings)
@@ -183,7 +184,16 @@ def extract_isolated(source, output_dir=None, *, dpi=96, password="", settings=N
                     settings.isolation_memory_mb, settings.isolation_timeout)
     with tempfile.TemporaryDirectory(prefix="sailing-pdf-") as temporary:
         _remaining(deadline)
-        staging = Path(temporary)
+        if not isinstance(source, Path):
+            # The memory-limited child then reads a private file lazily instead of
+            # unpickling a whole copy of the bytes.
+            try:
+                source = _spill(source, Path(temporary) / "input.pdf", lambda: _remaining(deadline))
+            except TimeoutError:
+                raise
+            except OSError:
+                pass  # A full temporary disk: send the bytes with the job.
+        staging = Path(temporary) / "output"  # Created by the child's export.
         job = {"source": source, "output_dir": staging if output_dir is not None else None,
                "settings": settings, "dpi": dpi, "password": password,
                "render_pages": render_pages, "extract_images": extract_images,

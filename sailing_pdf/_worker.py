@@ -4,7 +4,9 @@
 Started as ``python -m sailing_pdf._worker`` rather than through
 multiprocessing, so callers need no ``if __name__ == "__main__":`` guard. The
 job (including any password) arrives on stdin and the JSON result leaves on
-stdout; both pipes belong to the parent process only. The parent rebuilds only
+stdout; both pipes belong to the parent process only. In-memory input comes as
+a private file the parent wrote once for all workers, or, when it could not,
+as ``source_size`` raw bytes right after the pickled job. The parent rebuilds only
 sailing_pdf's result classes from it, and errors travel as plain (kind, message)
 strings rather than exception objects.
 """
@@ -65,6 +67,11 @@ def main() -> None:
         from .extraction import DocumentResult, ENGINE_VERSION
 
         job = pickle.load(sys.stdin.buffer)  # Trusted parent input only.
+        if job["source"] is None:
+            # pickle.load stops right after the job, where the PDF bytes start.
+            job["source"] = sys.stdin.buffer.read(job["source_size"])
+            if len(job["source"]) != job["source_size"]:
+                raise RuntimeError("worker_process_failed")
         pages, created, pixels, images = run(job)
         result = DocumentResult(job["dpi"], tuple(pages), ENGINE_VERSION)
         payload = ('{"status":"ok","result":' + result.to_json(

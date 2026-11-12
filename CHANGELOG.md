@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Give parallel workers in-memory input (bytes, streams) as one private
+  temporary file that every worker reads lazily, instead of a pickled copy per
+  worker; if the temporary directory is unusable, stream the bytes after each
+  job header from one shared view. Isolated extraction spills in-memory input
+  the same way, so the memory-limited child reads it lazily. kdi-outlook as
+  bytes (22.4 MiB, workers=4, OCR off): bytes written to worker stdins
+  93,897,138 to 4,390, peak process-tree RSS 446 MiB to 267 MiB.
+
+- Stop the other workers at the first worker failure and raise that worker's
+  own error. Before, every worker ran to the end and the lowest-index failure
+  won; a fake 10 s case now returns in 0.19 s.
+
+- Fail exports whose page renders alone exceed `max_total_pixels` with
+  `total_pixel_limit_exceeded` before any output or page work, using page-tree
+  sizes (6.4 ms for a 181-page document). This error now comes before output
+  directory errors.
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

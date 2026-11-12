@@ -14,6 +14,7 @@ def filter_edges(page, glyphs, horizontal, vertical, visible, size):
     A skipped optional check leaves the original rules intact.
     """
     from ._engine import pdfium_raw as raw
+    from ._native_visibility import _Narrow
     from .tables import _matrix, _segments
     from .paper_columnfix import multiply
     count = raw.FPDFPage_CountObjects(page.raw)
@@ -27,12 +28,17 @@ def filter_edges(page, glyphs, horizontal, vertical, visible, size):
         return horizontal, vertical
     removed_h, removed_v, candidates = Counter(), Counter(), 0
     fill, stroke = ctypes.c_int(), ctypes.c_int()
+    narrow = _Narrow(visible)
     for index in range(count):
         obj = raw.FPDFPage_GetObject(page.raw, index)
         if not obj or raw.FPDFPageObj_GetType(obj) != raw.FPDF_PAGEOBJ_PATH:
             continue
         if (raw.FPDFPath_CountSegments(obj) != 5
                 or not raw.FPDFPath_GetDrawMode(obj, fill, stroke) or not fill.value or stroke.value):
+            continue
+        # Edge positions lie within the points' box, so a provably narrower path
+        # fails the size test below; skip reading its segments.
+        if narrow(obj, width * .3, height * .3, unstroked=True):
             continue
         matrix = _matrix(obj)
         if matrix is None:

@@ -7,7 +7,7 @@ import math
 import time
 
 from ._engine import PdfiumError, pdfium_raw as raw
-from .paper_columnfix import Box, apply_rect, multiply, page_size, visible_matrix
+from .paper_columnfix import Box, apply_rect, multiply, page_size, plain_sum, visible_matrix
 
 
 def might_need_full_page(glyphs, height):
@@ -57,6 +57,64 @@ def needs_geometry(page, glyphs, layout=None, *, prepared=None):
 
 def _key(handle):
     return ctypes.cast(handle, ctypes.c_void_p).value
+
+
+def _addresses(function):
+    """``function`` with a plain address (or None) result: no pointer object or cast per call."""
+    if not isinstance(function, ctypes._CFuncPtr):
+        return lambda *args: _key(function(*args))  # a patched Python callable
+    copy = type(function)(ctypes.cast(function, ctypes.c_void_p).value)
+    copy.argtypes, copy.restype = function.argtypes, ctypes.c_void_p
+    return copy
+
+
+class _Narrow:
+    """Prove from one bounds query that a top-level path is too small for a size test.
+
+    Its segment reads would then end in a rejection anyway. For an unstroked path,
+    PDFium's bounds are the box of its points transformed by its matrix
+    (CPDF_PathObject::CalcBoundingBox), so they contain every point; clipping
+    affects neither, and callers never ask Form XObject children. The bounds are
+    float32 sums: with at most one non-zero entry per matrix row, each is
+    fl(fl(p) + e) for one product p, off by at most about 2**-24 * (2|bound| + |e|).
+    The margin is over eight times the resulting error of each extent, carried
+    through the visible matrix, plus 0.01 pt for double rounding, so the readers'
+    own box stays below the limit. Strokes (bounds then follow the line width),
+    other matrices, failed queries, NaN and infinity return False: the caller reads
+    the segments as before.
+    """
+
+    def __init__(self, visible):
+        a, b, c, d, e, f = visible
+        self.linear = abs(a), abs(b), abs(c), abs(d)
+        self.scale, self.offset = plain_sum(self.linear), abs(e) + abs(f)
+        self.bounds = [ctypes.c_float() for _ in range(4)]
+        self.fill, self.stroke, self.matrix = ctypes.c_int(), ctypes.c_int(), raw.FS_MATRIX()
+
+    def __call__(self, handle, width, height, unstroked=False):
+        """True only if every point of the path spans less than ``width`` or ``height``.
+
+        ``unstroked``: the caller has already read a draw mode without a stroke.
+        """
+        bounds = self.bounds
+        if not raw.FPDFPageObj_GetBounds(handle, *bounds):
+            return False
+        left, bottom, right, top = bounds[0].value, bounds[1].value, bounds[2].value, bounds[3].value
+        # The visible extents of the bounds box, as apply_rect would give them.
+        a, b, c, d = self.linear
+        across, up = abs(right - left), abs(top - bottom)
+        across, up = a * across + c * up, b * across + d * up
+        if not (across < width or up < height):
+            return False
+        if not unstroked and (not raw.FPDFPath_GetDrawMode(handle, self.fill, self.stroke) or self.stroke.value):
+            return False
+        matrix = self.matrix
+        if (not raw.FPDFPageObj_GetMatrix(handle, matrix)
+                or not ((matrix.a == 0 or matrix.c == 0) and (matrix.b == 0 or matrix.d == 0))):
+            return False
+        margin = .01 + 1e-6 * (self.offset + self.scale * (
+            abs(left) + abs(bottom) + abs(right) + abs(top) + abs(matrix.e) + abs(matrix.f)))
+        return across < width - margin or up < height - margin
 
 
 def _rectangle(handle, visible):
@@ -112,6 +170,7 @@ def _covers(page, image_limit=8_000_000):
         return None
     rectangles, texts, segments = [], {}, 0
     visible = visible_matrix(page)
+    narrow = _Narrow(visible)
     for order in range(count):
         handle = raw.FPDFPage_GetObject(page.raw, order)
         kind = raw.FPDFPageObj_GetType(handle)
@@ -125,10 +184,12 @@ def _covers(page, image_limit=8_000_000):
                     or width.value * height.value > image_limit):
                 return None
         elif kind == raw.FPDF_PAGEOBJ_PATH:
-            segments += max(0, raw.FPDFPath_CountSegments(handle))
+            n = max(0, raw.FPDFPath_CountSegments(handle))
+            segments += n
             if segments > 250000:
                 return None
-            if texts:
+            # _rectangle returns None for other segment counts and boxes under 2 x 2 pt.
+            if texts and n in (4, 5) and not narrow(handle, 2, 2):
                 rectangle = _rectangle(handle, visible)
                 if rectangle is not None:
                     rectangles.append((*rectangle, order))
@@ -319,23 +380,30 @@ def _covered_glyphs(page, prepared, settings, memo, renders=None):
         textpage = page.get_textpage()
         candidates = []
         matrix = visible_matrix(page)
+        # A cover qualifies only when painted after the glyph's object (order > rank),
+        # so glyphs at or after the last cover need no box. Plain object addresses and
+        # reused box values replace a pointer object, a cast and four buffers per glyph.
+        last = max(order for _cover, _color, order in covers)
+        get_object, get_box, rank_of = _addresses(raw.FPDFText_GetTextObject), raw.FPDFText_GetCharBox, texts.get
+        values = [ctypes.c_double() for _ in range(4)]
+        refs, (left, right, bottom, top) = [ctypes.byref(value) for value in values], values
+        isfinite, text_raw = math.isfinite, textpage.raw
         for glyph in glyphs:
-            obj = raw.FPDFText_GetTextObject(textpage.raw, glyph.index)
-            rank = texts.get(_key(obj))
-            if rank is None:
+            index = glyph.index
+            rank = rank_of(get_object(text_raw, index))
+            if rank is None or rank >= last or not get_box(text_raw, index, *refs):
                 continue
-            left, right, bottom, top = (ctypes.c_double() for _ in range(4))
-            if not raw.FPDFText_GetCharBox(textpage.raw, glyph.index, ctypes.byref(left), ctypes.byref(right),
-                                         ctypes.byref(bottom), ctypes.byref(top)):
-                continue
-            box = Box(*apply_rect(matrix, (left.value, bottom.value, right.value, top.value)))
-            if not all(math.isfinite(v) for v in (box.x0, box.y0, box.x1, box.y1)) or box.width <= 0 or box.height <= 0:
+            x0, y0, x1, y1 = apply_rect(matrix, (left.value, bottom.value, right.value, top.value))
+            # Box.width / height <= 0 is x1 - x0 <= 0 for these finite values.
+            if (not (isfinite(x0) and isfinite(y0) and isfinite(x1) and isfinite(y1))
+                    or x1 - x0 <= 0 or y1 - y0 <= 0):
                 continue
             owner = next((color for cover, color, order in covers if order > rank
-                          and cover.x0 + .1 <= box.x0 and box.x1 <= cover.x1 - .1
-                          and cover.y0 + .1 <= box.y0 and box.y1 <= cover.y1 - .1), None)
+                          and cover.x0 + .1 <= x0 and x1 <= cover.x1 - .1
+                          and cover.y0 + .1 <= y0 and y1 <= cover.y1 - .1), None)
             if owner is not None:
-                candidates.append((glyph, box, owner, obj))
+                obj = raw.FPDFText_GetTextObject(text_raw, index)
+                candidates.append((glyph, Box(x0, y0, x1, y1), owner, obj))
                 if len(candidates) > 64:
                     memo['native_visibility_warnings'] = ('native_visibility_limit_exceeded',)
                     return prepared

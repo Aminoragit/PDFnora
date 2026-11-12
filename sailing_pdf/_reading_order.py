@@ -110,16 +110,20 @@ def clean_glyphs(glyphs, *, page=None, chars=(), cluster_metadata=None):
 def _clean_nearby(glyphs, clusters=None):
     cells, kept, duplicates, overlap = {}, [], 0, False
     budget = MAX_GLYPH_COMPARISONS
+    get, empty = cells.get, ()
     for glyph in glyphs:
         x, y = round(glyph.x0), round(glyph.y0)
-        buckets = [cells.get((x + dx, y + dy), ())
-                   for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
-        budget -= sum(len(bucket) for bucket in buckets)
+        # The 3x3 neighbor cells, dx outer and dy inner, in one flat list built
+        # without per-glyph generators; len(near) is the sum of their sizes.
+        xm, xp, ym, yp, here = x - 1, x + 1, y - 1, y + 1, get((x, y))
+        near = [*get((xm, ym), empty), *get((xm, y), empty), *get((xm, yp), empty),
+                *get((x, ym), empty), *(here or empty), *get((x, yp), empty),
+                *get((xp, ym), empty), *get((xp, y), empty), *get((xp, yp), empty)]
+        budget -= len(near)
         if budget < 0:
             # Bound cumulative neighborhood work on dense overlapping glyphs.
             # Preserve the input and flag the ambiguous overlap.
             return glyphs, 0, True
-        near = [other for bucket in buckets for other in bucket]
         duplicate = False
         for other in near:
             if max(abs(glyph.x0 - other.x0), abs(glyph.y0 - other.y0),
@@ -138,9 +142,11 @@ def _clean_nearby(glyphs, clusters=None):
         else:
             kept.append(glyph)
             # Limit per-cell work for hostile stacks of differently sized glyphs.
-            cell = cells.setdefault((x, y), [])
-            if len(cell) < 16:
-                cell.append(glyph)
+            # `here` is this glyph's own cell or None; near holds a copy of it.
+            if here is None:
+                cells[(x, y)] = [glyph]
+            elif len(here) < 16:
+                here.append(glyph)
             else:
                 overlap = True
     return kept, duplicates, overlap

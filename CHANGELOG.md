@@ -48,6 +48,14 @@
   reading-order audit rose on 3 of its 21 reference pages (a fourth by 0.0002)
   and fell on none. [Details](docs/row-order-fix-2026-11-11.md).
 
+- Speed up three stages with identical results (0 mismatches on 815 corpus
+  pages, old and new code side by side): an exact rewrite of the
+  duplicate-glyph pass, a bounds pre-check and a cheaper candidate loop in the
+  visibility probe, and a bounds pre-check in the table-background filter.
+  `extract()`: kdi-outlook -42%, ipcc-synthesis -17%, dinov2-v2 -16.5%;
+  `analyze_pdf`: ipcc-synthesis -34%.
+  [Details](docs/performance-changes-2026-11-11.md).
+
 - Give identical results on CPython 3.10-3.15: float averages use a
   left-to-right sum, because Python 3.12's compensated `sum()` moved table
   coordinates in the last digit. `tools/check_python_versions.py` compares

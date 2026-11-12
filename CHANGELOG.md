@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Write a restored digit subscript of a capital letter plainly (`CO2`, `CH4`,
+  `N2O`), as the line builder writes the formulas it keeps whole, so a page's
+  characters no longer depend on which layout stage ran. Math scripts keep their
+  `_{…}` markup. Fixes two IPCC p38 tests that already failed at `3983b65`, and
+  re-pins four stale 2026-10-30 word hashes with an added A/B check of table side
+  inference. Also fixes a ruby-page test broken by a correctly detected ruled
+  table and a wall-clock OCR deadline test. [Record](docs/test-failures-2026-11-11.md).
+
 - Give parallel workers in-memory input (bytes, streams) as one private
   temporary file that every worker reads lazily, instead of a pickled copy per
   worker; if the temporary directory is unusable, stream the bytes after each

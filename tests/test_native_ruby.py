@@ -149,11 +149,21 @@ def test_published_ruby_word_api_and_native_layout_share_the_reordered_line(monk
         result = page.extract()
         words = page.get_text("words")
         assert "native_ruby_reading_order" in result.diagnostics.warnings
-        assert "".join(result.text.split()) == "".join("".join(w[4] for w in words).split())
+        # The page's ruled 6x3 example table (vertical rules between the three columns,
+        # rows ア列 to オ列, checked on the render) is a table block; its plain text joins
+        # cells with " | ", which is no glyph. Compare glyph characters: prose and cells.
+        assert [len(t.rows) for t in page.find_tables()] == [6]
+        payload = "".join(b.content if b.type == "text" else "".join("".join(row) for row in b.rows)
+                          for b in result.blocks)
+        assert "".join(payload.split()) == "".join("".join(w[4] for w in words).split())
         guides = [w for w in words if w[4] == "はつ"]
         assert len(guides) == 1 and guides[0][1] < 137.9
         native = document._load(2)
         try:
-            assert analyze_page(native, 3, document.settings).markdown == result.text
+            markdown = analyze_page(native, 3, document.settings).markdown
         finally:
             native.close()
+    # Native analysis has no tables: it matches the public pipeline without them.
+    without_tables = sailing_pdf.extract(path, tables=False, render_pages=False, extract_images=False,
+                                         settings=Settings(ocr_refine=False))
+    assert markdown == without_tables.pages[2].text

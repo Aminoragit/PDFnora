@@ -265,3 +265,51 @@ def test_original_crlf_script_and_word_space_guards(frozen_original_layout, case
         assert any(
             word.text == "x_{1}^{g}and" for line in after.lines for word in line.words
         )
+
+
+def test_restored_chemical_subscripts_read_like_formulas_kept_in_their_lines(monkeypatch):
+    # The line builder detaches some formula subscripts into lines of their own: on IPCC
+    # p58 the 2 of CO2, the 4 of CH4 and the 2 of N2O (source indices 5306, 5320, 5377), on
+    # p38 the 4 of the panel heading "(CH4)" when the lettered-panel layout does not run.
+    # Restored, they read like the formulas the line builder kept whole (CO2, CH4, N2O),
+    # so the characters do not depend on the layout stage. Math scripts keep markup
+    # (test_original_inline_scripts_follow_their_bases_without_ocr).
+    from sailing_pdf import _native_plot_panels
+
+    manifest = json.loads((ROOT / "docs/web-real-corpus.json").read_text(encoding="utf-8"))
+    item = next(s for s in manifest["sources"] if s["id"] == "ipcc-synthesis")
+    path = cached("web-real-corpus", item["filename"])
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("native inline script repair started OCR")
+
+    monkeypatch.setattr(_ocr, "run_bounded", forbidden)
+    monkeypatch.setattr(_process, "run_bounded", forbidden)
+    original = scripts.repair
+    runs = []
+    for enabled in (False, True):
+        monkeypatch.setattr(scripts, "repair", original if enabled else lambda layout, *_a, **_k: layout)
+        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+            page = document[57]
+            result = page.extract()
+            words = [w[4] for w in page.get_text("words")]
+            runs.append(Counter("".join(words)))
+            if enabled:
+                assert "native_inline_scripts_restored" in result.diagnostics.warnings
+                assert page._memo["native_inline_script_work"]["joined"] == (5306, 5320, 5377)
+                assert "_{" not in result.text and "^{" not in result.text
+                assert not {"CO", "CH", "NO"} & set(words)
+            else:
+                # Detached: CO 2, CH 4, and N2O read NO with its 2 elsewhere.
+                assert {"CO", "CH", "NO"} <= set(words)
+    assert runs[0] == runs[1]
+
+    monkeypatch.setattr(_native_plot_panels, "layout", lambda *_a: None)
+    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+        page = document[37]
+        result = page.extract()
+        assert result.diagnostics.kind == "single_column"
+        assert page._memo["native_inline_script_work"]["joined"] == (783,)
+        assert "c) Global methane (CH4) emissions" in result.text
+        assert "(CH4)" in [w[4] for w in page.get_text("words")]

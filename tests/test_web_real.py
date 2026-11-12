@@ -603,11 +603,46 @@ def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without
     monkeypatch.setattr(_native_grid_words, 'rejector', lambda *a, **k: None)
     reference = json.loads((ROOT / 'docs/web-real-words-merged-all.json').read_text(encoding='utf-8'))
     prior = next(s for s in reference['sources'] if s['source'] == source)['pages'][number - 1]
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(
-            ocr_languages='kor+eng' if source == 'samsung-korean' else 'eng')) as document:
-        words = document[number - 1].get_text('words')
-        actual = ''.join(''.join(word[4] for word in words).split())
-        assert hashlib.sha256(actual.encode()).hexdigest() == prior['word_sha256']
+    # Re-pinned by the row-order fix: rows of these pages now read left to right (side-by-
+    # side panel titles and axis labels, a footnote beside a table row; checked on the
+    # renders, docs/row-order-fix-2026-11-11.md). The characters are the same.
+    repinned = {
+        ('ipcc-synthesis', 33): '1169ee5c14b50ff4ef81e5b366daec8dcd4d8c8f816f9a32b6a26fefd83128a8',
+        ('ipcc-synthesis', 96): 'd4ff236def99e5a029b7c0f5316428487e9a5e1306c3ec94ca5fb80a621463ab',
+        ('samsung-korean', 10): '0b620a2c946ba2ec4dd9467049709fb523fe8a287014c12b9f2e105d4fe55238',
+    }
+    # These four 2026-10-30 pins predate later, separately tested native repairs and
+    # already failed at commit 3983b65. With mapping refinement, inline scripts,
+    # visibility and the row-order fix switched off, ipcc-38 reproduces its pin exactly;
+    # the shared-origin ligature-piece rule removed ipcc-91/92's old overlapping_text
+    # warning. The characters match PyMuPDF's words up to expanded ligatures (ﬁ -> fi)
+    # and removed duplicate labels (docs/test-failures-2026-11-11.md).
+    updated = {
+        ('ipcc-synthesis', 38): ('2269560efcc05307c97dea897ba9f6fe88064ee442066049727320c83a18a2c8', 1554),
+        ('ipcc-synthesis', 91): ('51a75089edd1e6ebb62fc2265ff7220ee1241ab52a5068c57631ea2c921e3967', 2466),
+        ('ipcc-synthesis', 92): ('de59cb50c080cf4e4e61148428a72e781ecea6d2dffb33da5024332d32e49011', 4906),
+        ('samsung-korean', 9): ('2824c91b859d34a7bc61455304e05822c892effb9ebec8e66988a31db9c7ae6a', 2044),
+    }
+    from sailing_pdf import _native_table_sides
+    support = _native_table_sides.support
+    runs = []
+    for side_inference in (True, False):
+        monkeypatch.setattr(_native_table_sides, 'support', support if side_inference else lambda *a: None)
+        with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(
+                ocr_languages='kor+eng' if source == 'samsung-korean' else 'eng')) as document:
+            words = document[number - 1].get_text('words')
+            runs.append(''.join(''.join(word[4] for word in words).split()))
+    actual = runs[0]
+    # Without cell evidence, side inference leaves the word sequence as it was.
+    assert runs[1] == actual
+    if (source, number) in repinned:
+        assert len(actual) == prior['word_chars']
+    if (source, number) in updated:
+        expected, characters = updated[(source, number)]
+        assert len(actual) == characters
+    else:
+        expected = repinned.get((source, number), prior['word_sha256'])
+    assert hashlib.sha256(actual.encode()).hexdigest() == expected
 
 
 @pytest.mark.parametrize(('number', 'expected', 'old_tables', 'new_tables'), [

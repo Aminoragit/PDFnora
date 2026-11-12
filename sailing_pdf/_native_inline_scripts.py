@@ -46,6 +46,22 @@ def _crlf(chars, before, after):
     )
 
 
+def _plain_subscript(glyph, children):
+    # A digit subscript of a capital letter is a chemical formula (CO2, CH4, N2O). Where
+    # the line builder keeps such a subscript in its line, the formula reads plain, so a
+    # restored one reads plain too: the text then does not depend on which layout stage
+    # ran or whether it detached the subscript. Math scripts keep their markup.
+    char = glyph.char
+    return (
+        len(char) == 1 and "A" <= char <= "Z" and not children["^"]
+        and all(
+            len(node[0].char) == 1 and "0" <= node[0].char <= "9"
+            and not node[1]["_"] and not node[1]["^"]
+            for node in children["_"]
+        )
+    )
+
+
 def _formatted(group, inserted, chars=()):
     # A tiny source-ordered tree preserves nested g_{theta_s}, rather than
     # flattening a recovered exponent into an ordinary decimal digit.
@@ -74,7 +90,11 @@ def _formatted(group, inserted, chars=()):
         for glyph, children in nodes:
             parts.append(glyph.char)
             for role in ("_", "^"):
-                if children[role]:
+                if not children[role]:
+                    continue
+                if role == "_" and _plain_subscript(glyph, children):
+                    parts.append(text(children[role]))
+                else:
                     parts.extend((role, "{", text(children[role]), "}"))
         return "".join(parts)
 

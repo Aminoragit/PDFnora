@@ -205,10 +205,16 @@ def test_cached_page_and_words_share_one_batched_retry(pdf, monkeypatch):
     scanned(pdf)
     calls = []
     monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
+    # A controllable clock: page preparation takes no time, the first recognition
+    # takes 0.5 s. With the wall clock, preparation time on a loaded machine (and the
+    # 15.6 ms Windows tick) decided whether the first call saw exactly 3 s.
+    clock = [1000.0]
+    monkeypatch.setattr(time, "monotonic", lambda: clock[0])
 
     def recognition(command, payload, **kwargs):
         calls.append(kwargs)
         if len(calls) == 1:
+            clock[0] += 0.5
             rows = ("level\tpage_num\tblock_num\tpar_num\tline_num\tleft\ttop\twidth\theight\tconf\ttext\n"
                     "5\t1\t1\t1\t1\t50\t100\t50\t24\t95\t한글\n"
                     "5\t1\t1\t1\t1\t110\t100\t60\t24\t60\tWSS\n"
@@ -227,4 +233,7 @@ def test_cached_page_and_words_share_one_batched_retry(pdf, monkeypatch):
         assert any(word[4] == "내용을" for word in words)
         assert page.extract(dpi=144).text == first.text
     assert len(calls) == 2
-    assert 0 < calls[1]["timeout"] <= calls[0]["timeout"] == 3
+    # The first call gets the whole page budget; the batched retry gets what the first
+    # call left of that same deadline, not a fresh budget.
+    assert calls[0]["timeout"] == 3
+    assert calls[1]["timeout"] == 2.5

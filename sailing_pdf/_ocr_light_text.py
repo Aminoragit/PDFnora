@@ -6,7 +6,7 @@ import ctypes
 import math
 import re
 
-from .paper_columnfix import TextLine, Word, median, union_box
+from .paper_columnfix import TextLine, Word, median, plain_sum, union_box
 
 
 def graphic_fragment(image, box, *, deadline, work, pixel_budget):
@@ -43,10 +43,10 @@ def graphic_fragment(image, box, *, deadline, work, pixel_budget):
             inside.append((x, y))
     if len(inside) < 6:
         return False
-    mx, my = (sum(p[axis] for p in inside) / len(inside) for axis in (0, 1))
-    xx = sum((x - mx) ** 2 for x, y in inside) / len(inside)
-    yy = sum((y - my) ** 2 for x, y in inside) / len(inside)
-    xy = sum((x - mx) * (y - my) for x, y in inside) / len(inside)
+    mx, my = (plain_sum(p[axis] for p in inside) / len(inside) for axis in (0, 1))
+    xx = plain_sum((x - mx) ** 2 for x, y in inside) / len(inside)
+    yy = plain_sum((y - my) ** 2 for x, y in inside) / len(inside)
+    xy = plain_sum((x - mx) * (y - my) for x, y in inside) / len(inside)
     minor = (xx + yy - math.hypot(xx - yy, 2 * xy)) / 2
     if minor > 1:
         return False

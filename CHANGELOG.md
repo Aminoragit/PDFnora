@@ -48,6 +48,12 @@
   reading-order audit rose on 3 of its 21 reference pages (a fourth by 0.0002)
   and fell on none. [Details](docs/row-order-fix-2026-11-11.md).
 
+- Give identical results on CPython 3.10-3.15: float averages use a
+  left-to-right sum, because Python 3.12's compensated `sum()` moved table
+  coordinates in the last digit. `tools/check_python_versions.py` compares
+  interpreters. Remaining difference: each Python release's Unicode database
+  decides which newly assigned characters are printable.
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

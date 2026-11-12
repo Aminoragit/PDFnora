@@ -10,7 +10,7 @@ import time
 from contextlib import closing
 from dataclasses import replace
 
-from .paper_columnfix import Word
+from .paper_columnfix import Word, plain_sum
 from ._ocr_frames import release_frames
 
 
@@ -286,7 +286,7 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
         replacements = {}
         for page, fragments in groups.items():
             text = "".join(text for text, _score in fragments)
-            score = sum(score * len(text) for text, score in fragments) / max(1, len(text))
+            score = plain_sum(score * len(text) for text, score in fragments) / max(1, len(text))
             line_index, word_index, original, kind = targets[page]
             core = original.text.strip("()[]{}<>《》.,:;!?'\"“”‘’")
             retry_core = text.strip("()[]{}<>《》.,:;!?'\"“”‘’")

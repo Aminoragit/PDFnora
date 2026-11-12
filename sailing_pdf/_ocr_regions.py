@@ -11,13 +11,13 @@ import math
 import re
 import time
 
-from .paper_columnfix import Box, Word, median
+from .paper_columnfix import Box, Word, median, plain_sum
 from ._ocr_frames import release_frames
 
 
 def _score(words):
     weight = sum(max(1, len(w.text)) for w in words)
-    return sum(getattr(w, 'confidence', 100) * max(1, len(w.text)) for w in words) / max(1, weight)
+    return plain_sum(getattr(w, 'confidence', 100) * max(1, len(w.text)) for w in words) / max(1, weight)
 
 
 def _one_edit(a, b):

@@ -19,7 +19,8 @@ from typing import Callable, Sequence
 from ._engine import pdfium_raw
 
 from .paper_columnfix import (
-    Glyph, Matrix, Word, _native, _native_addresses, median, multiply, text_block, visible_matrix,
+    Glyph, Matrix, Word, _native, _native_addresses, median, multiply, plain_sum, text_block,
+    visible_matrix,
 )
 
 SNAP = 3.0                  # parallel rules this close share one position
@@ -217,7 +218,7 @@ def merge_edges(edges: Sequence[Edge]) -> list[Edge]:
     """Snap parallel rules to a shared position, join collinear ones, drop short ones."""
     merged: list[Edge] = []
     for group in _cluster([e for e in edges if e[2] - e[1] >= ALIGNED], lambda e: e[0], SNAP):
-        position = sum(e[0] for e in group) / len(group)
+        position = plain_sum(e[0] for e in group) / len(group)
         current = None
         for _position, start, end in sorted(group, key=lambda e: (e[1], e[2])):
             if current is not None and start <= current[1] + JOIN:
@@ -349,7 +350,7 @@ def _open_outer_edges(horizontal, vertical, *, _open=False, _budget=MAX_TABLE_ST
         for group in bands if _open else _cluster(horizontal, lambda e: e[endpoint], INTERSECT):
             if len(group) < (5 if _open else 3):
                 continue
-            x = sum(e[endpoint] for e in group) / len(group)
+            x = plain_sum(e[endpoint] for e in group) / len(group)
             first, last = bisect_left(xs, x - INTERSECT), bisect_right(xs, x + INTERSECT)
             anchors = ordered[first:last]
             if not anchors and not _open:

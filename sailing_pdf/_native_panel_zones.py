@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .paper_columnfix import Box, median
+from .paper_columnfix import Box, median, plain_sum
 
 
 def splitter(glyphs, chars, *, horizontal=(), limit=200000, _work=None):
@@ -51,7 +51,7 @@ def splitter(glyphs, chars, *, horizontal=(), limit=200000, _work=None):
             text = ''.join(g.char for g in sorted(word, key=lambda g: g.index))
             if re.fullmatch(r'[−+-]?\d+(?:\.\d+)?', text):
                 numbers.append((min(g.x0 for g in word), max(g.x1 for g in word),
-                                sum(g.cy for g in word) / len(word)))
+                                plain_sum(g.cy for g in word) / len(word)))
         best = None
         for left in _cluster(edges, lambda e: e[1], INTERSECT):
             for band in _cluster(left, lambda e: e[2], INTERSECT):
@@ -81,7 +81,7 @@ def splitter(glyphs, chars, *, horizontal=(), limit=200000, _work=None):
         left_numbers = 0
         for word in words.values():
             cx = (min(g.x0 for g in word) + max(g.x1 for g in word)) / 2
-            cy = sum(g.cy for g in word) / len(word)
+            cy = plain_sum(g.cy for g in word) / len(word)
             name = ('bottom' if cy >= body.y1 else 'left' if cx < body.x0
                     else 'right' if cx >= body.x1 else 'body')
             zones[name].extend(word)

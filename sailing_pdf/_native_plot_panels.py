@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .paper_columnfix import Box, _get_lines, _side_paragraphs, paragraph_blocks
+from .paper_columnfix import Box, _get_lines, _side_paragraphs, paragraph_blocks, plain_sum
 
 
 def markers(glyphs, chars):
@@ -106,7 +106,7 @@ def layout(page, glyphs, chars, settings, curves=None, _work=None):
                    for a, b in zip(ordered, ordered[1:])):
                 continue
             cx = (min(g.x0 for g in word) + max(g.x1 for g in word)) / 2
-            cy = sum(g.cy for g in word) / len(word)
+            cy = plain_sum(g.cy for g in word) / len(word)
             owner = [i for i, b in enumerate(containers) if b.x0 <= cx < b.x1 and b.y0 <= cy < b.y1]
             if len(owner) == 1:
                 membership.update((g.index, owner[0]) for g in word)

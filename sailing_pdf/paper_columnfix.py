@@ -21,7 +21,7 @@ from functools import cached_property
 from itertools import islice
 from operator import attrgetter, itemgetter
 from pathlib import Path
-from typing import BinaryIO, Collection, Sequence, Union
+from typing import BinaryIO, Collection, Iterable, Sequence, Union
 
 from . import _engine
 from ._engine import pdfium, pdfium_raw
@@ -230,6 +230,18 @@ def median(values: Sequence[float]) -> float:
     if len(ordered) % 2:
         return ordered[middle]
     return (ordered[middle - 1] + ordered[middle]) / 2
+
+
+def plain_sum(values: Iterable[float]) -> float:
+    """``values[0] + values[1] + ...`` from left to right, the same on every Python version.
+
+    From Python 3.12 on, built-in ``sum()`` adds floats with Neumaier compensation, which
+    rounds some totals (coordinate means, for example) differently from 3.10 and 3.11.
+    """
+    total = 0
+    for value in values:
+        total += value
+    return total
 
 
 def _as_list(items: Sequence) -> list:

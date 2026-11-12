@@ -7,8 +7,8 @@
   "checklist": "pdf-100-percent-checklist.md",
   "checklist_sha256": "94ffe391f68945e7c03eacf4d45e2515b6e16e54f250faa643b5aaf87f58c32b",
   "status_counts": {
-    "in_progress": 17,
-    "complete": 23,
+    "in_progress": 16,
+    "complete": 24,
     "open": 103
   },
   "counts_are_task_tracking_not_quality_percent": true,
@@ -167,12 +167,14 @@
         "web-real-validation-linux-installed.json",
         "../pdfium/README.md",
         "../tests/test_engine_parity.py",
-        "python-versions-2026-11-11.md"
+        "python-versions-2026-11-11.md",
+        "linux-bundled-wheel-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.json"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [],
-      "completion_scope": "pdfium/README.md 'Engine paths' records the differences: text-only parsing exists only on the bundled (patched) engine, engine_info()/engine_version name the engine, and speed differs; results do not. tests/test_engine_parity.py runs the differing paths on both engines (bundled sailing-pdfium and stock pypdfium2 5.14.0, both PDFium 156.0.8076.0): 13 documents, 31 pages, 8 APIs including text-only loads and 36 DPI exports, identical apart from the engine string; 105 passed on each of CPython 3.10-3.15 on Windows x64 (python-versions-2026-11-11.md). The manual release workflow is set to run it on every bundled-engine wheel; that run has not happened yet. Source hashes not recorded: uncommitted 2026-11-11 working tree on HEAD 3983b65."
+      "completion_scope": "pdfium/README.md 'Engine paths' records the differences: text-only parsing exists only on the bundled (patched) engine, engine_info()/engine_version name the engine, and speed differs; results do not. tests/test_engine_parity.py runs the differing paths on both engines (bundled sailing-pdfium and stock pypdfium2 5.14.0, both PDFium 156.0.8076.0): 13 documents, 31 pages, 8 APIs including text-only loads and 36 DPI exports, identical apart from the engine string; 105 passed on each of CPython 3.10-3.15 on Windows x64 (python-versions-2026-11-11.md). The manual release workflow is set to run it on every bundled-engine wheel; that run has not happened yet. Source hashes not recorded: uncommitted 2026-11-11 working tree on HEAD 3983b65. 2026-11-12 Linux follow-up: installed 0.5.0 x64 bundled wheel from pinned revision 7631122 matched stock PDFium 156.0.8076.0 on three distinct PDFs through eight APIs (24 paired comparisons including renders), with actual bundled-only text parsing and no captured API errors. Source and binary hashes are now recorded for this Linux scope; the full manual CI workflow was not dispatched."
     },
     {
       "id": "ENG-05",
@@ -2464,15 +2466,17 @@
       "status": "in_progress",
       "evidence": [
         "web-real-validation-linux-installed.json",
-        "native-core-2026-11-11.md"
+        "native-core-2026-11-11.md",
+        "linux-bundled-wheel-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.json"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "Release-wheel binaries (Windows, Linux, macOS) have not been built from the current source; record their source hash, flags, ABI tag and binary hashes when the manual workflow builds them",
+        "Record source, flags, ABI and binary hashes for the remaining Windows/macOS release-wheel scope; current Linux x86_64 and aarch64 release-format wheels are recorded in linux-bundled-wheel-validation-2026-11-12.json",
         "The Windows record is stale after any further change to _native.c (rebuild with python setup.py build_ext --inplace and compare outside the PE timestamps)"
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: the in-place Windows x64 _native.pyd (SHA-256 16901300348e123962dad92017071b4cbf33950c9e0c76c3418d4d4fa7df8da4, imports python3.dll) is the build of _native.c f5c57baaa79bb1b7ced620ac30cda495a29ca31b1f04238f5981a11eb1a5aec3 with the setup.py flags: a rebuild differs only in 6 PE timestamp bytes. Flags, toolchain and compiler warnings recorded"
+      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: the in-place Windows x64 _native.pyd (SHA-256 16901300348e123962dad92017071b4cbf33950c9e0c76c3418d4d4fa7df8da4, imports python3.dll) is the build of _native.c f5c57baaa79bb1b7ced620ac30cda495a29ca31b1f04238f5981a11eb1a5aec3 with the setup.py flags: a rebuild differs only in 6 PE timestamp bytes. Flags, toolchain and compiler warnings recorded 2026-11-12: Linux x86_64/aarch64 release-format cp310-abi3 cores built from 7631122; GCC 14.2.1, stable ABI and floating-point flags, canonical Git versus CRLF build-input hashes and actual installed binary hashes recorded. Both pass strict abi3audit."
     },
     {
       "id": "CORE-05",
@@ -2485,15 +2489,17 @@
       "evidence": [
         "web-real-validation-linux-installed.json",
         "python-versions-2026-11-11.md",
-        "native-core-2026-11-11.md"
+        "native-core-2026-11-11.md",
+        "linux-bundled-wheel-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.json"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
         "Free-threaded policy not settled: the full-API build re-enables the GIL because _native.c uses single-phase init without Py_mod_gil; declaring Py_MOD_GIL_NOT_USED needs a thread-safety audit (borrowed list items, static state)",
-        "Not run: the current source under the sanitizers, and the abi3 core on Linux aarch64, macOS and Windows ARM64"
+        "Not run: the current source under the sanitizers, and the abi3 core on macOS and Windows ARM64"
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: one abi3 _native.pyd (Py_LIMITED_API 0x030A0000, imports python3.dll) loads and matches pure Python on CPython 3.10-3.15 on Windows x64; pip accepts the cp310-abi3 wheel for cp310-cp315 and rejects it for free-threaded cp313t/cp314t; on 3.14.10t the abi3 core does not load and pure Python runs with the GIL off, and a full-API build loads with identical results but turns the GIL back on. ASan/UBSan on Linux x64 (gcc 14.2, Python 3.12, abi3 build of the fixed source): no report"
+      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths. 2026-11-11: one abi3 _native.pyd (Py_LIMITED_API 0x030A0000, imports python3.dll) loads and matches pure Python on CPython 3.10-3.15 on Windows x64; pip accepts the cp310-abi3 wheel for cp310-cp315 and rejects it for free-threaded cp313t/cp314t; on 3.14.10t the abi3 core does not load and pure Python runs with the GIL off, and a full-API build loads with identical results but turns the GIL back on. ASan/UBSan on Linux x64 (gcc 14.2, Python 3.12, abi3 build of the fixed source): no report 2026-11-12: the installed Linux x86_64 abi3 wheel passed on CPython 3.10-3.15 and aarch64 on CPython 3.12 under QEMU, with native extraction/tables, render and isolation; both architectures passed strict abi3audit. Physical ARM and other ARM Python versions remain untested."
     },
     {
       "id": "CORE-06",
@@ -2532,17 +2538,17 @@
       "kind": "검증",
       "title": "깨끗한 설치 환경 확인.",
       "requirement": "선택한 플랫폼/의존성 경로를 대표하는 최소 설치 조합에서 import·네이티브 추출·실제 OCR·격리를 확인. 작업 폴더 캐시/로컬 모델에 의존하지 않음.",
-      "status": "in_progress",
+      "status": "complete",
       "evidence": [
         "web-real-validation-linux-installed.json",
-        "install-validation-2026-11-12.md"
+        "install-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.json"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
-      "remaining": [
-        "선택한 플랫폼/의존성 경로를 대표하는 최소 설치 조합에서 import·네이티브 추출·실제 OCR·격리를 확인. 작업 폴더 캐시/로컬 모델에 의존하지 않음."
-      ],
-      "partial_evidence_scope": "Clean Windows x64 and offline Linux x64 fallback wheels verified on selected cases. Windows OCR used the external runtime after application control rejected tesserocr. Current Linux bundled wheel remains unverified."
+      "remaining": [],
+      "completion_scope": "Selected minimal installation combinations passed: Windows x64 CPython 3.10-3.15 bundled engine/C core with external OCR after DLL policy rejection; Linux x64 fallback wheels on 3.11/3.12; current Linux bundled x86_64 wheel on 3.10-3.15 and aarch64 3.12 under QEMU. Linux bundled probes installed offline into new venvs outside the source tree without pypdfium2, loaded the installed wheel engine/C core, and passed native extraction, real tables, text-only parsing, renders and isolated API/CLI. Minimal x64/ARM64 containers had no compiler or system Tesseract and each passed actual English/Korean OCR using installed model/runtime paths (four frames total). Physical ARM, macOS and free-threaded combinations are not included in this completion scope."
     },
     {
       "id": "PKG-03",
@@ -2553,14 +2559,16 @@
       "requirement": "엔진·바인딩·C 확장·새 Python 모듈·언어 모델·라이선스/NOTICE·모델 출처/해시가 올바르게 포함되는지 확인.",
       "status": "in_progress",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "linux-bundled-wheel-validation-2026-11-12.md",
+        "linux-bundled-wheel-validation-2026-11-12.json"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
         "엔진·바인딩·C 확장·새 Python 모듈·언어 모델·라이선스/NOTICE·모델 출처/해시가 올바르게 포함되는지 확인."
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "partial_evidence_scope": "Current Linux x86_64/aarch64 release-format 0.5.0 wheels passed RECORD hashes/lengths, ELF architecture, strict stable-ABI checks, source correspondence, required bindings/engine/C-core/Python-module presence, py.typed, packaged eng/kor models with provenance hashes and licenses/NOTICE. Build/installed binary hashes and exact source revision are recorded. Broad wheel/sdist coverage across other platforms remains incomplete."
     },
     {
       "id": "PKG-04",

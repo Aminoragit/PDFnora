@@ -10,7 +10,7 @@
 
 ## 실행 결과 (2026-11-12)
 
-결함 2~8 수정은 로컬 커밋에 반영됐다. 1.2~1.4절과 1~7단계의 상세 목록은 재개 당시 상태와 후보 검증을 보존한 것이다. 실제 실행 범위와 남은 제약은 아래 결과 문서에 기록했다.
+결함 2~8 수정은 로컬 커밋에 반영됐다. 1.2~1.4절과 1~6단계의 상세 목록은 재개 당시 상태와 후보 검증을 보존한 것이다. 실제 실행 범위와 남은 제약은 아래 결과 문서에 기록했다. Stage 7 includes the completed Linux bundled-wheel follow-up.
 
 | 단계 | 실행 결과 |
 |---|---|
@@ -18,7 +18,7 @@
 | 1~3 | 첨자 `127cbc4`, THR `371cdab`, OCR `72c75ba`. 모호한 OCR 단어는 보존했다. |
 | 4~5 | 사이드바·차트·포스터·표·양식 `011c938`, Python별 Unicode 판정 고정 `59a3ff9`. |
 | 6 | [재감사](reading-order-reaudit-2026-11-12.md). 21쪽 점수 악화 0, native 815쪽 문자 보존, OCR-auto 102쪽 비교. 전체 테스트에서 발견한 문제를 수정하고 변경 관련 사례만 재검증했다. |
-| 7 | [설치 검증](install-validation-2026-11-12.md). Windows 3.10~3.15 및 Linux Docker 3.11·3.12. Windows의 OCR DLL 정책 차단과 Linux 내장 엔진 wheel 미검증을 기록했다. |
+| 7 | [Installation results](install-validation-2026-11-12.md) and [Linux bundled wheels](linux-bundled-wheel-validation-2026-11-12.md): Windows x64 3.10–3.15, Linux x64 bundled wheel 3.10–3.15, ARM64 3.12 under QEMU, actual English/Korean OCR and isolated CLI passed. Windows OCR policy limits remain recorded. |
 | 8 | 변경 이력과 가이드·추적표를 갱신하고 주제별 로컬 커밋을 완료했다. |
 
 ---
@@ -265,27 +265,33 @@ tempo p7은 v1 뒤에도 제목 앞에 `^`, `TEMPO avaP ok ol`, `| | if ‘` 등
 - [ ] `_native.c`를 건드렸다면: `python setup.py build_ext --inplace` → `test_native.py`·`test_native_differential.py` → `python tools/native_sanitizer.py`
 - [ ] `python -m ruff check --select E9,F <바뀐 .py>`, `git -c core.safecrlf=false diff --check`
 
-### 7단계. 설치 검증: Linux(Docker)와 Windows에서 import만으로 사용 (사용자 요청, 미착수)
+### Stage 7. Installed-package verification (completed for the selected matrix)
 
-전제(확인): 의존성은 `setup.py`가 정한다. `Pillow>=10.0`, `tesserocr==2.12.0`, 내장 엔진이 없는 빌드는 `pypdfium2>=5.0,<6` 추가.
-`tessdata`(kor, eng)는 패키지에 들어 있다. 이 PC에는 Windows용 내장 엔진만 있다.
-Docker는 Linux 컨테이너만 돌릴 수 있다(서버 29.9.3, OSType linux). 로컬 이미지: `python:3.11-slim-bookworm`, `python:3.12-slim`, `ubuntu:22.04`.
-`dist/0.5.0/`의 wheel은 이번 변경 이전에 만든 것이라 다시 빌드해야 한다.
+Results: [Windows and Linux installation](install-validation-2026-11-12.md),
+[Linux bundled-engine wheels](linux-bundled-wheel-validation-2026-11-12.md),
+and [machine-readable Linux evidence](linux-bundled-wheel-validation-2026-11-12.json).
 
-- [ ] 현재 트리로 sdist와 Windows wheel(`cp310-abi3-win_amd64`) 빌드
-- [ ] **Windows**: 저장소 밖 폴더에 새 venv → wheel 설치 → 저장소 밖 cwd에서 확인(소스 트리가 import되지 않게)
-  - [ ] `import sailing_pdf; sailing_pdf.engine_info()`가 내장 엔진 + C 코어를 보고하는지
-  - [ ] 실문서 1건 `open` → `get_text()` → `extract()`(표 포함) → 스캔 쪽 OCR
-  - [ ] `python -m sailing_pdf <pdf>` CLI
-  - [ ] 3.10~3.15 각 버전(`build/pyenvs/py310`~`py315` 인터프리터 활용). 3.10·3.12에서 tesserocr DLL이 막히면 외부 tesseract 대체가 경고와 함께 동작하는지 확인하고, 정책 제한임을 결과에 적는다
-- [ ] **Linux (Docker)**: 컴파일러 없는 `python:3.12-slim`에서 `--network none`으로
-  - [ ] 경로 A, wheel: Linux용 내장 엔진 wheel은 로컬에서 만들 수 없다(`release.yml` 수동 실행 필요). 이 경로는 "미검증"으로 남기거나 사용자가 릴리스 워크플로를 실행한 뒤 확인
-  - [ ] 경로 B, 현재 소스의 fallback wheel(`py3-none-any` 또는 컨테이너에서 빌드한 `cp310-abi3-linux_x86_64`) + pypdfium2: 사전에 wheel들을 내려받아 마운트한 뒤 오프라인 설치
-  - [ ] Windows와 같은 import·추출·OCR·CLI 확인. `apt-get` 등 추가 조치가 하나도 없어야 한다
-  - [ ] `python:3.11-slim-bookworm`으로 한 번 더. 3.10·3.13·3.14·3.15 이미지는 `docker pull`이 필요하다(선택)
-  - [ ] 기존 도구 재사용: `benchmarks/linux_install_probe.py`, 이전 근거 `docs/linux-installed-ocr-2026-11-02.md`
-- [ ] 결과 표: 플랫폼 × Python × (엔진, C 코어 유무, OCR 런타임) × 통과 여부. 검증하지 못한 조합을 명시
-- [ ] 알려진 한계 함께 보고: tesserocr wheel이 없는 환경(Windows ARM64, macOS 14 이하, glibc 2.27 미만, musllinux aarch64, free-threaded 3.13t)에서는 `pip install` 자체가 실패할 수 있다
+- [x] Build the current `0.5.0` sdist and Windows `cp310-abi3` wheel.
+- [x] Install the Windows wheel into clean environments outside the repository;
+  check the bundled engine, C core, native extraction/tables, actual OCR and CLI
+  on CPython 3.10–3.15. Record DLL-policy rejection and external OCR fallback.
+- [x] Install the Linux fallback wheel offline on x64 Python 3.11/3.12; verify
+  native extraction, actual OCR and isolated CLI without a system Tesseract.
+- [x] Build current Linux x86_64/aarch64 `cp310-abi3` bundled-engine wheels in
+  official manylinux 2.28 images. Reuse the actual released engines only after
+  verifying their GitHub digests and matching current release engine keys.
+- [x] Verify x64 Python 3.10–3.15 and ARM64 Python 3.12 under QEMU using new venvs,
+  offline wheel installation, actual loaded engine/C-core paths, native tables,
+  text-only parsing, render pixels, isolated extraction and isolated JSON CLI.
+- [x] Run actual English and Korean native OCR on each architecture in minimal
+  runtime images with no compiler, system Tesseract or pypdfium2. Four OCR frames
+  total passed; native payloads and extracted OCR text matched across architectures.
+- [x] Verify wheel RECORD hashes, ELF architecture, stable ABI, source/binary
+  correspondence, models and licenses. Compare three PDFs through eight APIs
+  against stock PDFium: 24 paired comparisons passed exactly.
+- [x] Record artifact hashes and validation limits. Physical ARM hardware,
+  additional ARM Python versions, macOS and free-threaded runtime validation
+  remain outside this selected matrix. No remote release was published.
 
 ### 8단계. 기록과 커밋
 
@@ -297,6 +303,9 @@ Docker는 Linux 컨테이너만 돌릴 수 있다(서버 29.9.3, OSType linux). 
 - [x] 기존 작업의 주제별 분할 커밋 완료. `0b775a7` 테스트 캐시, `bd11e0b` worker 자원, `c11a99a` CLI, `3b10c3d` C 코어, `f43071a` 엔진 동등성, `840ba72` 행 순서, `ab41754` Python 호환, `6e117cd` 속도, `d286e98` 화학식·기대값, `2f95d95` 문서, `e07c701` 계획서.
 - [x] 신규 결함 수정 주제별 로컬 커밋 완료. `127cbc4`, `371cdab`, `72c75ba`, `011c938`, `59a3ff9`.
 - [x] `0.5.0` 검증용 sdist 및 wheel 빌드. 릴리스 번호 결정과 `release.yml` 실행은 배포 시 결정한다.
+- [x] Linux x86_64/aarch64 bundled `0.5.0` wheels built and verified locally;
+  hashes, source/ABI correspondence and the selected offline runtime results
+  recorded in the Linux follow-up report. PKG-02 is complete for that matrix.
 
 ---
 

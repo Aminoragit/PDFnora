@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-11-12
+
+- Publish locally validated Windows x64 and Linux x86_64/aarch64 bundled-engine
+  `cp310-abi3` wheels. Windows and Linux x64 were checked on Python 3.10–3.15;
+  Linux ARM64 was checked on Python 3.12 under QEMU. Linux offline installs,
+  actual English/Korean OCR, isolated CLI, strict ABI/package checks and 24
+  engine/API comparisons passed. See the
+  [release notes](docs/releases/0.5.0.md) and
+  [Linux evidence](docs/linux-bundled-wheel-validation-2026-11-12.md).
 
 - Restore author and affiliation marks and chemical subscripts detached from
   large text. The DINO author and TEMPO caption checks reached word LCS 1.0.
@@ -253,7 +261,7 @@
   [the follow-up](docs/quality-hardening-2026-10-29.md) for measurements,
   limitations and reproducible raw results.
 
-## 0.5.0 — 2026-10-28
+### Offline OCR packaging (implemented 2026-10-28)
 
 - Include Korean and English OCR in a normal pip installation: require the
   tesserocr native-runtime wheel and ship both official tessdata_fast models,

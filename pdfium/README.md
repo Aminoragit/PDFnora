@@ -84,6 +84,32 @@ images, from 1.44 s to 0.55 s.
 - Text conservation (`benchmarks/conservation.py`) on 19 documents: nothing lost or
   repeated. The test suite passes with the patched library.
 
+## Engine paths
+
+sailing_pdf runs the same code on the bundled engine and on the pypdfium2 fallback.
+What differs between them:
+
+- **Text-only parsing** needs this patch: the bundled engine, or a pypdfium2 whose
+  library is a patched build. There `analyze_pdf`, `extract(tables=False)` without
+  renders or images, and `Page.rect` and `Page.rotation` load pages text-only; on stock
+  PDFium the same loads parse the whole page. Tables, words, renders and images always
+  use full page loads.
+- **Diagnostics**: `sailing_pdf.engine_info()` reports `engine`
+  (`sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing` or `pypdfium2 5.14.0`),
+  `bundled_engine` and `text_only_parsing`; `version` and `native_core` do not depend on
+  the engine. `DocumentResult.engine_version` and an export's `document.json` carry the
+  same engine string. `DocumentResult.engine` is `pdfium` on both.
+- **Speed**: the timings under Effect describe how fast pages load, not different
+  results.
+
+`tests/test_engine_parity.py` runs these paths once per engine and requires identical
+results apart from the engine string: `analyze_pdf`, `extract` with and without tables,
+`Page.get_text("words")`, `Page.find_tables()`, and exports with page renders (compared
+by decoded pixels) and images, also after text-only loads of the same document. With
+PDFium 156.0.8076.0 it found no difference on 6 synthetic PDFs (10 pages, including
+content-stream syntax that text-only parsing skips, Type3 and CID fonts) and 7 published
+documents (21 pages). `RELEASING.md` describes how to run it.
+
 ## Building
 
 Validated on Windows x64 for `chromium/8076`, the PDFium build (156.0.8076.0) bundled with

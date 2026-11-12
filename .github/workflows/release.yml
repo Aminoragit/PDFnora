@@ -202,7 +202,7 @@ jobs:
       CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
       CIBW_MANYLINUX_AARCH64_IMAGE: manylinux_2_28
       CIBW_ENVIRONMENT_LINUX: SAILING_PDF_ENGINE_BINARY=/project/engine/${{ matrix.binary }}
-      CIBW_TEST_REQUIRES: pytest reportlab pypdf
+      # CIBW_TEST_REQUIRES is set on the build step, where PYPDFIUM2_VERSION can be read.
       CIBW_TEST_COMMAND: python -m pytest {project}/tests -q -p no:cacheprovider
       # Emulated aarch64 is slow: test one Python version there.
       CIBW_TEST_SKIP: "cp310-manylinux_aarch64 cp311-manylinux_aarch64 cp313-manylinux_aarch64 cp314-manylinux_aarch64 cp315-manylinux_aarch64"
@@ -231,6 +231,11 @@ jobs:
         with:
           platforms: arm64
       - name: Build and test wheels
+        env:
+          # pypdfium2 is the fallback engine. tests/test_engine_parity.py compares each
+          # wheel's bundled engine with it, on the PDFium build the bindings come from.
+          # psutil: tests/test_process_pipe_lifetime.py and tests/test_real_light_text.py.
+          CIBW_TEST_REQUIRES: pytest reportlab pypdf psutil pypdfium2==${{ env.PYPDFIUM2_VERSION }}
         run: |
           python -m pip install "cibuildwheel==$CIBUILDWHEEL_VERSION" 2>&1 | tail -n 1 | tee -a "$LOG"
           python -m cibuildwheel --output-dir wheelhouse 2>&1 | tee -a "$LOG"

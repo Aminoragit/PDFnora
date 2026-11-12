@@ -34,6 +34,12 @@
   zero medians. `tools/native_sanitizer.py` runs the native tests under ASan
   and UBSan in Docker. [Record](docs/native-core-2026-11-11.md).
 
+- Add tests/test_engine_parity.py: it compares the bundled engine with stock
+  pypdfium2 (the same PDFium 156.0.8076.0) on 13 documents and 31 pages through
+  8 APIs, text-only loads and 36 DPI exports included. Results are identical
+  apart from the engine name. The manual release workflow also runs it on the
+  bundled-engine wheels.
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

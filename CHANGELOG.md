@@ -25,6 +25,15 @@
   error codes instead of `pdf_extraction_failed`; tests/test_cli.py checks that
   every code the library raises is reported or listed as unreachable.
 
+- Build the C core without macro redefinition warnings on CPython 3.10-3.13
+  headers (MSVC C4005, gcc). Add seeded differential fuzzing of every geometry
+  and text entry point against the Python reference; it found four mismatches,
+  now fixed: OverflowError for Settings counts beyond 2**63 and a signed
+  overflow (both reachable through public Settings), a crash on negative glyph
+  indices, a crash when `lines()` ran before `configure()`, and the sign of
+  zero medians. `tools/native_sanitizer.py` runs the native tests under ASan
+  and UBSan in Docker. [Record](docs/native-core-2026-11-11.md).
+
 - Skip, instead of erroring, tests whose real documents are absent from the
   git-ignored `.venv` cache (tests/cache_files.py; `SAILING_PDF_TEST_CACHE`
   pointed at an empty directory simulates a fresh checkout: 0 errors). Skip

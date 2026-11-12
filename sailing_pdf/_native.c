@@ -29,17 +29,29 @@
 #endif
 
 #ifdef Py_LIMITED_API
-/* The stable ABI has the function forms of these macros only. */
+/* The stable ABI has the function forms of these macros only. CPython 3.10 to 3.13 also
+ * define the two PySequence_Fast ones under it (in terms of the others), so each macro is
+ * undefined first: no redefinition warnings, and these function forms always apply. */
+#undef PyList_GET_ITEM
 #define PyList_GET_ITEM(op, i) PyList_GetItem(op, i)
+#undef PyList_SET_ITEM
 #define PyList_SET_ITEM(op, i, v) ((void)PyList_SetItem(op, i, v)) /* fresh lists only */
+#undef PyList_GET_SIZE
 #define PyList_GET_SIZE(op) PyList_Size(op)
+#undef PyTuple_GET_ITEM
 #define PyTuple_GET_ITEM(op, i) PyTuple_GetItem(op, i)
+#undef PyTuple_SET_ITEM
 #define PyTuple_SET_ITEM(op, i, v) ((void)PyTuple_SetItem(op, i, v)) /* fresh tuples only */
+#undef PyTuple_GET_SIZE
 #define PyTuple_GET_SIZE(op) PyTuple_Size(op)
+#undef PySequence_Fast_GET_SIZE
 #define PySequence_Fast_GET_SIZE(op) (PyList_Check(op) ? PyList_Size(op) : PyTuple_Size(op))
+#undef PySequence_Fast_GET_ITEM
 #define PySequence_Fast_GET_ITEM(op, i) \
     (PyList_Check(op) ? PyList_GetItem(op, i) : PyTuple_GetItem(op, i))
+#undef PyUnicode_GET_LENGTH
 #define PyUnicode_GET_LENGTH(op) PyUnicode_GetLength(op)
+#undef PyUnicode_READ_CHAR
 #define PyUnicode_READ_CHAR(op, i) PyUnicode_ReadChar(op, i)
 #endif
 #ifndef Py_SETREF
@@ -446,17 +458,50 @@ static double select_kth(double *v, Py_ssize_t n, Py_ssize_t k) {
     return v[k];
 }
 
+/* The k-th zero of values[0:n] in input order; values hold more than k zeros. */
+static double nth_zero(const double *values, Py_ssize_t n, Py_ssize_t k) {
+    for (Py_ssize_t i = 0; i < n; i++)
+        if (values[i] == 0 && k-- == 0)
+            return values[i];
+    return 0.0; /* not reached */
+}
+
 /* statistics.median of n >= 1 doubles (reorders values). An order statistic, so
  * the value equals the sorted list's middle (or the mean of the two middles). */
 static double median(double *values, Py_ssize_t n) {
     Py_ssize_t middle = n / 2;
+    /* Equal doubles differ only as 0.0 and -0.0, which sorted() keeps in input order;
+     * the selection does not, so with a -0.0 present a zero middle takes its sign from
+     * the input order, read first. Zeros fill sorted positions [below, below + zeros). */
+    int signed_zeros = 0;
+    for (Py_ssize_t i = 0; i < n && !signed_zeros; i++)
+        signed_zeros = values[i] == 0 && signbit(values[i]);
+    int upper_zero = 0, lower_zero = 0;
+    double upper_sign = 0.0, lower_sign = 0.0;
+    if (signed_zeros) {
+        Py_ssize_t below = 0, zeros = 0;
+        for (Py_ssize_t i = 0; i < n; i++) {
+            below += values[i] < 0;
+            zeros += values[i] == 0;
+        }
+        upper_zero = below <= middle && middle < below + zeros;
+        lower_zero = n % 2 == 0 && below < middle && middle - 1 < below + zeros;
+        if (upper_zero)
+            upper_sign = nth_zero(values, n, middle - below);
+        if (lower_zero)
+            lower_sign = nth_zero(values, n, middle - 1 - below);
+    }
     double upper = select_kth(values, n, middle);
+    if (upper_zero)
+        upper = upper_sign;
     if (n % 2)
         return upper;
     double lower = values[0]; /* largest of values[0:middle], all <= upper */
     for (Py_ssize_t i = 1; i < middle; i++)
         if (values[i] > lower)
             lower = values[i];
+    if (lower_zero)
+        lower = lower_sign;
     return (lower + upper) / 2;
 }
 
@@ -491,6 +536,36 @@ static int one_of(PyObject *str, const Py_UCS4 *set, int count) {
 
 static const Py_UCS4 TRAILING[] = {',', '.', '!', '?', ';', ':', '%', ')', ']', '}'};
 static const Py_UCS4 SPACES[] = {' ', '\t', 0xA0};
+
+/* not _SPACES.isdisjoint(raw[start:stop]), the bounds those of a Python slice (negative
+ * ones count from the end): glyph indices are not trusted to be char-array indices. */
+static int raw_has_space(PyObject *raw, Py_ssize_t start, Py_ssize_t stop) {
+    Py_ssize_t n = PyList_GET_SIZE(raw);
+    if (start < 0 && (start += n) < 0)
+        start = 0;
+    if (stop < 0 && (stop += n) < 0)
+        stop = 0;
+    for (Py_ssize_t k = start; k < stop && k < n; k++)
+        if (one_of(PyList_GET_ITEM(raw, k), SPACES, 3))
+            return 1;
+    return 0;
+}
+
+/* 1 < current - previous <= 6 for any two indices (no overflow). */
+static int near_step(Py_ssize_t previous, Py_ssize_t current) {
+    size_t step = (size_t)current - (size_t)previous;
+    return previous < current && 1 < step && step <= 6;
+}
+
+/* O& converter for a Settings count, an int of any size: beyond Py_ssize_t it saturates,
+ * which no count or length reaches, so comparisons with it come out as Python's. */
+static int clipped_size(PyObject *value, void *out) {
+    Py_ssize_t size = PyNumber_AsSsize_t(value, NULL);
+    if (size == -1 && PyErr_Occurred())
+        return 0;
+    *(Py_ssize_t *)out = size;
+    return 1;
+}
 
 /* ---------------------------------------------------------- characters */
 
@@ -703,7 +778,7 @@ static PyObject *reads_left_to_right(PyObject *self, PyObject *glyphs) {
     Py_ssize_t forward = 0, other = 0;
     for (Py_ssize_t i = 1; i < n; i++) {
         GlyphObject *p = G(PyList_GET_ITEM(glyphs, i - 1)), *q = G(PyList_GET_ITEM(glyphs, i));
-        if (q->index != p->index + 1)
+        if (p->index == PY_SSIZE_T_MAX || q->index != p->index + 1)
             continue;
         double dx = (q->x0 + q->x1 - p->x0 - p->x1) / 2;
         double dy = q->cy - p->cy;
@@ -755,8 +830,9 @@ static PyObject *split_upright(PyObject *self, PyObject *glyphs) {
     return Py_BuildValue("(NN)", upright, turned);
 }
 
-/* Order by (primary, secondary, tie): a total order, so the result does not depend
- * on the algorithm; tie is the original position, as Python's stable sorts keep. */
+/* Order by (primary, secondary, tie). tie is mostly the original position, which makes
+ * it a total order; where it is an integer key instead (text_rows), entries equal in
+ * all three keep their order, as the sort below is stable like Python's. */
 static inline int entry_less(const SortEntry *x, const SortEntry *y) {
     if (x->primary < y->primary) return 1;
     if (y->primary < x->primary) return 0;
@@ -860,7 +936,7 @@ static PyObject *text_rows(PyObject *self, PyObject *glyphs) {
             members = 1;
         }
     }
-    /* Each row left to right: (x0, index). */
+    /* Each row left to right: (x0, index), the index compared exactly (as the tie). */
     Py_ssize_t nrows = PyList_GET_SIZE(rows);
     for (Py_ssize_t r = 0; r < nrows; r++) {
         PyObject *items = PyList_GET_ITEM(rows, r);
@@ -868,8 +944,8 @@ static PyObject *text_rows(PyObject *self, PyObject *glyphs) {
         for (Py_ssize_t i = 0; i < m; i++) {
             GlyphObject *g = G(PyList_GET_ITEM(items, i));
             entries[i].primary = g->x0;
-            entries[i].secondary = (double)g->index;
-            entries[i].tie = i;
+            entries[i].secondary = 0.0;
+            entries[i].tie = g->index;
             entries[i].item = (PyObject *)g;
         }
         if (sort_entries(entries, m) < 0)
@@ -909,7 +985,7 @@ static Py_ssize_t word_bounds(PyObject *glyphs, Py_ssize_t start, Py_ssize_t end
     }
     double typical = (count ? median(scratch, count) : 5.0) * 0.85;
     double threshold = 2.8 >= typical ? 2.8 : typical;
-    Py_ssize_t raw_size = PyList_GET_SIZE(raw), words = 0;
+    Py_ssize_t words = 0;
     bounds[words++] = start;
     GlyphObject *previous = G(PyList_GET_ITEM(glyphs, start));
     for (Py_ssize_t i = start + 1; i < end; i++) {
@@ -917,13 +993,8 @@ static Py_ssize_t word_bounds(PyObject *glyphs, Py_ssize_t start, Py_ssize_t end
         int boundary = 0;
         if (!one_of(current->chr, TRAILING, 10)) {
             boundary = current->x0 - previous->x1 >= threshold;
-            Py_ssize_t step = current->index - previous->index;
-            if (!boundary && 1 < step && step <= 6)
-                for (Py_ssize_t k = previous->index + 1; k < current->index && k < raw_size; k++)
-                    if (one_of(PyList_GET_ITEM(raw, k), SPACES, 3)) {
-                        boundary = 1;
-                        break;
-                    }
+            if (!boundary && near_step(previous->index, current->index))
+                boundary = raw_has_space(raw, previous->index + 1, current->index);
         }
         if (boundary)
             bounds[words++] = i;
@@ -949,7 +1020,6 @@ static PyObject *word_groups_range(PyObject *glyphs, Py_ssize_t start, Py_ssize_
     }
     double typical = (count ? median(scratch, count) : 5.0) * 0.85;
     double threshold = 2.8 >= typical ? 2.8 : typical;
-    Py_ssize_t raw_size = PyList_GET_SIZE(raw);
     PyObject *group = PyList_New(0);
     if (!group || PyList_Append(groups, group) < 0)
         goto error;
@@ -962,13 +1032,8 @@ static PyObject *word_groups_range(PyObject *glyphs, Py_ssize_t start, Py_ssize_
         int boundary = 0;
         if (!one_of(current->chr, TRAILING, 10)) {
             boundary = current->x0 - previous->x1 >= threshold;
-            Py_ssize_t step = current->index - previous->index;
-            if (!boundary && 1 < step && step <= 6)
-                for (Py_ssize_t k = previous->index + 1; k < current->index && k < raw_size; k++)
-                    if (one_of(PyList_GET_ITEM(raw, k), SPACES, 3)) {
-                        boundary = 1;
-                        break;
-                    }
+            if (!boundary && near_step(previous->index, current->index))
+                boundary = raw_has_space(raw, previous->index + 1, current->index);
         }
         if (boundary) {
             group = PyList_New(0);
@@ -1117,14 +1182,18 @@ static PyObject *line_groups(PyObject *row, const Py_ssize_t *bounds, Py_ssize_t
 }
 
 /* lines(rows, raw, line_gap_factor, maximum_gap, splits, gutter_gap, memo, Box, TextLine)
- * -> lines sorted by (y, x0), as _get_lines. */
+ * -> lines sorted by (y, x0), as _get_lines. Boxes are of the configure()d Box class. */
 static PyObject *lines(PyObject *self, PyObject *args) {
-    PyObject *rows, *raw, *maximum_obj, *splits_obj, *memo, *box_type, *line_type;
+    PyObject *rows, *raw, *maximum_obj, *splits_obj, *memo, *box_class, *line_type;
     double factor, gutter_gap;
     if (!PyArg_ParseTuple(args, "O!O!dOOdO!OO", &PyList_Type, &rows, &PyList_Type, &raw,
                           &factor, &maximum_obj, &splits_obj, &gutter_gap, &PyDict_Type,
-                          &memo, &box_type, &line_type))
+                          &memo, &box_class, &line_type))
         return NULL;
+    if (!box_type) {
+        PyErr_SetString(PyExc_RuntimeError, "_native.configure() was not called");
+        return NULL;
+    }
     int has_maximum = maximum_obj != Py_None;
     double maximum_gap = has_maximum ? PyFloat_AsDouble(maximum_obj) : 0.0;
     if (has_maximum && PyErr_Occurred())
@@ -1225,14 +1294,15 @@ static PyObject *lines(PyObject *self, PyObject *args) {
             found[nfound].secondary = first->x0;   /* its bbox.x0 */
             found[nfound].tie = nfound;
             /* A contiguous slice of an x-ordered row is identified by its ends and length;
-             * one int keeps the key out of the garbage collector. */
+             * one int keeps the key out of the garbage collector (indices in [0, 2**21)). */
             Py_ssize_t length = end - start;
-            PyObject *key = first->index < (1 << 21) && last->index < (1 << 21) && length < (1 << 21)
-                                ? PyLong_FromUnsignedLongLong(
-                                      ((unsigned long long)first->index << 42) |
-                                      ((unsigned long long)last->index << 21) |
-                                      (unsigned long long)length)
-                                : Py_BuildValue("(nnn)", first->index, last->index, length);
+            int packed = (size_t)first->index < (1 << 21) && (size_t)last->index < (1 << 21) &&
+                         length < (1 << 21);
+            PyObject *key = packed ? PyLong_FromUnsignedLongLong(
+                                         ((unsigned long long)first->index << 42) |
+                                         ((unsigned long long)last->index << 21) |
+                                         (unsigned long long)length)
+                                   : Py_BuildValue("(nnn)", first->index, last->index, length);
             if (!key)
                 goto error;
             PyObject *line = PyDict_GetItemWithError(memo, key); /* borrowed */
@@ -1355,9 +1425,9 @@ static PyObject *column_split(PyObject *self, PyObject *args) {
     double page_width, width_ratio, pair_distance, pair_fraction, min_confidence;
     Py_ssize_t min_chars, min_lines;
     int require_alignment;
-    if (!PyArg_ParseTuple(args, "Odndndddp", &lines_obj, &page_width, &min_chars, &width_ratio,
-                          &min_lines, &pair_distance, &pair_fraction, &min_confidence,
-                          &require_alignment))
+    if (!PyArg_ParseTuple(args, "OdO&dO&dddp", &lines_obj, &page_width, clipped_size, &min_chars,
+                          &width_ratio, clipped_size, &min_lines, &pair_distance, &pair_fraction,
+                          &min_confidence, &require_alignment))
         return NULL;
     PyObject *seq = PySequence_Fast(lines_obj, "lines must be a sequence");
     if (!seq)
@@ -1391,7 +1461,7 @@ static PyObject *column_split(PyObject *self, PyObject *args) {
             m++;
         }
     }
-    if (m < min_lines * 2) {
+    if (m / 2 < min_lines) { /* len(eligible) < min_lines * 2, without overflow */
         result = Py_BuildValue("(Od)", Py_None, 0.0);
         goto done;
     }
@@ -1761,7 +1831,7 @@ error:
 static PyObject *wide_rows(PyObject *self, PyObject *args) {
     PyObject *lines_obj;
     Py_ssize_t min_chars;
-    if (!PyArg_ParseTuple(args, "On", &lines_obj, &min_chars))
+    if (!PyArg_ParseTuple(args, "OO&", &lines_obj, clipped_size, &min_chars))
         return NULL;
     PyObject *seq = PySequence_Fast(lines_obj, "lines must be a sequence");
     if (!seq)

@@ -61,6 +61,8 @@ the repeat because the parallel worker code is unchanged.
 After making letter classes independent of the interpreter's Unicode database,
 the 3.10/3.15 endpoint comparison and the 17 affected chart, form, table and
 poster cases passed. The chart and poster reference scores stayed the same.
+Rerunning the 176 native pages with numeric-axis candidates or at least four
+numeric line fragments found no change to the integrated corpus result.
 
 Median milliseconds from three warmed calls over selected target pages, OCR off.
 Analysis used the native text-only page loader. These numbers are page probes,

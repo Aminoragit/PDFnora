@@ -1,6 +1,6 @@
 # sailing_pdf 개선 작업 이어가기 계획서
 
-작성: 2026-11-12 · 대상 브랜치: `temp1` (HEAD `3983b65` + 미커밋 변경) · 패키지 버전 `0.5.0`
+작성: 2026-11-12 · 대상 브랜치: `temp1` (재개 기준 HEAD `e07c701`, 커밋 완료) · 패키지 버전 `0.5.0`
 
 근거: kiro 세션 `sess_201850f7-5fde-4027-a3aa-dad0c9c5efd5`
 (`~/.kiro/sessions/74f81780f115c266/sess_201850f7-…/messages.jsonl`, `sub-executions/*.jsonl`),
@@ -14,7 +14,7 @@
 
 ### 1.1 끝난 일 (kiro 세션 1~3차, 실제 트리에 반영됨)
 
-검토 보고서 P0~P3와 Python 3.10~3.15 요구사항은 구현·검증까지 끝났다. 모두 미커밋 상태다.
+검토 보고서 P0~P3와 Python 3.10~3.15 요구사항은 구현·검증 및 커밋까지 끝났다. 기존 구현은 `0b775a7`~`2f95d95`, 이 계획서는 `e07c701`에 커밋되었다.
 
 | 항목 | 결과 |
 |---|---|
@@ -30,7 +30,7 @@
 
 - 확인: 마지막 전체 테스트 로그 `build/verify/final-315.log` = **1307 passed, 2 skipped** (Python 3.15, 2026-11-11 18:15 KST).
 - 확인: 그 테스트가 끝난 뒤 바뀐 파일은 문서 2개(`docs/native-core-2026-11-11.md`, `세션 요약.md`)와 이 계획서뿐이다. `sailing_pdf/`, `tests/`, `tools/`, `benchmarks/`는 그대로이므로 위 테스트 결과는 현재 트리에 유효하다.
-- 확인: 작업 트리는 수정 72개 + 미추적 18개.
+- 재개 확인(2026-11-12): 기존 변경은 모두 커밋 완료. `git status --short` 출력 없음(깨끗한 작업 트리), HEAD `e07c701`.
 
 ### 1.2 끊긴 지점
 
@@ -106,9 +106,9 @@ kiro 세션이 에이전트들에게 준 규칙과 프로젝트 계약(`docs/pdf
 
 ### 0단계. 재개 준비
 
-- [ ] `git status --short`가 수정 72 + 미추적 18인지 확인. 다르면 무엇이 바뀌었는지 먼저 본다.
+- [x] `git status --short` 출력 없음. 기존 변경은 `0b775a7`~`e07c701`에 커밋 완료이며, 재개 전 작업 트리는 깨끗하다.
 - [ ] `diff -rq --exclude=__pycache__ .venv/defects/baseline/sailing_pdf sailing_pdf` 출력이 비어 있는지 확인.
-- [ ] **(사용자 결정)** 지금의 검증된 상태(1307 통과)를 먼저 커밋해 둘지 정한다. 권장: 8단계의 분할안대로 먼저 커밋한다. 미커밋 변경이 90개 파일이라, 결함 수정이 섞이기 전에 끊어 두면 되돌리기가 쉽다.
+- [x] 검증된 상태(1307 통과)는 이미 주제별 커밋 완료. 아래 8단계에 실제 커밋 이력을 기록했다.
 - [ ] 스모크 확인(전체 스위트는 다시 돌리지 않는다):
   `C:\Python315\python.exe -m pytest tests/test_native.py tests/test_native_differential.py tests/test_reading_order.py tests/test_human_order.py tests/test_row_order.py -q -p no:cacheprovider`
 - [ ] 기준선 자료 위치 확인: `.venv/defects/baseline/`(패키지 사본), `baseline-dump/`(818쪽 + tempo OCR-auto 3쪽), `baseline-audit.json`(21쪽), `tools/compare_dumps.py`.
@@ -281,17 +281,8 @@ Docker는 Linux 컨테이너만 돌릴 수 있다(서버 29.9.3, OSType linux). 
 - [ ] `세션 요약.md` 맨 위에 새 절 추가("남은 일"에서 결함 2~8 갱신)
 - [ ] `docs/pdf-completion-tracker.json`: ORD-01·ORD-02, PKG-02 등 해당 항목에 근거 추가
 - [ ] guide 4개 언어: 새 경고(`ocr_noise_words_removed` 등)가 사용자에게 보이는 것이면 반영
-- [ ] **(사용자 승인 후)** 주제별 분할 커밋. 제안:
-  1. 병렬 worker 자원(bytes 공유, fail-fast, 픽셀 사전 검사) + `test_parallel_resources.py`
-  2. CLI 기한·오류 코드 + `test_cli.py`
-  3. C 코어 경고·퍼징 수정 + `test_native_differential.py`, `tools/native_sanitizer.py`
-  4. 엔진 동등성 + `test_engine_parity.py`, `release.yml`
-  5. 행 순서 수정(결함 1, Python + C) + `test_row_order.py`
-  6. 결과 동일 속도 개선 3건 + `test_perf_equivalence.py`
-  7. Python 3.10~3.15 호환 + `tools/check_python_versions.py`
-  8. 테스트 캐시 이식성(`tests/cache_files.py`) + 기존 실패 8건 수정
-  9. 문서(README 4개 언어, guide, RELEASING, 감사·기록 문서)
-  10. 이후 결함 6·7·8·4·2·3·5 각각 한 커밋
+- [x] 기존 작업의 주제별 분할 커밋 완료. `0b775a7` 테스트 캐시, `bd11e0b` worker 자원, `c11a99a` CLI, `3b10c3d` C 코어, `f43071a` 엔진 동등성, `840ba72` 행 순서, `ab41754` Python 호환, `6e117cd` 속도, `d286e98` 화학식·기대값, `2f95d95` 문서, `e07c701` 계획서.
+- [ ] 신규 결함 수정의 주제별 로컬 커밋과 재감사 기록.
 - [ ] 버전: 현재 `0.5.0` + Unreleased. 릴리스 시 번호와 `release.yml` 수동 실행 여부는 사용자 결정
 
 ---

@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Restore author and affiliation marks and chemical subscripts detached from
+  large text. The DINO author and TEMPO caption checks reached word LCS 1.0.
+- Keep dense raster ink runs from splitting reading regions. TEMPO p7 now
+  orders all six referenced region pairs correctly.
+- Filter OCR stripes, impossible letter shapes and glyph mask artifacts.
+  `ocr_noise_words_removed` reports a removal. The 102-page comparison showed
+  148 fewer OCR tokens, with uncertain text and standalone punctuation retained.
+- Complete sidebar, chart, table and poster regions across supported gutters.
+  Samsung p12 improved from 14/15 to 15/15 region pairs, KDI p19 from 74/76 to
+  76/76, IPCC p33 from 131/132 to 132/132 and the CERN poster from 422/467 to
+  467/467.
+- Read ruled native form fields row by row and keep margin notes contiguous.
+  The IRS 1040 income section improved from 0.8265 to 1.0 word LCS.
+  [Re-audit](docs/reading-order-reaudit-2026-11-12.md)
+
 - Write a restored digit subscript of a capital letter plainly (`CO2`, `CH4`,
   `N2O`), as the line builder writes the formulas it keeps whole, so a page's
   characters no longer depend on which layout stage ran. Math scripts keep their

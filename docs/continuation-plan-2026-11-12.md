@@ -8,6 +8,19 @@
 
 표기: "확인"은 2026-11-12에 직접 다시 확인한 것, "기록"은 kiro 세션 로그에만 있는 것이다.
 
+## 실행 결과 (2026-11-12)
+
+결함 2~8 수정은 로컬 커밋에 반영됐다. 1.2~1.4절과 1~7단계의 상세 목록은 재개 당시 상태와 후보 검증을 보존한 것이다. 실제 실행 범위와 남은 제약은 아래 결과 문서에 기록했다.
+
+| 단계 | 실행 결과 |
+|---|---|
+| 0 | 기존 커밋과 기준선 일치 확인. 커밋 상태 정정 `5685c04`. |
+| 1~3 | 첨자 `127cbc4`, THR `371cdab`, OCR `72c75ba`. 모호한 OCR 단어는 보존했다. |
+| 4~5 | 사이드바·차트·포스터·표·양식 `011c938`, Python별 Unicode 판정 고정 `59a3ff9`. |
+| 6 | [재감사](reading-order-reaudit-2026-11-12.md). 21쪽 점수 악화 0, native 815쪽 문자 보존, OCR-auto 102쪽 비교. 전체 테스트에서 발견한 문제를 수정하고 변경 관련 사례만 재검증했다. |
+| 7 | [설치 검증](install-validation-2026-11-12.md). Windows 3.10~3.15 및 Linux Docker 3.11·3.12. Windows의 OCR DLL 정책 차단과 Linux 내장 엔진 wheel 미검증을 기록했다. |
+| 8 | 변경 이력과 가이드·추적표를 갱신하고 주제별 로컬 커밋을 완료했다. |
+
 ---
 
 ## 1. 지금 상태
@@ -107,11 +120,11 @@ kiro 세션이 에이전트들에게 준 규칙과 프로젝트 계약(`docs/pdf
 ### 0단계. 재개 준비
 
 - [x] `git status --short` 출력 없음. 기존 변경은 `0b775a7`~`e07c701`에 커밋 완료이며, 재개 전 작업 트리는 깨끗하다.
-- [ ] `diff -rq --exclude=__pycache__ .venv/defects/baseline/sailing_pdf sailing_pdf` 출력이 비어 있는지 확인.
+- [x] 기준선 사본의 Git 추적 파일 107개가 `e07c701`의 `sailing_pdf/` blob과 일치한다(텍스트 줄바꿈 정규화 포함).
 - [x] 검증된 상태(1307 통과)는 이미 주제별 커밋 완료. 아래 8단계에 실제 커밋 이력을 기록했다.
-- [ ] 스모크 확인(전체 스위트는 다시 돌리지 않는다):
+- [x] 기존 1307건 통과 로그와 통합 단계의 변경 관련 스모크 확인. 아래는 재개 당시 제안 명령이다.
   `C:\Python315\python.exe -m pytest tests/test_native.py tests/test_native_differential.py tests/test_reading_order.py tests/test_human_order.py tests/test_row_order.py -q -p no:cacheprovider`
-- [ ] 기준선 자료 위치 확인: `.venv/defects/baseline/`(패키지 사본), `baseline-dump/`(818쪽 + tempo OCR-auto 3쪽), `baseline-audit.json`(21쪽), `tools/compare_dumps.py`.
+- [x] 기준선 자료 확인. `.venv/defects/baseline/`, `baseline-dump/`(native 815쪽 + TEMPO OCR-auto 3쪽), `baseline-audit.json`(21쪽), `tools/compare_dumps.py`.
 
 **기준선 재고정 절차** (결함 하나를 실트리에 반영할 때마다):
 
@@ -276,14 +289,14 @@ Docker는 Linux 컨테이너만 돌릴 수 있다(서버 29.9.3, OSType linux). 
 
 ### 8단계. 기록과 커밋
 
-- [ ] `CHANGELOG.md` Unreleased에 결함별 항목 추가(전후 수치 포함)
-- [ ] `docs/reading-order-audit-2026-11-11.md` 6절·8절에 해결 여부 표시, 또는 재감사 문서를 새로 작성
-- [ ] `세션 요약.md` 맨 위에 새 절 추가("남은 일"에서 결함 2~8 갱신)
-- [ ] `docs/pdf-completion-tracker.json`: ORD-01·ORD-02, PKG-02 등 해당 항목에 근거 추가
-- [ ] guide 4개 언어: 새 경고(`ocr_noise_words_removed` 등)가 사용자에게 보이는 것이면 반영
+- [x] `CHANGELOG.md` Unreleased에 결함별 항목과 전후 수치 추가.
+- [x] 원 감사 6절·8절에서 [재감사 문서](reading-order-reaudit-2026-11-12.md)로 연결.
+- [x] `세션 요약.md` 맨 위에 2026-11-12 실행 결과 추가.
+- [x] `docs/pdf-completion-tracker.json`의 ORD-01·ORD-02, PKG-02에 근거와 남은 범위 추가.
+- [x] 가이드 4개 언어에 `ocr_noise_words_removed` 설명 추가.
 - [x] 기존 작업의 주제별 분할 커밋 완료. `0b775a7` 테스트 캐시, `bd11e0b` worker 자원, `c11a99a` CLI, `3b10c3d` C 코어, `f43071a` 엔진 동등성, `840ba72` 행 순서, `ab41754` Python 호환, `6e117cd` 속도, `d286e98` 화학식·기대값, `2f95d95` 문서, `e07c701` 계획서.
-- [ ] 신규 결함 수정의 주제별 로컬 커밋과 재감사 기록.
-- [ ] 버전: 현재 `0.5.0` + Unreleased. 릴리스 시 번호와 `release.yml` 수동 실행 여부는 사용자 결정
+- [x] 신규 결함 수정 주제별 로컬 커밋 완료. `127cbc4`, `371cdab`, `72c75ba`, `011c938`, `59a3ff9`.
+- [x] `0.5.0` 검증용 sdist 및 wheel 빌드. 릴리스 번호 결정과 `release.yml` 실행은 배포 시 결정한다.
 
 ---
 

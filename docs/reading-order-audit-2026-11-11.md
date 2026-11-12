@@ -119,6 +119,10 @@ text in reference order is at least 0.995 on every slide (stock PDFium: 0.800 on
 
 ## 6. Defects, ranked
 
+The [November 12 re-audit](reading-order-reaudit-2026-11-12.md) records fixes
+for defects 2–8, current measurements and residual limitations. This section
+describes the original observations.
+
 Ranked by severity × how often the layout occurs. "Measured" lines are observations; "Suspected
 cause" lines are hypotheses from code reading plus the minimized traces (no library code was changed
 to confirm them).
@@ -327,6 +331,9 @@ mapping fixes; tempo p21: −7, the date `6/17/14` hidden under a text box). Aga
 sailing_pdf misses no character on any slide.
 
 ## 8. What looks safe to fix next
+
+The next steps below are the original recommendations. Implementation and
+installation outcomes are in the [November 12 re-audit](reading-order-reaudit-2026-11-12.md).
 
 | change | expected effect | risk |
 |---|---|---|

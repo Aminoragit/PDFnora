@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "as_of": "2026-11-11",
+  "as_of": "2026-11-12",
   "goal": "Complete the 143 documented sailing_pdf requirements with applicable evidence",
   "contract": "pdf-completion-contract.md",
   "contract_sha256": "a9d9d7e7acf172e678284d1681fed40ec831acece8e676797e07a51631f6a62c",
   "checklist": "pdf-100-percent-checklist.md",
   "checklist_sha256": "94ffe391f68945e7c03eacf4d45e2515b6e16e54f250faa643b5aaf87f58c32b",
   "status_counts": {
-    "in_progress": 15,
+    "in_progress": 17,
     "complete": 23,
-    "open": 105
+    "open": 103
   },
   "counts_are_task_tracking_not_quality_percent": true,
   "tasks": [
@@ -686,12 +686,12 @@
       "kind": "구현",
       "title": "일반 다중 구역 순서 보완.",
       "requirement": "제목·본문 열·사이드바·인용·각주·캡션·표/그림이 섞인 실제 문서에서 구역 사이와 내부의 독립 순서 정답을 확보하고 실패 수정.",
-      "status": "open",
-      "evidence": [],
-      "independent_reference": null,
+      "status": "in_progress",
+      "evidence": ["reading-order-reaudit-2026-11-12.md", "defect-segmentation-2026-11-12.md"],
+      "independent_reference": "reading-order-audit-2026-11-11.md",
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "제목·본문 열·사이드바·인용·각주·캡션·표/그림이 섞인 실제 문서에서 구역 사이와 내부의 독립 순서 정답을 확보하고 실패 수정."
+        "Extend independent coverage beyond the audited documents and resolve remaining within-region order differences."
       ]
     },
     {
@@ -701,12 +701,12 @@
       "kind": "구현",
       "title": "패널 내부 묶기 보완.",
       "requirement": "가까운 주석이 합쳐지는 문제와 범례·축 눈금·본문이 같은 행에서 섞이는 문제를 분리해 해결. 배경·문자 패널 ID가 없는 경우도 지원 여부 명시.",
-      "status": "open",
-      "evidence": [],
-      "independent_reference": null,
+      "status": "in_progress",
+      "evidence": ["reading-order-reaudit-2026-11-12.md", "defect-thr-2026-11-12.md"],
+      "independent_reference": "reading-order-audit-2026-11-11.md",
       "applicable_runtime_source_sha256": {},
       "remaining": [
-        "가까운 주석이 합쳐지는 문제와 범례·축 눈금·본문이 같은 행에서 섞이는 문제를 분리해 해결. 배경·문자 패널 ID가 없는 경우도 지원 여부 명시."
+        "Generalize association of annotations and legends on layouts without a supported gutter or separator."
       ]
     },
     {
@@ -2534,14 +2534,15 @@
       "requirement": "선택한 플랫폼/의존성 경로를 대표하는 최소 설치 조합에서 import·네이티브 추출·실제 OCR·격리를 확인. 작업 폴더 캐시/로컬 모델에 의존하지 않음.",
       "status": "in_progress",
       "evidence": [
-        "web-real-validation-linux-installed.json"
+        "web-real-validation-linux-installed.json",
+        "install-validation-2026-11-12.md"
       ],
       "independent_reference": null,
       "applicable_runtime_source_sha256": {},
       "remaining": [
         "선택한 플랫폼/의존성 경로를 대표하는 최소 설치 조합에서 import·네이티브 추출·실제 OCR·격리를 확인. 작업 폴더 캐시/로컬 모델에 의존하지 않음."
       ],
-      "partial_evidence_scope": "Selected Linux installed pure-Python and C-core paths only; broad requirement not completed"
+      "partial_evidence_scope": "Clean Windows x64 and offline Linux x64 fallback wheels verified on selected cases. Windows OCR used the external runtime after application control rejected tesserocr. Current Linux bundled wheel remains unverified."
     },
     {
       "id": "PKG-03",

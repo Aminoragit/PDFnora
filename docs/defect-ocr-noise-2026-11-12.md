@@ -30,5 +30,8 @@ This counting method gives 25 → 24 banner blocks and 16 → 14 preceding the
 first native or hybrid block. Short uncertain readings including `^` and
 `TEMPO avaP ok ol` remain. No language-wide rejection was applied. The selected
 Samsung report crop removals cover fragments of masked letters, and the KDI
-auto-mode control shows no removed tokens. Installed English and Korean OCR
+auto-mode control shows no removed tokens. In forced OCR with refinement
+disabled, NIST Handbook p41 retained all 314 words. KRIHS p7 retained 550 of
+551 tokens. The excluded `이` box was a 23.53 × 1.50 pt sliver between text
+rows, with no corresponding Korean glyph in its rendered crop. Installed English and Korean OCR
 probes are recorded in the [installation report](install-validation-2026-11-12.md).

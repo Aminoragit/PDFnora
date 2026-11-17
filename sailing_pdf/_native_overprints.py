@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import ctypes
 import re
+from collections import Counter
 
-from .paper_columnfix import Box
+from .paper_columnfix import Box, char_source
 
 
 def render_safe(page, settings, raw):
@@ -41,11 +42,18 @@ def candidates(prepared):
     glyphs, chars = prepared
     if not 0 < len(glyphs) <= 20000 or len(chars) > 100000:
         return ()
-    source = ''.join(char if len(char) == 1 else '\0' for char in chars)
+    source = char_source(chars)
+    # A line pairs only with an earlier copy of its text: a text seen once never
+    # reaches the comparison, so it is passed over before its per-character tests.
+    counts = Counter(line.strip() for line in re.findall(r'[^\r\n]+', source))
+    if not any(count > 1 for count in counts.values()):
+        return ()
     seen, index, groups, keys = {}, None, [], set()
     budget = 200000
     for match in re.finditer(r'[^\r\n]+', source):
         text = match.group().strip()
+        if counts[text] < 2:
+            continue
         if not 6 <= len(text) <= 512 or '\0' in text or sum(c.isalpha() for c in text) < 4:
             continue
         start = match.start() + len(match.group()) - len(match.group().lstrip())

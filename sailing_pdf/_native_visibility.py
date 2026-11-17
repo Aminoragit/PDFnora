@@ -19,6 +19,25 @@ def might_need_full_page(glyphs, height):
                for glyph in glyphs[:64])
 
 
+def needs_geometry_before_layout(page, glyphs, *, prepared=None):
+    """The tests of ``needs_geometry`` that do not depend on the layout.
+
+    When one holds, ``needs_geometry`` holds for any layout, so callers can load
+    the page with its paths before the first analysis instead of analyzing twice.
+    """
+    if hasattr(page, 'render') or not 0 < len(glyphs) <= 20000:
+        return False
+    if prepared is not None:
+        from ._native_overprints import candidates
+        if candidates(prepared):
+            return True
+        from ._native_plot_panels import markers
+        if markers(*prepared):
+            return True
+    _width, height = page_size(page)
+    return len(glyphs) < 100 or might_need_full_page(glyphs, height)
+
+
 def needs_geometry(page, glyphs, layout=None, *, prepared=None):
     """Keep normal prose text-only; sparse/overpaint/panel candidates need paths."""
     if hasattr(page, 'render'):

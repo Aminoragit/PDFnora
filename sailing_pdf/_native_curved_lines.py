@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
+from operator import attrgetter, not_
 
-from .paper_columnfix import Box, Paragraph, TextLine, _word_groups, median
+from .paper_columnfix import Box, Paragraph, TextLine, _word_groups, char_source, median
+
+_UPRIGHT = attrgetter('upright')
 
 
 def find(glyphs, chars, *, limit=200000, _work=None):
@@ -12,17 +16,25 @@ def find(glyphs, chars, *, limit=200000, _work=None):
     work.update(spent=0, limit=limit, recovered=0, limited=False)
     if not 6 <= len(glyphs) <= 20000 or len(chars) > 100000:
         return ()
-    if sum(not g.upright for g in glyphs) < 3:
+    if sum(map(not_, map(_UPRIGHT, glyphs))) < 3:
         return ()
     cost = len(glyphs) + len(chars)
     if cost > limit:
         work['limited'] = True
         return ()
     work['spent'] = cost
-    source = ''.join(c if len(c) == 1 else '\0' for c in chars)
-    index = {g.index: g for g in glyphs}
+    source = char_source(chars)
+    # A line is kept only with three turned glyphs of its own. When the budget
+    # cannot run out (a line costs at most three units per character), lines with
+    # fewer turned glyphs in their span are passed over before any test.
+    turned_at = (sorted(g.index for g in glyphs if not g.upright)
+                 if cost + 3 * len(source) <= limit else None)
+    index = None
     result = []
     for match in re.finditer(r'[^\r\n\0]+', source):
+        if turned_at is not None and (bisect_left(turned_at, match.end())
+                                      - bisect_left(turned_at, match.start()) < 3):
+            continue
         text = match.group().strip()
         if not 6 <= len(text) <= 120 or sum(c.isalpha() for c in text) < 4:
             continue
@@ -33,6 +45,8 @@ def find(glyphs, chars, *, limit=200000, _work=None):
             work['limited'] = True
             return ()
         work['spent'] += cost
+        if index is None:
+            index = {g.index: g for g in glyphs}
         group = [index.get(i) for i in positions]
         if any(g is None or g.char != source[i] for g, i in zip(group, positions)):
             continue

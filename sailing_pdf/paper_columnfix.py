@@ -1008,7 +1008,7 @@ def _gutter_columns(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
     boxes leave a gap that ``_native_regions.column_evidence`` accepts. None (keep the
     two-column reading) when no side has such a gutter.
     """
-    from ._native_regions import channels, column_evidence, cut, reline
+    from ._native_regions import channels, column_evidence, column_possible, cut, reline
     work: dict = {}
     factor = settings.line_gap_factor
     found = [*channels(rows, hi=split, line_gap_factor=factor, work=work),
@@ -1021,8 +1021,11 @@ def _gutter_columns(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
     def accept(left, right, _gap):
         return column_evidence(left, right, settings, page_width)
 
+    body: dict = {}  # per-line body test, shared by every cut of this page
+
     def segment(column):
-        groups = cut(column, accept)
+        groups = cut(column, accept,
+                     possible=lambda region: column_possible(region, settings, page_width, body))
         if groups is None:
             return None
         accepted.append(len(groups))
@@ -1033,14 +1036,16 @@ def _gutter_columns(glyphs: Sequence[Glyph], chars: Sequence[str], settings: Set
 
 
 def _numeric_panels(chars, settings, rows, lines):
-    from ._native_regions import channels, cut, has_numeric_axis, panel_evidence, reline
+    from ._native_regions import channels, cut, has_numeric_axis, panel_evidence, panel_possible, reline
     if not has_numeric_axis(lines):
         return None
     found = channels(rows, line_gap_factor=settings.line_gap_factor)
     if not found:
         return None
     candidate = reline(lines, found, chars, settings)
-    groups = cut(candidate, panel_evidence, headings=True)
+    cache = {}  # per-line text tests, shared by every cut of this page
+    groups = cut(candidate, lambda left, right, gap: panel_evidence(left, right, gap, cache=cache),
+                 headings=True, possible=lambda region: panel_possible(region, cache))
     if groups is None:
         return None
     return candidate, [p for group in groups for p in paragraph_blocks(group, settings)]
@@ -1425,6 +1430,17 @@ def _column_blocks(lines: Sequence[TextLine], gutters: Sequence[float],
     return output, 1.0 - len(separators) / max(1, len(lines))
 
 
+def char_source(chars: Sequence[str], other: str = "\0", empty: str = "\0") -> str:
+    """``chars`` as one string indexed like them: an entry that is not exactly one
+    character becomes ``other`` (``empty`` if it is empty).
+
+    Most pages have only single characters; they are joined without a per-entry step.
+    """
+    if set(map(len, chars)) <= {1}:
+        return "".join(chars)
+    return "".join([c if len(c) == 1 else other if c else empty for c in chars])
+
+
 def _split_upright(glyphs: Sequence[Glyph]) -> tuple[list[Glyph], list[Glyph]]:
     """Upright glyphs and turned ones, each in order."""
     if _native is not None:
@@ -1747,7 +1763,9 @@ class PageLoader:
     def _flatten(self, page, index: int) -> bool:
         original = _visible_characters(page, self._settings)
         if self._scratch is None:
-            self._scratch = open_pdf(self._source, self._settings, self._password)
+            # An edited Document passes a callable: its current state, not the input.
+            source = self._source() if callable(self._source) else self._source
+            self._scratch = open_pdf(source, self._settings, self._password)
         flat = self._scratch[index]
         try:
             if (pdfium_raw.FPDFPage_Flatten(flat.raw, pdfium_raw.FLAT_NORMALDISPLAY)
@@ -1761,14 +1779,18 @@ class PageLoader:
         finally:
             flat.close()
 
-    def close(self) -> None:
-        # A closed Document can outlive its input. Do not keep a second
-        # reference to the entire byte buffer (or memory map) in its loader.
-        self._source, self._password = None, ""
+    def reset(self) -> None:
+        """Forget flattening decisions and the flattened copy (the document was edited)."""
         self._flat.clear()
         scratch, self._scratch = self._scratch, None
         if scratch is not None:
             scratch.close()
+
+    def close(self) -> None:
+        # A closed Document can outlive its input. Do not keep a second
+        # reference to the entire byte buffer (or memory map) in its loader.
+        self._source, self._password = None, ""
+        self.reset()
 
 
 def read_source(source, settings: Settings, *, check=None) -> Path | bytes:
@@ -1875,9 +1897,13 @@ def analyze_pdf(source: PdfSource, settings: Settings | None = None,
             page = loader.load(index, text_only=True)
             try:
                 prepared = _characters(page, settings)
-                result = analyze_page(page, index + 1, settings, prepared=prepared)
-                from ._native_visibility import needs_geometry
-                if needs_geometry(page, prepared[0], result, prepared=prepared):
+                from ._native_visibility import needs_geometry, needs_geometry_before_layout
+                # Decide what does not depend on the layout first: such a page is
+                # analyzed once, with its paths, instead of twice.
+                early = needs_geometry_before_layout(page, prepared[0], prepared=prepared)
+                if not early:
+                    result = analyze_page(page, index + 1, settings, prepared=prepared)
+                if early or needs_geometry(page, prepared[0], result, prepared=prepared):
                     page.close()
                     page = loader.load(index, text_only=False)
                     result = analyze_page(page, index + 1, settings, prepared=prepared)

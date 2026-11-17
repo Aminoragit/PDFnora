@@ -11,7 +11,7 @@ from contextlib import closing
 from dataclasses import replace
 
 from ._engine import PdfiumError, pdfium_raw
-from ._process import run_bounded
+from ._ocr_service import run as run_bounded
 from .paper_columnfix import (Box, LayoutResult, TextLine, Word,
                               page_size, union_box, median, paragraph_blocks, Paragraph)
 

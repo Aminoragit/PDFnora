@@ -271,7 +271,7 @@ def repair(page, prepared, settings, memo):
         from PIL import Image, ImageOps
         from . import _ocr_runtime
         from ._ocr_regions import _frame_words
-        from ._process import run_bounded
+        from ._ocr_service import run as run_bounded
         command = _ocr_runtime.command(settings)
         if command is None:
             warning = 'native_mapping_unavailable'

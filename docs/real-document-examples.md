@@ -1,6 +1,6 @@
 # 실제 업무 PDF의 추출·읽기 순서·시간 검증
 
-2026-10-28, sailing_pdf **0.4.2**, Windows x64·Python 3.15·Tesseract 5.4.0에서 다시 실행했습니다. 합성 문서 대신 공개된 한글 통계 보고서, 업무 양식, 오래된 타자기 스캔을 사용했습니다. [측정·출력·좌표 JSON](assets/real/results.json)에는 모든 실행 시간과 출력 해시, 선택 쪽의 전체 추출 블록을 보관합니다. [한글 라벨·타자기 오독 수정](ocr-label-repair.md), [이전 구조·순서 수정](real-document-fixes.md)과 각 버전 원자료도 제공합니다.
+2026-10-28, sailing_pdf **0.4.2**, Windows x64·Python 3.15·Tesseract 5.4.0에서 다시 실행했습니다. 2026-11-12에 각 사례의 Markdown 출력(`assets/real/*.md`)과 README의 예시 출력을 현재 코드(0.5.0 이후, W-9 양식 순서·OCR 표 병합 셀 수정 포함)로 다시 만들었습니다. 아래 시간과 `results.json`은 0.4.2 측정입니다. 합성 문서 대신 공개된 한글 통계 보고서, 업무 양식, 오래된 타자기 스캔을 사용했습니다. [측정·출력·좌표 JSON](assets/real/results.json)에는 모든 실행 시간과 출력 해시, 선택 쪽의 전체 추출 블록을 보관합니다. [한글 라벨·타자기 오독 수정](ocr-label-repair.md), [이전 구조·순서 수정](real-document-fixes.md)과 각 버전 원자료도 제공합니다.
 
 ## 문서와 이용 조건
 

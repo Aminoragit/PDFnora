@@ -3,10 +3,31 @@
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
+import re
 
 from .paper_columnfix import Box
 from ._ocr_geometry import reading_box
 from . import tables
+
+
+_INK = re.compile(rb'[^\x00]+')  # a run of consecutive ink pixels in one row
+
+
+def _row_runs(row, width, bridge):
+    """``(start, last, count)`` of the ink runs of one row's 0/255 bytes: runs of ink
+    pixels joined across gaps of at most ``bridge`` pixels, ``count`` their ink."""
+    start = last = None
+    count = 0
+    for match in _INK.finditer(row):
+        a, b = match.span()
+        if start is not None and a - last - 1 <= bridge:
+            last, count = b - 1, count + b - a
+            continue
+        if start is not None:
+            yield start, last, count
+        start, last, count = a, b - 1, b - a
+    if start is not None:
+        yield start, last, count
 
 
 def raster_rules(image, dimensions, *, faint=False):
@@ -26,9 +47,21 @@ def raster_rules(image, dimensions, *, faint=False):
                 minimum = max(28, width * (.06 if axis == 0 else .025))
                 with bitmap.resize((1, height), Image.Resampling.BOX) as projection:
                     amounts = list(projection.get_flattened_data()) if hasattr(projection, "get_flattened_data") else list(projection.getdata())
+                # A grayscale bitmap's rows are slices of its bytes: the runs come
+                # from them at C speed, as the pixel walk below would find them.
+                data = bitmap.tobytes() if bitmap.mode == 'L' else None
                 for y, amount in enumerate(amounts):
                     fraction, bridge = (.45, 4) if faint else (.6, 2)
                     if amount < 255 * minimum / width * fraction:
+                        continue
+                    if data is not None:
+                        for start, last, count in _row_runs(data[y * width:(y + 1) * width], width, bridge):
+                            if last - start + 1 >= minimum and count >= (last - start + 1) * fraction:
+                                scale_y = dimensions[1 - axis] / height
+                                scale_x = dimensions[axis] / width
+                                target.append((y * scale_y, start * scale_x, (last + 1) * scale_x))
+                                if len(target) > 4096:
+                                    raise tables.TooComplex
                         continue
                     with bitmap.crop((0, y, width, y + 1)) as row:
                         values, _ = row.getprojection()
@@ -226,8 +259,9 @@ def extract_tables(page, lines, memo, existing, *, force):
         grid = [[texts.get((x, y)) for x in lefts] for y in tops]
         if len(grid) < 2 or len(lefts) < 2 or sum(sum(bool(v) for v in row) >= 2 for row in grid) < 2:
             continue
-        rows, content, markdown = _table_strings(grid)
         spans = tables.cell_spans(cells)
+        # Merged cells render as HTML spans, exactly as on native tables.
+        rows, content, markdown = _table_strings(grid, spans=spans)
         table_cells = []
         for cell, (r, c, rs, cs) in zip(cells, spans):
             cell_box = Box(*cell)

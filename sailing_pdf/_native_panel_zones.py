@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .paper_columnfix import Box, median, plain_sum
+from .paper_columnfix import Box, char_source, median, plain_sum
 
 
 def splitter(glyphs, chars, *, horizontal=(), limit=200000, _work=None):
@@ -17,7 +17,7 @@ def splitter(glyphs, chars, *, horizontal=(), limit=200000, _work=None):
         work['limited'] = True
         return None
     work['spent'] = cost
-    source = ''.join(c if len(c) == 1 else '\ufffc' if c else '\0' for c in chars)
+    source = char_source(chars, '\ufffc')
     known = {g.index for g in glyphs}
     if any(not 0 <= g.index < len(chars) or chars[g.index] != g.char for g in glyphs):
         return None

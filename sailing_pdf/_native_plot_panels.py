@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import re
 
-from .paper_columnfix import Box, _get_lines, _side_paragraphs, paragraph_blocks, plain_sum
+from .paper_columnfix import Box, _get_lines, _side_paragraphs, char_source, paragraph_blocks, plain_sum
 
 
 def markers(glyphs, chars):
     if not 100 <= len(glyphs) <= 20000 or len(chars) > 100000:
         return None
-    source = ''.join(c if len(c) == 1 else '\0' for c in chars)
+    source = char_source(chars)
     matches = []
     for match in re.finditer(r'(?<!\w)([a-h])\) (?=[A-Z])', source):
         matches.append(match)

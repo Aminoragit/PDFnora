@@ -1,0 +1,3659 @@
+{
+ "title": "sailing_pdf speed after the 2026-11-17 reading-order and OCR changes",
+ "environment": {
+  "os": "Linux 6.18.58.1-microsoft-standard-WSL2 (Docker container), 4 CPUs",
+  "python": "3.12.16",
+  "sailing_pdf": "0.5.0 manylinux x86_64 wheel binaries (bundled PDFium engine, C core) with the Python modules of the working tree (base 76f20b2) or of 0.5.0 overlaid",
+  "pymupdf": "1.28.2",
+  "tesseract": "5.5.3 (tesserocr)"
+ },
+ "method": {
+  "runs": "fresh process per measurement, imports excluded, 3 rounds, order shuffled per round",
+  "peak_rss": "ru_maxrss from wait4: the measured process and the children it waited for",
+  "text": "PyMuPDF page.get_text() vs sailing_pdf.extract_text(path) (fast) and sailing_pdf.analyze_pdf(path) (text)",
+  "tables": "PyMuPDF get_text('blocks') + find_tables() + extract() vs sailing_pdf.extract(path, settings=Settings(ocr='off'))",
+  "auto": "sailing_pdf.extract(path) with default settings (OCR on image-dominated pages)",
+  "export": "tables plus 96 dpi page PNGs and embedded images to a temporary directory (sailing_pdf: OCR off)",
+  "pages": "whole documents except nist-handbook (first 24 pages)",
+  "auto4": "sailing_pdf.extract(path, workers=4) with default settings"
+ },
+ "summary": {
+  "sailing_pdf-working-tree|text|ipcc-synthesis.pdf": {
+   "wall_s_median": 3.0013,
+   "peak_rss_mb_median": 116.5
+  },
+  "pymupdf-1.28.2|tables|irs-1040-2025.pdf": {
+   "wall_s_median": 0.8926,
+   "peak_rss_mb_median": 71.3
+  },
+  "sailing_pdf-working-tree|auto|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.2173,
+   "peak_rss_mb_median": 33.4
+  },
+  "pymupdf-1.28.2|text|samsung-korean.pdf": {
+   "wall_s_median": 0.21,
+   "peak_rss_mb_median": 61.7
+  },
+  "sailing_pdf-0.5.0-code|tables|dino-iccv2021.pdf": {
+   "wall_s_median": 0.4512,
+   "peak_rss_mb_median": 53.8
+  },
+  "pymupdf-1.28.2|tables|ipcc-synthesis.pdf": {
+   "wall_s_median": 31.2425,
+   "peak_rss_mb_median": 369.9
+  },
+  "sailing_pdf-0.5.0-code|text|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.1837,
+   "peak_rss_mb_median": 35.8
+  },
+  "sailing_pdf-working-tree|tables|samsung-korean.pdf": {
+   "wall_s_median": 1.2305,
+   "peak_rss_mb_median": 46.1
+  },
+  "pymupdf-1.28.2|text|kdi-outlook.pdf": {
+   "wall_s_median": 0.5478,
+   "peak_rss_mb_median": 76.8
+  },
+  "sailing_pdf-0.5.0-code|text|dinov2-v2.pdf": {
+   "wall_s_median": 0.4845,
+   "peak_rss_mb_median": 49.5
+  },
+  "sailing_pdf-0.5.0-code|text|uscis-i9.pdf": {
+   "wall_s_median": 0.1306,
+   "peak_rss_mb_median": 46.6
+  },
+  "sailing_pdf-0.5.0-code|tables|uscis-i9.pdf": {
+   "wall_s_median": 0.1618,
+   "peak_rss_mb_median": 45.8
+  },
+  "sailing_pdf-0.5.0-code|tables|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1619,
+   "peak_rss_mb_median": 35.9
+  },
+  "sailing_pdf-working-tree|tables|kdi-outlook.pdf": {
+   "wall_s_median": 3.6986,
+   "peak_rss_mb_median": 68.8
+  },
+  "pymupdf-1.28.2|text|boe-stability.pdf": {
+   "wall_s_median": 0.1385,
+   "peak_rss_mb_median": 60.1
+  },
+  "sailing_pdf-working-tree|text|nist-handbook-24.pdf": {
+   "wall_s_median": 0.0584,
+   "peak_rss_mb_median": 32.7
+  },
+  "sailing_pdf-working-tree|auto4|nasa-eclipse.pdf": {
+   "wall_s_median": 5.9849,
+   "peak_rss_mb_median": 100.2
+  },
+  "sailing_pdf-working-tree|auto4|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1628,
+   "peak_rss_mb_median": 36.6
+  },
+  "sailing_pdf-working-tree|text|dinov2-v2.pdf": {
+   "wall_s_median": 0.3829,
+   "peak_rss_mb_median": 49.6
+  },
+  "pymupdf-1.28.2|tables|dinov2-v2.pdf": {
+   "wall_s_median": 2.9247,
+   "peak_rss_mb_median": 75.7
+  },
+  "sailing_pdf-working-tree|auto|ipcc-synthesis.pdf": {
+   "wall_s_median": 4.051,
+   "peak_rss_mb_median": 80.8
+  },
+  "pymupdf-1.28.2|text|irs-1040-2025.pdf": {
+   "wall_s_median": 0.036,
+   "peak_rss_mb_median": 55.3
+  },
+  "sailing_pdf-working-tree|text|tempo-paired.pdf": {
+   "wall_s_median": 0.1482,
+   "peak_rss_mb_median": 42.4
+  },
+  "sailing_pdf-working-tree|text|boe-stability.pdf": {
+   "wall_s_median": 0.4547,
+   "peak_rss_mb_median": 60.6
+  },
+  "sailing_pdf-working-tree|auto|kdi-outlook.pdf": {
+   "wall_s_median": 4.4106,
+   "peak_rss_mb_median": 119.3
+  },
+  "sailing_pdf-0.5.0-code|auto|nasa-eclipse.pdf": {
+   "wall_s_median": 23.0424,
+   "peak_rss_mb_median": 104.7
+  },
+  "sailing_pdf-0.5.0-code|auto|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.233,
+   "peak_rss_mb_median": 33.4
+  },
+  "sailing_pdf-working-tree|text|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1422,
+   "peak_rss_mb_median": 35.8
+  },
+  "sailing_pdf-working-tree|tables|ipcc-synthesis.pdf": {
+   "wall_s_median": 3.5606,
+   "peak_rss_mb_median": 61.6
+  },
+  "sailing_pdf-0.5.0-code|auto|boe-stability.pdf": {
+   "wall_s_median": 11.7883,
+   "peak_rss_mb_median": 109.2
+  },
+  "pymupdf-1.28.2|tables|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.5245,
+   "peak_rss_mb_median": 60.1
+  },
+  "sailing_pdf-working-tree|fast|ipcc-synthesis.pdf": {
+   "wall_s_median": 0.4185,
+   "peak_rss_mb_median": 56.6
+  },
+  "sailing_pdf-working-tree|auto|dino-iccv2021.pdf": {
+   "wall_s_median": 0.7044,
+   "peak_rss_mb_median": 59.5
+  },
+  "sailing_pdf-0.5.0-code|tables|ipcc-synthesis.pdf": {
+   "wall_s_median": 4.2998,
+   "peak_rss_mb_median": 61.3
+  },
+  "pymupdf-1.28.2|export|boe-stability.pdf": {
+   "wall_s_median": 8.5913,
+   "peak_rss_mb_median": 129.5
+  },
+  "sailing_pdf-working-tree|fast|tempo-paired.pdf": {
+   "wall_s_median": 0.0187,
+   "peak_rss_mb_median": 36.3
+  },
+  "pymupdf-1.28.2|text|nasa-eclipse.pdf": {
+   "wall_s_median": 0.0548,
+   "peak_rss_mb_median": 63.4
+  },
+  "sailing_pdf-working-tree|auto|irs-1040-2025.pdf": {
+   "wall_s_median": 0.3638,
+   "peak_rss_mb_median": 36.5
+  },
+  "pymupdf-1.28.2|tables|boe-stability.pdf": {
+   "wall_s_median": 5.9927,
+   "peak_rss_mb_median": 69.1
+  },
+  "pymupdf-1.28.2|tables|nist-handbook-24.pdf": {
+   "wall_s_median": 0.28,
+   "peak_rss_mb_median": 57.8
+  },
+  "sailing_pdf-0.5.0-code|text|samsung-korean.pdf": {
+   "wall_s_median": 1.3777,
+   "peak_rss_mb_median": 63.6
+  },
+  "pymupdf-1.28.2|tables|dino-iccv2021.pdf": {
+   "wall_s_median": 1.7906,
+   "peak_rss_mb_median": 87.2
+  },
+  "sailing_pdf-working-tree|auto4|dino-iccv2021.pdf": {
+   "wall_s_median": 0.7702,
+   "peak_rss_mb_median": 59.4
+  },
+  "pymupdf-1.28.2|text|nist-handbook-24.pdf": {
+   "wall_s_median": 0.016,
+   "peak_rss_mb_median": 54.7
+  },
+  "sailing_pdf-working-tree|text|dino-iccv2021.pdf": {
+   "wall_s_median": 0.3679,
+   "peak_rss_mb_median": 49.2
+  },
+  "pymupdf-1.28.2|export|dino-iccv2021.pdf": {
+   "wall_s_median": 2.7533,
+   "peak_rss_mb_median": 131.6
+  },
+  "sailing_pdf-working-tree|auto|tempo-paired.pdf": {
+   "wall_s_median": 24.5673,
+   "peak_rss_mb_median": 164.8
+  },
+  "sailing_pdf-0.5.0-code|text|nist-handbook-24.pdf": {
+   "wall_s_median": 0.0559,
+   "peak_rss_mb_median": 32.5
+  },
+  "sailing_pdf-working-tree|fast|dinov2-v2.pdf": {
+   "wall_s_median": 0.0653,
+   "peak_rss_mb_median": 37.6
+  },
+  "pymupdf-1.28.2|text|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.0615,
+   "peak_rss_mb_median": 55.2
+  },
+  "sailing_pdf-0.5.0-code|auto|uscis-i9.pdf": {
+   "wall_s_median": 0.1366,
+   "peak_rss_mb_median": 46.1
+  },
+  "sailing_pdf-working-tree|text|uscis-i9.pdf": {
+   "wall_s_median": 0.1379,
+   "peak_rss_mb_median": 46.6
+  },
+  "sailing_pdf-working-tree|auto|samsung-korean.pdf": {
+   "wall_s_median": 11.7607,
+   "peak_rss_mb_median": 112.9
+  },
+  "sailing_pdf-working-tree|tables|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1488,
+   "peak_rss_mb_median": 36.3
+  },
+  "sailing_pdf-working-tree|export|dino-iccv2021.pdf": {
+   "wall_s_median": 0.9835,
+   "peak_rss_mb_median": 91.0
+  },
+  "sailing_pdf-0.5.0-code|auto|kdi-outlook.pdf": {
+   "wall_s_median": 5.9163,
+   "peak_rss_mb_median": 118.5
+  },
+  "sailing_pdf-working-tree|auto|uscis-i9.pdf": {
+   "wall_s_median": 0.1349,
+   "peak_rss_mb_median": 46.2
+  },
+  "sailing_pdf-working-tree|auto4|kdi-outlook.pdf": {
+   "wall_s_median": 2.5615,
+   "peak_rss_mb_median": 118.3
+  },
+  "sailing_pdf-working-tree|tables|nasa-eclipse.pdf": {
+   "wall_s_median": 0.2211,
+   "peak_rss_mb_median": 41.1
+  },
+  "sailing_pdf-0.5.0-code|auto|nist-handbook-24.pdf": {
+   "wall_s_median": 20.3131,
+   "peak_rss_mb_median": 144.1
+  },
+  "sailing_pdf-working-tree|text|kdi-outlook.pdf": {
+   "wall_s_median": 1.3622,
+   "peak_rss_mb_median": 68.0
+  },
+  "sailing_pdf-0.5.0-code|auto|dinov2-v2.pdf": {
+   "wall_s_median": 11.4796,
+   "peak_rss_mb_median": 129.5
+  },
+  "sailing_pdf-working-tree|fast|uscis-i9.pdf": {
+   "wall_s_median": 0.0226,
+   "peak_rss_mb_median": 36.6
+  },
+  "sailing_pdf-working-tree|tables|tempo-paired.pdf": {
+   "wall_s_median": 0.1699,
+   "peak_rss_mb_median": 47.5
+  },
+  "sailing_pdf-0.5.0-code|text|ipcc-synthesis.pdf": {
+   "wall_s_median": 4.8846,
+   "peak_rss_mb_median": 116.5
+  },
+  "sailing_pdf-working-tree|text|samsung-korean.pdf": {
+   "wall_s_median": 1.1699,
+   "peak_rss_mb_median": 64.3
+  },
+  "pymupdf-1.28.2|tables|kdi-outlook.pdf": {
+   "wall_s_median": 12.1451,
+   "peak_rss_mb_median": 92.9
+  },
+  "pymupdf-1.28.2|tables|uscis-i9.pdf": {
+   "wall_s_median": 1.176,
+   "peak_rss_mb_median": 71.8
+  },
+  "sailing_pdf-working-tree|fast|nasa-eclipse.pdf": {
+   "wall_s_median": 0.0243,
+   "peak_rss_mb_median": 38.3
+  },
+  "sailing_pdf-working-tree|auto|dinov2-v2.pdf": {
+   "wall_s_median": 8.7711,
+   "peak_rss_mb_median": 143.9
+  },
+  "sailing_pdf-working-tree|fast|boe-stability.pdf": {
+   "wall_s_median": 0.1077,
+   "peak_rss_mb_median": 40.0
+  },
+  "sailing_pdf-0.5.0-code|auto|dino-iccv2021.pdf": {
+   "wall_s_median": 0.8373,
+   "peak_rss_mb_median": 59.2
+  },
+  "sailing_pdf-0.5.0-code|text|tempo-paired.pdf": {
+   "wall_s_median": 0.1618,
+   "peak_rss_mb_median": 42.4
+  },
+  "pymupdf-1.28.2|tables|tempo-paired.pdf": {
+   "wall_s_median": 1.184,
+   "peak_rss_mb_median": 81.2
+  },
+  "sailing_pdf-working-tree|fast|samsung-korean.pdf": {
+   "wall_s_median": 0.1385,
+   "peak_rss_mb_median": 38.6
+  },
+  "sailing_pdf-working-tree|fast|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.0299,
+   "peak_rss_mb_median": 31.8
+  },
+  "sailing_pdf-working-tree|auto|boe-stability.pdf": {
+   "wall_s_median": 7.3358,
+   "peak_rss_mb_median": 109.7
+  },
+  "sailing_pdf-0.5.0-code|text|boe-stability.pdf": {
+   "wall_s_median": 0.5127,
+   "peak_rss_mb_median": 60.8
+  },
+  "sailing_pdf-0.5.0-code|text|kdi-outlook.pdf": {
+   "wall_s_median": 1.6686,
+   "peak_rss_mb_median": 67.6
+  },
+  "sailing_pdf-working-tree|export|boe-stability.pdf": {
+   "wall_s_median": 2.3914,
+   "peak_rss_mb_median": 89.2
+  },
+  "sailing_pdf-working-tree|tables|boe-stability.pdf": {
+   "wall_s_median": 0.4706,
+   "peak_rss_mb_median": 43.4
+  },
+  "sailing_pdf-0.5.0-code|tables|samsung-korean.pdf": {
+   "wall_s_median": 1.1691,
+   "peak_rss_mb_median": 45.8
+  },
+  "sailing_pdf-0.5.0-code|tables|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.2176,
+   "peak_rss_mb_median": 33.0
+  },
+  "sailing_pdf-0.5.0-code|text|nasa-eclipse.pdf": {
+   "wall_s_median": 0.1755,
+   "peak_rss_mb_median": 42.3
+  },
+  "sailing_pdf-0.5.0-code|tables|dinov2-v2.pdf": {
+   "wall_s_median": 0.5721,
+   "peak_rss_mb_median": 44.1
+  },
+  "pymupdf-1.28.2|text|dino-iccv2021.pdf": {
+   "wall_s_median": 0.0963,
+   "peak_rss_mb_median": 68.7
+  },
+  "pymupdf-1.28.2|tables|nasa-eclipse.pdf": {
+   "wall_s_median": 0.9872,
+   "peak_rss_mb_median": 74.2
+  },
+  "pymupdf-1.28.2|text|dinov2-v2.pdf": {
+   "wall_s_median": 0.0806,
+   "peak_rss_mb_median": 62.3
+  },
+  "pymupdf-1.28.2|text|tempo-paired.pdf": {
+   "wall_s_median": 0.0614,
+   "peak_rss_mb_median": 64.2
+  },
+  "pymupdf-1.28.2|tables|samsung-korean.pdf": {
+   "wall_s_median": 8.1647,
+   "peak_rss_mb_median": 73.2
+  },
+  "sailing_pdf-0.5.0-code|auto|samsung-korean.pdf": {
+   "wall_s_median": 13.858,
+   "peak_rss_mb_median": 106.9
+  },
+  "sailing_pdf-working-tree|fast|irs-1040-2025.pdf": {
+   "wall_s_median": 0.0109,
+   "peak_rss_mb_median": 30.1
+  },
+  "sailing_pdf-working-tree|auto4|dinov2-v2.pdf": {
+   "wall_s_median": 5.9591,
+   "peak_rss_mb_median": 151.2
+  },
+  "sailing_pdf-0.5.0-code|tables|nasa-eclipse.pdf": {
+   "wall_s_median": 0.229,
+   "peak_rss_mb_median": 40.8
+  },
+  "sailing_pdf-0.5.0-code|auto|ipcc-synthesis.pdf": {
+   "wall_s_median": 5.9005,
+   "peak_rss_mb_median": 70.7
+  },
+  "sailing_pdf-working-tree|fast|nist-handbook-24.pdf": {
+   "wall_s_median": 0.0096,
+   "peak_rss_mb_median": 30.1
+  },
+  "sailing_pdf-working-tree|text|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.222,
+   "peak_rss_mb_median": 36.0
+  },
+  "sailing_pdf-0.5.0-code|tables|kdi-outlook.pdf": {
+   "wall_s_median": 3.0244,
+   "peak_rss_mb_median": 69.0
+  },
+  "sailing_pdf-working-tree|auto4|nist-handbook-24.pdf": {
+   "wall_s_median": 11.5904,
+   "peak_rss_mb_median": 149.1
+  },
+  "sailing_pdf-working-tree|tables|uscis-i9.pdf": {
+   "wall_s_median": 0.1405,
+   "peak_rss_mb_median": 46.0
+  },
+  "sailing_pdf-0.5.0-code|auto|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1579,
+   "peak_rss_mb_median": 36.3
+  },
+  "sailing_pdf-working-tree|auto|nasa-eclipse.pdf": {
+   "wall_s_median": 9.277,
+   "peak_rss_mb_median": 104.5
+  },
+  "sailing_pdf-0.5.0-code|tables|tempo-paired.pdf": {
+   "wall_s_median": 0.1703,
+   "peak_rss_mb_median": 47.7
+  },
+  "pymupdf-1.28.2|text|uscis-i9.pdf": {
+   "wall_s_median": 0.0616,
+   "peak_rss_mb_median": 60.0
+  },
+  "sailing_pdf-working-tree|auto4|samsung-korean.pdf": {
+   "wall_s_median": 6.3785,
+   "peak_rss_mb_median": 108.9
+  },
+  "sailing_pdf-working-tree|text|nasa-eclipse.pdf": {
+   "wall_s_median": 0.132,
+   "peak_rss_mb_median": 42.2
+  },
+  "sailing_pdf-working-tree|auto4|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.2037,
+   "peak_rss_mb_median": 33.4
+  },
+  "sailing_pdf-0.5.0-code|text|irs-1040-2025.pdf": {
+   "wall_s_median": 0.1292,
+   "peak_rss_mb_median": 35.7
+  },
+  "sailing_pdf-working-tree|tables|nist-handbook-24.pdf": {
+   "wall_s_median": 0.0663,
+   "peak_rss_mb_median": 31.2
+  },
+  "sailing_pdf-working-tree|auto4|uscis-i9.pdf": {
+   "wall_s_median": 0.1288,
+   "peak_rss_mb_median": 46.4
+  },
+  "sailing_pdf-0.5.0-code|tables|nist-handbook-24.pdf": {
+   "wall_s_median": 0.0692,
+   "peak_rss_mb_median": 31.2
+  },
+  "sailing_pdf-working-tree|tables|dino-iccv2021.pdf": {
+   "wall_s_median": 0.3522,
+   "peak_rss_mb_median": 53.8
+  },
+  "sailing_pdf-working-tree|tables|dinov2-v2.pdf": {
+   "wall_s_median": 0.4401,
+   "peak_rss_mb_median": 44.1
+  },
+  "sailing_pdf-working-tree|auto4|boe-stability.pdf": {
+   "wall_s_median": 4.4531,
+   "peak_rss_mb_median": 109.7
+  },
+  "sailing_pdf-working-tree|tables|jp-constitution-vertical.pdf": {
+   "wall_s_median": 0.1977,
+   "peak_rss_mb_median": 32.9
+  },
+  "sailing_pdf-0.5.0-code|tables|boe-stability.pdf": {
+   "wall_s_median": 0.5484,
+   "peak_rss_mb_median": 43.0
+  },
+  "sailing_pdf-working-tree|auto4|ipcc-synthesis.pdf": {
+   "wall_s_median": 2.039,
+   "peak_rss_mb_median": 80.9
+  },
+  "sailing_pdf-0.5.0-code|text|dino-iccv2021.pdf": {
+   "wall_s_median": 0.467,
+   "peak_rss_mb_median": 48.9
+  },
+  "sailing_pdf-0.5.0-code|auto|tempo-paired.pdf": {
+   "wall_s_median": 33.9658,
+   "peak_rss_mb_median": 151.8
+  },
+  "sailing_pdf-working-tree|auto4|tempo-paired.pdf": {
+   "wall_s_median": 22.3041,
+   "peak_rss_mb_median": 164.6
+  },
+  "sailing_pdf-working-tree|auto|nist-handbook-24.pdf": {
+   "wall_s_median": 11.152,
+   "peak_rss_mb_median": 149.2
+  },
+  "sailing_pdf-working-tree|fast|dino-iccv2021.pdf": {
+   "wall_s_median": 0.034,
+   "peak_rss_mb_median": 38.7
+  },
+  "pymupdf-1.28.2|text|ipcc-synthesis.pdf": {
+   "wall_s_median": 0.5274,
+   "peak_rss_mb_median": 69.1
+  },
+  "sailing_pdf-working-tree|fast|kdi-outlook.pdf": {
+   "wall_s_median": 0.2696,
+   "peak_rss_mb_median": 48.5
+  }
+ },
+ "runs": {
+  "sailing_pdf-working-tree|text|ipcc-synthesis.pdf": [
+   {
+    "wall": 3.0012797099989257,
+    "rss_mb": 116.99609375
+   },
+   {
+    "wall": 3.00157877699894,
+    "rss_mb": 116.45703125
+   },
+   {
+    "wall": 2.8719426710013067,
+    "rss_mb": 116.5234375
+   }
+  ],
+  "pymupdf-1.28.2|tables|irs-1040-2025.pdf": [
+   {
+    "wall": 0.9343792379986553,
+    "rss_mb": 71.33984375
+   },
+   {
+    "wall": 0.8546235599969805,
+    "rss_mb": 71.48828125
+   },
+   {
+    "wall": 0.8926240130022052,
+    "rss_mb": 71.31640625
+   }
+  ],
+  "sailing_pdf-working-tree|auto|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.21726747499997145,
+    "rss_mb": 35.66015625
+   },
+   {
+    "wall": 0.23286537899912219,
+    "rss_mb": 33.40234375
+   },
+   {
+    "wall": 0.20427681699948153,
+    "rss_mb": 33.33203125
+   }
+  ],
+  "pymupdf-1.28.2|text|samsung-korean.pdf": [
+   {
+    "wall": 0.1706960759984213,
+    "rss_mb": 61.15234375
+   },
+   {
+    "wall": 0.21137455999996746,
+    "rss_mb": 61.71875
+   },
+   {
+    "wall": 0.21004754200112075,
+    "rss_mb": 61.92578125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|dino-iccv2021.pdf": [
+   {
+    "wall": 0.45116149300156394,
+    "rss_mb": 53.828125
+   },
+   {
+    "wall": 0.3375511939993885,
+    "rss_mb": 53.85546875
+   },
+   {
+    "wall": 0.5669559389971255,
+    "rss_mb": 53.65625
+   }
+  ],
+  "pymupdf-1.28.2|tables|ipcc-synthesis.pdf": [
+   {
+    "wall": 31.24253488300019,
+    "rss_mb": 369.8828125
+   },
+   {
+    "wall": 22.38684772799752,
+    "rss_mb": 369.9140625
+   },
+   {
+    "wall": 32.99524404600015,
+    "rss_mb": 369.7265625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.18371454999942216,
+    "rss_mb": 35.828125
+   },
+   {
+    "wall": 0.2822730690022581,
+    "rss_mb": 35.94921875
+   },
+   {
+    "wall": 0.1697974329981662,
+    "rss_mb": 35.765625
+   }
+  ],
+  "sailing_pdf-working-tree|tables|samsung-korean.pdf": [
+   {
+    "wall": 1.067418735998217,
+    "rss_mb": 46.1484375
+   },
+   {
+    "wall": 1.2305001719978463,
+    "rss_mb": 46.140625
+   },
+   {
+    "wall": 1.2487589140000637,
+    "rss_mb": 45.81640625
+   }
+  ],
+  "pymupdf-1.28.2|text|kdi-outlook.pdf": [
+   {
+    "wall": 0.5479000109990011,
+    "rss_mb": 76.90625
+   },
+   {
+    "wall": 0.4852444289972482,
+    "rss_mb": 76.6640625
+   },
+   {
+    "wall": 0.5477813659999811,
+    "rss_mb": 76.82421875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|dinov2-v2.pdf": [
+   {
+    "wall": 0.504064037999342,
+    "rss_mb": 48.8046875
+   },
+   {
+    "wall": 0.48446711499855155,
+    "rss_mb": 49.4609375
+   },
+   {
+    "wall": 0.4552421560001676,
+    "rss_mb": 49.66015625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|uscis-i9.pdf": [
+   {
+    "wall": 0.1306402939990221,
+    "rss_mb": 46.59765625
+   },
+   {
+    "wall": 0.12999571900218143,
+    "rss_mb": 46.77734375
+   },
+   {
+    "wall": 0.1634404220021679,
+    "rss_mb": 46.4375
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|uscis-i9.pdf": [
+   {
+    "wall": 0.13436061199899996,
+    "rss_mb": 45.8359375
+   },
+   {
+    "wall": 0.16183364400058053,
+    "rss_mb": 46.109375
+   },
+   {
+    "wall": 0.31082617699939874,
+    "rss_mb": 45.80859375
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|irs-1040-2025.pdf": [
+   {
+    "wall": 0.16190333800113876,
+    "rss_mb": 35.875
+   },
+   {
+    "wall": 0.17463012200096273,
+    "rss_mb": 35.765625
+   },
+   {
+    "wall": 0.1509580759993696,
+    "rss_mb": 36.15234375
+   }
+  ],
+  "sailing_pdf-working-tree|tables|kdi-outlook.pdf": [
+   {
+    "wall": 2.7507843439998396,
+    "rss_mb": 68.828125
+   },
+   {
+    "wall": 3.6986280790006276,
+    "rss_mb": 68.671875
+   },
+   {
+    "wall": 3.928047585999593,
+    "rss_mb": 68.8359375
+   }
+  ],
+  "pymupdf-1.28.2|text|boe-stability.pdf": [
+   {
+    "wall": 0.16007733099831967,
+    "rss_mb": 59.9609375
+   },
+   {
+    "wall": 0.13848941499963985,
+    "rss_mb": 60.08203125
+   },
+   {
+    "wall": 0.13696031700237654,
+    "rss_mb": 60.05859375
+   }
+  ],
+  "sailing_pdf-working-tree|text|nist-handbook-24.pdf": [
+   {
+    "wall": 0.06146888900184422,
+    "rss_mb": 32.71484375
+   },
+   {
+    "wall": 0.05387182399863377,
+    "rss_mb": 32.83203125
+   },
+   {
+    "wall": 0.058376626002427656,
+    "rss_mb": 32.703125
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|nasa-eclipse.pdf": [
+   {
+    "wall": 5.506186203998368,
+    "rss_mb": 100.4296875
+   },
+   {
+    "wall": 5.9848639230003755,
+    "rss_mb": 100.23046875
+   },
+   {
+    "wall": 6.118082427998161,
+    "rss_mb": 100.15625
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|irs-1040-2025.pdf": [
+   {
+    "wall": 0.1626876859991171,
+    "rss_mb": 36.55078125
+   },
+   {
+    "wall": 0.162755350000225,
+    "rss_mb": 36.6484375
+   },
+   {
+    "wall": 0.2337902409999515,
+    "rss_mb": 36.37890625
+   }
+  ],
+  "sailing_pdf-working-tree|text|dinov2-v2.pdf": [
+   {
+    "wall": 0.3737302699992142,
+    "rss_mb": 49.5703125
+   },
+   {
+    "wall": 0.38289536999945994,
+    "rss_mb": 49.55859375
+   },
+   {
+    "wall": 0.5063267900004575,
+    "rss_mb": 49.6953125
+   }
+  ],
+  "pymupdf-1.28.2|tables|dinov2-v2.pdf": [
+   {
+    "wall": 2.833074583002599,
+    "rss_mb": 75.6328125
+   },
+   {
+    "wall": 2.9246602519997396,
+    "rss_mb": 75.734375
+   },
+   {
+    "wall": 3.7536268920011935,
+    "rss_mb": 75.7890625
+   }
+  ],
+  "sailing_pdf-working-tree|auto|ipcc-synthesis.pdf": [
+   {
+    "wall": 4.051014922999457,
+    "rss_mb": 80.75
+   },
+   {
+    "wall": 4.07598887900167,
+    "rss_mb": 80.8125
+   },
+   {
+    "wall": 4.036845796999842,
+    "rss_mb": 81.1171875
+   }
+  ],
+  "pymupdf-1.28.2|text|irs-1040-2025.pdf": [
+   {
+    "wall": 0.055905723998876056,
+    "rss_mb": 55.77734375
+   },
+   {
+    "wall": 0.03390167899851804,
+    "rss_mb": 55.32421875
+   },
+   {
+    "wall": 0.03604210200137459,
+    "rss_mb": 55.08203125
+   }
+  ],
+  "sailing_pdf-working-tree|text|tempo-paired.pdf": [
+   {
+    "wall": 0.1482307510013925,
+    "rss_mb": 42.1640625
+   },
+   {
+    "wall": 0.1297382459997607,
+    "rss_mb": 42.41796875
+   },
+   {
+    "wall": 0.27800915999978315,
+    "rss_mb": 42.76171875
+   }
+  ],
+  "sailing_pdf-working-tree|text|boe-stability.pdf": [
+   {
+    "wall": 0.49906783800179255,
+    "rss_mb": 60.63671875
+   },
+   {
+    "wall": 0.42413298100291286,
+    "rss_mb": 60.69140625
+   },
+   {
+    "wall": 0.4547491569974227,
+    "rss_mb": 60.56640625
+   }
+  ],
+  "sailing_pdf-working-tree|auto|kdi-outlook.pdf": [
+   {
+    "wall": 4.41058781099855,
+    "rss_mb": 119.52734375
+   },
+   {
+    "wall": 4.161836849998508,
+    "rss_mb": 119.3203125
+   },
+   {
+    "wall": 4.825022272998467,
+    "rss_mb": 119.22265625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|nasa-eclipse.pdf": [
+   {
+    "wall": 17.688432947001274,
+    "rss_mb": 105.1640625
+   },
+   {
+    "wall": 36.12376316299924,
+    "rss_mb": 104.484375
+   },
+   {
+    "wall": 23.042363223001303,
+    "rss_mb": 104.68359375
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.2690767610001785,
+    "rss_mb": 33.25390625
+   },
+   {
+    "wall": 0.23299962300006882,
+    "rss_mb": 33.3984375
+   },
+   {
+    "wall": 0.2232175429999188,
+    "rss_mb": 33.421875
+   }
+  ],
+  "sailing_pdf-working-tree|text|irs-1040-2025.pdf": [
+   {
+    "wall": 0.1607407509982295,
+    "rss_mb": 35.7734375
+   },
+   {
+    "wall": 0.12263352500303881,
+    "rss_mb": 35.78515625
+   },
+   {
+    "wall": 0.14219485899957363,
+    "rss_mb": 35.875
+   }
+  ],
+  "sailing_pdf-working-tree|tables|ipcc-synthesis.pdf": [
+   {
+    "wall": 3.151699362999352,
+    "rss_mb": 61.6328125
+   },
+   {
+    "wall": 3.5605929640005343,
+    "rss_mb": 61.6953125
+   },
+   {
+    "wall": 4.043760186999862,
+    "rss_mb": 61.6328125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|boe-stability.pdf": [
+   {
+    "wall": 11.788271778001217,
+    "rss_mb": 109.21484375
+   },
+   {
+    "wall": 10.220715012001165,
+    "rss_mb": 109.16796875
+   },
+   {
+    "wall": 12.643022226999165,
+    "rss_mb": 109.2265625
+   }
+  ],
+  "pymupdf-1.28.2|tables|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.5200477919970581,
+    "rss_mb": 59.625
+   },
+   {
+    "wall": 0.5245195669995155,
+    "rss_mb": 60.15625
+   },
+   {
+    "wall": 0.5521052129988675,
+    "rss_mb": 60.0625
+   }
+  ],
+  "sailing_pdf-working-tree|fast|ipcc-synthesis.pdf": [
+   {
+    "wall": 0.37470107799890684,
+    "rss_mb": 56.5625
+   },
+   {
+    "wall": 0.418457354997372,
+    "rss_mb": 56.296875
+   },
+   {
+    "wall": 0.4236830939989886,
+    "rss_mb": 56.66015625
+   }
+  ],
+  "sailing_pdf-working-tree|auto|dino-iccv2021.pdf": [
+   {
+    "wall": 0.6708349429973168,
+    "rss_mb": 59.45703125
+   },
+   {
+    "wall": 0.7989459020027425,
+    "rss_mb": 59.66015625
+   },
+   {
+    "wall": 0.7043502340020495,
+    "rss_mb": 59.34765625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|ipcc-synthesis.pdf": [
+   {
+    "wall": 4.1223627910003415,
+    "rss_mb": 61.33984375
+   },
+   {
+    "wall": 4.29978054899766,
+    "rss_mb": 61.50390625
+   },
+   {
+    "wall": 4.3122803369988105,
+    "rss_mb": 61.34765625
+   }
+  ],
+  "pymupdf-1.28.2|export|boe-stability.pdf": [
+   {
+    "wall": 8.805438643001253,
+    "rss_mb": 129.6796875
+   },
+   {
+    "wall": 8.08915667600013,
+    "rss_mb": 129.546875
+   },
+   {
+    "wall": 8.591332975000114,
+    "rss_mb": 129.15625
+   }
+  ],
+  "sailing_pdf-working-tree|fast|tempo-paired.pdf": [
+   {
+    "wall": 0.05570390100183431,
+    "rss_mb": 36.3203125
+   },
+   {
+    "wall": 0.018709477997617796,
+    "rss_mb": 36.0390625
+   },
+   {
+    "wall": 0.018108043001120677,
+    "rss_mb": 36.5390625
+   }
+  ],
+  "pymupdf-1.28.2|text|nasa-eclipse.pdf": [
+   {
+    "wall": 0.41170852099821786,
+    "rss_mb": 63.046875
+   },
+   {
+    "wall": 0.05479044200183125,
+    "rss_mb": 63.5703125
+   },
+   {
+    "wall": 0.04325960899950587,
+    "rss_mb": 63.35546875
+   }
+  ],
+  "sailing_pdf-working-tree|auto|irs-1040-2025.pdf": [
+   {
+    "wall": 0.4511456920008641,
+    "rss_mb": 36.39453125
+   },
+   {
+    "wall": 0.15597104400148964,
+    "rss_mb": 36.6171875
+   },
+   {
+    "wall": 0.3638363070022024,
+    "rss_mb": 36.46484375
+   }
+  ],
+  "pymupdf-1.28.2|tables|boe-stability.pdf": [
+   {
+    "wall": 7.253313772998808,
+    "rss_mb": 68.91015625
+   },
+   {
+    "wall": 4.464966724997794,
+    "rss_mb": 69.08203125
+   },
+   {
+    "wall": 5.992693035997945,
+    "rss_mb": 69.05859375
+   }
+  ],
+  "pymupdf-1.28.2|tables|nist-handbook-24.pdf": [
+   {
+    "wall": 0.44977510800163145,
+    "rss_mb": 57.8359375
+   },
+   {
+    "wall": 0.2760677650003345,
+    "rss_mb": 57.953125
+   },
+   {
+    "wall": 0.28004401700309245,
+    "rss_mb": 57.84765625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|samsung-korean.pdf": [
+   {
+    "wall": 1.3777247739999439,
+    "rss_mb": 63.578125
+   },
+   {
+    "wall": 1.2157440970004245,
+    "rss_mb": 63.9296875
+   },
+   {
+    "wall": 1.6236341570001969,
+    "rss_mb": 63.546875
+   }
+  ],
+  "pymupdf-1.28.2|tables|dino-iccv2021.pdf": [
+   {
+    "wall": 1.530355953000253,
+    "rss_mb": 86.8671875
+   },
+   {
+    "wall": 1.7906276239991712,
+    "rss_mb": 87.15625
+   },
+   {
+    "wall": 2.5947629139991477,
+    "rss_mb": 87.390625
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|dino-iccv2021.pdf": [
+   {
+    "wall": 0.7702389850019244,
+    "rss_mb": 59.4765625
+   },
+   {
+    "wall": 0.6721369229999254,
+    "rss_mb": 59.296875
+   },
+   {
+    "wall": 0.8542364759996417,
+    "rss_mb": 59.35546875
+   }
+  ],
+  "pymupdf-1.28.2|text|nist-handbook-24.pdf": [
+   {
+    "wall": 0.014140359999146312,
+    "rss_mb": 54.4765625
+   },
+   {
+    "wall": 0.01851114199962467,
+    "rss_mb": 54.7265625
+   },
+   {
+    "wall": 0.015998296003090218,
+    "rss_mb": 54.93359375
+   }
+  ],
+  "sailing_pdf-working-tree|text|dino-iccv2021.pdf": [
+   {
+    "wall": 0.384575036001479,
+    "rss_mb": 49.6640625
+   },
+   {
+    "wall": 0.3561511510015407,
+    "rss_mb": 48.97265625
+   },
+   {
+    "wall": 0.3678606870016665,
+    "rss_mb": 49.171875
+   }
+  ],
+  "pymupdf-1.28.2|export|dino-iccv2021.pdf": [
+   {
+    "wall": 2.970888848998584,
+    "rss_mb": 131.578125
+   },
+   {
+    "wall": 2.753262843001721,
+    "rss_mb": 131.39453125
+   },
+   {
+    "wall": 2.699804400002904,
+    "rss_mb": 131.5625
+   }
+  ],
+  "sailing_pdf-working-tree|auto|tempo-paired.pdf": [
+   {
+    "wall": 23.66156596399742,
+    "rss_mb": 164.7265625
+   },
+   {
+    "wall": 25.391594183998677,
+    "rss_mb": 164.7578125
+   },
+   {
+    "wall": 24.56727236200095,
+    "rss_mb": 164.80078125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|nist-handbook-24.pdf": [
+   {
+    "wall": 0.05672980900271796,
+    "rss_mb": 32.82421875
+   },
+   {
+    "wall": 0.054559134998271475,
+    "rss_mb": 32.5
+   },
+   {
+    "wall": 0.0558555140014505,
+    "rss_mb": 32.515625
+   }
+  ],
+  "sailing_pdf-working-tree|fast|dinov2-v2.pdf": [
+   {
+    "wall": 0.06528509399868199,
+    "rss_mb": 37.5
+   },
+   {
+    "wall": 0.056171674998040544,
+    "rss_mb": 37.5546875
+   },
+   {
+    "wall": 0.09132511699863244,
+    "rss_mb": 37.96484375
+   }
+  ],
+  "pymupdf-1.28.2|text|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.06707426700086216,
+    "rss_mb": 55.1796875
+   },
+   {
+    "wall": 0.05019564899703255,
+    "rss_mb": 55.6640625
+   },
+   {
+    "wall": 0.06148883499918156,
+    "rss_mb": 55.1640625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|uscis-i9.pdf": [
+   {
+    "wall": 0.13659322500097915,
+    "rss_mb": 46.05078125
+   },
+   {
+    "wall": 0.13242122600058792,
+    "rss_mb": 45.96875
+   },
+   {
+    "wall": 0.16273141400233726,
+    "rss_mb": 46.13671875
+   }
+  ],
+  "sailing_pdf-working-tree|text|uscis-i9.pdf": [
+   {
+    "wall": 0.12693608199697337,
+    "rss_mb": 46.4765625
+   },
+   {
+    "wall": 0.13791031100117834,
+    "rss_mb": 46.640625
+   },
+   {
+    "wall": 0.18049120800060336,
+    "rss_mb": 46.73046875
+   }
+  ],
+  "sailing_pdf-working-tree|auto|samsung-korean.pdf": [
+   {
+    "wall": 13.483881752999878,
+    "rss_mb": 112.875
+   },
+   {
+    "wall": 11.410251138000604,
+    "rss_mb": 112.66015625
+   },
+   {
+    "wall": 11.760675499997888,
+    "rss_mb": 112.94140625
+   }
+  ],
+  "sailing_pdf-working-tree|tables|irs-1040-2025.pdf": [
+   {
+    "wall": 0.1851595849984733,
+    "rss_mb": 36.26953125
+   },
+   {
+    "wall": 0.1488316239992855,
+    "rss_mb": 36.30078125
+   },
+   {
+    "wall": 0.14812032600093517,
+    "rss_mb": 36.4375
+   }
+  ],
+  "sailing_pdf-working-tree|export|dino-iccv2021.pdf": [
+   {
+    "wall": 1.246133860997361,
+    "rss_mb": 90.33203125
+   },
+   {
+    "wall": 0.9354589440008567,
+    "rss_mb": 91.1484375
+   },
+   {
+    "wall": 0.9834704099994269,
+    "rss_mb": 90.9765625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|kdi-outlook.pdf": [
+   {
+    "wall": 6.033857476999401,
+    "rss_mb": 118.140625
+   },
+   {
+    "wall": 5.146110032001161,
+    "rss_mb": 118.515625
+   },
+   {
+    "wall": 5.916312392997497,
+    "rss_mb": 118.54296875
+   }
+  ],
+  "sailing_pdf-working-tree|auto|uscis-i9.pdf": [
+   {
+    "wall": 0.18614078199971118,
+    "rss_mb": 46.125
+   },
+   {
+    "wall": 0.12912133700228878,
+    "rss_mb": 46.47265625
+   },
+   {
+    "wall": 0.13485447299899533,
+    "rss_mb": 46.24609375
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|kdi-outlook.pdf": [
+   {
+    "wall": 3.292002787999081,
+    "rss_mb": 118.31640625
+   },
+   {
+    "wall": 2.4248395139984495,
+    "rss_mb": 118.37109375
+   },
+   {
+    "wall": 2.56147152199992,
+    "rss_mb": 118.1953125
+   }
+  ],
+  "sailing_pdf-working-tree|tables|nasa-eclipse.pdf": [
+   {
+    "wall": 0.22105003500109888,
+    "rss_mb": 41.1171875
+   },
+   {
+    "wall": 0.1834148340021784,
+    "rss_mb": 41.01953125
+   },
+   {
+    "wall": 0.2621443489988451,
+    "rss_mb": 41.2421875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|nist-handbook-24.pdf": [
+   {
+    "wall": 21.215754914999707,
+    "rss_mb": 144.87109375
+   },
+   {
+    "wall": 19.33480506700289,
+    "rss_mb": 143.49609375
+   },
+   {
+    "wall": 20.313131813996733,
+    "rss_mb": 144.08984375
+   }
+  ],
+  "sailing_pdf-working-tree|text|kdi-outlook.pdf": [
+   {
+    "wall": 1.3621972389992152,
+    "rss_mb": 68.05859375
+   },
+   {
+    "wall": 0.8872681879984157,
+    "rss_mb": 67.99609375
+   },
+   {
+    "wall": 2.5891789859997516,
+    "rss_mb": 67.95703125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|dinov2-v2.pdf": [
+   {
+    "wall": 13.055154498000775,
+    "rss_mb": 129.515625
+   },
+   {
+    "wall": 10.418484384001204,
+    "rss_mb": 129.5
+   },
+   {
+    "wall": 11.479601970000658,
+    "rss_mb": 129.953125
+   }
+  ],
+  "sailing_pdf-working-tree|fast|uscis-i9.pdf": [
+   {
+    "wall": 0.02520666700002039,
+    "rss_mb": 36.6015625
+   },
+   {
+    "wall": 0.022581160999834538,
+    "rss_mb": 36.58984375
+   },
+   {
+    "wall": 0.02114026400158764,
+    "rss_mb": 36.359375
+   }
+  ],
+  "sailing_pdf-working-tree|tables|tempo-paired.pdf": [
+   {
+    "wall": 0.1887623189977603,
+    "rss_mb": 47.52734375
+   },
+   {
+    "wall": 0.16679840100186993,
+    "rss_mb": 47.66015625
+   },
+   {
+    "wall": 0.1698797699973511,
+    "rss_mb": 47.5390625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|ipcc-synthesis.pdf": [
+   {
+    "wall": 4.255236270000751,
+    "rss_mb": 116.453125
+   },
+   {
+    "wall": 4.8846308089996455,
+    "rss_mb": 116.62109375
+   },
+   {
+    "wall": 7.604048296001565,
+    "rss_mb": 116.29296875
+   }
+  ],
+  "sailing_pdf-working-tree|text|samsung-korean.pdf": [
+   {
+    "wall": 1.3166735699996934,
+    "rss_mb": 63.91015625
+   },
+   {
+    "wall": 1.1699068150010135,
+    "rss_mb": 64.32421875
+   },
+   {
+    "wall": 1.1382081370029482,
+    "rss_mb": 64.421875
+   }
+  ],
+  "pymupdf-1.28.2|tables|kdi-outlook.pdf": [
+   {
+    "wall": 12.14507539600163,
+    "rss_mb": 92.93359375
+   },
+   {
+    "wall": 11.588042313000187,
+    "rss_mb": 92.7578125
+   },
+   {
+    "wall": 12.588295759000175,
+    "rss_mb": 92.94140625
+   }
+  ],
+  "pymupdf-1.28.2|tables|uscis-i9.pdf": [
+   {
+    "wall": 1.1760095659992658,
+    "rss_mb": 71.73046875
+   },
+   {
+    "wall": 0.9642814799990447,
+    "rss_mb": 71.78125
+   },
+   {
+    "wall": 1.2525342850021843,
+    "rss_mb": 71.8203125
+   }
+  ],
+  "sailing_pdf-working-tree|fast|nasa-eclipse.pdf": [
+   {
+    "wall": 0.028926953997142846,
+    "rss_mb": 38.2578125
+   },
+   {
+    "wall": 0.019389349999983096,
+    "rss_mb": 38.203125
+   },
+   {
+    "wall": 0.02431789000183926,
+    "rss_mb": 38.58203125
+   }
+  ],
+  "sailing_pdf-working-tree|auto|dinov2-v2.pdf": [
+   {
+    "wall": 8.431342571999267,
+    "rss_mb": 143.90625
+   },
+   {
+    "wall": 8.77112725799816,
+    "rss_mb": 143.734375
+   },
+   {
+    "wall": 11.937710099002288,
+    "rss_mb": 144.015625
+   }
+  ],
+  "sailing_pdf-working-tree|fast|boe-stability.pdf": [
+   {
+    "wall": 0.107721219999803,
+    "rss_mb": 40.0234375
+   },
+   {
+    "wall": 0.0892281330015976,
+    "rss_mb": 39.8203125
+   },
+   {
+    "wall": 0.1172523290006211,
+    "rss_mb": 40.1328125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|dino-iccv2021.pdf": [
+   {
+    "wall": 0.8821481179984403,
+    "rss_mb": 59.6484375
+   },
+   {
+    "wall": 0.698209272002714,
+    "rss_mb": 59.17578125
+   },
+   {
+    "wall": 0.8372935360021074,
+    "rss_mb": 58.8046875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|tempo-paired.pdf": [
+   {
+    "wall": 0.16184830199927092,
+    "rss_mb": 42.828125
+   },
+   {
+    "wall": 0.1514228460000595,
+    "rss_mb": 42.3203125
+   },
+   {
+    "wall": 0.18807754700173973,
+    "rss_mb": 42.421875
+   }
+  ],
+  "pymupdf-1.28.2|tables|tempo-paired.pdf": [
+   {
+    "wall": 1.1212939030010602,
+    "rss_mb": 81.203125
+   },
+   {
+    "wall": 1.2541586400002416,
+    "rss_mb": 81.09375
+   },
+   {
+    "wall": 1.183966357002646,
+    "rss_mb": 81.375
+   }
+  ],
+  "sailing_pdf-working-tree|fast|samsung-korean.pdf": [
+   {
+    "wall": 0.1798895009997068,
+    "rss_mb": 38.60546875
+   },
+   {
+    "wall": 0.13488862400117796,
+    "rss_mb": 38.73046875
+   },
+   {
+    "wall": 0.13854974400237552,
+    "rss_mb": 38.390625
+   }
+  ],
+  "sailing_pdf-working-tree|fast|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.029931965000287164,
+    "rss_mb": 31.79296875
+   },
+   {
+    "wall": 0.023645924997254042,
+    "rss_mb": 31.77734375
+   },
+   {
+    "wall": 0.033041892002074746,
+    "rss_mb": 31.37109375
+   }
+  ],
+  "sailing_pdf-working-tree|auto|boe-stability.pdf": [
+   {
+    "wall": 7.33582078100153,
+    "rss_mb": 109.8125
+   },
+   {
+    "wall": 7.250825574999908,
+    "rss_mb": 109.5859375
+   },
+   {
+    "wall": 10.683917113001371,
+    "rss_mb": 109.7265625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|boe-stability.pdf": [
+   {
+    "wall": 0.5126816970005166,
+    "rss_mb": 60.76953125
+   },
+   {
+    "wall": 0.4228969030009466,
+    "rss_mb": 60.51171875
+   },
+   {
+    "wall": 0.5575726560018666,
+    "rss_mb": 60.890625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|kdi-outlook.pdf": [
+   {
+    "wall": 1.6685538450001332,
+    "rss_mb": 67.5703125
+   },
+   {
+    "wall": 1.8571622269992076,
+    "rss_mb": 67.84765625
+   },
+   {
+    "wall": 1.5508977280005638,
+    "rss_mb": 67.6484375
+   }
+  ],
+  "sailing_pdf-working-tree|export|boe-stability.pdf": [
+   {
+    "wall": 2.39138363299935,
+    "rss_mb": 88.90234375
+   },
+   {
+    "wall": 1.9806572910019895,
+    "rss_mb": 92.7578125
+   },
+   {
+    "wall": 3.487026352999237,
+    "rss_mb": 89.18359375
+   }
+  ],
+  "sailing_pdf-working-tree|tables|boe-stability.pdf": [
+   {
+    "wall": 0.6008761079974647,
+    "rss_mb": 43.38671875
+   },
+   {
+    "wall": 0.4705786309968971,
+    "rss_mb": 43.32421875
+   },
+   {
+    "wall": 0.4687555620002968,
+    "rss_mb": 43.3984375
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|samsung-korean.pdf": [
+   {
+    "wall": 1.2818992339998658,
+    "rss_mb": 45.78515625
+   },
+   {
+    "wall": 1.1691298069999903,
+    "rss_mb": 45.87109375
+   },
+   {
+    "wall": 1.1060116389999166,
+    "rss_mb": 45.69921875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.22941781400004402,
+    "rss_mb": 33.01953125
+   },
+   {
+    "wall": 0.21763867599656805,
+    "rss_mb": 33.0625
+   },
+   {
+    "wall": 0.1970928519986046,
+    "rss_mb": 32.875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|nasa-eclipse.pdf": [
+   {
+    "wall": 0.1754779190014233,
+    "rss_mb": 42.30078125
+   },
+   {
+    "wall": 0.17010798699993757,
+    "rss_mb": 42.27734375
+   },
+   {
+    "wall": 0.20038922599997022,
+    "rss_mb": 41.94921875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|dinov2-v2.pdf": [
+   {
+    "wall": 0.5822214899999381,
+    "rss_mb": 43.79296875
+   },
+   {
+    "wall": 0.5275393879965122,
+    "rss_mb": 44.1171875
+   },
+   {
+    "wall": 0.572052439001709,
+    "rss_mb": 44.125
+   }
+  ],
+  "pymupdf-1.28.2|text|dino-iccv2021.pdf": [
+   {
+    "wall": 0.09827519099781057,
+    "rss_mb": 68.99609375
+   },
+   {
+    "wall": 0.08036832599827903,
+    "rss_mb": 68.58203125
+   },
+   {
+    "wall": 0.09628839699871605,
+    "rss_mb": 68.70703125
+   }
+  ],
+  "pymupdf-1.28.2|tables|nasa-eclipse.pdf": [
+   {
+    "wall": 0.9872088350020931,
+    "rss_mb": 74.20703125
+   },
+   {
+    "wall": 0.8687108890007949,
+    "rss_mb": 74.015625
+   },
+   {
+    "wall": 1.0300426940011675,
+    "rss_mb": 74.47265625
+   }
+  ],
+  "pymupdf-1.28.2|text|dinov2-v2.pdf": [
+   {
+    "wall": 0.08355678299994906,
+    "rss_mb": 62.26953125
+   },
+   {
+    "wall": 0.07479644200066105,
+    "rss_mb": 62.3515625
+   },
+   {
+    "wall": 0.0806319799994526,
+    "rss_mb": 62.28515625
+   }
+  ],
+  "pymupdf-1.28.2|text|tempo-paired.pdf": [
+   {
+    "wall": 0.059792052998091094,
+    "rss_mb": 64.2109375
+   },
+   {
+    "wall": 0.06192076599836582,
+    "rss_mb": 64.14453125
+   },
+   {
+    "wall": 0.061431107998942025,
+    "rss_mb": 64.4921875
+   }
+  ],
+  "pymupdf-1.28.2|tables|samsung-korean.pdf": [
+   {
+    "wall": 7.703027760002442,
+    "rss_mb": 73.15625
+   },
+   {
+    "wall": 8.164676906002569,
+    "rss_mb": 74.02734375
+   },
+   {
+    "wall": 10.39799244200185,
+    "rss_mb": 72.75
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|samsung-korean.pdf": [
+   {
+    "wall": 13.786420344997168,
+    "rss_mb": 106.83984375
+   },
+   {
+    "wall": 13.858048534999398,
+    "rss_mb": 106.9375
+   },
+   {
+    "wall": 29.650137376000202,
+    "rss_mb": 107.08203125
+   }
+  ],
+  "sailing_pdf-working-tree|fast|irs-1040-2025.pdf": [
+   {
+    "wall": 0.010355345999414567,
+    "rss_mb": 30.00390625
+   },
+   {
+    "wall": 0.010868237000977388,
+    "rss_mb": 30.12890625
+   },
+   {
+    "wall": 0.011297447003016714,
+    "rss_mb": 30.0625
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|dinov2-v2.pdf": [
+   {
+    "wall": 5.959122624000884,
+    "rss_mb": 151.23828125
+   },
+   {
+    "wall": 6.175878427999123,
+    "rss_mb": 151.6796875
+   },
+   {
+    "wall": 5.828014557999268,
+    "rss_mb": 151.1015625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|nasa-eclipse.pdf": [
+   {
+    "wall": 0.2289906210025947,
+    "rss_mb": 40.7421875
+   },
+   {
+    "wall": 0.2591253329992469,
+    "rss_mb": 40.84375
+   },
+   {
+    "wall": 0.2286931269991328,
+    "rss_mb": 40.95703125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|ipcc-synthesis.pdf": [
+   {
+    "wall": 5.899949957998615,
+    "rss_mb": 70.859375
+   },
+   {
+    "wall": 5.900482332002866,
+    "rss_mb": 70.62890625
+   },
+   {
+    "wall": 6.3175628849967325,
+    "rss_mb": 70.70703125
+   }
+  ],
+  "sailing_pdf-working-tree|fast|nist-handbook-24.pdf": [
+   {
+    "wall": 0.011232832999667153,
+    "rss_mb": 29.91796875
+   },
+   {
+    "wall": 0.009558597001159796,
+    "rss_mb": 30.25390625
+   },
+   {
+    "wall": 0.009544045002257917,
+    "rss_mb": 30.0859375
+   }
+  ],
+  "sailing_pdf-working-tree|text|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.17131692499970086,
+    "rss_mb": 36.0703125
+   },
+   {
+    "wall": 0.2220319459993334,
+    "rss_mb": 35.89453125
+   },
+   {
+    "wall": 0.3042579110006045,
+    "rss_mb": 35.98828125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|kdi-outlook.pdf": [
+   {
+    "wall": 3.024401238999417,
+    "rss_mb": 68.51171875
+   },
+   {
+    "wall": 2.9201175600028364,
+    "rss_mb": 68.99609375
+   },
+   {
+    "wall": 3.2800725960005366,
+    "rss_mb": 69.01953125
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|nist-handbook-24.pdf": [
+   {
+    "wall": 11.23930115999974,
+    "rss_mb": 149.11328125
+   },
+   {
+    "wall": 11.590449137998803,
+    "rss_mb": 149.24609375
+   },
+   {
+    "wall": 14.101632208999945,
+    "rss_mb": 148.9921875
+   }
+  ],
+  "sailing_pdf-working-tree|tables|uscis-i9.pdf": [
+   {
+    "wall": 0.12358141300137504,
+    "rss_mb": 45.984375
+   },
+   {
+    "wall": 0.14048880199698033,
+    "rss_mb": 45.984375
+   },
+   {
+    "wall": 0.3350849510025,
+    "rss_mb": 45.86328125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|irs-1040-2025.pdf": [
+   {
+    "wall": 0.15667155000119237,
+    "rss_mb": 36.19140625
+   },
+   {
+    "wall": 0.15790403099890682,
+    "rss_mb": 36.4375
+   },
+   {
+    "wall": 0.1636167850010679,
+    "rss_mb": 36.32421875
+   }
+  ],
+  "sailing_pdf-working-tree|auto|nasa-eclipse.pdf": [
+   {
+    "wall": 9.276957595997374,
+    "rss_mb": 104.46484375
+   },
+   {
+    "wall": 8.490511282998341,
+    "rss_mb": 104.41015625
+   },
+   {
+    "wall": 9.66777447200002,
+    "rss_mb": 104.90625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|tempo-paired.pdf": [
+   {
+    "wall": 0.16633635100151878,
+    "rss_mb": 47.8125
+   },
+   {
+    "wall": 0.17025619999913033,
+    "rss_mb": 47.69921875
+   },
+   {
+    "wall": 0.1857983330010029,
+    "rss_mb": 47.57421875
+   }
+  ],
+  "pymupdf-1.28.2|text|uscis-i9.pdf": [
+   {
+    "wall": 0.061626033999345964,
+    "rss_mb": 60.08984375
+   },
+   {
+    "wall": 0.06159616299919435,
+    "rss_mb": 59.7734375
+   },
+   {
+    "wall": 0.06965330999810249,
+    "rss_mb": 60.046875
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|samsung-korean.pdf": [
+   {
+    "wall": 6.3785392380013946,
+    "rss_mb": 109.1875
+   },
+   {
+    "wall": 7.445492161001312,
+    "rss_mb": 108.921875
+   },
+   {
+    "wall": 5.840586700000131,
+    "rss_mb": 108.91015625
+   }
+  ],
+  "sailing_pdf-working-tree|text|nasa-eclipse.pdf": [
+   {
+    "wall": 0.1159934239985887,
+    "rss_mb": 42.15625
+   },
+   {
+    "wall": 0.13204345700069098,
+    "rss_mb": 42.19140625
+   },
+   {
+    "wall": 0.14957435799806262,
+    "rss_mb": 42.05078125
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.20373792399914237,
+    "rss_mb": 33.484375
+   },
+   {
+    "wall": 0.19441256700156373,
+    "rss_mb": 33.3515625
+   },
+   {
+    "wall": 0.32575120799810975,
+    "rss_mb": 33.4453125
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|irs-1040-2025.pdf": [
+   {
+    "wall": 0.1269589840012486,
+    "rss_mb": 35.96484375
+   },
+   {
+    "wall": 0.15355271199950948,
+    "rss_mb": 35.72265625
+   },
+   {
+    "wall": 0.12921787500090431,
+    "rss_mb": 35.5
+   }
+  ],
+  "sailing_pdf-working-tree|tables|nist-handbook-24.pdf": [
+   {
+    "wall": 0.06634629800100811,
+    "rss_mb": 31.26171875
+   },
+   {
+    "wall": 0.06458072399982484,
+    "rss_mb": 31.18359375
+   },
+   {
+    "wall": 0.16002957099772175,
+    "rss_mb": 31.23828125
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|uscis-i9.pdf": [
+   {
+    "wall": 0.12624204600069788,
+    "rss_mb": 46.35546875
+   },
+   {
+    "wall": 0.12879611999960616,
+    "rss_mb": 46.37890625
+   },
+   {
+    "wall": 0.14057969500208856,
+    "rss_mb": 46.46875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|nist-handbook-24.pdf": [
+   {
+    "wall": 0.06920042799902149,
+    "rss_mb": 30.88671875
+   },
+   {
+    "wall": 0.06772531699971296,
+    "rss_mb": 31.44140625
+   },
+   {
+    "wall": 0.07173103099921718,
+    "rss_mb": 31.18359375
+   }
+  ],
+  "sailing_pdf-working-tree|tables|dino-iccv2021.pdf": [
+   {
+    "wall": 0.3191665680024016,
+    "rss_mb": 53.77734375
+   },
+   {
+    "wall": 0.3522111729980679,
+    "rss_mb": 53.875
+   },
+   {
+    "wall": 0.4516655030020047,
+    "rss_mb": 53.6640625
+   }
+  ],
+  "sailing_pdf-working-tree|tables|dinov2-v2.pdf": [
+   {
+    "wall": 0.4284359319972282,
+    "rss_mb": 44.13671875
+   },
+   {
+    "wall": 0.44006978000106756,
+    "rss_mb": 44.1015625
+   },
+   {
+    "wall": 1.1230971429977217,
+    "rss_mb": 44.14453125
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|boe-stability.pdf": [
+   {
+    "wall": 4.453088039997965,
+    "rss_mb": 109.6875
+   },
+   {
+    "wall": 4.4063134159987385,
+    "rss_mb": 109.8203125
+   },
+   {
+    "wall": 4.685348975999659,
+    "rss_mb": 109.58984375
+   }
+  ],
+  "sailing_pdf-working-tree|tables|jp-constitution-vertical.pdf": [
+   {
+    "wall": 0.207770626002457,
+    "rss_mb": 32.8984375
+   },
+   {
+    "wall": 0.197672729002079,
+    "rss_mb": 32.875
+   },
+   {
+    "wall": 0.19316353899921523,
+    "rss_mb": 33.16015625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|tables|boe-stability.pdf": [
+   {
+    "wall": 0.548371410000982,
+    "rss_mb": 42.97265625
+   },
+   {
+    "wall": 0.4772201320010936,
+    "rss_mb": 42.9296875
+   },
+   {
+    "wall": 0.6420744120005111,
+    "rss_mb": 42.984375
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|ipcc-synthesis.pdf": [
+   {
+    "wall": 2.0390325480002502,
+    "rss_mb": 80.98046875
+   },
+   {
+    "wall": 1.8022309450025205,
+    "rss_mb": 80.87109375
+   },
+   {
+    "wall": 2.351523194996844,
+    "rss_mb": 80.78515625
+   }
+  ],
+  "sailing_pdf-0.5.0-code|text|dino-iccv2021.pdf": [
+   {
+    "wall": 0.46699835500112385,
+    "rss_mb": 49.06640625
+   },
+   {
+    "wall": 0.47140621400103555,
+    "rss_mb": 48.91796875
+   },
+   {
+    "wall": 0.44309282200265443,
+    "rss_mb": 47.796875
+   }
+  ],
+  "sailing_pdf-0.5.0-code|auto|tempo-paired.pdf": [
+   {
+    "wall": 33.965828600998066,
+    "rss_mb": 151.83984375
+   },
+   {
+    "wall": 30.439206466999167,
+    "rss_mb": 152.30859375
+   },
+   {
+    "wall": 44.09999224800049,
+    "rss_mb": 151.65625
+   }
+  ],
+  "sailing_pdf-working-tree|auto4|tempo-paired.pdf": [
+   {
+    "wall": 21.2905308469999,
+    "rss_mb": 164.4921875
+   },
+   {
+    "wall": 24.273471014999814,
+    "rss_mb": 164.703125
+   },
+   {
+    "wall": 22.304082262999145,
+    "rss_mb": 164.64453125
+   }
+  ],
+  "sailing_pdf-working-tree|auto|nist-handbook-24.pdf": [
+   {
+    "wall": 11.151986422999471,
+    "rss_mb": 149.28515625
+   },
+   {
+    "wall": 11.717604591998679,
+    "rss_mb": 148.97265625
+   },
+   {
+    "wall": 11.005966624001303,
+    "rss_mb": 149.1875
+   }
+  ],
+  "sailing_pdf-working-tree|fast|dino-iccv2021.pdf": [
+   {
+    "wall": 0.03403197100124089,
+    "rss_mb": 38.765625
+   },
+   {
+    "wall": 0.04014450500108069,
+    "rss_mb": 37.91796875
+   },
+   {
+    "wall": 0.03267125799902715,
+    "rss_mb": 38.73046875
+   }
+  ],
+  "pymupdf-1.28.2|text|ipcc-synthesis.pdf": [
+   {
+    "wall": 0.5273886590002803,
+    "rss_mb": 68.921875
+   },
+   {
+    "wall": 0.5198803300008876,
+    "rss_mb": 69.0703125
+   },
+   {
+    "wall": 0.5535751879979216,
+    "rss_mb": 69.07421875
+   }
+  ],
+  "sailing_pdf-working-tree|fast|kdi-outlook.pdf": [
+   {
+    "wall": 0.23371400100222672,
+    "rss_mb": 48.375
+   },
+   {
+    "wall": 0.2696086270007072,
+    "rss_mb": 48.54296875
+   },
+   {
+    "wall": 0.4187745840026764,
+    "rss_mb": 48.5234375
+   }
+  ]
+ },
+ "reading_order_ab": {
+  "note": "separate run, 5 rounds, analyze_pdf only",
+  "summary": {
+   "sailing_pdf-before-reading-order-changes|text|tempo-paired.pdf": {
+    "wall_s_median": 0.1553,
+    "peak_rss_mb_median": 42.6
+   },
+   "sailing_pdf-before-reading-order-changes|text|uscis-i9.pdf": {
+    "wall_s_median": 0.2062,
+    "peak_rss_mb_median": 46.9
+   },
+   "sailing_pdf-0.5.0-code|text|irs-1040-2025.pdf": {
+    "wall_s_median": 0.1522,
+    "peak_rss_mb_median": 35.7
+   },
+   "sailing_pdf-working-tree|text|ipcc-synthesis.pdf": {
+    "wall_s_median": 2.9636,
+    "peak_rss_mb_median": 116.5
+   },
+   "sailing_pdf-0.5.0-code|text|kdi-outlook.pdf": {
+    "wall_s_median": 1.7512,
+    "peak_rss_mb_median": 67.9
+   },
+   "sailing_pdf-before-reading-order-changes|text|irs-1040-2025.pdf": {
+    "wall_s_median": 0.1499,
+    "peak_rss_mb_median": 35.8
+   },
+   "sailing_pdf-working-tree|text|samsung-korean.pdf": {
+    "wall_s_median": 1.2539,
+    "peak_rss_mb_median": 64.3
+   },
+   "sailing_pdf-0.5.0-code|text|dino-iccv2021.pdf": {
+    "wall_s_median": 0.5058,
+    "peak_rss_mb_median": 49.0
+   },
+   "sailing_pdf-working-tree|text|boe-stability.pdf": {
+    "wall_s_median": 0.6077,
+    "peak_rss_mb_median": 60.6
+   },
+   "sailing_pdf-0.5.0-code|text|uscis-i9.pdf": {
+    "wall_s_median": 0.1574,
+    "peak_rss_mb_median": 46.6
+   },
+   "sailing_pdf-0.5.0-code|text|tempo-paired.pdf": {
+    "wall_s_median": 0.2179,
+    "peak_rss_mb_median": 42.7
+   },
+   "sailing_pdf-0.5.0-code|text|nist-handbook-24.pdf": {
+    "wall_s_median": 0.0627,
+    "peak_rss_mb_median": 32.7
+   },
+   "sailing_pdf-before-reading-order-changes|text|jp-constitution-vertical.pdf": {
+    "wall_s_median": 0.1967,
+    "peak_rss_mb_median": 36.4
+   },
+   "sailing_pdf-working-tree|text|dinov2-v2.pdf": {
+    "wall_s_median": 0.4091,
+    "peak_rss_mb_median": 49.2
+   },
+   "sailing_pdf-before-reading-order-changes|text|ipcc-synthesis.pdf": {
+    "wall_s_median": 3.8822,
+    "peak_rss_mb_median": 116.9
+   },
+   "sailing_pdf-working-tree|text|nasa-eclipse.pdf": {
+    "wall_s_median": 0.1354,
+    "peak_rss_mb_median": 42.5
+   },
+   "sailing_pdf-working-tree|text|irs-1040-2025.pdf": {
+    "wall_s_median": 0.132,
+    "peak_rss_mb_median": 35.8
+   },
+   "sailing_pdf-0.5.0-code|text|samsung-korean.pdf": {
+    "wall_s_median": 1.4512,
+    "peak_rss_mb_median": 64.1
+   },
+   "sailing_pdf-0.5.0-code|text|nasa-eclipse.pdf": {
+    "wall_s_median": 0.2004,
+    "peak_rss_mb_median": 42.2
+   },
+   "sailing_pdf-before-reading-order-changes|text|samsung-korean.pdf": {
+    "wall_s_median": 1.5326,
+    "peak_rss_mb_median": 64.6
+   },
+   "sailing_pdf-working-tree|text|dino-iccv2021.pdf": {
+    "wall_s_median": 0.406,
+    "peak_rss_mb_median": 49.4
+   },
+   "sailing_pdf-working-tree|text|uscis-i9.pdf": {
+    "wall_s_median": 0.1336,
+    "peak_rss_mb_median": 46.7
+   },
+   "sailing_pdf-0.5.0-code|text|boe-stability.pdf": {
+    "wall_s_median": 0.5182,
+    "peak_rss_mb_median": 60.6
+   },
+   "sailing_pdf-before-reading-order-changes|text|kdi-outlook.pdf": {
+    "wall_s_median": 1.5468,
+    "peak_rss_mb_median": 68.0
+   },
+   "sailing_pdf-before-reading-order-changes|text|boe-stability.pdf": {
+    "wall_s_median": 0.6574,
+    "peak_rss_mb_median": 60.9
+   },
+   "sailing_pdf-0.5.0-code|text|jp-constitution-vertical.pdf": {
+    "wall_s_median": 0.2587,
+    "peak_rss_mb_median": 35.7
+   },
+   "sailing_pdf-0.5.0-code|text|ipcc-synthesis.pdf": {
+    "wall_s_median": 5.4986,
+    "peak_rss_mb_median": 116.5
+   },
+   "sailing_pdf-before-reading-order-changes|text|dino-iccv2021.pdf": {
+    "wall_s_median": 0.4694,
+    "peak_rss_mb_median": 49.3
+   },
+   "sailing_pdf-0.5.0-code|text|dinov2-v2.pdf": {
+    "wall_s_median": 0.4719,
+    "peak_rss_mb_median": 49.1
+   },
+   "sailing_pdf-working-tree|text|tempo-paired.pdf": {
+    "wall_s_median": 0.1399,
+    "peak_rss_mb_median": 42.4
+   },
+   "sailing_pdf-working-tree|text|jp-constitution-vertical.pdf": {
+    "wall_s_median": 0.1919,
+    "peak_rss_mb_median": 36.1
+   },
+   "sailing_pdf-before-reading-order-changes|text|nasa-eclipse.pdf": {
+    "wall_s_median": 0.1715,
+    "peak_rss_mb_median": 42.4
+   },
+   "sailing_pdf-before-reading-order-changes|text|nist-handbook-24.pdf": {
+    "wall_s_median": 0.0672,
+    "peak_rss_mb_median": 32.6
+   },
+   "sailing_pdf-working-tree|text|nist-handbook-24.pdf": {
+    "wall_s_median": 0.0603,
+    "peak_rss_mb_median": 32.6
+   },
+   "sailing_pdf-before-reading-order-changes|text|dinov2-v2.pdf": {
+    "wall_s_median": 0.4996,
+    "peak_rss_mb_median": 49.2
+   },
+   "sailing_pdf-working-tree|text|kdi-outlook.pdf": {
+    "wall_s_median": 1.2722,
+    "peak_rss_mb_median": 68.0
+   }
+  },
+  "runs": {
+   "sailing_pdf-before-reading-order-changes|text|tempo-paired.pdf": [
+    {
+     "wall": 0.22278518799976155,
+     "rss_mb": 43.484375
+    },
+    {
+     "wall": 0.15428261399938492,
+     "rss_mb": 42.71875
+    },
+    {
+     "wall": 0.14791597000112233,
+     "rss_mb": 42.4609375
+    },
+    {
+     "wall": 0.21207410499846446,
+     "rss_mb": 42.4375
+    },
+    {
+     "wall": 0.15528107499994803,
+     "rss_mb": 42.625
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|uscis-i9.pdf": [
+    {
+     "wall": 0.17294410099930246,
+     "rss_mb": 46.9140625
+    },
+    {
+     "wall": 0.12880741699882492,
+     "rss_mb": 46.875
+    },
+    {
+     "wall": 0.21255707900127163,
+     "rss_mb": 47.0
+    },
+    {
+     "wall": 0.22858625299886626,
+     "rss_mb": 46.9140625
+    },
+    {
+     "wall": 0.20622027900026296,
+     "rss_mb": 47.08984375
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|irs-1040-2025.pdf": [
+    {
+     "wall": 0.2484686130010232,
+     "rss_mb": 36.578125
+    },
+    {
+     "wall": 0.24341291099881346,
+     "rss_mb": 35.6875
+    },
+    {
+     "wall": 0.1508872459999111,
+     "rss_mb": 35.734375
+    },
+    {
+     "wall": 0.13536632099931012,
+     "rss_mb": 35.47265625
+    },
+    {
+     "wall": 0.15220612600023742,
+     "rss_mb": 35.72265625
+    }
+   ],
+   "sailing_pdf-working-tree|text|ipcc-synthesis.pdf": [
+    {
+     "wall": 3.4079491539996525,
+     "rss_mb": 116.9140625
+    },
+    {
+     "wall": 2.963614371999938,
+     "rss_mb": 116.3125
+    },
+    {
+     "wall": 2.874716360000093,
+     "rss_mb": 116.48046875
+    },
+    {
+     "wall": 2.817050036999717,
+     "rss_mb": 116.44921875
+    },
+    {
+     "wall": 3.367053517999011,
+     "rss_mb": 116.484375
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|kdi-outlook.pdf": [
+    {
+     "wall": 1.9235481089999666,
+     "rss_mb": 67.58203125
+    },
+    {
+     "wall": 1.6198422050001682,
+     "rss_mb": 67.609375
+    },
+    {
+     "wall": 1.75118652799938,
+     "rss_mb": 67.9140625
+    },
+    {
+     "wall": 3.089833713000189,
+     "rss_mb": 67.859375
+    },
+    {
+     "wall": 1.7445597349997115,
+     "rss_mb": 67.96484375
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|irs-1040-2025.pdf": [
+    {
+     "wall": 0.15366557500055933,
+     "rss_mb": 35.8984375
+    },
+    {
+     "wall": 0.14350577699951828,
+     "rss_mb": 35.79296875
+    },
+    {
+     "wall": 0.1393651830003364,
+     "rss_mb": 35.796875
+    },
+    {
+     "wall": 0.1765926579992083,
+     "rss_mb": 35.84765625
+    },
+    {
+     "wall": 0.14992465400064248,
+     "rss_mb": 35.94140625
+    }
+   ],
+   "sailing_pdf-working-tree|text|samsung-korean.pdf": [
+    {
+     "wall": 1.2539102999999159,
+     "rss_mb": 63.93359375
+    },
+    {
+     "wall": 1.1754091279999557,
+     "rss_mb": 64.16015625
+    },
+    {
+     "wall": 1.3842165320002096,
+     "rss_mb": 64.3046875
+    },
+    {
+     "wall": 1.6205679360009526,
+     "rss_mb": 64.4375
+    },
+    {
+     "wall": 1.2245464299994637,
+     "rss_mb": 64.453125
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|dino-iccv2021.pdf": [
+    {
+     "wall": 0.5208149030004279,
+     "rss_mb": 50.12890625
+    },
+    {
+     "wall": 0.4835024540006998,
+     "rss_mb": 49.17578125
+    },
+    {
+     "wall": 0.4951807640009065,
+     "rss_mb": 49.02734375
+    },
+    {
+     "wall": 0.5152799899988167,
+     "rss_mb": 48.33203125
+    },
+    {
+     "wall": 0.5057680469999468,
+     "rss_mb": 48.6015625
+    }
+   ],
+   "sailing_pdf-working-tree|text|boe-stability.pdf": [
+    {
+     "wall": 0.6637124830012908,
+     "rss_mb": 60.6171875
+    },
+    {
+     "wall": 0.5126979760007089,
+     "rss_mb": 60.64453125
+    },
+    {
+     "wall": 0.6077053680000972,
+     "rss_mb": 60.43359375
+    },
+    {
+     "wall": 0.6418111840011989,
+     "rss_mb": 60.4375
+    },
+    {
+     "wall": 0.4882669310009078,
+     "rss_mb": 60.65625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|uscis-i9.pdf": [
+    {
+     "wall": 0.1783701389995258,
+     "rss_mb": 46.56640625
+    },
+    {
+     "wall": 0.1274451709996356,
+     "rss_mb": 46.625
+    },
+    {
+     "wall": 0.32401195199963695,
+     "rss_mb": 46.765625
+    },
+    {
+     "wall": 0.15742617800060543,
+     "rss_mb": 46.609375
+    },
+    {
+     "wall": 0.1335907299999235,
+     "rss_mb": 47.1640625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|tempo-paired.pdf": [
+    {
+     "wall": 0.2178602359999786,
+     "rss_mb": 41.67578125
+    },
+    {
+     "wall": 0.19326572799946007,
+     "rss_mb": 42.6953125
+    },
+    {
+     "wall": 0.13856509200013534,
+     "rss_mb": 42.453125
+    },
+    {
+     "wall": 0.25331905799976084,
+     "rss_mb": 42.98828125
+    },
+    {
+     "wall": 0.2364046769998822,
+     "rss_mb": 43.09765625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|nist-handbook-24.pdf": [
+    {
+     "wall": 0.07226219999938621,
+     "rss_mb": 33.390625
+    },
+    {
+     "wall": 0.06023298000036448,
+     "rss_mb": 32.60546875
+    },
+    {
+     "wall": 0.1140159410006163,
+     "rss_mb": 32.70703125
+    },
+    {
+     "wall": 0.06271366600049078,
+     "rss_mb": 32.65625
+    },
+    {
+     "wall": 0.06265641299978597,
+     "rss_mb": 33.0234375
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|jp-constitution-vertical.pdf": [
+    {
+     "wall": 0.19666014599897608,
+     "rss_mb": 36.46875
+    },
+    {
+     "wall": 0.18745622400092543,
+     "rss_mb": 36.3046875
+    },
+    {
+     "wall": 0.2008208579991333,
+     "rss_mb": 36.6171875
+    },
+    {
+     "wall": 0.37770389999968756,
+     "rss_mb": 36.37890625
+    },
+    {
+     "wall": 0.194741419998536,
+     "rss_mb": 35.97265625
+    }
+   ],
+   "sailing_pdf-working-tree|text|dinov2-v2.pdf": [
+    {
+     "wall": 0.4000404949983931,
+     "rss_mb": 49.640625
+    },
+    {
+     "wall": 0.3816342739992251,
+     "rss_mb": 49.65625
+    },
+    {
+     "wall": 0.4485769069997332,
+     "rss_mb": 49.1796875
+    },
+    {
+     "wall": 0.595301882000058,
+     "rss_mb": 48.91796875
+    },
+    {
+     "wall": 0.4091297859995393,
+     "rss_mb": 49.140625
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|ipcc-synthesis.pdf": [
+    {
+     "wall": 3.8822367030006717,
+     "rss_mb": 116.9921875
+    },
+    {
+     "wall": 4.263675817999683,
+     "rss_mb": 116.87890625
+    },
+    {
+     "wall": 3.7553893029999017,
+     "rss_mb": 116.75390625
+    },
+    {
+     "wall": 4.864131549999001,
+     "rss_mb": 116.76171875
+    },
+    {
+     "wall": 3.607202454999424,
+     "rss_mb": 117.01953125
+    }
+   ],
+   "sailing_pdf-working-tree|text|nasa-eclipse.pdf": [
+    {
+     "wall": 0.14039008100007777,
+     "rss_mb": 43.1015625
+    },
+    {
+     "wall": 0.1438909379994584,
+     "rss_mb": 42.3828125
+    },
+    {
+     "wall": 0.13538126400089823,
+     "rss_mb": 42.64453125
+    },
+    {
+     "wall": 0.13062991599872475,
+     "rss_mb": 42.48046875
+    },
+    {
+     "wall": 0.13181389999954263,
+     "rss_mb": 42.03515625
+    }
+   ],
+   "sailing_pdf-working-tree|text|irs-1040-2025.pdf": [
+    {
+     "wall": 0.13198797599943646,
+     "rss_mb": 35.875
+    },
+    {
+     "wall": 0.12335935599912773,
+     "rss_mb": 35.78515625
+    },
+    {
+     "wall": 0.11913931699928071,
+     "rss_mb": 35.76953125
+    },
+    {
+     "wall": 0.13737836700056505,
+     "rss_mb": 35.71875
+    },
+    {
+     "wall": 0.15341909300150292,
+     "rss_mb": 35.81640625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|samsung-korean.pdf": [
+    {
+     "wall": 1.4566678320006758,
+     "rss_mb": 63.58984375
+    },
+    {
+     "wall": 1.4409433059990988,
+     "rss_mb": 64.08203125
+    },
+    {
+     "wall": 1.4512038650009345,
+     "rss_mb": 63.83203125
+    },
+    {
+     "wall": 2.08725244299967,
+     "rss_mb": 64.15625
+    },
+    {
+     "wall": 1.326758900000641,
+     "rss_mb": 64.12890625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|nasa-eclipse.pdf": [
+    {
+     "wall": 0.20044960000086576,
+     "rss_mb": 42.24609375
+    },
+    {
+     "wall": 0.17156296900066081,
+     "rss_mb": 42.25
+    },
+    {
+     "wall": 0.21132629800013092,
+     "rss_mb": 42.38671875
+    },
+    {
+     "wall": 0.3313914680002199,
+     "rss_mb": 41.95703125
+    },
+    {
+     "wall": 0.1827784769993741,
+     "rss_mb": 42.3125
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|samsung-korean.pdf": [
+    {
+     "wall": 1.3593778330014175,
+     "rss_mb": 64.3828125
+    },
+    {
+     "wall": 1.5326324140005454,
+     "rss_mb": 64.63671875
+    },
+    {
+     "wall": 1.5810607120001805,
+     "rss_mb": 64.765625
+    },
+    {
+     "wall": 1.585194880999552,
+     "rss_mb": 64.71875
+    },
+    {
+     "wall": 1.4036082360016735,
+     "rss_mb": 64.08984375
+    }
+   ],
+   "sailing_pdf-working-tree|text|dino-iccv2021.pdf": [
+    {
+     "wall": 0.5195562330009125,
+     "rss_mb": 49.77734375
+    },
+    {
+     "wall": 0.4047808970008191,
+     "rss_mb": 48.75390625
+    },
+    {
+     "wall": 0.4162061889983306,
+     "rss_mb": 48.82421875
+    },
+    {
+     "wall": 0.40600700799950573,
+     "rss_mb": 49.3671875
+    },
+    {
+     "wall": 0.3880046599988418,
+     "rss_mb": 49.52734375
+    }
+   ],
+   "sailing_pdf-working-tree|text|uscis-i9.pdf": [
+    {
+     "wall": 0.13302426100017328,
+     "rss_mb": 46.6953125
+    },
+    {
+     "wall": 0.13680322899926978,
+     "rss_mb": 46.7734375
+    },
+    {
+     "wall": 0.13364163400001416,
+     "rss_mb": 46.75390625
+    },
+    {
+     "wall": 0.1566122779986472,
+     "rss_mb": 46.65625
+    },
+    {
+     "wall": 0.12673430999893753,
+     "rss_mb": 46.7109375
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|boe-stability.pdf": [
+    {
+     "wall": 0.5089934919997177,
+     "rss_mb": 60.61328125
+    },
+    {
+     "wall": 0.4914092199996958,
+     "rss_mb": 60.6484375
+    },
+    {
+     "wall": 0.5213222109996423,
+     "rss_mb": 60.59765625
+    },
+    {
+     "wall": 0.585137030999249,
+     "rss_mb": 60.88671875
+    },
+    {
+     "wall": 0.5182302690009237,
+     "rss_mb": 60.7578125
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|kdi-outlook.pdf": [
+    {
+     "wall": 1.478976773998511,
+     "rss_mb": 67.734375
+    },
+    {
+     "wall": 1.4025316110000858,
+     "rss_mb": 68.09375
+    },
+    {
+     "wall": 2.247375386001295,
+     "rss_mb": 67.79296875
+    },
+    {
+     "wall": 1.546845115000906,
+     "rss_mb": 68.26171875
+    },
+    {
+     "wall": 1.8158990089996223,
+     "rss_mb": 67.99609375
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|boe-stability.pdf": [
+    {
+     "wall": 0.5171942640008638,
+     "rss_mb": 60.93359375
+    },
+    {
+     "wall": 0.687752484000157,
+     "rss_mb": 60.90625
+    },
+    {
+     "wall": 0.6635710959999415,
+     "rss_mb": 60.828125
+    },
+    {
+     "wall": 0.6573626729987154,
+     "rss_mb": 60.671875
+    },
+    {
+     "wall": 0.6203791099997034,
+     "rss_mb": 60.94140625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|jp-constitution-vertical.pdf": [
+    {
+     "wall": 0.17533474499941804,
+     "rss_mb": 36.078125
+    },
+    {
+     "wall": 0.18185438199907367,
+     "rss_mb": 35.8046875
+    },
+    {
+     "wall": 0.3533153839998704,
+     "rss_mb": 35.703125
+    },
+    {
+     "wall": 0.2586737780002295,
+     "rss_mb": 35.703125
+    },
+    {
+     "wall": 0.2953571189991635,
+     "rss_mb": 35.55859375
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|ipcc-synthesis.pdf": [
+    {
+     "wall": 3.803729552999357,
+     "rss_mb": 116.4921875
+    },
+    {
+     "wall": 5.09856919899903,
+     "rss_mb": 116.140625
+    },
+    {
+     "wall": 5.498624955998821,
+     "rss_mb": 116.5625
+    },
+    {
+     "wall": 5.667148679000093,
+     "rss_mb": 116.375
+    },
+    {
+     "wall": 5.9311261260008905,
+     "rss_mb": 116.6640625
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|dino-iccv2021.pdf": [
+    {
+     "wall": 0.4338897059988085,
+     "rss_mb": 50.23046875
+    },
+    {
+     "wall": 0.4474192299985589,
+     "rss_mb": 49.0546875
+    },
+    {
+     "wall": 0.48427074500068557,
+     "rss_mb": 49.18359375
+    },
+    {
+     "wall": 0.4693841070002236,
+     "rss_mb": 49.43359375
+    },
+    {
+     "wall": 0.5176258760002383,
+     "rss_mb": 49.265625
+    }
+   ],
+   "sailing_pdf-0.5.0-code|text|dinov2-v2.pdf": [
+    {
+     "wall": 0.49895262400059437,
+     "rss_mb": 49.12109375
+    },
+    {
+     "wall": 0.4443405550009629,
+     "rss_mb": 48.9453125
+    },
+    {
+     "wall": 0.471886852001262,
+     "rss_mb": 49.3828125
+    },
+    {
+     "wall": 0.546162116999767,
+     "rss_mb": 49.64453125
+    },
+    {
+     "wall": 0.46971256399956474,
+     "rss_mb": 48.91796875
+    }
+   ],
+   "sailing_pdf-working-tree|text|tempo-paired.pdf": [
+    {
+     "wall": 0.133198364999771,
+     "rss_mb": 42.44921875
+    },
+    {
+     "wall": 0.16569352600163256,
+     "rss_mb": 42.1171875
+    },
+    {
+     "wall": 0.13986298900090333,
+     "rss_mb": 43.015625
+    },
+    {
+     "wall": 0.13349046599978465,
+     "rss_mb": 42.3984375
+    },
+    {
+     "wall": 0.15421241799958807,
+     "rss_mb": 42.54296875
+    }
+   ],
+   "sailing_pdf-working-tree|text|jp-constitution-vertical.pdf": [
+    {
+     "wall": 0.18045576800068375,
+     "rss_mb": 36.16015625
+    },
+    {
+     "wall": 0.23396841599969775,
+     "rss_mb": 35.9609375
+    },
+    {
+     "wall": 0.20110330100033025,
+     "rss_mb": 35.98046875
+    },
+    {
+     "wall": 0.19036171399966406,
+     "rss_mb": 36.1953125
+    },
+    {
+     "wall": 0.1918724929983,
+     "rss_mb": 36.078125
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|nasa-eclipse.pdf": [
+    {
+     "wall": 0.14358474299842783,
+     "rss_mb": 42.390625
+    },
+    {
+     "wall": 0.18793331600136298,
+     "rss_mb": 42.50390625
+    },
+    {
+     "wall": 0.17421995699987747,
+     "rss_mb": 42.1484375
+    },
+    {
+     "wall": 0.17154380200008745,
+     "rss_mb": 42.46875
+    },
+    {
+     "wall": 0.14269987599982414,
+     "rss_mb": 42.33203125
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|nist-handbook-24.pdf": [
+    {
+     "wall": 0.06410112400044454,
+     "rss_mb": 32.609375
+    },
+    {
+     "wall": 0.06662566600061837,
+     "rss_mb": 32.640625
+    },
+    {
+     "wall": 0.0672190719997161,
+     "rss_mb": 33.05078125
+    },
+    {
+     "wall": 0.06838973000049009,
+     "rss_mb": 32.77734375
+    },
+    {
+     "wall": 0.07249159700040764,
+     "rss_mb": 32.64453125
+    }
+   ],
+   "sailing_pdf-working-tree|text|nist-handbook-24.pdf": [
+    {
+     "wall": 0.059107801998834475,
+     "rss_mb": 32.62109375
+    },
+    {
+     "wall": 0.06661457900008827,
+     "rss_mb": 32.765625
+    },
+    {
+     "wall": 0.06029191999914474,
+     "rss_mb": 32.6015625
+    },
+    {
+     "wall": 0.07155053400128963,
+     "rss_mb": 32.6015625
+    },
+    {
+     "wall": 0.058459861000301316,
+     "rss_mb": 32.62890625
+    }
+   ],
+   "sailing_pdf-before-reading-order-changes|text|dinov2-v2.pdf": [
+    {
+     "wall": 0.49963002699951176,
+     "rss_mb": 48.66796875
+    },
+    {
+     "wall": 0.45759380100025737,
+     "rss_mb": 49.30859375
+    },
+    {
+     "wall": 0.48707295799977146,
+     "rss_mb": 49.25
+    },
+    {
+     "wall": 0.5369624470004055,
+     "rss_mb": 49.63671875
+    },
+    {
+     "wall": 0.5088741619983921,
+     "rss_mb": 49.1953125
+    }
+   ],
+   "sailing_pdf-working-tree|text|kdi-outlook.pdf": [
+    {
+     "wall": 1.3256856680000055,
+     "rss_mb": 67.7421875
+    },
+    {
+     "wall": 1.0564174849987467,
+     "rss_mb": 68.3203125
+    },
+    {
+     "wall": 1.2722365750014433,
+     "rss_mb": 68.015625
+    },
+    {
+     "wall": 1.4518093980004778,
+     "rss_mb": 67.5234375
+    },
+    {
+     "wall": 1.1395115770010307,
+     "rss_mb": 68.22265625
+    }
+   ]
+  }
+ },
+ "ocr_ab": {
+  "note": "separate run, 3 rounds, default extract() only",
+  "summary": {
+   "sailing_pdf-working-tree|auto|boe-stability.pdf": {
+    "wall_s_median": 8.6781,
+    "peak_rss_mb_median": 109.6
+   },
+   "sailing_pdf-working-tree|auto|uscis-i9.pdf": {
+    "wall_s_median": 0.1664,
+    "peak_rss_mb_median": 46.3
+   },
+   "sailing_pdf-working-tree|auto|samsung-korean.pdf": {
+    "wall_s_median": 10.8012,
+    "peak_rss_mb_median": 112.5
+   },
+   "sailing_pdf-before-ocr-changes|auto|tempo-paired.pdf": {
+    "wall_s_median": 27.8888,
+    "peak_rss_mb_median": 153.7
+   },
+   "sailing_pdf-before-ocr-changes|auto|kdi-outlook.pdf": {
+    "wall_s_median": 4.158,
+    "peak_rss_mb_median": 119.0
+   },
+   "sailing_pdf-before-ocr-changes|auto|nasa-eclipse.pdf": {
+    "wall_s_median": 12.9564,
+    "peak_rss_mb_median": 104.3
+   },
+   "sailing_pdf-working-tree|auto|nist-handbook-24.pdf": {
+    "wall_s_median": 11.6577,
+    "peak_rss_mb_median": 149.0
+   },
+   "sailing_pdf-before-ocr-changes|auto|dinov2-v2.pdf": {
+    "wall_s_median": 8.4338,
+    "peak_rss_mb_median": 143.8
+   },
+   "sailing_pdf-working-tree|auto|kdi-outlook.pdf": {
+    "wall_s_median": 4.1141,
+    "peak_rss_mb_median": 119.3
+   },
+   "sailing_pdf-working-tree|auto|irs-1040-2025.pdf": {
+    "wall_s_median": 0.1727,
+    "peak_rss_mb_median": 36.5
+   },
+   "sailing_pdf-working-tree|auto|nasa-eclipse.pdf": {
+    "wall_s_median": 8.9847,
+    "peak_rss_mb_median": 108.9
+   },
+   "sailing_pdf-before-ocr-changes|auto|ipcc-synthesis.pdf": {
+    "wall_s_median": 4.6866,
+    "peak_rss_mb_median": 80.8
+   },
+   "sailing_pdf-working-tree|auto|tempo-paired.pdf": {
+    "wall_s_median": 23.0227,
+    "peak_rss_mb_median": 156.0
+   },
+   "sailing_pdf-before-ocr-changes|auto|dino-iccv2021.pdf": {
+    "wall_s_median": 0.7663,
+    "peak_rss_mb_median": 59.6
+   },
+   "sailing_pdf-before-ocr-changes|auto|jp-constitution-vertical.pdf": {
+    "wall_s_median": 0.2251,
+    "peak_rss_mb_median": 33.5
+   },
+   "sailing_pdf-before-ocr-changes|auto|nist-handbook-24.pdf": {
+    "wall_s_median": 14.606,
+    "peak_rss_mb_median": 145.3
+   },
+   "sailing_pdf-before-ocr-changes|auto|uscis-i9.pdf": {
+    "wall_s_median": 0.1492,
+    "peak_rss_mb_median": 46.3
+   },
+   "sailing_pdf-before-ocr-changes|auto|irs-1040-2025.pdf": {
+    "wall_s_median": 0.1772,
+    "peak_rss_mb_median": 36.6
+   },
+   "sailing_pdf-before-ocr-changes|auto|samsung-korean.pdf": {
+    "wall_s_median": 12.5534,
+    "peak_rss_mb_median": 112.5
+   },
+   "sailing_pdf-working-tree|auto|ipcc-synthesis.pdf": {
+    "wall_s_median": 3.6924,
+    "peak_rss_mb_median": 80.9
+   },
+   "sailing_pdf-before-ocr-changes|auto|boe-stability.pdf": {
+    "wall_s_median": 7.3271,
+    "peak_rss_mb_median": 109.8
+   },
+   "sailing_pdf-working-tree|auto|jp-constitution-vertical.pdf": {
+    "wall_s_median": 0.2031,
+    "peak_rss_mb_median": 33.4
+   },
+   "sailing_pdf-working-tree|auto|dino-iccv2021.pdf": {
+    "wall_s_median": 0.7438,
+    "peak_rss_mb_median": 59.5
+   },
+   "sailing_pdf-working-tree|auto|dinov2-v2.pdf": {
+    "wall_s_median": 7.632,
+    "peak_rss_mb_median": 143.9
+   }
+  },
+  "runs": {
+   "sailing_pdf-working-tree|auto|boe-stability.pdf": [
+    {
+     "wall": 8.57259933900059,
+     "rss_mb": 109.90234375
+    },
+    {
+     "wall": 8.67807113500021,
+     "rss_mb": 109.609375
+    },
+    {
+     "wall": 8.981178320002073,
+     "rss_mb": 109.46875
+    }
+   ],
+   "sailing_pdf-working-tree|auto|uscis-i9.pdf": [
+    {
+     "wall": 0.1664421389978088,
+     "rss_mb": 46.31640625
+    },
+    {
+     "wall": 0.12783407599999919,
+     "rss_mb": 46.34765625
+    },
+    {
+     "wall": 0.20940545499979635,
+     "rss_mb": 46.6015625
+    }
+   ],
+   "sailing_pdf-working-tree|auto|samsung-korean.pdf": [
+    {
+     "wall": 12.399040526001045,
+     "rss_mb": 112.66015625
+    },
+    {
+     "wall": 10.590962964997743,
+     "rss_mb": 112.5234375
+    },
+    {
+     "wall": 10.801199042998633,
+     "rss_mb": 112.50390625
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|tempo-paired.pdf": [
+    {
+     "wall": 27.89786329600247,
+     "rss_mb": 155.2734375
+    },
+    {
+     "wall": 23.016063221999502,
+     "rss_mb": 153.6328125
+    },
+    {
+     "wall": 27.888804501999402,
+     "rss_mb": 153.6875
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|kdi-outlook.pdf": [
+    {
+     "wall": 5.723394385000574,
+     "rss_mb": 118.94921875
+    },
+    {
+     "wall": 3.8864923500004807,
+     "rss_mb": 119.03515625
+    },
+    {
+     "wall": 4.157973067001876,
+     "rss_mb": 119.1875
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|nasa-eclipse.pdf": [
+    {
+     "wall": 15.834242218999862,
+     "rss_mb": 103.80078125
+    },
+    {
+     "wall": 12.840687902000354,
+     "rss_mb": 104.34765625
+    },
+    {
+     "wall": 12.956363836001401,
+     "rss_mb": 104.4296875
+    }
+   ],
+   "sailing_pdf-working-tree|auto|nist-handbook-24.pdf": [
+    {
+     "wall": 11.657711032999941,
+     "rss_mb": 149.03515625
+    },
+    {
+     "wall": 10.304247516000032,
+     "rss_mb": 149.0078125
+    },
+    {
+     "wall": 12.117946033999033,
+     "rss_mb": 149.41015625
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|dinov2-v2.pdf": [
+    {
+     "wall": 8.43382028400083,
+     "rss_mb": 143.83984375
+    },
+    {
+     "wall": 7.948245718998805,
+     "rss_mb": 143.875
+    },
+    {
+     "wall": 14.28172306000124,
+     "rss_mb": 143.5234375
+    }
+   ],
+   "sailing_pdf-working-tree|auto|kdi-outlook.pdf": [
+    {
+     "wall": 4.114096501998574,
+     "rss_mb": 119.30859375
+    },
+    {
+     "wall": 4.099919438001962,
+     "rss_mb": 119.5859375
+    },
+    {
+     "wall": 5.745537711998622,
+     "rss_mb": 119.109375
+    }
+   ],
+   "sailing_pdf-working-tree|auto|irs-1040-2025.pdf": [
+    {
+     "wall": 0.18286511800033622,
+     "rss_mb": 36.4765625
+    },
+    {
+     "wall": 0.16217797500212328,
+     "rss_mb": 36.60546875
+    },
+    {
+     "wall": 0.17265022799983853,
+     "rss_mb": 36.546875
+    }
+   ],
+   "sailing_pdf-working-tree|auto|nasa-eclipse.pdf": [
+    {
+     "wall": 8.984702373996697,
+     "rss_mb": 108.8671875
+    },
+    {
+     "wall": 8.707646524002485,
+     "rss_mb": 108.9375
+    },
+    {
+     "wall": 11.066799610998714,
+     "rss_mb": 108.73046875
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|ipcc-synthesis.pdf": [
+    {
+     "wall": 3.848807444999693,
+     "rss_mb": 81.03125
+    },
+    {
+     "wall": 4.709959628999059,
+     "rss_mb": 80.734375
+    },
+    {
+     "wall": 4.686638478000532,
+     "rss_mb": 80.75390625
+    }
+   ],
+   "sailing_pdf-working-tree|auto|tempo-paired.pdf": [
+    {
+     "wall": 21.9267742560005,
+     "rss_mb": 155.921875
+    },
+    {
+     "wall": 23.022739930998796,
+     "rss_mb": 155.953125
+    },
+    {
+     "wall": 26.935423099999753,
+     "rss_mb": 155.984375
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|dino-iccv2021.pdf": [
+    {
+     "wall": 0.7663371249982447,
+     "rss_mb": 59.61328125
+    },
+    {
+     "wall": 0.6440359959997295,
+     "rss_mb": 59.54296875
+    },
+    {
+     "wall": 0.9901155509978707,
+     "rss_mb": 59.6015625
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|jp-constitution-vertical.pdf": [
+    {
+     "wall": 0.21032668900079443,
+     "rss_mb": 33.5
+    },
+    {
+     "wall": 0.24207222800032469,
+     "rss_mb": 33.55078125
+    },
+    {
+     "wall": 0.22514608500205213,
+     "rss_mb": 33.3515625
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|nist-handbook-24.pdf": [
+    {
+     "wall": 13.850873829997,
+     "rss_mb": 145.46484375
+    },
+    {
+     "wall": 14.60601459100144,
+     "rss_mb": 145.26171875
+    },
+    {
+     "wall": 15.406574594999256,
+     "rss_mb": 145.17578125
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|uscis-i9.pdf": [
+    {
+     "wall": 0.13316618099997868,
+     "rss_mb": 46.26953125
+    },
+    {
+     "wall": 0.14969923199896584,
+     "rss_mb": 46.49609375
+    },
+    {
+     "wall": 0.14919394800017471,
+     "rss_mb": 46.30859375
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|irs-1040-2025.pdf": [
+    {
+     "wall": 0.1638760440000624,
+     "rss_mb": 36.51953125
+    },
+    {
+     "wall": 0.19891650600038702,
+     "rss_mb": 36.58984375
+    },
+    {
+     "wall": 0.17720638500031782,
+     "rss_mb": 36.6640625
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|samsung-korean.pdf": [
+    {
+     "wall": 11.329574829000194,
+     "rss_mb": 112.6640625
+    },
+    {
+     "wall": 12.553369850997115,
+     "rss_mb": 112.546875
+    },
+    {
+     "wall": 13.211550511998212,
+     "rss_mb": 112.5
+    }
+   ],
+   "sailing_pdf-working-tree|auto|ipcc-synthesis.pdf": [
+    {
+     "wall": 3.6244062699988717,
+     "rss_mb": 80.98046875
+    },
+    {
+     "wall": 3.6924022720013454,
+     "rss_mb": 80.4921875
+    },
+    {
+     "wall": 5.503820542999165,
+     "rss_mb": 80.9375
+    }
+   ],
+   "sailing_pdf-before-ocr-changes|auto|boe-stability.pdf": [
+    {
+     "wall": 7.21490239799823,
+     "rss_mb": 109.5703125
+    },
+    {
+     "wall": 7.32705529300074,
+     "rss_mb": 109.80078125
+    },
+    {
+     "wall": 9.879007573999843,
+     "rss_mb": 109.96484375
+    }
+   ],
+   "sailing_pdf-working-tree|auto|jp-constitution-vertical.pdf": [
+    {
+     "wall": 0.20314565599983325,
+     "rss_mb": 33.41796875
+    },
+    {
+     "wall": 0.1827497440026491,
+     "rss_mb": 33.28125
+    },
+    {
+     "wall": 0.2384758320004039,
+     "rss_mb": 33.40234375
+    }
+   ],
+   "sailing_pdf-working-tree|auto|dino-iccv2021.pdf": [
+    {
+     "wall": 0.7437629570013087,
+     "rss_mb": 59.4765625
+    },
+    {
+     "wall": 0.6175944259994139,
+     "rss_mb": 59.77734375
+    },
+    {
+     "wall": 0.8703832430001057,
+     "rss_mb": 59.53515625
+    }
+   ],
+   "sailing_pdf-working-tree|auto|dinov2-v2.pdf": [
+    {
+     "wall": 7.632043358000374,
+     "rss_mb": 143.9453125
+    },
+    {
+     "wall": 7.232307594000304,
+     "rss_mb": 143.9296875
+    },
+    {
+     "wall": 8.709546710997529,
+     "rss_mb": 143.93359375
+    }
+   ]
+  }
+ },
+ "identity_checks": {
+  "corpus": {
+   "documents": 23,
+   "page_digests": 2129,
+   "differences_vs_0.5.0": "IRS W-9 p1 only (intended reading-order fix of the Unreleased changes)"
+  },
+  "adversarial": {
+   "pdfs": 100,
+   "page_digests": 598,
+   "differences_vs_0.5.0": 0
+  },
+  "ocr": {
+   "page_results": 992,
+   "differences_vs_tree_before_ocr_changes": 0,
+   "inputs": "default extract() of 8 published documents and the 100 adversarial PDFs, forced OCR of up to 8 pages of 3 real documents"
+  },
+  "tests": [
+   "tests/test_region_cut_equivalence.py",
+   "tests/test_ocr_rules_equivalence.py"
+  ]
+ }
+}

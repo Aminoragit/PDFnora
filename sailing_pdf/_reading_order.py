@@ -2,6 +2,10 @@
 """Whitespace partitioning for changing columns and OCR line boxes."""
 from __future__ import annotations
 
+from collections import Counter
+from itertools import compress, repeat
+from operator import add, attrgetter, mul, sub
+
 from .paper_columnfix import Paragraph, median, paragraph_blocks
 
 MAX_GLYPH_COMPARISONS = 4_000_000
@@ -82,6 +86,50 @@ def changing_columns(lines, settings):
     return None
 
 
+_X0, _Y0 = attrgetter('x0'), attrgetter('y0')
+# Integer cell keys x * _SPAN + y stand for the cells (x, y): with |y| below a
+# quarter of the span, the key difference of two cells determines dx and dy.
+_SPAN = 1 << 42
+
+
+def _cell_keys(glyphs):
+    """Keys of the glyphs' rounded origins, made by builtins; None if unrepresentable.
+
+    None (an unusual coordinate, or one round() rejects) sends the caller down
+    the original per-glyph path, which then behaves exactly as before.
+    """
+    try:
+        xs = list(map(round, map(_X0, glyphs)))
+        ys = list(map(round, map(_Y0, glyphs)))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if ys and (max(ys) >= _SPAN >> 2 or min(ys) <= -(_SPAN >> 2)):
+        return None
+    return list(map(add, map(mul, xs, repeat(_SPAN)), ys))
+
+
+def _crowded(keys):
+    """Indices of glyphs with another glyph in their cell or one of its 8 neighbors.
+
+    Any other glyph has an empty neighborhood: the pass keeps it without a
+    comparison and no later glyph ever meets it, so only these need the pass.
+    """
+    occupied = set(keys)
+    crowded = set()
+    if len(occupied) < len(keys):
+        crowded = {key for key, count in Counter(keys).items() if count > 1}
+    # Cells one step apart, (dx, dy) = (1, -1), (1, 0), (1, 1) and (0, 1): each hit
+    # marks both cells, so four steps cover all eight neighbors.
+    for step in (_SPAN - 1, _SPAN, _SPAN + 1, 1):
+        hits = occupied.intersection(map(add, occupied, repeat(step)))
+        if hits:
+            crowded |= hits
+            crowded.update(map(sub, hits, repeat(step)))
+    if not crowded:
+        return ()
+    return list(compress(range(len(keys)), map(crowded.__contains__, keys)))
+
+
 def clean_glyphs(glyphs, *, page=None, chars=(), cluster_metadata=None):
     """Remove only same-character overprints within 0.3 pt; preserve other overlaps.
 
@@ -90,28 +138,39 @@ def clean_glyphs(glyphs, *, page=None, chars=(), cluster_metadata=None):
     With a native page, shared-origin Unicode pieces survive; known ligatures
     do not count as ambiguous overlap. Ownership queries are lazy and bounded.
     """
-    # Ordinary PDFs avoid the neighborhood pass and its temporary objects.
-    seen = set()
-    for glyph in glyphs:
-        key = (round(glyph.x0), round(glyph.y0))
-        if key in seen:
-            break
-        seen.add(key)
+    # Ordinary PDFs avoid the neighborhood pass and its temporary objects: no two
+    # glyphs share a rounded origin.
+    keys = _cell_keys(glyphs)
+    if keys is not None:
+        if len(set(keys)) == len(keys):
+            return glyphs, 0, False
     else:
-        return glyphs, 0, False
-    del seen
+        seen = set()
+        for glyph in glyphs:
+            key = (round(glyph.x0), round(glyph.y0))
+            if key in seen:
+                break
+            seen.add(key)
+        else:
+            return glyphs, 0, False
+        del seen
     if page is None:
-        return _clean_nearby(glyphs)
+        return _clean_nearby(glyphs, keys=keys)
     from ._native_text_clusters import SharedGlyphs
     with SharedGlyphs(page, chars, metadata=cluster_metadata) as clusters:
-        return _clean_nearby(glyphs, clusters)
+        return _clean_nearby(glyphs, clusters, keys=keys)
 
 
-def _clean_nearby(glyphs, clusters=None):
-    cells, kept, duplicates, overlap = {}, [], 0, False
+def _clean_nearby(glyphs, clusters=None, *, keys=None):
+    sequence = glyphs if isinstance(glyphs, (list, tuple)) else list(glyphs)
+    if keys is None:
+        keys = _cell_keys(sequence)
+    order = range(len(sequence)) if keys is None else _crowded(keys)
+    cells, removed, duplicates, overlap = {}, set(), 0, False
     budget = MAX_GLYPH_COMPARISONS
     get, empty = cells.get, ()
-    for glyph in glyphs:
+    for index in order:
+        glyph = sequence[index]
         x, y = round(glyph.x0), round(glyph.y0)
         # The 3x3 neighbor cells, dx outer and dy inner, in one flat list built
         # without per-glyph generators; len(near) is the sum of their sizes.
@@ -139,8 +198,8 @@ def _clean_nearby(glyphs, clusters=None):
                 overlap = True
         if duplicate:
             duplicates += 1
+            removed.add(index)
         else:
-            kept.append(glyph)
             # Limit per-cell work for hostile stacks of differently sized glyphs.
             # `here` is this glyph's own cell or None; near holds a copy of it.
             if here is None:
@@ -149,4 +208,6 @@ def _clean_nearby(glyphs, clusters=None):
                 here.append(glyph)
             else:
                 overlap = True
+    kept = (list(sequence) if not removed
+            else [glyph for index, glyph in enumerate(sequence) if index not in removed])
     return kept, duplicates, overlap

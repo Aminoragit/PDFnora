@@ -128,14 +128,16 @@ KDI 1쪽에서 첫 조회는 분석·텍스트 페이지 각1회, 같은 Page의
 
 | API | 동작 |
 | --- | --- |
-| `open(source, *, password="", settings=None)` | 경로·bytes·스트림을 여는 읽기 전용 `Document`, `with` 권장 |
+| `open(source, *, password="", settings=None)` | 경로·bytes·스트림을 여는 `Document`, `with` 권장. 편집은 아래 절 참고 |
 | `doc.metadata`, `doc.get_toc()`, `doc.name` | 문서 정보, 책갈피, 경로(메모리 입력이면 빈 문자열) |
 | `page.get_text("text" / "markdown" / "dict" / "blocks" / "words")` | 표 중복을 제거한 읽기 순서 텍스트와 구조 |
+| `page.get_text("raw")` | 읽기 순서 분석 없이 PDF 내용 순서 그대로의 텍스트(PyMuPDF `get_text()`와 같은 조건) |
 | `page.find_tables(strict=False)` | `TableList`(`Table` 튜플 + `warnings`): `rows` / `cells` / `content` / `markdown` / `bbox`. 경고가 없고 비어 있으면 표가 없는 쪽이고, `strict=True`면 일부를 찾지 못한 쪽에서 첫 경고로 `ValueError`를 냅니다 |
 | `page.get_pixmap(dpi=96)` | `Pixmap`: `save()` / `tobytes(output)` / `to_pil()` / `close()` |
 | `page.extract(dpi=96)` | `PageResult` |
 | `extract(source, output_dir=None, *, dpi=96, workers=1, tables=True, ...)` | `DocumentResult`: `text` / `markdown` / `pages` / `to_dict()` / `to_json()` |
 | `analyze_pdf(source, settings=None, password="")` | 텍스트 레이아웃만 분석(`LayoutResult`) |
+| `extract_text(source, *, password="", settings=None)` | 쪽별 `get_text("raw")` 목록. 가장 빠른 텍스트 경로이며 다단·표·OCR 처리 없음 |
 
 같은 `Page` 객체에서 부르는 메서드는 글자·줄·표 계산을 공유합니다. 개발 중인 버전의 `words`도 최종 본문·표 셀의 줄과 글자를 재사용하므로 첫 호출에서 표 탐지 비용이 들 수 있습니다. 이후 `text`·`find_tables()`·`markdown`은 같은 결과를 재사용합니다. 표 탐지가 필요 없는 빠른 네이티브 본문은 `analyze_pdf()` 또는 `extract(..., tables=False)`로 처리할 수 있습니다.
 
@@ -149,21 +151,54 @@ for table in page.find_tables():
         print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
 ```
 
+### 편집 · 병합 · 주석
+
+편집은 열린 문서의 메모리 사본만 바꾸며 입력 파일은 그대로입니다. 결과는 `doc.save(path)`나
+`doc.tobytes()`로 씁니다. 위치는 추출과 같은 **표시 페이지 왼쪽 위 원점 point**이고 회전된 쪽도
+같으므로 `block.rect`, `TableCell.bbox`, `get_text("words")`의 상자를 그대로 넘깁니다. 색은
+`(r, g, b)`(각 0~1)입니다.
+
+| API | 동작 |
+| --- | --- |
+| `doc.insert_pdf(source, *, from_page=0, to_page=-1, start_at=-1, password="")` | 다른 PDF(경로·bytes·스트림·`Document`)의 쪽을 `start_at` 앞에 복사. `from_page > to_page`면 역순 |
+| `doc.new_page(pno=-1, *, width=595, height=842)` | 빈 쪽 삽입 후 그 `Page` 반환 |
+| `doc.delete_page(pno=-1)`, `doc.delete_pages(pages)` | 쪽 삭제. 모든 쪽을 지울 수는 없음 |
+| `doc.move_page(pno, to=-1)` | `pno`를 `to` 앞으로 이동(`-1`: 끝), PyMuPDF와 같은 의미 |
+| `page.set_rotation(0/90/180/270)` | `/Rotate` 설정 |
+| `page.add_highlight_annot(rects)`, `add_underline_annot`, `add_strikeout_annot`, `add_squiggly_annot` | 상자 하나 또는 여러 개(구절의 단어 상자)에 표시 주석. `content=`는 주석 메모 |
+| `page.add_rect_annot(rect)`, `add_circle_annot(rect)` | 사각형·타원, `fill=`은 내부 색, `width=`는 선 두께 |
+| `page.add_ink_annot([[(x, y), ...], ...])` | 자유 곡선 |
+| `page.add_text_annot(point, text)` | 메모(스티키 노트) |
+| `page.annots()`, `page.delete_annot(index)` | 주석 목록(`Annotation`: `index`·`type`·`rect`·`content`)과 삭제 |
+| `page.insert_text(point, text, *, fontsize=11, fontfile=None, color=(0, 0, 0))` | 첫 줄 기준선이 `point`인 텍스트, `\n`으로 줄바꿈 |
+| `page.insert_image(rect, *, filename=None, stream=None)` | 이미지를 `rect`에 맞춰 배치. JPEG는 다시 인코딩하지 않음 |
+| `doc.save(path, *, overwrite=False)`, `doc.tobytes()` | 현재 상태 저장. 기존 파일은 `overwrite=True`일 때만 원자적으로 교체하며, 열려 있는 입력 파일 자체에는 쓰지 않음(`cannot_overwrite_open_source`) |
+
+- 주석은 PDFium이 만든 외형(appearance) 스트림과 함께 저장되어 외형을 스스로 만들지 않는 뷰어에서도 보입니다.
+- `insert_text`는 Latin-1 글자를 표준 Helvetica로 씁니다. 한글 등 다른 글자는 `fontfile=`에 TrueType/OpenType 파일이 필요하며 글꼴 전체가 포함됩니다(맑은 고딕 약 7.6 MB). 없으면 `fontfile_required_for_text`입니다.
+- 편집한 뒤 같은 `Page` 객체의 추출 결과는 다시 계산됩니다. 쪽을 추가·삭제·이동한 뒤에는 이전 `Page` 객체가 `page_reference_stale`을 내므로 `doc[i]`로 다시 가져옵니다. `extract(workers=...)`와 주석 외형 병합은 편집된 현재 상태를 사용합니다.
+- 병합한 쪽은 원본 문서의 객체를 계속 참조할 수 있어, `insert_pdf`는 원본의 메모리 사본을 문서가 닫힐 때까지 유지합니다. 경로로 준 원본 파일은 잠그지 않습니다.
+- 내용 영구 삭제(가림, redaction)·양식 필드 입력·암호화 저장·메타데이터와 책갈피 수정은 아직 지원하지 않습니다.
+
 ### PyMuPDF 대응표
 
 | PyMuPDF | sailing_pdf | 비고 |
 | --- | --- | --- |
-| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 읽기 전용 |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 빈 새 문서(`fitz.open()`)는 미지원 |
 | `len(doc)`, `doc.page_count`, `doc[i]`, `doc.load_page(i)` | 동일 | 음수 인덱스 지원 |
 | `doc.metadata`, `doc.get_toc()` | 동일 | 같은 키 이름(`format`·`encryption`·`trapped` 제외), TOC는 `[level, title, page]` |
 | `page.get_text()` | 동일 | **읽기 순서로 정렬**, 표 영역은 표 텍스트로 |
+| 정렬하지 않은 `page.get_text()` | `page.get_text("raw")`, 문서 전체는 `extract_text(path)` | PDF 내용 순서 그대로 |
 | `page.get_text("blocks")`, `page.get_text("words")` | 동일한 튜플 형식 | 좌표는 표시 페이지 왼쪽 위 기준 point |
 | `page.get_text("dict")` | `page.get_text("dict")` | **다른 스키마**(`PageResult`) |
 | `page.find_tables().tables[i].extract()` | `page.find_tables()[i].rows` | `Table.cells`(병합 셀), `Table.markdown`, `Table.bbox` 제공 |
 | `page.get_pixmap(dpi=...)`, `pix.save()`, `pix.tobytes("png")` | 동일 | `save()`는 기존 파일을 덮어쓰지 않음 |
 | `page.rect`, `page.rotation` | 동일 | `rect`는 `Box(x0, y0, x1, y1)` |
 | 스캔 OCR | 기본 포함 한국어·영어 로컬 OCR | [OCR·THR·격리 안내](ocr-and-isolation.md) |
-| 편집, 주석, 폼, 서명, 다른 형식 | 미지원 | |
+| `doc.insert_pdf`, `new_page`, `delete_page(s)`, `move_page`, `page.set_rotation` | 동일 | `insert_pdf`는 키워드 인수 |
+| `page.add_highlight_annot` 등 `add_*_annot`, `page.annots()`, `page.delete_annot` | 비슷함 | 반환값은 주석 인덱스, `annots()`는 `Annotation` 목록 |
+| `page.insert_text`, `page.insert_image`, `doc.save`, `doc.tobytes` | 비슷함 | 한글은 `fontfile=` 필요, `save`는 기본적으로 덮어쓰지 않음 |
+| 가림(redaction), 폼 입력, 서명, 암호화 저장, 다른 형식 | 미지원 | |
 
 ### 좌표와 번호
 

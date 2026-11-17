@@ -1,10 +1,6 @@
 1.0 INTRODUCTION
 
-The purpose of this paper is threefold: (1) to trace
-
-a few of the critical events which led up to the environmental crusade of the past few years; (2) to review the Federal Government's response to public pressure on behalf of the environment, particularly from mid-1968 to mid-1970; and (3) to examine the environmental movement today -- what the critics
-
-think of it and some of the obstacles it must overcome.
+The purpose of this paper is threefold: (1) to trace a few of the critical events which led up to the environmental crusade of the past few years; (2) to review the Federal Government's response to public pressure on behalf of the environment, particularly from mid-1968 to mid-1970; and (3) to examine the environmental movement today -- what the critics think of it and some of the obstacles it must overcome.
 
 The opening section is an attempt to identify some of the forces at work during the 60's which helped to mold the environmental policies of the current decade. Clearly, this is not a simple task. The environmental movement evolved from a complex interplay of decision makers, institutions, critical events, mass media coverage and heightened public awareness of ecological problems. A definitive discussion of these factors is far beyond the scope of the opening section; it does, however, touch upon three key elements in the equation: some highly visible environmental mishaps, changing priorities as reflected in public opinion polls on environmental issues, and the influence exerted by prominent conservationists and the mass
 

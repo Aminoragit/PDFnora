@@ -81,6 +81,20 @@ def test_form_rows_and_margin_notes_have_separate_ownership():
         c for w in words for c in w[4] if not c.isspace())
 
 
+def test_form_instruction_text_precedes_the_field_labels_beside_it():
+    # IRS W-9 (Rev. March 2024) p1, part I: wrapped instructions left, SSN/EIN boxes right.
+    path = cached('real-docs', 'w9.pdf')
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        '2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53')
+    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as doc:
+        blocks = [b.content for b in doc[0].extract().blocks]
+    tin = next(i for i, b in enumerate(blocks) if b.startswith('Enter your TIN'))
+    assert blocks[tin].endswith('see How to get a TIN, later.')
+    assert blocks[tin + 1].startswith('Note: If the account is in more than one name')
+    assert blocks[tin + 2:tin + 4] == ['Social security number', '–']
+    assert 'Employer identification number' in blocks[tin + 2:tin + 8]
+
+
 def test_contents_label_value_rows_remain_together():
     result, _ = page('boe-stability.pdf', 5)
     assert '4: In focus – Contributing to sustainable growth 44' in result.text

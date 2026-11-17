@@ -19,15 +19,16 @@
   </picture>
 </p>
 
-<p align="center"><sub>非公開の文書セット: 公共文書 9 件（9–940 ページ）を 2026 年 10 月にバージョン 0.2.0 で計測した合計秒数で、短いほど良い結果です（<a href="docs/benchmarks.ja.md">計測方法</a>）。公開文書 12 件（<a href="docs/performance-audit-2026-11-11.md">2026-11-11 の監査</a>）では、テキストのみは PyMuPDF が速く、表を含む抽出は sailing_pdf が 6.5 倍速でした。</sub></p>
+<p align="center"><sub>非公開の文書セット: 公共文書 9 件（9–940 ページ）を 2026 年 10 月にバージョン 0.2.0 で計測した合計秒数で、短いほど良い結果です（<a href="docs/benchmarks.ja.md">計測方法</a>）。公開文書 12 件（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 の計測</a>）では、表を含む抽出は sailing_pdf が 6.3 倍、PDF の記録順のテキストのみでも 1.6 倍速でした。読み順への並べ替えまで行う場合は PyMuPDF が速くなります。</sub></p>
 
 ## 特長
 
-- ⚡ **表を含む抽出が高速**: 公開文書 12 件で `extract()` は 11.0 秒、PyMuPDF の `get_text("blocks")` + `find_tables()` は 71.1 秒でした（6.5 倍。OCR オフ・1 プロセス・同日の高速化前のコード、[2026-11-11 の監査](docs/performance-audit-2026-11-11.md)）。テキストのみでは 12 件すべてで PyMuPDF `get_text()` が速く、2.02 秒に対して、読み順も解析する `analyze_pdf` は 7.15 秒でした。
+- ⚡ **高速**: 公開文書 12 件で `extract()` は 10.7 秒、PyMuPDF の `get_text("blocks")` + `find_tables()` は 67.3 秒でした（6.3 倍。OCR オフ・1 プロセス、[2026-11-17 の計測](docs/performance-audit-2026-11-17.md)）。PDF の記録順のテキストのみなら `extract_text()` が 1.15 秒で、PyMuPDF `get_text()` の 1.89 秒より 12 件すべてで速くなります。読み順も解析する `analyze_pdf` は 7.58 秒です。
 - 📖 **正確な読み順**: グリフ座標で判定し、2 段・3 段の論文、回転ページ、入力済みのフォーム値もその場所で読みます。
 - 📊 **表をセル単位で復元**: 罫線あり・なしの表に対応し、結合セルは `row_span`・`column_span` で返します。
 - 🛡️ **堅牢**: 678 件の pdf.js 回帰コーパスでクラッシュ・ハングは 0 件。スレッドから呼んでも安全です。
 - 🔒 **ローカルのみ**: ネットワーク・外部 API・LLM を呼び出さず、エラーに文書内容やパスを含めません。
+- ✏️ **編集・結合・注釈**: ページの追加・削除・移動・回転、PDF の結合、ハイライト・下線・図形・メモ注釈、テキスト・画像の挿入。抽出結果の座標をそのまま使えます。
 - ⚖️ **Apache-2.0**: PyMuPDF（AGPL）と異なり、商用製品にもそのまま使えます。
 
 テキスト抽出向けにパッチを当てた独自の PDF エンジン（PDFium ベース）と C のレイアウトコアを同梱しています。
@@ -92,10 +93,15 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 | `extract(source, output_dir=None, ...)` | 文書全体の抽出と任意のファイル出力 |
 | `extract_isolated(source, ...)` | 別プロセス・時間・メモリ制限付き抽出 |
 | `page.extract()`, `page.get_text(format)` | ブロック、text / markdown / dict / words / blocks |
+| `extract_text(source)`, `page.get_text("raw")` | PDF の記録順のテキスト。最速の経路で、PyMuPDF `get_text()` と同じ条件 |
 | `page.find_tables()`, `page.get_pixmap(dpi=...)` | 表・セルとページ画像 |
 | `doc.metadata`, `doc.get_toc()` | メタデータと目次 |
 | `result.to_dict()`, `result.to_json()` | 結果のシリアライズ |
 | `block.reading_order`, `.reading_zone_path`, `.rect` | 読み順・領域パス・座標 |
+| `doc.insert_pdf(source)`, `new_page()`, `delete_page(s)`, `move_page()`, `page.set_rotation()` | 結合、ページの追加・削除・移動・回転 |
+| `page.add_highlight_annot(rects)` などの `add_*_annot`, `page.annots()`, `delete_annot()` | ハイライト・下線・取り消し線・波線・矩形・円・インク・メモ注釈 |
+| `page.insert_text(point, text)`, `page.insert_image(rect, ...)` | テキスト・画像の挿入 |
+| `doc.save(path)`, `doc.tobytes()` | 編集結果の保存（入力は変更しない） |
 
 ## True Human Reading の例
 
@@ -105,7 +111,7 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 | --- | --- |
 | <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="韓国語の左列と脚注を読み終えてから右列と表へ移動"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 の左列を完了して右列へ移動する OCR・THR 出力順"></a> |
 
-[韓国語本文・部分画像と出力](README.md#실제-pdf-부분-이미지와-추출-결과) · [韓国語 OCR・THR 図](docs/assets/real/korean-thr-path.png) · [生の結果と座標](docs/assets/real/results.json) · [出典・再現](docs/real-document-examples.md)。
+[韓国語本文・部分画像と出力](README.md#real-docs) · [韓国語 OCR・THR 図](docs/assets/real/korean-thr-path.png) · [生の結果と座標](docs/assets/real/results.json) · [出典・再現](docs/real-document-examples.md)。
 
 0.4.2 は元の画像から韓国語 OCR 表の見出し・等級ラベルとタイプ文字の `forces`、`equation:` を復元しました。表全体の10行 × 3列と対象段落全体が参照に一致します。30セルの欠落、表と W-9 説明の順序の修正も維持します。[修正前後と制限](docs/ocr-label-repair.md)。任意文書での無誤認識を保証する結果ではありません。
 
@@ -118,7 +124,28 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 | W-9・強制 OCR/THR | **2ページ目だけ** | **4.435** | **4.435** |
 | NBSIR 73-218・強制 OCR/THR | **7ページ目だけ** | **1.675** | **1.675** |
 
-2026-10-28、Windows x64・Python 3.15・Tesseract 5.4.0、各3回の中央値。PDF を開いて抽出する時間に、OCR 内部レンダリング・起動・補正・読み順処理を含みます。import・ダウンロード・README画像の生成は除外。文書全体の完全一致を意味しません。[測定条件](docs/real-document-examples.md)。
+文書全体の完全一致を意味しません。[測定条件](docs/real-document-examples.md)。
+
+## 編集・結合・注釈
+
+```python
+with sailing_pdf.open("report.pdf") as doc:
+    page = doc[0]
+    blocks = page.extract().blocks
+    page.add_highlight_annot(blocks[0].rect, content="確認")   # 抽出座標をそのまま
+    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
+    page.add_text_annot((545, 60), "数値を再確認")
+    page.insert_text((60, 450), "Reviewed", fontsize=13)
+
+    doc.insert_pdf("appendix.pdf")       # 結合: 別の PDF のページを末尾に追加
+    doc.move_page(-1, 0)
+    doc.delete_page(1)
+    doc.save("reviewed.pdf")             # 入力ファイルは変更されません
+```
+
+<img src="docs/assets/readme-edit.png" width="520" alt="編集例を examples/report.pdf に実行して保存した結果: タイトルのハイライト、表の枠、メモアイコン、挿入した文">
+
+座標は `block.rect`・`get_text("words")` と同じ表示上の左上原点ポイントで、回転ページでも同じです。注釈は外観ストリームと一緒に保存するため、どのビューアでも表示されます。Latin-1 以外の文字（韓国語など）を挿入するには `fontfile=` に TrueType/OpenType フォントを指定します（フォント全体を埋め込みます）。
 
 ## ドキュメント
 
@@ -132,6 +159,7 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 - 韓国語・英語 OCR を標準搭載し、有効なテキスト層がないスキャンを認識します。pip でエンジン・言語データも導入し、オフラインで動作します。混在ページに対応し、ピクセル・スレッド・時間を制限します。
 - True Human Reading の階層領域、見出し、列中心、区切り線、パネル境界、番号の接続を適用します。曖昧な配置や低品質スキャンは確認が必要です。
 - `extract(..., isolated=True)` / `extract_isolated()` は PDF を開く段階から分離し、既定で 60 秒・512 MiB に制限します。OS の権限サンドボックスとは異なります。
+- 編集はページ構成・結合・注釈・テキスト/画像の挿入までです。墨消し（内容の完全削除）・フォーム入力・暗号化保存・メタデータ編集はまだ対応していません。
 
 設定と実測は [OCR・THR・分離ガイド](docs/ocr-and-isolation.md)を参照してください。
 

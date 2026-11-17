@@ -7,6 +7,7 @@ import ctypes
 import io
 import math
 import time
+import weakref
 
 from .paper_columnfix import (
     Box,
@@ -201,6 +202,25 @@ def find_regions(image, *, deadline, work=None):
     return regions
 
 
+# Image metadata by object handle, per loaded page. PDFium may decode a scanned
+# image to report it (tens of milliseconds), and each OCR page asks for the color
+# and the light text refinement.
+_METADATA = weakref.WeakKeyDictionary()
+
+
+def _metadata(page, obj):
+    """``(found, metadata)`` of an image object, asked of PDFium once per page."""
+    cache = _METADATA.get(page)
+    if cache is None:
+        cache = _METADATA[page] = {}
+    key = ctypes.cast(obj, ctypes.c_void_p).value
+    entry = cache.get(key)
+    if entry is None:
+        meta = raw.FPDF_IMAGEOBJ_METADATA()
+        entry = cache[key] = (bool(raw.FPDFImageObj_GetImageMetadata(obj, page.raw, ctypes.byref(meta))), meta)
+    return entry
+
+
 def _image_boxes(page, dimensions, glyphs, deadline, *, include_gray=False, native_sizes=None):
     from ._ocr_objects import images
 
@@ -210,12 +230,6 @@ def _image_boxes(page, dimensions, glyphs, deadline, *, include_gray=False, nati
     glyph_budget = 4_000_000
     for obj, parent in images(page):
         _check(deadline)
-        meta = raw.FPDF_IMAGEOBJ_METADATA()
-        if (
-            raw.FPDFImageObj_GetImageMetadata(obj, page.raw, ctypes.byref(meta))
-            and meta.colorspace == raw.FPDF_COLORSPACE_DEVICEGRAY and not include_gray
-        ):
-            continue
         values = [ctypes.c_float() for _ in range(4)]
         if not raw.FPDFPageObj_GetBounds(obj, *(ctypes.byref(v) for v in values)):
             continue
@@ -235,6 +249,12 @@ def _image_boxes(page, dimensions, glyphs, deadline, *, include_gray=False, nati
             or area < width * height * 0.05
         ):
             continue
+        # Gray images are passed over, unless included; the metadata is asked only
+        # for an image that the tests above keep (all of them are independent).
+        if not include_gray:
+            known, meta = _metadata(page, obj)
+            if known and meta.colorspace == raw.FPDF_COLORSPACE_DEVICEGRAY:
+                continue
         glyph_budget -= len(glyphs)
         if glyph_budget < 0:
             raise ColorLimit
@@ -250,7 +270,8 @@ def _image_boxes(page, dimensions, glyphs, deadline, *, include_gray=False, nati
         ):
             continue
         found[box] = area
-        if native_sizes is not None and box == original_box and meta.width > 0 and meta.height > 0:
+        meta = _metadata(page, obj)[1] if native_sizes is not None and box == original_box else None
+        if meta is not None and meta.width > 0 and meta.height > 0:
             matrix = raw.FS_MATRIX()
             if raw.FPDFPageObj_GetMatrix(obj, ctypes.byref(matrix)):
                 local = (matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f)

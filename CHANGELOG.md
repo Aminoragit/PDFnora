@@ -1,5 +1,59 @@
 # Changelog
 
+## Unreleased
+
+- Add `extract_text(source)` and `Page.get_text("raw")`: each page's text in
+  the PDF's content order, without reading-order, table or OCR work, on the
+  terms of PyMuPDF `get_text()`. On 12 published documents it took 1.15 s
+  against 1.89 s for PyMuPDF, faster on every document
+  ([measurement](docs/performance-audit-2026-11-17.md)).
+- Speed up `analyze_pdf` and `extract` without changing results. The
+  duplicate-glyph pass visits only glyphs with a neighbor in their cell or the
+  adjacent ones; `analyze_pdf` decides layout-independent vector reloads
+  before the first analysis instead of analyzing those pages twice; numeric
+  panel evidence is computed once per line. 2,129 page results of 23
+  documents (`analyze_pdf`, `extract` with OCR off, words) match 0.5.0 except
+  IRS W-9 p1 (below).
+- Skip reading-order work that cannot change a page. Region cuts for numeric
+  panels and gutter columns no longer search sub-regions without the lines
+  their evidence test needs, and reuse a sub-region search that the heading
+  and whitespace splits both reach; the skipped work is bounded so the budget
+  decision stays exact. Overprint candidates compare only repeated lines and
+  curved-line detection only lines with three turned glyphs. In a separate
+  run on the 12 documents these changes took `analyze_pdf` from 9.53 s to
+  7.71 s (0.5.0: 11.25 s); 598 adversarial page results are unchanged too.
+- Speed up OCR pages without changing results. The raster rule probe of OCR
+  tables finds the ink runs of each pixel row in the bitmap's bytes instead of
+  walking its pixels in Python, and the color and light text refinements ask
+  PDFium for an image's metadata only when it decides something, once per page
+  (for a scanned image the call takes about 64 ms). 992 OCR page results are
+  unchanged; default `extract()` on the 12 documents went from 93.9 s to
+  79.9 s in a separate run (nasa-eclipse -31%).
+- Reuse the bundled OCR helper between recognitions. Each call used to start
+  Python and load the language models (about 0.15 s). A helper now serves
+  requests under the same deadline, output limit and process cleanup, gives
+  each request the configuration of a new engine, and exits after 60 s idle;
+  `SAILING_PDF_OCR_REUSE=0` restores one process per call. 121 recorded
+  requests replayed in shuffled order returned identical bytes, and 377 OCR
+  pages of 6 documents gave identical results in 21% less time
+  (86.9 s to 68.6 s). With the OCR changes above, default `extract()` on the
+  12 documents went from 127.6 s (0.5.0) to 82.8 s.
+- Add editing on PDFium: `Document.insert_pdf` (merge), `new_page`,
+  `delete_page(s)`, `move_page`, `tobytes`, `save(overwrite=False)`, and on
+  `Page`: `set_rotation`, `insert_text` (`fontfile=` for non-Latin text),
+  `insert_image`, highlight/underline/strikeout/squiggly/rect/circle/ink/note
+  annotations, `annots()` and `delete_annot`. Positions are the extraction
+  coordinates (visible top-left points, rotation included). Annotations are
+  saved with appearance streams. Edits invalidate cached page results; page
+  references raise `page_reference_stale` after structural edits. Sources of
+  `insert_pdf` stay open with the document because PDFium may keep referring
+  to their objects (closing them early crashed a save after merging IRS W-9).
+- Read the wrapped instructions of a ruled native form band before the field
+  labels beside them. 0.5.0 interleaved the IRS W-9 Part I text with the SSN
+  and EIN labels; 213 form pages were compared and only W-9 p1 changed.
+- Write merged cells of OCR tables as HTML `rowspan`/`colspan`, as native
+  tables already were (the Korean dotted grade table kept only a pipe table).
+
 ## 0.5.0 — 2026-11-12
 
 - Publish locally validated Windows x64 and Linux x86_64/aarch64 bundled-engine

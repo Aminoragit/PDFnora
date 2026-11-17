@@ -19,15 +19,16 @@
   </picture>
 </p>
 
-<p align="center"><sub>非公开文档集：9 份公共文档（9–940 页），2026 年 10 月用 0.2.0 版测得的合计秒数，越短越好（<a href="docs/benchmarks.zh-CN.md">测量方法</a>）。在 12 份公开文档上（<a href="docs/performance-audit-2026-11-11.md">2026-11-11 审计</a>），纯文本是 PyMuPDF 更快，含表格提取则 sailing_pdf 快 6.5 倍。</sub></p>
+<p align="center"><sub>非公开文档集：9 份公共文档（9–940 页），2026 年 10 月用 0.2.0 版测得的合计秒数，越短越好（<a href="docs/benchmarks.zh-CN.md">测量方法</a>）。在 12 份公开文档上（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 测量</a>），含表格提取 sailing_pdf 快 6.3 倍，按 PDF 记录顺序的纯文本也快 1.6 倍；若同时按阅读顺序排序，则 PyMuPDF 更快。</sub></p>
 
 ## 特点
 
-- ⚡ **含表格提取快**：在 12 份公开文档上，`extract()` 用时 11.0 秒，PyMuPDF `get_text("blocks")` + `find_tables()` 用时 71.1 秒（6.5 倍；关闭 OCR、单进程、当天提速前的代码，[2026-11-11 审计](docs/performance-audit-2026-11-11.md)）。纯文本时 12 份都是 PyMuPDF `get_text()` 更快：2.02 秒，而同时分析阅读顺序的 `analyze_pdf` 为 7.15 秒。
+- ⚡ **快**：在 12 份公开文档上，`extract()` 用时 10.7 秒，PyMuPDF `get_text("blocks")` + `find_tables()` 用时 67.3 秒（6.3 倍；关闭 OCR、单进程，[2026-11-17 测量](docs/performance-audit-2026-11-17.md)）。按 PDF 记录顺序的纯文本，`extract_text()` 用时 1.15 秒，PyMuPDF `get_text()` 为 1.89 秒，12 份全部更快；同时分析阅读顺序的 `analyze_pdf` 为 7.58 秒。
 - 📖 **准确的阅读顺序**：按字形坐标判断，双栏、三栏论文、旋转页面和已填写的表单值都在原位置读出。
 - 📊 **按单元格还原表格**：支持有线和无线表格，合并单元格以 `row_span` / `column_span` 返回。
 - 🛡️ **稳健**：在 678 个文件的 pdf.js 回归语料上无崩溃、无挂起；可在多线程中安全调用。
 - 🔒 **仅本地**：不访问网络、外部 API 或 LLM；错误信息不包含文档内容或路径。
+- ✏️ **编辑、合并、注释**：添加、删除、移动、旋转页面，合并 PDF，高亮、下划线、图形、便笺注释，插入文本和图像，直接使用提取结果的坐标。
 - ⚖️ **Apache-2.0**：与 PyMuPDF（AGPL）不同，可直接用于商业产品。
 
 自带为文本提取打过补丁的 PDF 引擎（基于 PDFium）和 C 版面核心。
@@ -92,10 +93,15 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 | `extract(source, output_dir=None, ...)` | 提取整个文档，可选导出文件 |
 | `extract_isolated(source, ...)` | 独立进程、时间和内存限制 |
 | `page.extract()`, `page.get_text(format)` | 结构化块或 text / markdown / dict / words / blocks |
+| `extract_text(source)`, `page.get_text("raw")` | 按 PDF 记录顺序的文本：最快的路径，与 PyMuPDF `get_text()` 条件相同 |
 | `page.find_tables()`, `page.get_pixmap(dpi=...)` | 表格、单元格和页面图像 |
 | `doc.metadata`, `doc.get_toc()` | 元数据和目录 |
 | `result.to_dict()`, `result.to_json()` | 序列化提取结果 |
 | `block.reading_order`, `.reading_zone_path`, `.rect` | 实际阅读顺序、区域路径和坐标 |
+| `doc.insert_pdf(source)`, `new_page()`, `delete_page(s)`, `move_page()`, `page.set_rotation()` | 合并；添加、删除、移动、旋转页面 |
+| `page.add_highlight_annot(rects)` 等 `add_*_annot`, `page.annots()`, `delete_annot()` | 高亮、下划线、删除线、波浪线、矩形、圆、墨迹、便笺注释 |
+| `page.insert_text(point, text)`, `page.insert_image(rect, ...)` | 插入文本和图像 |
+| `doc.save(path)`, `doc.tobytes()` | 保存编辑结果（输入文件不变） |
 
 ## True Human Reading 示例
 
@@ -105,7 +111,7 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 | --- | --- |
 | <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="读完韩文报告左栏及脚注，再转到右栏和表格"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 实际 OCR、THR 输出先读完整左栏，再读右栏"></a> |
 
-[韩文正文、局部图像与输出](README.md#실제-pdf-부분-이미지와-추출-결과) · [韩文 OCR、THR 路径](docs/assets/real/korean-thr-path.png) · [原始结果和坐标](docs/assets/real/results.json) · [来源及复现](docs/real-document-examples.md)。
+[韩文正文、局部图像与输出](README.md#real-docs) · [韩文 OCR、THR 路径](docs/assets/real/korean-thr-path.png) · [原始结果和坐标](docs/assets/real/results.json) · [来源及复现](docs/real-document-examples.md)。
 
 0.4.2 从原始图像恢复了韩文 OCR 表格的标题和等级标签，以及打字字母 `forces`、`equation:`。10行 × 3列的整个表格及目标段落全文与参考一致；保留缺失30个单元格、表格及 W-9 说明顺序的修复。[修复前后及局限](docs/ocr-label-repair.md)。这些结果不保证任意文档均无识别错误。
 
@@ -118,7 +124,28 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 | W-9，强制 OCR/THR | **仅第2页** | **4.435** | **4.435** |
 | NBSIR 73-218，强制 OCR/THR | **仅第7页** | **1.675** | **1.675** |
 
-2026-10-28，Windows x64、Python 3.15、Tesseract 5.4.0；各运行3次取中位数。包含打开 PDF、提取、OCR 内部渲染、启动、修正及阅读顺序处理；不含 import、下载和 README 图像生成。不代表整份文档完全正确。[测量条件](docs/real-document-examples.md)。
+不代表整份文档完全正确。[测量条件](docs/real-document-examples.md)。
+
+## 编辑、合并与注释
+
+```python
+with sailing_pdf.open("report.pdf") as doc:
+    page = doc[0]
+    blocks = page.extract().blocks
+    page.add_highlight_annot(blocks[0].rect, content="确认")   # 直接使用提取坐标
+    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
+    page.add_text_annot((545, 60), "请复核数字")
+    page.insert_text((60, 450), "Reviewed", fontsize=13)
+
+    doc.insert_pdf("appendix.pdf")       # 合并：把另一个 PDF 的页面追加到末尾
+    doc.move_page(-1, 0)
+    doc.delete_page(1)
+    doc.save("reviewed.pdf")             # 输入文件不会被修改
+```
+
+<img src="docs/assets/readme-edit.png" width="520" alt="在 examples/report.pdf 上运行编辑示例并保存的结果：标题高亮、表格边框、便笺图标、插入的文字">
+
+坐标与 `block.rect`、`get_text("words")` 相同，是以显示页面左上角为原点的点（pt），旋转页面也一样。注释连同外观流一起保存，任何阅读器都能显示。插入 Latin-1 以外的文字（如韩文）需用 `fontfile=` 指定 TrueType/OpenType 字体（整个字体会嵌入）。
 
 ## 文档
 
@@ -132,6 +159,7 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 - 默认提供本地韩语、英语 OCR，pip 同时安装引擎及两种语言数据，识别可离线运行。支持无可用文本层的扫描及混合页面，并限制像素、线程和执行时间。
 - 应用 True Human Reading 的区域、标题、栏中心、分隔线、边框和编号锚定。模糊布局和低质量扫描仍需检查。
 - `extract(..., isolated=True)` / `extract_isolated()` 从打开 PDF 开始隔离，默认限制 60 秒、512 MiB；不等同于操作系统权限沙箱。
+- 编辑支持页面结构、合并、注释以及插入文本/图像。涂黑（永久删除内容）、表单填写、加密保存和元数据编辑暂不支持。
 
 配置与实测见 [OCR、THR 和隔离指南](docs/ocr-and-isolation.md)。
 

@@ -144,3 +144,8 @@ def run_bounded(command: list[str], data: bytes, *, timeout: float, max_bytes: i
         process.wait()
         process.stdin.close()
         process.stdout.close()
+
+
+# run_bounded as defined here. Reused OCR helpers (_ocr_service) apply only while
+# run_bounded is this function: a replacement (a host's or a test's) gets every call.
+DEFINED_RUN_BOUNDED = run_bounded

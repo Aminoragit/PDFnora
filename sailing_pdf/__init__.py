@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""sailing_pdf: fast local PDF text, table and image extraction on PDFium, with reading order."""
+"""sailing_pdf: fast local PDF text, table and image extraction on PDFium, with reading order,
+plus page editing, merging and annotations."""
+from ._edit import Annotation
 from .document import Document, Page, Pixmap, TableList, open
 from .extraction import (
     Block, Diagnostics, DocumentResult, PageResult, PixelBox, Table, TableCell, extract,
@@ -9,6 +11,7 @@ from .paper_columnfix import (
     analyze_pdf,
 )
 from ._isolated import extract_isolated
+from ._fast_text import extract_text
 
 __version__ = "0.5.0"
 
@@ -28,8 +31,9 @@ def engine_info() -> dict:
 
 
 __all__ = [
-    "__version__", "engine_info", "LAYOUT_VERSION", "Document", "Page", "Pixmap", "open", "extract",
-    "extract_isolated",
+    "__version__", "engine_info", "LAYOUT_VERSION", "Annotation", "Document", "Page", "Pixmap",
+    "open", "extract",
+    "extract_isolated", "extract_text",
     "Box", "PixelBox", "Block", "Table", "TableCell", "TableList", "Diagnostics", "Settings",
     "LayoutResult", "Paragraph", "TextLine", "Word", "PageResult", "DocumentResult", "analyze_page",
     "analyze_pdf",

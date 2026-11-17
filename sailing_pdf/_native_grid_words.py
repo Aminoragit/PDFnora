@@ -150,7 +150,8 @@ def rejector(
                 if not collect(rotated_lines, edges, [e[0] for e in edges], True):
                     return None
             index = {g.index: g for g in prepared[0]}
-            source = "".join(c if len(c) == 1 else "\0" for c in prepared[1])
+            from .paper_columnfix import char_source
+            source = char_source(prepared[1])
             for match in re.finditer(
                 r"(?<![\w.])[−+-]?\d{1,6}(?:\.\d{1,4})?(?![\w.])", source
             ):

@@ -2,12 +2,17 @@
 """Small document/page facade. Native handles stay private and are closed eagerly."""
 from __future__ import annotations
 
+import ctypes
 import io
+import os
+import tempfile
 from dataclasses import replace
 from pathlib import Path
 from typing import Iterable, Iterator
 
-from ._engine import PdfiumError
+from . import _edit
+from ._edit import Annotation
+from ._engine import PdfiumError, pdfium_raw
 
 from ._lock import serialized
 from .extraction import (
@@ -104,20 +109,32 @@ class Page:
 
     Calls on one Page object share their work: glyphs are read once, and the text,
     words and tables of the page are found once, whatever the order of the calls.
+    An edit of the document discards that shared work; after pages are added,
+    removed or moved, earlier Page objects raise ``page_reference_stale``.
     """
 
     def __init__(self, document: Document, number: int):
         self._document = document
         self._number = number
-        self._memo: dict = {}  # see extraction.extract_page; a document never changes
+        self._memo: dict = {}  # see extraction.extract_page; cleared when the document is edited
+        self._epoch, self._layout_epoch = document._epoch, document._layout_epoch
 
     @property
     def number(self) -> int:
         """Read-only zero-based index; load another Page to select a new index."""
         return self._number
 
+    def _sync(self) -> None:
+        document = self._document
+        document._ensure_open()
+        if self._layout_epoch != document._layout_epoch:
+            raise ValueError("page_reference_stale")
+        if self._epoch != document._epoch:
+            self._memo.clear()
+            self._epoch = document._epoch
+
     def _size_and_rotation(self) -> tuple[Box, int]:
-        self._document._ensure_open()
+        self._sync()
         known = self._memo.get("geometry")
         if known is None:
             page = self._document._load(self.number, text_only=True)
@@ -140,7 +157,7 @@ class Page:
 
     @serialized
     def extract(self, *, dpi: int = 96) -> PageResult:
-        self._document._ensure_open()
+        self._sync()
         # Validate before dictionary lookup: 96.0 must not alias a cached 96.
         pixel_size((1.0, 1.0), dpi, self._document.settings, enforce_limit=False)
         results = self._memo.setdefault("results", {})
@@ -167,10 +184,14 @@ class Page:
         ``option`` is "text", "markdown", "dict" (a ``PageResult`` dict), or the
         PyMuPDF-style tuple lists "blocks" ``(x0, y0, x1, y1, text, block_no,
         block_type)`` and "words" ``(x0, y0, x1, y1, word, block_no, line_no,
-        word_no)``. Coordinates are visible-page top-left points.
+        word_no)``. Coordinates are visible-page top-left points. "raw" is the
+        page's text in content order without any layout analysis (fastest; the
+        same terms as PyMuPDF's unsorted ``get_text()``).
         """
         if option == "words":
             return self._words()
+        if option == "raw":
+            return self._raw_text()
         if option not in ("text", "markdown", "dict", "blocks"):
             raise ValueError("invalid_text_format")
         result = self.extract()
@@ -182,9 +203,23 @@ class Page:
         return result.markdown if option == "markdown" else result.text
 
     @serialized
+    def _raw_text(self) -> str:
+        from ._fast_text import page_text
+        from .paper_columnfix import _load_page
+        self._sync()
+        try:
+            page = _load_page(self._document._pdf, self.number, True)
+        except PdfiumError:
+            raise ValueError("page_load_failed") from None
+        try:
+            return page_text(page, self._document.settings)
+        finally:
+            page.close()
+
+    @serialized
     def _words(self) -> list[tuple]:
         # Every visible glyph, table cells included, in the page's reading order.
-        self._document._ensure_open()
+        self._sync()
         words = self._memo.get("words")
         if words is None:
             from ._ocr_tables import ordered_words
@@ -204,7 +239,7 @@ class Page:
         With ``strict=True`` such a page raises ``ValueError`` with the first warning
         instead, so "no tables" always means none were found.
         """
-        self._document._ensure_open()
+        self._sync()
         detected = self._memo.get("tables")
         needs_ocr = self._document.settings.ocr == "force" or "ocr_lines" in self._memo
         if detected is None:
@@ -234,24 +269,143 @@ class Page:
 
     @serialized
     def get_pixmap(self, *, dpi: int = 96) -> Pixmap:
+        self._sync()
         page = self._document._load(self.number)
         try:
             return Pixmap(render_page(page, dpi, self._document.settings))
         finally:
             page.close()
 
+    # Editing. Positions are visible top-left points, as in Block.rect and
+    # get_text("words"); colors are (r, g, b) in 0..1. Save with Document.save.
+
+    def _edit(self, function):
+        self._sync()
+        document = self._document
+        page = document._pdf[self.number]  # the document itself, never the flattened copy
+        try:
+            result = function(page)
+        finally:
+            page.close()
+            document._changed()
+            self._epoch = document._epoch
+            self._memo.clear()
+        return result
+
+    @serialized
+    def set_rotation(self, rotation: int) -> None:
+        """Set the page's /Rotate to 0, 90, 180 or 270 degrees (clockwise)."""
+        if isinstance(rotation, bool) or rotation not in (0, 90, 180, 270):
+            raise ValueError("invalid_rotation")
+        self._edit(lambda page: pdfium_raw.FPDFPage_SetRotation(page.raw, rotation // 90))
+
+    @serialized
+    def insert_text(self, point, text: str, *, fontsize: float = 11, fontfile=None,
+                    color=(0, 0, 0)) -> None:
+        """Write ``text`` with its first baseline starting at ``point``; a newline breaks lines.
+
+        Latin-1 text uses the standard Helvetica font. Other scripts (Korean, for
+        example) need ``fontfile``, a TrueType/OpenType file that is embedded whole.
+        """
+        pdf = self._document._pdf
+        self._edit(lambda page: _edit.insert_text(pdf, page, point, text, fontsize=fontsize,
+                                                  fontfile=fontfile, color=color))
+
+    @serialized
+    def insert_image(self, rect, *, filename=None, stream: bytes | None = None) -> None:
+        """Place an image (file path or encoded bytes) stretched over ``rect``."""
+        if (filename is None) == (stream is None):
+            raise TypeError("pass_exactly_one_of_filename_or_stream")
+        data = Path(filename).read_bytes() if filename is not None else bytes(stream)
+        document = self._document
+        self._edit(lambda page: _edit.insert_image(document._pdf, page, rect, data,
+                                                   document.settings))
+
+    def _markup(self, kind, rects, color, content, opacity) -> int:
+        return self._edit(lambda page: _edit.add_markup(page, kind, rects, color=color,
+                                                        content=content, opacity=opacity))
+
+    @serialized
+    def add_highlight_annot(self, rects, *, color=(1, 1, 0), content: str = "",
+                            opacity: float = 1.0) -> int:
+        """Highlight one box or several (the word boxes of a phrase); returns its index."""
+        return self._markup("highlight", rects, color, content, opacity)
+
+    @serialized
+    def add_underline_annot(self, rects, *, color=(0, 0, 1), content: str = "",
+                            opacity: float = 1.0) -> int:
+        return self._markup("underline", rects, color, content, opacity)
+
+    @serialized
+    def add_strikeout_annot(self, rects, *, color=(1, 0, 0), content: str = "",
+                            opacity: float = 1.0) -> int:
+        return self._markup("strikeout", rects, color, content, opacity)
+
+    @serialized
+    def add_squiggly_annot(self, rects, *, color=(1, 0, 0), content: str = "",
+                           opacity: float = 1.0) -> int:
+        return self._markup("squiggly", rects, color, content, opacity)
+
+    @serialized
+    def add_rect_annot(self, rect, *, color=(1, 0, 0), fill=None, width: float = 1,
+                       content: str = "", opacity: float = 1.0) -> int:
+        """A rectangle; ``fill`` is the interior color (None: transparent)."""
+        return self._edit(lambda page: _edit.add_shape(page, "square", rect, color=color, fill=fill,
+                                                       width=width, content=content, opacity=opacity))
+
+    @serialized
+    def add_circle_annot(self, rect, *, color=(1, 0, 0), fill=None, width: float = 1,
+                         content: str = "", opacity: float = 1.0) -> int:
+        """An ellipse inscribed in ``rect``."""
+        return self._edit(lambda page: _edit.add_shape(page, "circle", rect, color=color, fill=fill,
+                                                       width=width, content=content, opacity=opacity))
+
+    @serialized
+    def add_ink_annot(self, strokes, *, color=(0, 0, 1), width: float = 1, content: str = "",
+                      opacity: float = 1.0) -> int:
+        """Freehand lines: ``strokes`` is a list of point lists ``[[(x, y), ...], ...]``."""
+        return self._edit(lambda page: _edit.add_ink(page, strokes, color=color, width=width,
+                                                     content=content, opacity=opacity))
+
+    @serialized
+    def add_text_annot(self, point, text: str, *, color=(1, 1, 0), opacity: float = 1.0) -> int:
+        """A sticky note at ``point`` whose pop-up shows ``text``."""
+        return self._edit(lambda page: _edit.add_note(page, point, text, color=color,
+                                                      opacity=opacity))
+
+    @serialized
+    def annots(self) -> list[Annotation]:
+        """The page's annotations: index, type, visible rect and content."""
+        self._sync()
+        page = self._document._pdf[self.number]
+        try:
+            return _edit.annotations(page)
+        finally:
+            page.close()
+
+    @serialized
+    def delete_annot(self, index: int) -> None:
+        """Remove the annotation at ``index`` (as ``annots()`` numbers them)."""
+        self._edit(lambda page: _edit.delete_annotation(page, index))
+
 
 class Document:
-    """Local, read-only PDF. Use a context manager to release resources promptly.
+    """Local PDF. Use a context manager to release resources promptly.
 
     ``source`` is a local path, PDF bytes or a readable binary stream. Calls into
     PDFium are serialized process-wide, so sharing this package across threads is
     safe but not parallel; use processes for throughput.
+
+    Edits (pages, merging, annotations, text, images) change only this open copy;
+    the input is never modified. Write the result with ``save`` or ``tobytes``.
     """
 
     @serialized
     def __init__(self, source: PdfSource, *, password: str = "", settings: Settings | None = None):
         self._closed = True
+        self._epoch = self._layout_epoch = 0
+        self._origin = self._snapshot = None
+        self._imports: list = []  # sources of insert_pdf, alive as long as this document
         self._settings = settings or Settings()
         source = read_source(source, self.settings)
         if isinstance(source, Path):
@@ -260,8 +414,37 @@ class Document:
         self._pdf = open_pdf(source, self.settings, password)
         # Kept for worker processes, which open their own copy (extract(workers=...)).
         self._source, self._password = source, password
-        self._loader = PageLoader(self._pdf, source, password, self.settings)
+        self._loader = PageLoader(self._pdf, self._current_source, password, self.settings)
         self._closed = False
+
+    @property
+    def _source(self):
+        """The input, or after edits the current state as PDF bytes (one copy per edit)."""
+        if self._epoch and self._origin is not None:
+            if self._snapshot is None or self._snapshot[0] != self._epoch:
+                self._snapshot = (self._epoch, self._serialize())
+            return self._snapshot[1]
+        return self._origin
+
+    @_source.setter
+    def _source(self, value) -> None:
+        self._origin, self._snapshot = value, None
+
+    def _current_source(self):
+        return self._source
+
+    def _changed(self, structure: bool = False) -> None:
+        """Invalidate work derived from the previous state of the document."""
+        self._epoch += 1
+        if structure:
+            self._layout_epoch += 1
+        self._snapshot = None
+        self._loader.reset()
+
+    def _serialize(self) -> bytes:
+        with io.BytesIO() as buffer:
+            self._pdf.save(buffer, flags=pdfium_raw.FPDF_NO_INCREMENTAL)
+            return buffer.getvalue()
 
     @property
     def settings(self) -> Settings:
@@ -335,6 +518,141 @@ class Document:
         for index in range(len(self)):
             yield self.load_page(index)
 
+    def _index(self, index: int, *, end: bool = False) -> int:
+        if isinstance(index, bool) or not isinstance(index, int):
+            raise TypeError("page_index_must_be_integer")
+        count = len(self) + (1 if end else 0)
+        if index < 0:
+            index += count
+        if not 0 <= index < count:
+            raise IndexError("page_index_out_of_range")
+        return index
+
+    @serialized
+    def new_page(self, pno: int = -1, *, width: float = 595, height: float = 842) -> Page:
+        """Insert an empty page before ``pno`` (-1: at the end); A4 by default."""
+        self._ensure_open()
+        index = self._index(pno, end=True)
+        size = [_edit._number(width, "width"), _edit._number(height, "height")]
+        if not all(1 <= v <= 14400 for v in size):
+            raise ValueError("invalid_page_size")
+        if len(self) + 1 > self.settings.max_pages:
+            raise ValueError("page_limit_exceeded")
+        self._pdf.new_page(*size, index=index).close()
+        self._changed(structure=True)
+        return self.load_page(index)
+
+    @serialized
+    def insert_pdf(self, source, *, from_page: int = 0, to_page: int = -1, start_at: int = -1,
+                   password: str = "") -> None:
+        """Copy pages ``from_page``..``to_page`` (inclusive, zero-based) of another PDF in.
+
+        ``source`` is a Document, path, bytes or binary stream. The pages go before
+        ``start_at`` (-1: at the end). ``from_page > to_page`` copies in reverse order.
+        """
+        self._ensure_open()
+        start = self._index(start_at, end=True)
+        # Imported pages can keep referring to objects of their source document, so
+        # each source stays open until this document closes. A private in-memory
+        # copy is used: a caller's Document may close, a file must not stay locked.
+        if isinstance(source, Document):
+            source._ensure_open()
+            data, password = source._serialize(), source._password
+        else:
+            data = read_source(source, self.settings)
+            if isinstance(data, Path):
+                data = data.read_bytes()
+        other = open_pdf(data, self.settings, password)
+        try:
+            count = len(other)
+            bounds = [v + count if isinstance(v, int) and not isinstance(v, bool) and v < 0 else v
+                      for v in (from_page, to_page)]
+            if any(isinstance(v, bool) or not isinstance(v, int) or not 0 <= v < count
+                   for v in bounds):
+                raise IndexError("page_index_out_of_range")
+            first, last = bounds
+            pages = (list(range(first, last + 1)) if first <= last
+                     else list(range(first, last - 1, -1)))
+            if len(self) + len(pages) > self.settings.max_pages:
+                raise ValueError("page_limit_exceeded")
+            try:
+                self._pdf.import_pages(other, pages=pages, index=start)
+            except PdfiumError:
+                raise ValueError("pdf_import_failed") from None
+        except BaseException:
+            other.close()
+            raise
+        self._imports.append(other)
+        self._changed(structure=True)
+
+    @serialized
+    def delete_page(self, pno: int = -1) -> None:
+        self.delete_pages([pno])
+
+    @serialized
+    def delete_pages(self, pages: Iterable[int]) -> None:
+        """Remove the pages with these zero-based indices; at least one page must remain."""
+        self._ensure_open()
+        indices = sorted({self._index(p) for p in pages}, reverse=True)
+        if not indices:
+            return
+        if len(indices) >= len(self):
+            raise ValueError("cannot_delete_every_page")
+        try:
+            for index in indices:
+                pdfium_raw.FPDFPage_Delete(self._pdf.raw, index)
+        finally:
+            self._changed(structure=True)
+
+    @serialized
+    def move_page(self, pno: int, to: int = -1) -> None:
+        """Move page ``pno`` before page ``to`` (-1: to the end), as PyMuPDF does."""
+        self._ensure_open()
+        source, count = self._index(pno), len(self)
+        target = count - 1 if to == -1 else self._index(to)
+        if to != -1 and target > source:
+            target -= 1
+        if target == source:
+            return
+        pages = (ctypes.c_int * 1)(source)
+        try:
+            if not pdfium_raw.FPDF_MovePages(self._pdf.raw, pages, 1, target):
+                raise ValueError("page_move_failed")
+        finally:
+            self._changed(structure=True)
+
+    @serialized
+    def tobytes(self) -> bytes:
+        """The document in its current state, edits included, as a new PDF file's bytes."""
+        self._ensure_open()
+        return self._serialize()
+
+    @serialized
+    def save(self, filename: str | Path, *, overwrite: bool = False) -> None:
+        """Write the current state to ``filename``.
+
+        An existing file is replaced only with ``overwrite=True`` (atomically), and
+        never the file this document was opened from: save elsewhere, or open bytes.
+        """
+        self._ensure_open()
+        target = Path(filename)
+        if isinstance(self._origin, Path) and target.resolve() == self._origin:
+            raise ValueError("cannot_overwrite_open_source")
+        data = self._serialize()
+        if not overwrite:
+            with target.open("xb") as stream:
+                stream.write(data)
+            return
+        handle, temporary = tempfile.mkstemp(prefix=".sailing-", suffix=".pdf",
+                                             dir=target.resolve().parent)
+        try:
+            with os.fdopen(handle, "wb") as stream:
+                stream.write(data)
+            os.replace(temporary, target)
+        except BaseException:
+            Path(temporary).unlink(missing_ok=True)
+            raise
+
     def extract(self, output_dir: str | Path | None = None, *, dpi: int = 96,
                 render_pages: bool = True, extract_images: bool = True,
                 workers: int = 1, tables: bool = True,
@@ -356,6 +674,9 @@ class Document:
                 self._pdf.close()
             finally:
                 self._source, self._password = None, ""
+                imports, self._imports = self._imports, []
+                for other in imports:  # after the document that refers to them
+                    other.close()
 
     def __enter__(self) -> Document:
         self._ensure_open()

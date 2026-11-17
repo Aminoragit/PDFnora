@@ -19,15 +19,16 @@
   </picture>
 </p>
 
-<p align="center"><sub>Private set: 9 public-sector documents (9–940 pages), measured in October 2026 with version 0.2.0; total seconds, lower is better (<a href="docs/benchmarks.en.md">method</a>). On 12 published documents (<a href="docs/performance-audit-2026-11-11.md">2026-11-11 audit</a>) PyMuPDF was faster for plain text, and sailing_pdf was 6.5x faster with tables.</sub></p>
+<p align="center"><sub>Private set: 9 public-sector documents (9–940 pages), measured in October 2026 with version 0.2.0; total seconds, lower is better (<a href="docs/benchmarks.en.md">method</a>). On 12 published documents (<a href="docs/performance-audit-2026-11-17.md">2026-11-17 measurement</a>) sailing_pdf was 6.3x faster with tables and 1.6x faster for plain text in content order; PyMuPDF was faster when sailing_pdf also sorts the text into reading order.</sub></p>
 
 ## Highlights
 
-- ⚡ **Fast with tables**: on 12 published documents, `extract()` took 11.0 s against 71.1 s for PyMuPDF `get_text("blocks")` + `find_tables()` (6.5x; OCR off, one process, code before that day's speed-ups, [2026-11-11 audit](docs/performance-audit-2026-11-11.md)). For plain text PyMuPDF `get_text()` was faster on all 12: 2.02 s against 7.15 s for `analyze_pdf`, which also orders the text.
+- ⚡ **Fast**: on 12 published documents, `extract()` took 10.7 s against 67.3 s for PyMuPDF `get_text("blocks")` + `find_tables()` (6.3x; OCR off, one process, [2026-11-17 measurement](docs/performance-audit-2026-11-17.md)). For plain text in the PDF's content order, `extract_text()` took 1.15 s against 1.89 s for PyMuPDF `get_text()`, faster on all 12. `analyze_pdf`, which also sorts the text into reading order, took 7.58 s.
 - 📖 **Reading order from geometry**: two- and three-column papers, rotated pages and filled form values read in place, judged from glyph positions.
 - 📊 **Tables, cell by cell**: ruled and borderless tables, with merged cells as `row_span` / `column_span`.
 - 🛡️ **Robust**: no crashes or hangs on the 678-file pdf.js regression corpus; safe to call from threads.
 - 🔒 **Local only**: no network, external API or LLM calls; errors never contain document text or paths.
+- ✏️ **Editing, merging, annotations**: add, delete, move and rotate pages, merge PDFs, highlight/underline/shape/note annotations, insert text and images, all in the coordinates extraction returns.
 - ⚖️ **Apache-2.0**: unlike PyMuPDF (AGPL), usable in commercial products as is.
 
 It ships with its own PDF engine (a PDFium build patched for text extraction) and a C layout core.
@@ -92,10 +93,15 @@ sailing-pdf document.pdf -o output --workers 8    # export to files
 | `extract(source, output_dir=None, ...)` | Whole-document text, tables and optional exports |
 | `extract_isolated(source, ...)` | Extraction with process, time and memory limits |
 | `page.extract()`, `page.get_text(format)` | Structured blocks or text / markdown / dict / words / blocks |
+| `extract_text(source)`, `page.get_text("raw")` | Text in the PDF's content order: the fastest path, on the terms of PyMuPDF `get_text()` |
 | `page.find_tables()`, `page.get_pixmap(dpi=...)` | Tables / cells and rendered page |
 | `doc.metadata`, `doc.get_toc()` | Metadata and outline |
 | `result.to_dict()`, `result.to_json()` | Serializable extraction results |
 | `block.reading_order`, `.reading_zone_path`, `.rect` | Actual reading sequence, zone path and coordinates |
+| `doc.insert_pdf(source)`, `new_page()`, `delete_page(s)`, `move_page()`, `page.set_rotation()` | Merging; adding, deleting, moving and rotating pages |
+| `page.add_highlight_annot(rects)` and other `add_*_annot`, `page.annots()`, `delete_annot()` | Highlight, underline, strikeout, squiggly, rectangle, circle, ink and note annotations |
+| `page.insert_text(point, text)`, `page.insert_image(rect, ...)` | Insert text and images |
+| `doc.save(path)`, `doc.tobytes()` | Write the edited document (the input stays unchanged) |
 
 ## True Human Reading example
 
@@ -105,7 +111,7 @@ The Korean KRIHS report contains two printed pages per PDF page, small type, foo
 | --- | --- |
 | <a href="docs/assets/real/korean-order-path.png"><img src="docs/assets/real/korean-order-path.png" width="420" alt="Korean report: finish the left column and footnote, then move to the right column and table"></a> | <a href="docs/assets/real/w9-thr-path.png"><img src="docs/assets/real/w9-thr-path.png" width="420" alt="W-9 instructions: actual OCR/THR path from the complete left column to Foreign person and Backup Withholding on the right"></a> |
 
-[Korean text, source crops and extracted output](README.md#실제-pdf-부분-이미지와-추출-결과) · [Korean OCR/THR path](docs/assets/real/korean-thr-path.png) · [Raw results](docs/assets/real/results.json) · [Reproduction and source attribution](docs/real-document-examples.md).
+[Korean text, source crops and extracted output](README.md#real-docs) · [Korean OCR/THR path](docs/assets/real/korean-thr-path.png) · [Raw results](docs/assets/real/results.json) · [Reproduction and source attribution](docs/real-document-examples.md).
 
 Version 0.4.2 restores the Korean OCR table's headers and stage labels, plus typewritten `forces` and `equation:`, from the original pixels. The complete 10-row, 3-column table and the typewritten paragraph match their references. Earlier fixes for 30 missing cells, table order and W-9 instructions remain covered. [Before/after evidence and limits](docs/ocr-label-repair.md). This does not establish error-free recognition of arbitrary documents.
 
@@ -118,7 +124,28 @@ Version 0.4.2 restores the Korean OCR table's headers and stage labels, plus typ
 | W-9, forced OCR/THR | **Only page 2** | **4.435** | **4.435** |
 | NBSIR 73-218, forced OCR/THR | **Only page 7** | **1.675** | **1.675** |
 
-2026-10-28, Windows x64 / Python 3.15 / Tesseract 5.4.0; median of three fresh-process runs. PDF opening and extraction, including internal OCR rendering/startup/refinement and reading order, are timed; imports, downloads and README PNG generation are excluded. Full-document correctness is not asserted. [Method and observed errors](docs/real-document-examples.md).
+Full-document correctness is not asserted. [Measurement conditions and observed errors](docs/real-document-examples.md).
+
+## Editing, merging and annotations
+
+```python
+with sailing_pdf.open("report.pdf") as doc:
+    page = doc[0]
+    blocks = page.extract().blocks
+    page.add_highlight_annot(blocks[0].rect, content="check")   # extracted coordinates as they are
+    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
+    page.add_text_annot((545, 60), "Recheck the numbers")
+    page.insert_text((60, 450), "Reviewed", fontsize=13)
+
+    doc.insert_pdf("appendix.pdf")       # merge: append the pages of another PDF
+    doc.move_page(-1, 0)
+    doc.delete_page(1)
+    doc.save("reviewed.pdf")             # the input file is never changed
+```
+
+<img src="docs/assets/readme-edit.png" width="520" alt="The editing example run on examples/report.pdf and saved: highlighted title, table outline, note icon, inserted line">
+
+Positions are visible top-left points, exactly as in `block.rect` and `get_text("words")`, also on rotated pages. Annotations are saved with appearance streams, so every viewer shows them. Text outside Latin-1 (Korean, for example) needs `fontfile=`, a TrueType/OpenType font that is embedded whole.
 
 ## Documentation
 
@@ -132,6 +159,7 @@ Version 0.4.2 restores the Korean OCR table's headers and stage labels, plus typ
 - Built-in local Korean/English OCR handles scans without a usable text layer, including mixed native/scan pages, with bounded pixels, threads and time. pip installs the runtime and both language models; recognition works offline.
 - True Human Reading provides hierarchical zones, headers, column centers, dividers, panel borders and number anchoring. Ambiguous layouts and poor scans still need review.
 - `extract(..., isolated=True)` / `extract_isolated()` isolate PDF opening too, with a default 60 s deadline and 512 MiB memory budget. This is process/resource containment, not an OS permission sandbox.
+- Editing covers page structure, merging, annotations and inserted text/images. Redaction (permanent removal), form filling, encrypted saving and metadata editing are not supported yet.
 
 See the [OCR, THR and isolation guide](docs/ocr-and-isolation.md) for configuration and measured synthetic results.
 

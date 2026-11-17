@@ -79,6 +79,26 @@ def test_word_centers_in_cells_precede_following_heading_and_outside_words_survi
     assert warnings == ("ocr_tables_reconstructed",)
 
 
+def test_merged_ocr_cells_render_as_html_spans():
+    # A header over two columns and a group label over two rows, as in a scanned grade table.
+    cells = [(40, 50, 160, 70), (160, 50, 220, 70),
+             (40, 70, 100, 110), (100, 70, 160, 90), (160, 70, 220, 90),
+             (100, 90, 160, 110), (160, 90, 220, 110)]
+    placed = (("Kind", 40, 50), ("Value", 160, 50), ("Low", 40, 70), ("A", 100, 70),
+              ("1", 160, 70), ("B", 100, 90), ("2", 160, 90))
+    lines = []
+    for text, x, y in placed:
+        word = Word(text, Box(x + 3, y + 3, x + 28, y + 15))
+        line = TextLine(text, word.bbox)
+        line.__dict__["words"] = (word,)
+        lines.append(line)
+    found, _remaining, _warnings = _ocr_tables.extract_tables(
+        None, lines, {"ocr_table_groups": [cells]}, [], force=True)
+    assert found[0].rows == (("Kind", "", "Value"), ("Low", "A", "1"), ("", "B", "2"))
+    assert '<td colspan="2">Kind</td>' in found[0].markdown
+    assert '<td rowspan="2">Low</td>' in found[0].markdown
+
+
 def test_ocr_cell_budget_does_not_remove_text(monkeypatch):
     word = Word("unchanged", Box(10, 10, 80, 20))
     line = TextLine(word.text, word.bbox)

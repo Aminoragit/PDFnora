@@ -11,6 +11,7 @@ every caller keeps its previous result.
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
+from operator import attrgetter
 import re
 
 from .paper_columnfix import TextLine, median
@@ -22,12 +23,35 @@ MAX_CUT_DEPTH = 32
 # Lines in one region cut; larger pages keep their previous order.
 MAX_CUT_LINES = 4_000
 _NUMBER = re.compile(r'^[+\-\u2212]?[0-9]+(?:\.[0-9]+)?$')
+_Y0, _Y1 = attrgetter('y0'), attrgetter('y1')
 _LETTER = re.compile(r'[A-Za-z\u00c0-\u024f\u0370-\u052f\u3041-\u30ff\u3400-\u9fff\uac00-\ud7a3]')
 
 
-def has_numeric_axis(side):
+def _features(line, cache):
+    """``(tick, numeric, heading, prose)`` text tests of a line, each made once.
+
+    ``cache`` (a dict, or None) lives for one region cut; it keeps the line too, so
+    its id cannot be reused by another line meanwhile. The tests read only the text.
+    """
+    entry = cache.get(id(line)) if cache is not None else None
+    if entry is not None and entry[0] is line:
+        return entry[1]
+    text = line.text
+    letters = len(_LETTER.findall(text))
+    found = (_NUMBER.fullmatch(text.strip()) is not None,
+             len(text) <= 32 and any('0' <= c <= '9' for c in text) and letters <= 6,
+             (sum('A' <= c <= 'Z' or 'a' <= c <= 'z' for c in text) >= 8
+              or sum('\uac00' <= c <= '\ud7a3' for c in text) >= 4),
+             len(text.split()) >= 4 and letters >= 15)
+    if cache is not None:
+        cache[id(line)] = (line, found)
+    return found
+
+
+def has_numeric_axis(side, *, cache=None):
     """Four evenly spaced values on one vertical numeric axis, not score cells."""
-    ticks = [l for l in side if _NUMBER.fullmatch(l.text.strip())]
+    ticks = ([l for l in side if _features(l, cache)[0]] if cache is not None
+             else [l for l in side if _NUMBER.fullmatch(l.text.strip())])
     if len(ticks) < 4:
         return False
     # Numeric boxes on an axis share a right edge. Work is bounded per region.
@@ -56,16 +80,20 @@ def _row_spans(row, lo: float, hi: float):
     row's typical glyph height."""
     spans: list[list[float]] = []
     heights = []
+    last = None  # spans[-1]
     for glyph in row:
-        if not lo <= (glyph.x0 + glyph.x1) / 2 < hi:
+        x0, x1 = glyph.x0, glyph.x1
+        if not lo <= (x0 + x1) / 2 < hi:
             continue
-        if glyph.y1 - glyph.y0 >= 2:
-            heights.append(glyph.y1 - glyph.y0)
-        if spans and glyph.x0 <= spans[-1][1]:
-            if glyph.x1 > spans[-1][1]:
-                spans[-1][1] = glyph.x1
+        height = glyph.y1 - glyph.y0
+        if height >= 2:
+            heights.append(height)
+        if last is not None and x0 <= last[1]:
+            if x1 > last[1]:
+                last[1] = x1
         else:
-            spans.append([glyph.x0, glyph.x1])
+            last = [x0, x1]
+            spans.append(last)
     return spans, (median(heights) if heights else 9.0)
 
 
@@ -102,8 +130,8 @@ def channels(rows, lo: float = float("-inf"), hi: float = float("inf"), *,
         spans, em = _row_spans(row, lo, hi)
         if not spans:
             continue
-        top = min(glyph.y0 for glyph in row)
-        bottom = max(glyph.y1 for glyph in row)
+        top = min(map(_Y0, row))
+        bottom = max(map(_Y1, row))
         split_gap = None
         continued: list[list] = []
         for channel in active:
@@ -225,23 +253,55 @@ def _xcuts(lines, minimum):
         yield gap, ordered[:index], ordered[index:]
 
 
-def cut(lines, accept, *, headings=False, heading_share=.68, guides=()) -> list[list[TextLine]] | None:
+def cut(lines, accept, *, headings=False, heading_share=.68, guides=(),
+        possible=None) -> list[list[TextLine]] | None:
     """Line groups in reading order, or None when no vertical cut is accepted.
 
     A region is cut at the widest vertical whitespace gap of its line boxes when
     ``accept(left, right)`` holds (left side first), otherwise at its widest
     horizontal gap (upper side first). Regions with no accepted vertical cut below
     them stay one group, so paragraph assembly sees the same lines as before.
+
+    ``possible(region)`` False promises that ``accept`` holds for no split of the
+    region or of any part of it (too few qualifying lines, say). Such a region is
+    not searched; its result is the one a search would give. Its work is bounded
+    from above, and a page whose bound could reach the budget is searched in full,
+    so the budget decision stays exact too.
     """
     lines = list(lines)
     if len(lines) < 2 or len(lines) > MAX_CUT_LINES:
         return None
 
-    spent = 0
+    spent = bound = 0
+    # One visit spends at most this per line of its region; the regions of one
+    # recursion level are disjoint, and a region of n lines has n - 1 levels at most.
+    per_visit = 16 + len(guides[:64])
+
+    # The heading and whitespace splits can both reach one sub-region: a finished
+    # search is reused with the work it spent, so the budget counts it each time.
+    searched = {}
 
     def visit(region, depth):
-        nonlocal spent
+        nonlocal spent, bound
         if len(region) < 2 or depth >= MAX_CUT_DEPTH:
+            return [region], False
+        key = (depth, *map(id, region))  # every line lives as long as ``lines``
+        found = searched.get(key)
+        if found is not None:
+            groups, accepted, used, bounded = found
+            spent += used
+            bound += bounded
+            return [list(group) for group in groups], accepted
+        start, start_bound = spent, bound
+        groups, accepted = search(region, depth)
+        if spent <= MAX_CHANNEL_WORK:
+            searched[key] = (groups, accepted, spent - start, bound - start_bound)
+        return groups, accepted
+
+    def search(region, depth):
+        nonlocal spent, bound
+        if possible is not None and not possible(region):
+            bound += len(region) * per_visit * min(MAX_CUT_DEPTH - depth, len(region) - 1)
             return [region], False
         height = median([max(1.0, line.bbox.height) for line in region])
         selected = None
@@ -309,39 +369,87 @@ def cut(lines, accept, *, headings=False, heading_share=.68, guides=()) -> list[
         return [region], False
 
     groups, accepted = visit(lines, 0)
+    if bound and spent + bound > MAX_CHANNEL_WORK:
+        return cut(lines, accept, headings=headings, heading_share=heading_share, guides=guides)
     return groups if accepted and spent <= MAX_CHANNEL_WORK else None
 
 
-def panel_evidence(left, right, gap):
+def panel_possible(region, cache):
+    """Whether ``panel_evidence`` can accept a split of ``region`` or of a part of it.
+
+    Both sides must be a panel (at least four tick values) or prose (at least three
+    long lines); a tick is never long, so two disjoint sides need these lines.
+    """
+    return _qualifying(region, cache, 2)
+
+
+def _qualifying(lines, cache, sides):
+    """Whether ``lines`` hold ``sides`` (1 or 2) disjoint groups of four ticks or
+    three long lines, counted until the answer is known."""
+    ticks = long = 0
+    for line in lines:
+        tick, _numeric, _heading, prose = _features(line, cache)
+        if tick:
+            ticks += 1
+        elif prose:
+            long += 1
+        else:
+            continue
+        if ticks // 4 + long // 3 >= sides:
+            return True
+    return False
+
+
+def column_possible(region, settings, page_width, cache):
+    """Whether ``column_evidence`` can accept a split of ``region`` or of a part of it:
+    one side must hold ``minimum_column_lines`` body lines."""
+    count = 0
+    for line in region:
+        entry = cache.get(id(line))
+        if entry is None or entry[0] is not line:
+            entry = (line, len(line.text.strip()) >= settings.minimum_line_characters
+                     and line.bbox.width >= page_width * settings.minimum_line_width_ratio
+                     and _prose(line))
+            cache[id(line)] = entry
+        count += entry[1]
+        if count >= settings.minimum_column_lines:
+            return True
+    return False
+
+
+def panel_evidence(left, right, gap, *, cache=None):
     """Independent numeric panels, each with its own substantial heading.
 
     A label/value table fails because its label side has no numeric axis. A
     numeric matrix fails because short headers such as Year/Value are not panel
-    titles. Ambiguous arrangements keep the previous reading order.
+    titles. Ambiguous arrangements keep the previous reading order. ``cache``
+    (see ``_features``) shares the per-line text tests across the cuts of a region.
     """
     def panel(side):
         if len(side) < 5:
             return False
-        numeric = [l for l in side if len(l.text) <= 32
-                   and any('0' <= c <= '9' for c in l.text)
-                   and len(_LETTER.findall(l.text)) <= 6]
-        if len(numeric) < 3 or not has_numeric_axis(side):
+        numeric = [l for l in side if _features(l, cache)[1]]
+        if len(numeric) < 3 or not has_numeric_axis(side, cache=cache):
             return False
         top = min(l.y for l in side)
         bottom = max(l.y for l in side)
-        return any(l.y <= top + .45 * (bottom - top)
-                   and (sum('A' <= c <= 'Z' or 'a' <= c <= 'z' for c in l.text) >= 8
-                        or sum('\uac00' <= c <= '\ud7a3' for c in l.text) >= 4)
-                   for l in side)
+        return any(l.y <= top + .45 * (bottom - top) and _features(l, cache)[2] for l in side)
     def prose(side):
-        long = [l for l in side if len(l.text.split()) >= 4
-                and len(_LETTER.findall(l.text)) >= 15]
+        long = [l for l in side if _features(l, cache)[3]]
         return len(long) >= 3 and len(long) * 2 >= len(side)
 
-    a, b = panel(left), panel(right)
+    # Each side needs four ticks (a panel) or three long lines (prose); counting
+    # them is cheaper than either test. Both tests are pure: a left side that is
+    # neither a panel nor prose decides the result before the right side is examined.
+    if not (_qualifying(left, cache, 1) and _qualifying(right, cache, 1)):
+        return False
+    a = panel(left)
+    if not (a or prose(left)):
+        return False
+    b = panel(right)
     if a and b:
         return True
-    if not ((a or prose(left)) and (b or prose(right))):
+    if not (b or prose(right)):
         return False
     if a != b and gap >= 2.0 * median([l.bbox.height for l in left + right]):
         return True  # An explanatory paragraph beside an independently titled plot.

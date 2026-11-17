@@ -1218,7 +1218,7 @@ def extract_page(document: Document, index: int, dpi: int = 96,
         from ._native_paragraphs import repair as repair_paragraphs
         layout = repair_paragraphs(layout, (width, height), chars=prepared[1], memo=memo)
         form_dividers = ()
-        form_notes = ()
+        form_notes = form_flows = frozenset()
         if (tables and layout.kind == 'two_column'
                 and sum(p.bbox.width > width * .58 for p in layout.paragraphs) >= 3):
             horizontal, _vertical, too_complex = ruling_edges(page)
@@ -1226,10 +1226,10 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                         if right - left >= width * .75]
             if not too_complex and len(dividers) >= 3:
                 from ._native_forms import has_widgets, paragraphs as form_paragraphs
-                revised = (form_paragraphs(layout, prepared[1], settings, width)
+                revised = (form_paragraphs(layout, prepared[1], settings, width, dividers)
                            if has_widgets(document._pdf, index) else None)
                 if revised is not None:
-                    revised, form_notes = revised
+                    revised, form_notes, form_flows = revised
                     form_dividers = tuple(dividers)
                     layout = replace(layout, paragraphs=tuple(revised),
                                      lines=tuple(l for p in revised for l in p.lines))
@@ -1308,7 +1308,8 @@ def extract_page(document: Document, index: int, dpi: int = 96,
                         for i, b in enumerate(foreground)]
             if form_dividers:
                 from ._native_forms import order as order_form
-                ordered = order_form(elements, form_dividers, *reading_size, margin_boxes=form_notes)
+                ordered = order_form(elements, form_dividers, *reading_size,
+                                     margin_boxes=form_notes, flow_boxes=form_flows)
             else:
                 ordered = order_elements(elements, *reading_size,
                                          horizontal=horizontal, vertical=vertical, containers=containers,

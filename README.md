@@ -314,7 +314,7 @@ with sailing_pdf.open("reviewed.pdf") as doc:
 | 내용 추가 | `page.insert_text(point, text, fontfile=...)` · `page.insert_image(rect, filename=...)` |
 | 저장 | `doc.save(path, overwrite=False)` · `doc.tobytes()` |
 
-좌표는 추출 결과와 같은 **화면 기준 pt(왼쪽 위 원점)**라 `block.rect`·단어 상자를 그대로 넘기면 되고, 회전된 쪽에서도 같습니다. 주석에는 외형(appearance) 스트림을 함께 저장해 어느 뷰어에서나 보입니다. 한글처럼 Latin-1 밖의 글자를 넣을 때는 `fontfile=`에 TrueType/OpenType 글꼴을 지정합니다.
+좌표는 추출 결과와 같은 **화면 기준 pt(왼쪽 위 원점)** 단위이므로 `block.rect`·단어 상자를 그대로 넘기면 되고, 회전된 쪽에서도 같습니다. 주석에는 외형(appearance) 스트림을 함께 저장해 어느 뷰어에서나 보입니다. 한글처럼 Latin-1 밖의 글자를 넣을 때는 `fontfile=`에 TrueType/OpenType 글꼴을 지정합니다.
 
 <details>
 <summary><b>그 밖의 API: 텍스트 형식 · 렌더링 · 메타데이터</b></summary>

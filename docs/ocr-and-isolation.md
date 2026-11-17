@@ -32,7 +32,7 @@ GPU, 외부 API, 모델 서버는 필요 없습니다.
 ## 설치와 사용
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 pip가 `tesserocr==2.12.0`의 Tesseract·Leptonica 포함 wheel을 함께 설치합니다.

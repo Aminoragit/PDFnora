@@ -20,14 +20,14 @@ CPython **3.10–3.15**. Not yet on PyPI.
 Install **0.5.0** with one command. pip also installs the OCR runtime and Korean/English data; default recognition works offline.
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 Automatic installation supports Windows x64, Linux x86_64/aarch64 (glibc 2.27+), and macOS 15+ (Intel/Apple silicon), based on the OCR dependency's prebuilt wheels. Windows ARM64, 32-bit systems and older OS versions are outside this automatic-installation matrix. The `0.3.4` filenames and platform tags below describe previous releases.
 
 ### Release wheels
 
-Download the wheel for your platform from the [GitHub releases](https://github.com/Aminoragit/sailing_pdf/releases) (SHA-256 on the release page) and install it. Wheels are not kept in the repository.
+Download the wheel for your platform from the [GitHub releases](https://github.com/sailingstone-io/sailing_pdf/releases) (SHA-256 on the release page) and install it. Wheels are not kept in the repository.
 
 | Platform | Tag in the file name |
 | --- | --- |

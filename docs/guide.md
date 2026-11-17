@@ -20,14 +20,14 @@ CPython **3.10–3.15**. 아직 PyPI에 공개되지 않았습니다.
 **0.5.0**은 다음 한 명령으로 설치합니다. OCR 엔진과 한국어·영어 데이터도 함께 설치되며 기본 설정으로 오프라인 인식합니다.
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 자동 설치 지원: Windows x64, Linux x86_64·aarch64(glibc 2.27 이상), macOS 15 이상(Intel·Apple silicon). OCR 의존성의 사전 빌드 wheel 기준이며 Windows ARM64·32비트와 더 오래된 OS는 자동 설치 지원 대상이 아닙니다. 아래 `0.3.4` 파일명과 플랫폼 태그는 이전 릴리스의 예시입니다.
 
 ### 릴리스 wheel
 
-[GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). wheel은 저장소에 두지 않습니다.
+[GitHub 릴리스](https://github.com/sailingstone-io/sailing_pdf/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). wheel은 저장소에 두지 않습니다.
 
 | 플랫폼 | 파일 이름에 들어간 태그 |
 | --- | --- |

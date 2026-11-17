@@ -40,9 +40,9 @@ classifiers = [
 test = ["pytest>=8", "reportlab>=4", "pypdf>=5", "psutil"]
 
 [project.urls]
-Repository = "https://github.com/Aminoragit/sailing_pdf"
-Issues = "https://github.com/Aminoragit/sailing_pdf/issues"
-Changelog = "https://github.com/Aminoragit/sailing_pdf/blob/main/CHANGELOG.md"
+Repository = "https://github.com/sailingstone-io/sailing_pdf"
+Issues = "https://github.com/sailingstone-io/sailing_pdf/issues"
+Changelog = "https://github.com/sailingstone-io/sailing_pdf/blob/main/CHANGELOG.md"
 
 [project.scripts]
 sailing-pdf = "sailing_pdf.__main__:main"

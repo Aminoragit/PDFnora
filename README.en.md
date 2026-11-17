@@ -5,7 +5,7 @@
 **Fast, local extraction of text, tables and images from PDFs, in reading order**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/Aminoragit/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
@@ -38,7 +38,7 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 Requires CPython 3.10–3.15; every version runs the same code and API ([Python versions](docs/guide.en.md#python-versions)). Install version 0.5.0 from GitHub `main`:
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 **pip includes the OCR engine and Korean/English language data.** Default settings recognize both languages offline after installation. See [supported platforms](docs/guide.en.md#installation).

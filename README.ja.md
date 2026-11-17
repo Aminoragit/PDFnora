@@ -5,7 +5,7 @@
 **PDF からテキスト・表・画像を読み順どおりに取り出す高速なローカルライブラリ**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/Aminoragit/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語**
@@ -38,7 +38,7 @@
 CPython 3.10–3.15 に対応し、どのバージョンでも同じコードと API で動作します（[Python のバージョン](docs/guide.ja.md#python-のバージョン)）。GitHub `main` の 0.5.0 をインストールします。
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 **pip で OCR エンジンと韓国語・英語データもインストールします。** 標準設定のままオフラインで認識できます。[対応環境](docs/guide.ja.md#インストール)。

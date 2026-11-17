@@ -4,7 +4,7 @@
 PATH 설정, 언어 모델 다운로드 명령은 필요 없습니다.
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 ```python

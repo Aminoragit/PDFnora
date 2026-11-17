@@ -53,10 +53,10 @@
 **1. 설치** — CPython 3.10–3.15, 한국어·영어 OCR 포함 ([지원 플랫폼](docs/guide.md#설치))
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
-<sub>PyPI에는 아직 공개하지 않았습니다. 플랫폼별 wheel은 [GitHub 릴리스](https://github.com/Aminoragit/sailing_pdf/releases)에서 받을 수 있습니다.</sub>
+<sub>PyPI에는 아직 공개하지 않았습니다. 플랫폼별 wheel은 [GitHub 릴리스](https://github.com/sailingstone-io/sailing_pdf/releases)에서 받을 수 있습니다.</sub>
 
 **2. 추출** — 저장소의 [`examples/report.pdf`](examples/report.pdf)(2단 본문 + 병합 머리글 표)로 바로 해 볼 수 있습니다.
 
@@ -688,7 +688,7 @@ PDF에 기록된 순서 그대로의 텍스트면 충분할 때는 `extract_text
 
 ## 🤝 기여 · 보안 제보
 
-- 버그 제보와 기능 제안은 [Issues](https://github.com/Aminoragit/sailing_pdf/issues)로 보내 주세요. 가능하면 `sailing_pdf.engine_info()` 출력과 재현용 PDF(또는 재현 조건)를 함께 적어 주세요.
+- 버그 제보와 기능 제안은 [Issues](https://github.com/sailingstone-io/sailing_pdf/issues)로 보내 주세요. 가능하면 `sailing_pdf.engine_info()` 출력과 재현용 PDF(또는 재현 조건)를 함께 적어 주세요.
 - 개발 환경과 테스트 실행 방법은 [사용 안내의 개발 절](docs/guide.md#개발)에 있습니다 (`pip install -e ".[test]"` 후 `pytest`).
 - 악성 PDF로 인한 크래시·한도 우회 같은 **보안 문제는 재현 PDF나 세부 내용을 공개 Issue에 올리지 말고**, Issue에는 연락 요청만 남겨 주세요. 비공개 채널로 안내드립니다.
 

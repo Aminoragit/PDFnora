@@ -5,7 +5,7 @@
 **按阅读顺序从 PDF 中提取文本、表格和图片的快速本地库**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/Aminoragit/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md)
@@ -38,7 +38,7 @@
 支持 CPython 3.10–3.15，各版本运行同一套代码和 API（[Python 版本](docs/guide.zh-CN.md#python-版本)）。从 GitHub `main` 安装 0.5.0：
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 **pip 同时安装 OCR 引擎及韩语、英语数据。** 安装后使用默认配置即可离线识别。[支持平台](docs/guide.zh-CN.md#安装)。

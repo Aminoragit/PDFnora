@@ -40,7 +40,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-REPOSITORY = "Aminoragit/sailing_pdf"
+REPOSITORY = "sailingstone-io/sailing_pdf"
 API_URL = "https://api.github.com"
 PROJECT = "sailing_pdf"
 WHEEL = re.compile(r"^(?P<name>[^-]+)-(?P<version>[^-]+)(?:-\d[^-]*)?-(?P<py>[^-]+)-(?P<abi>[^-]+)"

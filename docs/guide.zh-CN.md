@@ -20,14 +20,14 @@
 **0.5.0** 使用以下单条命令安装，同时包含 OCR 引擎及韩语、英语数据，默认配置即可离线识别。
 
 ```bash
-python -m pip install "git+https://github.com/Aminoragit/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
 ```
 
 自动安装支持 Windows x64、Linux x86_64/aarch64（glibc 2.27+）、macOS 15+（Intel/Apple 芯片），以 OCR 依赖的预编译 wheel 为准。Windows ARM64、32位及更旧系统不在自动安装支持范围内。下文 `0.3.4` 文件名与平台标签是旧发布版的示例。
 
 ### 发布版 wheel
 
-从 [GitHub Releases](https://github.com/Aminoragit/sailing_pdf/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
+从 [GitHub Releases](https://github.com/sailingstone-io/sailing_pdf/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
 
 | 平台 | 文件名中的标签 |
 | --- | --- |

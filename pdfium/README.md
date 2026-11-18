@@ -53,6 +53,27 @@ detects this patch in a pypdfium2 whose library was replaced by such a build.
 The patch touches 18 files (+491 and −44 lines) and applies to a clean `chromium/8076`
 checkout after pdfium-binaries' patches.
 
+## Existing-text editing
+
+Apply [`sailing-text-editing.patch`](sailing-text-editing.patch) after the extraction
+patch. It records the decoded byte span for each text-showing operator parsed in full,
+and exposes the following functions in `public/fpdf_sailing_edit.h`:
+
+| Export | Purpose |
+| --- | --- |
+| `FPDF_SailingTextEditingVersion` | Reports editing ABI version 1 |
+| `FPDFTextObj_GetSourceSpan` | Stream index and byte range of `Tj`, `TJ`, `'` or `"` and its operands. Forms report index −1 |
+| `FPDFTextObj_CountCodes`, `FPDFTextObj_GetCodeInfo` | Character codes, page-space bounds and advances in TJ units, excluding TJ kerning |
+| `FPDFTextObj_GetCodeBytes` | Font-encoded bytes of one code |
+| `FPDFPage_GetContentStream`, `FPDFPage_SetContentStream` | Read and replace one decoded stream. Writes isolate shared content before changing it |
+| `FPDFFont_GetCharcode` | Unicode-to-code mapping and glyph availability |
+| `FPDFTextObj_CopyEditStyle` | Queries editing restrictions and copies text spacing, clipping paths and stroke transforms to a newly created text object |
+
+Text-only parses and a show operator split across streams have no editable source span.
+After a stream write, reload the page. PDFium compresses the rewritten data on save.
+New replacement objects go into an appended stream. The generator preserves their
+font encoding and stroke transform and keeps existing page resources available.
+
 ## Effect
 
 CPU seconds on 9 real documents (9–940 pages), one process, median of 5 runs, as
@@ -96,7 +117,7 @@ What differs between them:
   use full page loads.
 - **Diagnostics**: `sailing_pdf.engine_info()` reports `engine`
   (`sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing` or `pypdfium2 5.14.0`),
-  `bundled_engine` and `text_only_parsing`; `version` and `native_core` do not depend on
+  `bundled_engine`, `text_only_parsing` and `text_editing`. `version` and `native_core` do not depend on
   the engine. `DocumentResult.engine_version` and an export's `document.json` carry the
   same engine string. `DocumentResult.engine` is `pdfium` on both.
 - **Speed**: the timings under Effect describe how fast pages load, not different
@@ -126,7 +147,8 @@ builds pypdfium2's binaries:
    `gclient sync -r origin/chromium/8076 --no-history --shallow`.
 3. In `pdfium/`, apply pdfium-binaries' `shared_library.patch` and `public_headers.patch`,
    and in `pdfium/build/` its `clang_rt.patch` (plus `win/build.patch` on Windows).
-4. Apply this patch: `git apply sailing-text-extraction.patch`.
+4. Apply `sailing-text-extraction.patch` and then `sailing-text-editing.patch` with
+   `patch -p1 --fuzz=0 -i <patch-path>`.
 5. `gn gen out` with pdfium-binaries' arguments (`is_debug=false`, `pdf_is_standalone=true`,
    `pdf_use_partition_alloc=false`, `pdf_enable_v8=false`, `pdf_enable_xfa=false`,
    `is_component_build=false`, `target_cpu`, `target_os`), then `ninja -C out pdfium`.
@@ -167,8 +189,8 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   bindings. Without a matching engine a build depends on pypdfium2 instead.
 - Manually run `.github/workflows/release.yml` to do this for every platform. It has no
   push or tag triggers. The `engine` job builds
-  PDFium chromium/8076 with pdfium-binaries' steps (revision `5b4d6b2e`), applies this
-  patch after theirs with no fuzz, and packages the library under its own name
+  PDFium chromium/8076 with pdfium-binaries' steps (revision `5b4d6b2e`), applies both
+  sailing patches after theirs with no fuzz, and packages the library under its own name
   (`.github/scripts/package-engine.sh`: `sailing_pdfium.dll`, `libsailing_pdfium.so`
   with that soname, `libsailing_pdfium.dylib` with that install name, ad hoc signed), with
   its licenses and `args.gn`. Engines are cached by patch and build-script hash

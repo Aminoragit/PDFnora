@@ -139,9 +139,11 @@ def test_enormous_native_page_with_stretched_type_stays_bounded_and_intact(pdf, 
             text.textLine(f'Article {column * 12 + row + 1:03d}. Every item keeps its order.')
             source.drawText(text)
     source.save()
+    # PDFium builds the text page of the 10^9-point page in about 6 s on a fast desktop;
+    # CI runners (macOS ones especially) are slower.
     result = sailing_pdf.extract(pdf, tables=False, isolated=True,
         settings=Settings(ocr='off', isolation_memory_mb=memory_mb,
-                          isolation_timeout=80 if EMULATED else 8))
+                          isolation_timeout=300 if EMULATED else 30))
     assert article_ids(result.text) == list(range(1, 37))
     assert 'text_scale_normalized' not in result.pages[0].diagnostics.warnings
 

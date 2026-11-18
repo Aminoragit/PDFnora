@@ -136,6 +136,19 @@ for table in page.find_tables():
         print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
 ```
 
+### 既存テキストの編集
+
+| API | 動作 |
+| --- | --- |
+| `page.search_for(text, *, match_case=False, whole_word=False)` | 一致した行ごとに表示座標の `Box` を返す |
+| `page.replace_text(old, new, *, count=None, match_case=True, whole_word=False, area=None, fit="squeeze", align="start", fontfile=None)` | このページのテキストを置換し、`Replacement` のリストを返す |
+| `page.delete_text(target, *, match_case=True, whole_word=False)` | 文字列に一致する文字、または `Box` 内の文字を削除し、文字数を返す |
+| `doc.replace_text(old, new, *, pages=None, **options)` | 全ページ、または 0 始まりのインデックスで指定したページを編集する。結果のキーは変更したページ番号 |
+
+`engine_info()["text_editing"]` が真の同梱エンジンで利用できます。`count` はページごとの上限で、`area` には一致箇所全体を含めます。`fit="squeeze"` は横方向を最大 25% 縮め、`error` は幅超過をエラーにし、`overflow` は元の幅を保ちます。`align` は `start`、`center`、`end` を指定できます。
+
+元のフォントにない字形は `fontfile` で補えます。指定したフォントは全体が埋め込まれます。フォーム XObject、`/ActualText`、縦書き、複数行にまたがる一致は編集できません。元の文言がメタデータ、しおり、注釈、構造ツリーに残ることがあるため、機密情報の墨消しには専用ツールを使用してください。
+
 ### PyMuPDF 対応表
 
 | PyMuPDF | sailing_pdf | 備考 |
@@ -150,7 +163,8 @@ for table in page.find_tables():
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 同じ | `save()` は上書きしない |
 | `page.rect`、`page.rotation` | 同じ | `rect` は `Box(x0, y0, x1, y1)` |
 | スキャン OCR | 標準搭載の韓国語・英語 OCR | [OCR/THR/分離ガイド](ocr-and-isolation.md) |
-| 編集、注釈、フォーム、署名、他形式 | 非対応 | |
+| [`page.add_redact_annot(text=...)` と `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`、`page.delete_text` | PyMuPDF は墨消し注釈を適用します。sailing_pdf はテキスト描画演算子を編集します。 |
+| フォーム入力、署名、他形式 | 非対応 | |
 
 ### 座標と番号
 

@@ -172,8 +172,16 @@ for table in page.find_tables():
 | `page.annots()`, `page.delete_annot(index)` | 주석 목록(`Annotation`: `index`·`type`·`rect`·`content`)과 삭제 |
 | `page.insert_text(point, text, *, fontsize=11, fontfile=None, color=(0, 0, 0))` | 첫 줄 기준선이 `point`인 텍스트, `\n`으로 줄바꿈 |
 | `page.insert_image(rect, *, filename=None, stream=None)` | 이미지를 `rect`에 맞춰 배치. JPEG는 다시 인코딩하지 않음 |
+| `page.search_for(text, *, match_case=False, whole_word=False)` | 일치한 줄마다 표시 좌표의 `Box` 반환 |
+| `page.replace_text(old, new, *, count=None, match_case=True, whole_word=False, area=None, fit="squeeze", align="start", fontfile=None)` | 현재 쪽의 일치 문구를 교체하고 `Replacement` 목록 반환 |
+| `page.delete_text(target, *, match_case=True, whole_word=False)` | 문자열과 일치하거나 지정한 `Box`에 포함된 글자를 지우고 글자 수 반환 |
+| `doc.replace_text(old, new, *, pages=None, **options)` | 전체 쪽 또는 선택한 쪽만 교체. `pages`는 0부터 시작하는 정수나 정수 목록이며 결과는 바뀐 쪽 번호별로 반환 |
 | `doc.save(path, *, overwrite=False)`, `doc.tobytes()` | 현재 상태 저장. 기존 파일은 `overwrite=True`일 때만 원자적으로 교체하며, 열려 있는 입력 파일 자체에는 쓰지 않음(`cannot_overwrite_open_source`) |
 
+- `engine_info()["text_editing"]`이 참인 번들 엔진에서 기존 텍스트를 편집할 수 있습니다. 쪽 내용의 원래 글자를 제거하고 뒤에 오는 글자의 위치를 유지합니다. `count`는 쪽별 교체 상한이고 `area`는 일치한 문구 전체를 포함해야 합니다.
+- `fit="squeeze"`는 새 글자가 넓을 때 가로 배율을 최대 25% 줄입니다. `fit="error"`는 너비가 넘치면 오류를 내고 `fit="overflow"`는 원래 너비로 씁니다. `align`은 `start`, `center`, `end` 중 하나입니다.
+- `Replacement`에는 `rect`, `old`, `new`, `font`, `fallback`, `scale`, `visible`이 들어 있습니다. 부분 포함 글꼴에 새 글자가 없으면 `fontfile`에 글꼴 파일을 지정할 수 있으며, 파일 전체가 포함됩니다.
+- Form XObject, `/ActualText`, 세로쓰기, 여러 줄에 걸친 교체는 지원하지 않습니다. 메타데이터, 책갈피, 주석, 구조 트리에는 원래 문구가 남을 수 있으므로 민감 정보 가림에는 전용 도구를 사용합니다.
 - 주석은 PDFium이 만든 외형(appearance) 스트림과 함께 저장되어 외형을 스스로 만들지 않는 뷰어에서도 보입니다.
 - `insert_text`는 Latin-1 글자를 표준 Helvetica로 씁니다. 한글 등 다른 글자는 `fontfile=`에 TrueType/OpenType 파일이 필요하며 글꼴 전체가 포함됩니다(맑은 고딕 약 7.6 MB). 없으면 `fontfile_required_for_text`입니다.
 - 편집한 뒤 같은 `Page` 객체의 추출 결과는 다시 계산됩니다. 쪽을 추가·삭제·이동한 뒤에는 이전 `Page` 객체가 `page_reference_stale`을 내므로 `doc[i]`로 다시 가져옵니다. `extract(workers=...)`와 주석 외형 병합은 편집된 현재 상태를 사용합니다.
@@ -198,6 +206,7 @@ for table in page.find_tables():
 | `doc.insert_pdf`, `new_page`, `delete_page(s)`, `move_page`, `page.set_rotation` | 동일 | `insert_pdf`는 키워드 인수 |
 | `page.add_highlight_annot` 등 `add_*_annot`, `page.annots()`, `page.delete_annot` | 비슷함 | 반환값은 주석 인덱스, `annots()`는 `Annotation` 목록 |
 | `page.insert_text`, `page.insert_image`, `doc.save`, `doc.tobytes` | 비슷함 | 한글은 `fontfile=` 필요, `save`는 기본적으로 덮어쓰지 않음 |
+| [`page.add_redact_annot(text=...)`와 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`, `page.delete_text` | PyMuPDF는 가림 주석을 적용합니다. sailing_pdf는 쪽의 텍스트 출력 연산자를 편집합니다. |
 | 가림(redaction), 폼 입력, 서명, 암호화 저장, 다른 형식 | 미지원 | |
 
 ### 좌표와 번호

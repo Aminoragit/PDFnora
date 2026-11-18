@@ -145,6 +145,17 @@ with sailing_pdf.open("report.pdf") as doc:
 
 <img src="docs/assets/readme-edit.png" width="520" alt="在 examples/report.pdf 上运行编辑示例并保存的结果：标题高亮、表格边框、便笺图标、插入的文字">
 
+**替换和删除现有文本。** `pages=[0]` 选择第一页。省略 `pages` 即搜索所有页面。
+
+```python
+with sailing_pdf.open("examples/report.pdf") as doc:
+    doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].delete_text("strong ")
+    doc.save("revised.pdf")
+```
+
+<img src="docs/assets/readme-text-edit.png" width="520" alt="保存后的 revised.pdf 整页。标题改为 Quarterly Sales Review，正文中的 strong 已删除。">
+
 坐标与 `block.rect`、`get_text("words")` 相同，是以显示页面左上角为原点的点（pt），旋转页面也一样。注释连同外观流一起保存，任何阅读器都能显示。插入 Latin-1 以外的文字（如韩文）需用 `fontfile=` 指定 TrueType/OpenType 字体（整个字体会嵌入）。
 
 ## 文档
@@ -159,7 +170,7 @@ with sailing_pdf.open("report.pdf") as doc:
 - 默认提供本地韩语、英语 OCR，pip 同时安装引擎及两种语言数据，识别可离线运行。支持无可用文本层的扫描及混合页面，并限制像素、线程和执行时间。
 - 应用 True Human Reading 的区域、标题、栏中心、分隔线、边框和编号锚定。模糊布局和低质量扫描仍需检查。
 - `extract(..., isolated=True)` / `extract_isolated()` 从打开 PDF 开始隔离，默认限制 60 秒、512 MiB；不等同于操作系统权限沙箱。
-- 编辑支持页面结构、合并、注释以及插入文本/图像。涂黑（永久删除内容）、表单填写、加密保存和元数据编辑暂不支持。
+- 编辑现有文本需要支持文本编辑的内置引擎。原文字样可能仍存在于元数据、书签、注释或结构树中，请使用专用工具涂黑敏感内容。暂不支持表单填写、加密保存和元数据编辑。
 
 配置与实测见 [OCR、THR 和隔离指南](docs/ocr-and-isolation.md)。
 

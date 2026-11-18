@@ -101,6 +101,7 @@ sailing-pdf document.pdf -o output --workers 8    # export to files
 | `doc.insert_pdf(source)`, `new_page()`, `delete_page(s)`, `move_page()`, `page.set_rotation()` | Merging; adding, deleting, moving and rotating pages |
 | `page.add_highlight_annot(rects)` and other `add_*_annot`, `page.annots()`, `delete_annot()` | Highlight, underline, strikeout, squiggly, rectangle, circle, ink and note annotations |
 | `page.insert_text(point, text)`, `page.insert_image(rect, ...)` | Insert text and images |
+| `page.search_for(text)`, `page.replace_text(old, new)`, `page.delete_text(target)`, `doc.replace_text(old, new, pages=...)` | Find and edit existing text |
 | `doc.save(path)`, `doc.tobytes()` | Write the edited document (the input stays unchanged) |
 
 ## True Human Reading example
@@ -145,6 +146,17 @@ with sailing_pdf.open("report.pdf") as doc:
 
 <img src="docs/assets/readme-edit.png" width="520" alt="The editing example run on examples/report.pdf and saved: highlighted title, table outline, note icon, inserted line">
 
+**Replace and delete existing text.** `pages=[0]` selects the first page. Omit `pages` to search every page.
+
+```python
+with sailing_pdf.open("examples/report.pdf") as doc:
+    doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].delete_text("strong ")
+    doc.save("revised.pdf")
+```
+
+<img src="docs/assets/readme-text-edit.png" width="520" alt="Saved revised.pdf in full, with the title Quarterly Sales Review and the word strong removed from the body">
+
 Positions are visible top-left points, exactly as in `block.rect` and `get_text("words")`, also on rotated pages. Annotations are saved with appearance streams, so every viewer shows them. Text outside Latin-1 (Korean, for example) needs `fontfile=`, a TrueType/OpenType font that is embedded whole.
 
 ## Documentation
@@ -159,7 +171,7 @@ Positions are visible top-left points, exactly as in `block.rect` and `get_text(
 - Built-in local Korean/English OCR handles scans without a usable text layer, including mixed native/scan pages, with bounded pixels, threads and time. pip installs the runtime and both language models; recognition works offline.
 - True Human Reading provides hierarchical zones, headers, column centers, dividers, panel borders and number anchoring. Ambiguous layouts and poor scans still need review.
 - `extract(..., isolated=True)` / `extract_isolated()` isolate PDF opening too, with a default 60 s deadline and 512 MiB memory budget. This is process/resource containment, not an OS permission sandbox.
-- Editing covers page structure, merging, annotations and inserted text/images. Redaction (permanent removal), form filling, encrypted saving and metadata editing are not supported yet.
+- Editing existing text requires a bundled engine with text editing support. Use a dedicated redaction tool for sensitive data, which may also appear in metadata, bookmarks, annotations or the structure tree. Form filling, encrypted saving and metadata editing are unsupported.
 
 See the [OCR, THR and isolation guide](docs/ocr-and-isolation.md) for configuration and measured synthetic results.
 

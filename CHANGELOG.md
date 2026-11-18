@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `Page.search_for`, `Page.replace_text`, `Page.delete_text` and
+  `Document.replace_text` for bundled engines with text editing support.
+  Use `pages=` to target specific pages in a document. Saved page content
+  drops the original glyphs and preserves the positions of following text.
 - Add `extract_text(source)` and `Page.get_text("raw")`: each page's text in
   the PDF's content order, without reading-order, table or OCR work, on the
   terms of PyMuPDF `get_text()`. On 12 published documents it took 1.15 s

@@ -286,6 +286,17 @@ with sailing_pdf.open("examples/report.pdf") as doc:
 
 <sub>위 코드로 저장한 `reviewed.pdf`를 다시 열어 렌더링한 화면입니다. 제목 하이라이트, 두 단어 밑줄, 표 테두리, 메모 아이콘, 녹색 삽입 문장이 모두 보입니다.</sub>
 
+**기존 텍스트 교체와 삭제** — `pages=[0]`은 첫 쪽만 선택합니다. `pages`를 생략하면 모든 쪽에서 찾습니다.
+
+```python
+with sailing_pdf.open("examples/report.pdf") as doc:
+    doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].delete_text("strong ")
+    doc.save("revised.pdf")
+```
+
+<img src="docs/assets/readme-text-edit.png" width="560" alt="저장한 revised.pdf 전체 쪽. 제목은 Quarterly Sales Review이고 본문에는 strong이 빠져 있습니다.">
+
 **병합과 쪽 구성** — 다른 PDF를 붙이고 쪽을 옮기거나 회전합니다.
 
 ```python
@@ -312,6 +323,7 @@ with sailing_pdf.open("reviewed.pdf") as doc:
 | 병합 | `doc.insert_pdf(source, from_page=, to_page=, start_at=)` — 경로 · `bytes` · `Document` |
 | 주석 | `add_highlight_annot` · `add_underline_annot` · `add_strikeout_annot` · `add_squiggly_annot` · `add_rect_annot` · `add_circle_annot` · `add_ink_annot` · `add_text_annot` · `annots()` · `delete_annot(i)` |
 | 내용 추가 | `page.insert_text(point, text, fontfile=...)` · `page.insert_image(rect, filename=...)` |
+| 기존 텍스트 편집 | `page.search_for(text)` · `page.replace_text(old, new)` · `page.delete_text(target)` · `doc.replace_text(old, new, pages=...)` |
 | 저장 | `doc.save(path, overwrite=False)` · `doc.tobytes()` |
 
 좌표는 추출 결과와 같은 **화면 기준 pt(왼쪽 위 원점)** 단위이므로 `block.rect`·단어 상자를 그대로 넘기면 되고, 회전된 쪽에서도 같습니다. 주석에는 외형(appearance) 스트림을 함께 저장해 어느 뷰어에서나 보입니다. 한글처럼 Latin-1 밖의 글자를 넣을 때는 `fontfile=`에 TrueType/OpenType 글꼴을 지정합니다.
@@ -671,7 +683,7 @@ PDF에 기록된 순서 그대로의 텍스트면 충분할 때는 `extract_text
 
 - 읽기 순서와 OCR 정확도는 문서 품질·레이아웃에 따라 다릅니다. 손글씨·심한 훼손·자유 배치 문서의 완전한 인식은 보장하지 않습니다.
 - OCR이 실패하거나 OCR 처리 한도를 넘으면 **진단 경고**를 반환합니다. 중요한 작업은 `page.diagnostics.warnings`를 확인하세요. 문서 크기·픽셀 등 전체 한도를 넘으면 오류 코드로 실패합니다.
-- 편집은 쪽 구성·병합·주석·텍스트/이미지 삽입까지입니다. 내용 영구 삭제(가림, redaction)·양식 필드 입력·암호화 저장·메타데이터 수정은 지원하지 않습니다.
+- 기존 텍스트 교체·삭제에는 편집 기능이 포함된 번들 엔진이 필요합니다. 원래 문구가 메타데이터·책갈피·주석·구조 트리에 남을 수 있으므로 민감 정보 가림에는 별도 도구를 사용합니다. 양식 필드 입력·암호화 저장·메타데이터 수정은 지원하지 않습니다.
 - Latin-1 밖의 글자(한글 등)를 삽입할 때는 글꼴 파일 전체가 PDF에 들어가 파일이 커집니다(맑은 고딕 약 7.6 MB). 주석은 글꼴 파일 없이 넣을 수 있습니다.
 
 정답이 있는 합성 PDF 29개 × 3회에서 읽기 순서 932개 항목과 좌표 배치 81개 사례가 모두 일치했고, 본문·문장부호·단어 공백은 27개 문서가 일치했습니다. 기울어진 다단 스캔 2개는 단어는 모두 맞지만 줄 끝 마침표를 빠뜨리거나 `:`·`,`로 읽는 경우가 있습니다. 임의 실문서의 정확도를 뜻하지는 않습니다. [정확도 측정 범위](docs/ocr-quality.md) · [회귀 원자료](docs/self-audit-2026-11-18.json)

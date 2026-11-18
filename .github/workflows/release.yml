@@ -1,6 +1,6 @@
 name: Engine and wheels
 
-# Builds the sailing engine (PDFium chromium/8076 + pdfium/sailing-text-extraction.patch)
+# Builds the sailing engine (PDFium chromium/8076 with the sailing patches)
 # for each platform with pdfium-binaries' build steps, then wheels that bundle it for
 # CPython 3.10-3.15. Run manually when release artifacts are needed. Selecting a version
 # tag also attaches the wheels, the sdist and the engines to a pre-release.
@@ -61,7 +61,7 @@ jobs:
         run: |
           mkdir -p logs
           echo "LOG=$(pwd)/logs/engine-${{ matrix.os }}-${{ matrix.cpu }}.log" >> "$GITHUB_ENV"
-          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-${PDFium_BRANCH#chromium/}-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
+          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-${PDFium_BRANCH#chromium/}-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/pdfium/sailing-text-editing.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
       # A tag build reuses what main built.
       - uses: actions/cache@v5
         id: cache
@@ -127,11 +127,13 @@ jobs:
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/03-patch.sh 2>&1 | tee -a "$LOG"
-      - name: Apply the sailing patch
+      - name: Apply the sailing patches
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb/pdfium
         # Same tool as steps/03-patch.sh, but no fuzz: every hunk must match chromium/8076.
-        run: patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-extraction.patch 2>&1 | tee -a "$LOG"
+        run: |
+          patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-extraction.patch 2>&1 | tee -a "$LOG"
+          patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-editing.patch 2>&1 | tee -a "$LOG"
       - name: Install (2/2)
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb

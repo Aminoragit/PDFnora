@@ -136,6 +136,19 @@ for table in page.find_tables():
         print(cell.row, cell.column, cell.row_span, cell.column_span, cell.text)
 ```
 
+### 编辑现有文本
+
+| API | 行为 |
+| --- | --- |
+| `page.search_for(text, *, match_case=False, whole_word=False)` | 每个匹配行返回一个可见页面坐标的 `Box` |
+| `page.replace_text(old, new, *, count=None, match_case=True, whole_word=False, area=None, fit="squeeze", align="start", fontfile=None)` | 替换当前页的匹配文本并返回 `Replacement` 列表 |
+| `page.delete_text(target, *, match_case=True, whole_word=False)` | 删除匹配字符串或 `Box` 内的字符并返回删除数量 |
+| `doc.replace_text(old, new, *, pages=None, **options)` | 编辑所有页或按从 0 开始的索引指定页面。返回结果以已修改的页索引为键 |
+
+需要 `engine_info()["text_editing"]` 为真的内置引擎。`count` 是每页的上限，`area` 要包含整个匹配区域。`fit="squeeze"` 最多横向压缩 25%，`error` 在超宽时返回错误，`overflow` 保持原宽度。`align` 可选 `start`、`center` 或 `end`。
+
+原字体缺少所需字形时，可以用 `fontfile` 指定字体文件，文件会完整嵌入。表单 XObject、`/ActualText`、竖排文本和跨行匹配暂不支持。由于原文可能仍存在于元数据、书签、注释或结构树中，请使用专用工具涂黑敏感信息。
+
 ### PyMuPDF 对照表
 
 | PyMuPDF | sailing_pdf | 说明 |
@@ -150,7 +163,8 @@ for table in page.find_tables():
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 相同 | `save()` 不覆盖文件 |
 | `page.rect`、`page.rotation` | 相同 | `rect` 为 `Box(x0, y0, x1, y1)` |
 | 扫描 OCR | 默认内置韩语、英语 OCR | [OCR/THR/隔离指南](ocr-and-isolation.md) |
-| 编辑、注释、表单、签名、其他格式 | 不支持 | |
+| [`page.add_redact_annot(text=...)` 和 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`、`page.delete_text` | PyMuPDF 应用涂黑注释。sailing_pdf 编辑文本绘制操作符。 |
+| 表单填写、签名、其他格式 | 不支持 | |
 
 ### 坐标与编号
 

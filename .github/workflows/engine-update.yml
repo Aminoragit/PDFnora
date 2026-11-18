@@ -1,6 +1,6 @@
 name: Engine update check
 
-# Manual check: is there a newer PDFium build, does the sailing patch apply to it,
+# Manual check: is there a newer PDFium build, do the sailing patches apply to it,
 # and what changed in its public API? A newer build opens an issue once;
 # updating is described in pdfium/README.md.
 on:
@@ -37,7 +37,12 @@ jobs:
         run: |
           git clone -q --depth 1 --branch "chromium/$NEWEST" https://pdfium.googlesource.com/pdfium.git pdfium-src
           git -C pdfium-src fetch -q --depth 1 origin "chromium/$CURRENT"
-          if (cd pdfium-src && patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-extraction.patch > ../patch.log 2>&1); then
+          if (
+            cd pdfium-src &&
+            patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-extraction.patch &&
+            patch -p1 --fuzz=0 -i ../pdfium/sailing-text-extraction.patch &&
+            patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-editing.patch
+          ) > patch.log 2>&1; then
             patch_result="applies without fuzz"
           else
             patch_result="does NOT apply; the patch needs rebasing"
@@ -47,7 +52,7 @@ jobs:
           {
             echo "pdfium-binaries has PDFium **chromium/$NEWEST**; the sailing engine is built from **chromium/$CURRENT**."
             echo
-            echo "- \`pdfium/sailing-text-extraction.patch\` $patch_result."
+            echo "- Sailing extraction and editing patch check: $patch_result."
             echo "- Newest pypdfium2 (source of the bundled bindings): $pypdfium2."
             echo "- PDFium changes since chromium/$CURRENT: $(git -C pdfium-src diff --shortstat FETCH_HEAD HEAD)"
             echo

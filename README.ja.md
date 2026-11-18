@@ -128,6 +128,17 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 
 ## 編集・結合・注釈
 
+**既存テキストの置換と削除**。 `pages=[0]` は最初のページを選択します。`pages` を省略すると全ページを検索します。
+
+```python
+with sailing_pdf.open("examples/report.pdf") as doc:
+    doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].delete_text("strong ")
+    doc.save("revised.pdf")
+```
+
+<img src="docs/assets/readme-text-edit.png" width="520" alt="保存した revised.pdf の全ページ。見出しは Quarterly Sales Review となり、本文の strong が削除されています。">
+
 ```python
 with sailing_pdf.open("report.pdf") as doc:
     page = doc[0]
@@ -159,7 +170,7 @@ with sailing_pdf.open("report.pdf") as doc:
 - 韓国語・英語 OCR を標準搭載し、有効なテキスト層がないスキャンを認識します。pip でエンジン・言語データも導入し、オフラインで動作します。混在ページに対応し、ピクセル・スレッド・時間を制限します。
 - True Human Reading の階層領域、見出し、列中心、区切り線、パネル境界、番号の接続を適用します。曖昧な配置や低品質スキャンは確認が必要です。
 - `extract(..., isolated=True)` / `extract_isolated()` は PDF を開く段階から分離し、既定で 60 秒・512 MiB に制限します。OS の権限サンドボックスとは異なります。
-- 編集はページ構成・結合・注釈・テキスト/画像の挿入までです。墨消し（内容の完全削除）・フォーム入力・暗号化保存・メタデータ編集はまだ対応していません。
+- 既存テキストの編集には、テキスト編集対応の同梱エンジンが必要です。元の文言がメタデータ、しおり、注釈、構造ツリーに残る場合があるため、機密情報の墨消しには専用ツールを使用してください。フォーム入力、暗号化保存、メタデータ編集は未対応です。
 
 設定と実測は [OCR・THR・分離ガイド](docs/ocr-and-isolation.md)を参照してください。
 

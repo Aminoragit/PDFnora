@@ -10,9 +10,10 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Iterable, Iterator
 
-from . import _edit
+from . import _edit, _text_edit
 from ._edit import Annotation
 from ._engine import PdfiumError, pdfium_raw
+from ._text_edit import Replacement
 
 from ._lock import serialized
 from .extraction import (
@@ -292,6 +293,40 @@ class Page:
             self._memo.clear()
         return result
 
+    def _edit_document(self, function):
+        self._sync()
+        updated = self._document._edit_document((self.number,), function)
+        self._sync()
+        return updated.get(self.number, ([], 0))
+
+    @serialized
+    def search_for(self, text: str, *, match_case: bool = False,
+                   whole_word: bool = False) -> list[Box]:
+        """Find existing page text and return one visible-page box per matching line."""
+        self._sync()
+        return _text_edit.search(self._document._pdf, self.number, text, match_case=match_case,
+                                 whole_word=whole_word)
+
+    @serialized
+    def replace_text(self, old: str, new: str, *, count: int | None = None,
+                     match_case: bool = True, whole_word: bool = False, area: Box | None = None,
+                     fit: str = "squeeze", align: str = "start", fontfile=None) -> list[Replacement]:
+        """Replace existing text on this page. An optional area limits the search."""
+        options = _text_edit.replace_options(old, new, count=count, match_case=match_case,
+                                             whole_word=whole_word, area=area, fit=fit,
+                                             align=align, fontfile=fontfile)
+        return self._edit_document(
+            lambda pdf, index: _text_edit.edit_page(pdf, index, options=options))[0]
+
+    @serialized
+    def delete_text(self, target: str | Box, *, match_case: bool = True,
+                    whole_word: bool = False) -> int:
+        """Erase occurrences of a string or glyphs inside a visible-page box."""
+        target = _text_edit.delete_target(target)
+        return self._edit_document(
+            lambda pdf, index: _text_edit.edit_page(pdf, index, target=target,
+                                                    match_case=match_case, whole_word=whole_word))[1]
+
     @serialized
     def set_rotation(self, rotation: int) -> None:
         """Set the page's /Rotate to 0, 90, 180 or 270 degrees (clockwise)."""
@@ -527,6 +562,53 @@ class Document:
         if not 0 <= index < count:
             raise IndexError("page_index_out_of_range")
         return index
+
+    def _edit_document(self, indexes, function):
+        self._ensure_open()
+        if not indexes:
+            return {}
+        # Stage on an editable copy so a failed verification can also roll back
+        # newly generated streams and resources, including across several pages.
+        candidate = open_pdf(self._serialize(), self.settings, self._password)
+        updated, occurrences = {}, 0
+        try:
+            for index in indexes:
+                replacements, deleted = function(candidate, index)
+                if replacements:
+                    occurrences += len(replacements)
+                    if occurrences > _text_edit.MAX_MATCHES:
+                        raise ValueError("too_many_matches")
+                    updated[index] = (replacements, deleted)
+            if updated:
+                original = self._pdf
+                loader = PageLoader(candidate, self._current_source, self._password, self.settings)
+                self._loader.reset()
+                self._pdf, self._loader = candidate, loader
+                candidate = None
+                self._changed()
+                original.close()
+        finally:
+            if candidate is not None:
+                candidate.close()
+        return updated
+
+    @serialized
+    def replace_text(self, old: str, new: str, *, pages: int | Iterable[int] | None = None,
+                     **options) -> dict[int, list[Replacement]]:
+        """Replace text on all pages or on the given zero-based page indexes."""
+        self._ensure_open()
+        options = _text_edit.replace_options(old, new, **options)
+        if pages is None:
+            indexes = range(len(self))
+        elif isinstance(pages, int):
+            indexes = (self._index(pages),)
+        else:
+            indexes = tuple(dict.fromkeys(self._index(index) for index in pages))
+        if options.count == 0:
+            return {}
+        updated = self._edit_document(
+            indexes, lambda pdf, index: _text_edit.edit_page(pdf, index, options=options))
+        return {index: result[0] for index, result in updated.items()}
 
     @serialized
     def new_page(self, pno: int = -1, *, width: float = 595, height: float = 842) -> Page:

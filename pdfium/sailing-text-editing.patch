@@ -321,10 +321,10 @@ index c291ae2..57c3c8b 100644
      "fpdf_signature.cpp",
 diff --git a/fpdfsdk/fpdf_sailing_edit.cpp b/fpdfsdk/fpdf_sailing_edit.cpp
 new file mode 100644
-index 0000000..f0fb504
+index 0000000..269ff6f
 --- /dev/null
 +++ b/fpdfsdk/fpdf_sailing_edit.cpp
-@@ -0,0 +1,295 @@
+@@ -0,0 +1,306 @@
 +// Copyright 2026 The PDFium Authors
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
@@ -521,7 +521,18 @@ index 0000000..f0fb504
 +  auto* doc = pdf_page->GetDocument();
 +  const auto shared = GetObjectsWithMultipleReferences(doc);
 +  if (pdfium::Contains(shared, page_dict->GetObjNum())) {
-+    return false;
++    // Destinations and annotations can reference a page dictionary too. Only
++    // a second occurrence in the page tree would make this edit affect two pages.
++    bool found = false;
++    for (int i = 0; i < doc->GetPageCount(); ++i) {
++      if (doc->GetPageDictionary(i) != page_dict) {
++        continue;
++      }
++      if (found) {
++        return false;
++      }
++      found = true;
++    }
 +  }
 +
 +  auto array = page_dict->GetMutableArrayFor("Contents");

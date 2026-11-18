@@ -198,11 +198,13 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
     True Latin abbreviations are included as negative controls. A script repair
     needs the same crop to yield >=85 confidence and a >=10-point gain. ASCII
     repairs require a one-letter difference, or a strong numeric-to-word gain.
+    On any page, a short ASCII code alone on its line (a table cell or label) that
+    starts with a capital or holds a digit and is read below 60 confidence is
+    re-read at twice the size; only a single letter/digit swap with >=85
+    confidence and a >=30-point gain replaces it ("A1" read as "At").
     Original word boxes are preserved; nothing is filled from a dictionary.
     """
     korean = "kor" in settings.ocr_languages.casefold().split("+")
-    if not korean and not low_resolution:
-        return lines, ()
     if deadline <= time.monotonic():
         return lines, ("ocr_refinement_timeout",)
     targets = []
@@ -228,6 +230,10 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
                 targets.append((line_index, word_index, word, "script"))
             elif low_resolution:
                 targets.append((line_index, word_index, word, "small"))
+            elif (len(words) == 1 and core.isascii() and len(core) <= 8
+                  and (core[0].isupper() or any(char.isdigit() for char in core))
+                  and getattr(word, "confidence", 100) < 60):
+                targets.append((line_index, word_index, word, "code"))
     if not targets:
         return lines, ()
     limited = len(targets) > 64
@@ -244,7 +250,8 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
             bounds = (max(0, math.floor(box.x0 * sx) - margin), max(0, math.floor(box.y0 * sy) - margin),
                       min(image.width, math.ceil(box.x1 * sx) + margin),
                       min(image.height, math.ceil(box.y1 * sy) + margin))
-            factor = min(3, int(settings.ocr_dpi / max(1, sx * 72))) if kind == "small" else 1
+            factor = (min(3, int(settings.ocr_dpi / max(1, sx * 72))) if kind == "small"
+                      else 2 if kind == "code" else 1)
             factor = max(1, factor)
             pixels += ((bounds[2] - bounds[0]) * factor + 20) * ((bounds[3] - bounds[1]) * factor + 20)
             if pixels > min(settings.max_ocr_pixels, settings.max_page_pixels):
@@ -305,7 +312,17 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
                              and re.sub(r"[.,]", "", text) == core and score >= 90)
             parenthetical = (kind == 'parenthetical' and re.fullmatch(r'\([A-Za-z]{2,16}', text)
                              and score >= 95 and score >= getattr(original, 'confidence', 100) + 30)
-            if ((valid_script or valid_word or numeric_word or numeric_marks or parenthetical) and score >= (85 if kind == "script" else 90)
+            swaps = [(a, b) for a, b in zip(core, retry_core) if a != b]
+            code = (kind == "code" and retry_core.isascii() and retry_core.isalnum()
+                    and len(retry_core) == len(core) and len(swaps) == 1
+                    and swaps[0][0].isdigit() != swaps[0][1].isdigit()
+                    and score >= getattr(original, "confidence", 100) + 30)
+            if code:
+                text = original.text.replace(core, retry_core, 1)
+            elif kind == "code":
+                continue
+            if ((valid_script or valid_word or numeric_word or numeric_marks or parenthetical or code)
+                    and score >= (85 if kind in ("script", "code") else 90)
                     and score >= getattr(original, "confidence", 100) + 10):
                 if text == original.text:
                     continue
@@ -316,7 +333,7 @@ def refine_words(image, lines, dimensions, command, *, run, settings, env, deadl
         warnings = ["ocr_refinement_limit_exceeded"] if limited else []
         if "script" in changed:
             warnings.append("ocr_script_refined")
-        if "small" in changed:
+        if "small" in changed or "code" in changed:
             warnings.append("ocr_word_refined")
         if 'parenthetical' in changed:
             warnings.append('ocr_parenthetical_refined')

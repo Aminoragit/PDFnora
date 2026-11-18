@@ -185,6 +185,31 @@ def test_pixel_retry_can_restore_numeric_marks_and_punctuated_script_errors(orig
     assert result[0].words[1].text == expected
 
 
+@pytest.mark.parametrize("original,confidence,retry,score,expected,calls", [
+    ("At", 40, "A1", 89, "A1", 1),     # a cell code: one letter/digit swap, large gain
+    ("At", 40, "Ab", 95, "At", 1),     # letter for letter is not a code repair
+    ("At", 40, "A12", 95, "At", 1),    # length must stay
+    ("At", 40, "A1", 65, "At", 1),     # gain below 30 points
+    ("At", 70, "A1", 99, "At", 0),     # confident words are not re-read
+    ("ee", 30, "e1", 99, "ee", 0),     # lower-case noise is not a code
+])
+def test_lone_low_confidence_code_needs_a_digit_swap_and_a_large_gain(
+        original, confidence, retry, score, expected, calls):
+    sent = []
+
+    def run(*args, **kwargs):
+        sent.append(args)
+        return 0, f"level\tpage_num\tconf\ttext\n5\t1\t{score}\t{retry}\n".encode()
+    word = Word(original, Box(40, 5, 70, 25))
+    word.__dict__["confidence"] = confidence
+    with Image.new("L", (200, 100), 255) as image:
+        result, warnings = refine_words(image, [_line([word])], (200, 100),
+            ["tesseract", "--psm", "6"], run=run, settings=Settings(ocr_languages="eng"),
+            env={}, deadline=time.monotonic() + 2)
+    assert result[0].words[0].text == expected and len(sent) == calls
+    assert ("ocr_word_refined" in warnings) == (expected != original)
+
+
 def test_spacing_requires_visible_blank_columns():
     with Image.new("L", (200, 50), 255) as image:
         draw = ImageDraw.Draw(image)

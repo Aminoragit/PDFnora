@@ -35,7 +35,7 @@
 
 ## インストール
 
-CPython 3.10–3.15 に対応し、どのバージョンでも同じコードと API で動作します（[Python のバージョン](docs/guide.ja.md#python-のバージョン)）。GitHub `main` の 0.5.0 をインストールします。
+CPython 3.10–3.15 に対応し、どのバージョンでも同じコードと API で動作します（[Python のバージョン](docs/guide.ja.md#python-のバージョン)）。GitHub `main` の 0.6.0 をインストールします。
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

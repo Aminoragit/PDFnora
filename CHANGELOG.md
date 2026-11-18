@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — 2026-11-18
 
 - Add `Page.search_for`, `Page.replace_text`, `Page.delete_text` and
   `Document.replace_text` for bundled engines with text editing support.

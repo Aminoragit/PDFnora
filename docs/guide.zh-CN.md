@@ -17,7 +17,7 @@
 
 支持 CPython **3.10–3.15**。尚未发布到 PyPI。
 
-**0.5.0** 使用以下单条命令安装，同时包含 OCR 引擎及韩语、英语数据，默认配置即可离线识别。
+**0.6.0** 使用以下单条命令安装，同时包含 OCR 引擎及韩语、英语数据，默认配置即可离线识别。
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

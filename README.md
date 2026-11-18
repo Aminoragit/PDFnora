@@ -8,7 +8,7 @@
 
 <p>
 <a href="pyproject.toml"><img alt="Python 3.10–3.15" src="https://img.shields.io/badge/python-3.10%E2%80%933.15-2563eb?style=flat-square&logo=python&logoColor=white&labelColor=0f172a"></a>
-<a href="CHANGELOG.md"><img alt="version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-2563eb?style=flat-square&labelColor=0f172a"></a>
+<a href="CHANGELOG.md"><img alt="version 0.6.0" src="https://img.shields.io/badge/version-0.6.0-2563eb?style=flat-square&labelColor=0f172a"></a>
 <a href="docs/guide.md#설치"><img alt="Windows · Linux · macOS" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-2563eb?style=flat-square&labelColor=0f172a"></a>
 <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2563eb?style=flat-square&labelColor=0f172a"></a>
 </p>

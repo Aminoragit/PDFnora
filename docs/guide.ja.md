@@ -17,7 +17,7 @@
 
 CPython **3.10–3.15**。PyPI には未公開です。
 
-**0.5.0** は次の1コマンドでインストールします。OCR エンジンと韓国語・英語データも含み、標準設定でオフライン認識できます。
+**0.6.0** は次の1コマンドでインストールします。OCR エンジンと韓国語・英語データも含み、標準設定でオフライン認識できます。
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

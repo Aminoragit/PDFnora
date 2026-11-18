@@ -17,7 +17,7 @@
 
 CPython **3.10–3.15**. Not yet on PyPI.
 
-Install **0.5.0** with one command. pip also installs the OCR runtime and Korean/English data; default recognition works offline.
+Install **0.6.0** with one command. pip also installs the OCR runtime and Korean/English data; default recognition works offline.
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

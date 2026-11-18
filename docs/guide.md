@@ -17,7 +17,7 @@
 
 CPython **3.10–3.15**. 아직 PyPI에 공개되지 않았습니다.
 
-**0.5.0**은 다음 한 명령으로 설치합니다. OCR 엔진과 한국어·영어 데이터도 함께 설치되며 기본 설정으로 오프라인 인식합니다.
+**0.6.0**은 다음 한 명령으로 설치합니다. OCR 엔진과 한국어·영어 데이터도 함께 설치되며 기본 설정으로 오프라인 인식합니다.
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

@@ -436,8 +436,9 @@ def test_engines_report_their_differences(snapshots):
     assert bundled["engine_info"]["engine"].startswith("sailing-pdfium ")
     assert fallback["engine_info"]["bundled_engine"] is False
     assert fallback["engine_info"]["text_only_parsing"] is False
+    assert fallback["engine_info"]["text_editing"] is False
     assert fallback["engine_info"]["engine"].startswith("pypdfium2 ")
-    named = ("engine", "bundled_engine", "text_only_parsing")  # what names the engine
+    named = ("engine", "bundled_engine", "text_only_parsing", "text_editing")
     assert ({k: v for k, v in bundled["engine_info"].items() if k not in named}
             == {k: v for k, v in fallback["engine_info"].items() if k not in named})
     for taken in (bundled, fallback):

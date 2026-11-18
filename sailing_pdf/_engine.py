@@ -47,5 +47,14 @@ else:
 
 PdfiumError = pdfium.PdfiumError
 LIBRARY = _bindings._libs["pdfium"]  # the loaded engine library (ctypes)
+TEXT_EDITING = BUNDLED and all(
+    getattr(LIBRARY, symbol, None) is not None
+    for symbol in (
+        "FPDF_SailingTextEditingVersion", "FPDFTextObj_GetSourceSpan",
+        "FPDFTextObj_CountCodes", "FPDFTextObj_GetCodeInfo", "FPDFTextObj_GetCodeBytes",
+        "FPDFPage_GetContentStream", "FPDFPage_SetContentStream", "FPDFFont_GetCharcode",
+        "FPDFTextObj_CopyEditStyle",
+    )
+)
 
-__all__ = ["BUNDLED", "ENGINE_VERSION", "LIBRARY", "PdfiumError", "pdfium", "pdfium_raw"]
+__all__ = ["BUNDLED", "ENGINE_VERSION", "LIBRARY", "TEXT_EDITING", "PdfiumError", "pdfium", "pdfium_raw"]

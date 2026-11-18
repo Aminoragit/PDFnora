@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import ctypes as c
 import math
+import unicodedata
 from collections import defaultdict
-from contextlib import closing
+from contextlib import ExitStack, closing
 from dataclasses import dataclass
+from pathlib import Path
 
 from . import _edit, _engine
 from ._content_ops import rewrite
@@ -477,3 +479,242 @@ def _area_matches(content, box):
             if line_count > MAX_MATCHES:
                 raise ValueError("too_many_matches")
             yield _match(content, selected, "".join(char.text for char in selected), "")
+
+
+@dataclass(frozen=True)
+class _Options:
+    old: str
+    new: str
+    count: int | None
+    match_case: bool
+    whole_word: bool
+    area: Box | None
+    fit: str
+    align: str
+    fontfile: object
+
+
+def replace_options(old, new, *, count=None, match_case=True, whole_word=False,
+                    area=None, fit="squeeze", align="start", fontfile=None):
+    require_engine()
+    old = _validated_text(old, "old")
+    new = _validated_text(new, "new") if new != "" else ""
+    if "\n" in new or "\r" in new:
+        raise ValueError("invalid_new")
+    if count is not None and (type(count) is not int or count < 0):
+        raise ValueError("invalid_count")
+    if fit not in ("squeeze", "overflow", "error"):
+        raise ValueError("invalid_fit")
+    if align not in ("start", "center", "end"):
+        raise ValueError("invalid_align")
+    return _Options(old, new, count, match_case, whole_word,
+                    Box(*_edit._box(area)) if area is not None else None,
+                    fit, align, fontfile)
+
+
+def delete_target(target):
+    require_engine()
+    if isinstance(target, str):
+        return _validated_text(target, "target")
+    return Box(*_edit._box(target))
+
+
+def _font_name(font):
+    length = raw.FPDFFont_GetBaseFontName(font, None, 0)
+    if not length:
+        return ""
+    buffer = c.create_string_buffer(length)
+    raw.FPDFFont_GetBaseFontName(font, buffer, length)
+    return buffer.value.decode("utf-8", errors="replace")
+
+
+class _FallbackFont:
+    def __init__(self, pdf, path, resources):
+        self.pdf, self.path, self.resources = pdf, path, resources
+        self.font = None
+
+    def get(self):
+        if self.font is None:
+            data = Path(self.path).read_bytes()
+            buffer = (c.c_uint8 * len(data)).from_buffer_copy(data)
+            self.font = raw.FPDFText_LoadFont(self.pdf, buffer, len(data),
+                                              raw.FPDF_FONT_TRUETYPE, True)
+            if not self.font:
+                raise ValueError("font_load_failed")
+            self.resources.callback(raw.FPDFFont_Close, self.font)
+        return self.font
+
+
+def _select_font(ordered, text, fallback):
+    if ordered[0][1].flags & _STYLE_TYPE3 and fallback.path is None:
+        raise ValueError("type3_font_replacement_unsupported")
+    seen = set()
+    missing = list(text)
+    for _, obj, _ in ordered:
+        key = _address(obj.font)
+        if key in seen or obj.flags & _STYLE_TYPE3:
+            continue
+        seen.add(key)
+        codes = [_mapped_code(obj.font, char) for char in text]
+        if None not in codes:
+            return obj.font, codes, False
+        absent = [char for char, code in zip(text, codes) if code is None]
+        missing = min(missing, absent, key=len)
+    if fallback.path is not None:
+        font = fallback.get()
+        codes = [_mapped_code(font, char) for char in text]
+        if None not in codes:
+            return font, codes, True
+        missing = [char for char, code in zip(text, codes) if code is None]
+    raise ValueError(f"glyph_missing: {''.join(dict.fromkeys(missing))}")
+
+
+@dataclass
+class _Insert:
+    handle: object
+    text: str
+    origin: tuple[float, float]
+
+    def close(self):
+        if self.handle is not None:
+            raw.FPDFPageObj_Destroy(self.handle)
+            self.handle = None
+
+    def insert(self, page):
+        if not raw.FPDFPage_InsertObject(page, self.handle):
+            raise ValueError("text_object_failed")
+        self.handle = None
+
+
+def _make_replacement(pdf, match, options, fallback, resources):
+    text = match.prefix + match.new + match.suffix
+    first, original, _ = match.pieces[0]
+    if not text:
+        visible = raw.FPDFTextObj_GetTextRenderMode(original.handle) != raw.FPDF_TEXTRENDERMODE_INVISIBLE
+        return (Replacement(match.rect, match.old, match.new, _font_name(original.font),
+                            False, 1.0, visible), None)
+
+    matrix = first.matrix
+    length = math.hypot(matrix.a, matrix.b)
+    if length == 0 or first.size <= 0:
+        raise ValueError("text_geometry_failed")
+    axis = matrix.a / length, matrix.b / length
+
+    def position(piece):
+        char = piece[0]
+        return char.origin[0] * axis[0] + char.origin[1] * axis[1]
+
+    # Text extraction may visit characters in a different order than the
+    # drawing operators. Use the beginning of the physical slot as the anchor.
+    ordered = sorted(match.pieces, key=position)
+    first, original, _ = ordered[0]
+    matrix = first.matrix
+    start = position(ordered[0])
+    edges = []
+    for char, obj, index in ordered:
+        obj.validate(replacing=True)
+        advance = obj.codes[index].advance / 1000 * char.size
+        edges.append(position((char, obj, index)) +
+                     advance * (char.matrix.a * axis[0] + char.matrix.b * axis[1]))
+    space = (max(edges) - start) / length
+    fontsize = c.c_float()
+    if not raw.FPDFTextObj_GetFontSize(original.handle, fontsize) or fontsize.value <= 0:
+        raise ValueError("text_geometry_failed")
+
+    font, codes, used_fallback = _select_font(ordered, text, fallback)
+    handle = raw.FPDFPageObj_CreateTextObj(pdf, font, fontsize)
+    if not handle:
+        raise ValueError("text_object_failed")
+    insert = _Insert(handle, text, first.origin)
+    resources.callback(insert.close)
+    values = (c.c_uint32 * len(codes))(*codes)
+    if (not raw.FPDFText_SetCharcodes(handle, values, len(values))
+            or _copy_style(original.handle, handle) & ~_STYLE_TYPE3):
+        raise ValueError("text_object_failed")
+
+    width = sum(code.advance for code in _read_codes(handle)) * fontsize.value / 1000
+    scale = 1.0
+    fit, align = (options.fit, options.align) if options else ("squeeze", "start")
+    if width > space + 0.001:
+        if fit == "error" or (fit == "squeeze" and (space <= 0 or space / width < 0.75)):
+            raise ValueError("replacement_too_wide")
+        if fit == "squeeze":
+            scale = space / width
+    free = max(0, space - width * scale)
+    offset = free * {"start": 0, "center": 0.5, "end": 1}[align]
+    x = first.origin[0] + matrix.a * offset
+    y = first.origin[1] + matrix.b * offset
+    insert.origin = x, y
+    placement = raw.FS_MATRIX(matrix.a * scale, matrix.b * scale, matrix.c, matrix.d, x, y)
+    if not raw.FPDFPageObj_SetMatrix(handle, placement):
+        raise ValueError("text_object_failed")
+    visible = raw.FPDFTextObj_GetTextRenderMode(handle) != raw.FPDF_TEXTRENDERMODE_INVISIBLE
+    return (Replacement(match.rect, match.old, match.new, _font_name(font), used_fallback,
+                        scale, visible), insert)
+
+
+def _object_text(obj, text_page):
+    size = raw.FPDFTextObj_GetText(obj, text_page, None, 0)
+    buffer = (raw.FPDF_WCHAR * (size // 2))()
+    raw.FPDFTextObj_GetText(obj, text_page, buffer, size)
+    return bytes(buffer).decode("utf-16-le").rstrip("\0")
+
+
+def _normalized(text):
+    return "".join(unicodedata.normalize("NFKC", text).split())
+
+
+def _verify(page, updates, inserted):
+    for stream, expected in updates.items():
+        if _read_bytes(_get_stream, page, stream) != expected:
+            raise ValueError("text_edit_verification_failed")
+    if not inserted:
+        return
+    first = raw.FPDFPage_CountObjects(page) - len(inserted)
+    if first < 0:
+        raise ValueError("text_edit_verification_failed")
+    with closing(page.get_textpage()) as text:
+        for index, insert in enumerate(inserted, first):
+            obj = raw.FPDFPage_GetObject(page, index)
+            matrix = raw.FS_MATRIX()
+            if (not raw.FPDFPageObj_GetMatrix(obj, matrix)
+                    or math.dist((matrix.e, matrix.f), insert.origin) > 0.02
+                    or _normalized(_object_text(obj, text)) != _normalized(insert.text)):
+                raise ValueError("text_edit_verification_failed")
+
+
+def edit_page(pdf, index, *, options=None, target=None, match_case=True, whole_word=False):
+    """Edit a page in the caller's transaction document."""
+    with ExitStack() as resources:
+        fallback = _FallbackFont(pdf, options.fontfile if options else None, resources)
+        with closing(_load_full_page(pdf, index)) as page, closing(page.get_textpage()) as text:
+            content = _PageText(page, text)
+            if options is not None:
+                matches = list(_string_matches(content, options.old, options.new, count=options.count,
+                                               match_case=options.match_case,
+                                               whole_word=options.whole_word, area=options.area))
+            elif isinstance(target, Box):
+                matches = list(_area_matches(content, target))
+            else:
+                matches = list(_string_matches(content, target, "", count=None, match_case=match_case,
+                                               whole_word=whole_word, area=None))
+            if not matches:
+                return [], 0
+            updates = _plan_streams(content, matches)
+            replacements, inserted = [], []
+            for match in matches:
+                replacement, insert = _make_replacement(pdf, match, options, fallback, resources)
+                replacements.append(replacement)
+                if insert is not None:
+                    inserted.append(insert)
+            _apply_streams(page, updates)
+
+        if inserted:
+            with closing(_load_full_page(pdf, index)) as page:
+                for insert in inserted:
+                    insert.insert(page)
+                if not raw.FPDFPage_GenerateContent(page):
+                    raise ValueError("page_content_update_failed")
+        with closing(_load_full_page(pdf, index)) as page:
+            _verify(page, updates, inserted)
+        return replacements, sum(len(match.chars) for match in matches)

@@ -6,6 +6,19 @@
   `Document.replace_text` for bundled engines with text editing support.
   Use `pages=` to target specific pages in a document. Saved page content
   drops the original glyphs and preserves the positions of following text.
+- Fix isolated extraction on macOS. The child set `RLIMIT_AS`, which macOS
+  rejects, so every `isolated=True` call failed with `isolated_process_failed`.
+  On macOS isolation now limits time and CPU but not memory. Killing a process
+  group whose members already exited no longer raises `PermissionError` there.
+- Re-read a short ASCII code that stands alone on its OCR line (a table cell
+  or label) when Tesseract reads it below 60 confidence: the crop is read again
+  at twice the size, and only a single letter/digit swap with at least 85
+  confidence and a 30-point gain replaces it (`ocr_word_refined`). A scanned
+  table rotated by 90° read its "A1" cell as "At" at confidence 40.
+- Tests draw OCR fixtures with the Type 1 Arial that reportlab ships (the
+  `test` extra now needs reportlab 5.1), so every platform recognizes identical
+  images; system fonts made Linux and macOS read them differently. The two
+  reference files whose hashes tests pin are checked out with CRLF everywhere.
 - Add `extract_text(source)` and `Page.get_text("raw")`: each page's text in
   the PDF's content order, without reading-order, table or OCR work, on the
   terms of PyMuPDF `get_text()`. On 12 published documents it took 1.15 s

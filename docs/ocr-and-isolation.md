@@ -256,14 +256,14 @@ OCR 및 복잡한 구역 페이지의 진단 전략은 `thr-hierarchical-1`입�
 | CPU | Tesseract OpenMP 스레드 1개. 네이티브 텍스트만 충분한 쪽은 OCR을 생략하며, 미판독 이미지가 있는 혼합 쪽은 기존 글자를 마스킹해 OCR 보완 |
 | THR | 재귀 깊이 8, 요소 1만 개. 선택적 번호·패널 탐색에도 별도 크기 상한 |
 | `isolation_timeout` | 기본 60초 공유 기한. 입력 준비 시간을 빼고 PDF/OCR 자식에 남은 시간을 전달. 부모 입력·직렬화·파일 게시도 단계/청크 사이에서 확인하나 이미 시작한 개별 I/O를 선점하는 보장은 아님 |
-| `isolation_memory_mb` | 512 MiB. Windows는 Job 전체 합계, POSIX는 프로세스별 주소 공간 제한 |
+| `isolation_memory_mb` | 512 MiB. Windows는 Job 전체 합계, Linux는 프로세스별 주소 공간 제한. macOS는 주소 공간 제한을 거부하므로 적용하지 않음 |
 
 OCR은 쪽 단위로 처리하고 이미지·버퍼는 사용 후 닫습니다. 출력 DPI와 인식용 DPI는
 독립적입니다. 기존 PDF·글자·누적 출력·이미지 제한도 그대로 적용합니다.
 
 `isolated=True`에서는 PDF를 여는 단계부터 자식 프로세스 안에서 실행합니다. 쪽 수가
 적어도 격리를 생략하지 않습니다. Windows Job Object, POSIX process group과
-`RLIMIT_AS`/`RLIMIT_CPU`를 사용하며, 타임아웃·중단 시 자식 OCR까지 종료합니다.
+`RLIMIT_AS`/`RLIMIT_CPU`를 사용하며(macOS는 `RLIMIT_CPU`만), 타임아웃·중단 시 자식 OCR까지 종료합니다.
 부모는 크기가 제한된 JSON으로만 결과를 복원하고 출력 파일은 임시 공간에서 작업한
 후 배포합니다. 실패 시 최종 출력 폴더에 불완전한 결과를 남기지 않습니다.
 입력 준비부터 하나의 기한을 공유하며 파일 복사·JSON/Markdown 기록 중 만료되어도

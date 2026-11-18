@@ -1481,8 +1481,8 @@ class _WorkerOutputs:
                     import signal
                     try:
                         os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                    except (ProcessLookupError, PermissionError):
+                        pass  # macOS answers EPERM when only zombies are left in the group.
                 elif process.poll() is None:
                     process.kill()  # Nested POSIX trees belong to the outer isolated group.
 

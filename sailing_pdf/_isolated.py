@@ -154,7 +154,8 @@ def extract_isolated(source, output_dir=None, *, dpi=96, password="", settings=N
     """Same result as extract, sharing one deadline and a process memory budget.
 
     PDF parsing/rendering and OCR stay in a disposable process tree. Windows uses
-    an aggregate-memory Job Object; POSIX uses RLIMIT_AS per process and RLIMIT_CPU.
+    an aggregate-memory Job Object; Linux uses RLIMIT_AS per process and RLIMIT_CPU;
+    macOS cannot limit the address space and applies RLIMIT_CPU only.
     This provides fault/resource containment, not filesystem or network sandboxing.
     In-memory input is written once to a private temporary file the child reads.
     Parent input/serialization/publication check the same deadline between steps;

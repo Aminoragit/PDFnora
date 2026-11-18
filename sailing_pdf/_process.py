@@ -67,8 +67,12 @@ def child_limits(memory_mb: int, timeout: float) -> None:
     if os.name == "nt":  # Parent assigned the job before sending the input.
         return
     import resource
-    size = memory_mb * 1024 * 1024
-    resource.setrlimit(resource.RLIMIT_AS, (size, size))
+    import sys
+    if sys.platform != "darwin":
+        # macOS rejects an address-space limit (setrlimit fails with EINVAL), so the
+        # memory budget is not enforced there; the time and CPU limits still are.
+        size = memory_mb * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (size, size))
     seconds = max(1, math.ceil(timeout))
     resource.setrlimit(resource.RLIMIT_CPU, (seconds, seconds))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -95,8 +99,8 @@ def run_bounded(command: list[str], data: bytes, *, timeout: float, max_bytes: i
         elif own_group:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            except (ProcessLookupError, PermissionError):
+                pass  # macOS answers EPERM when only zombies are left in the group.
         elif process.poll() is None:
             process.kill()
 

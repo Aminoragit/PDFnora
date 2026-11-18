@@ -10,7 +10,7 @@ import pytest
 import sailing_pdf
 from sailing_pdf import Settings
 from sailing_pdf._process import run_bounded
-from builders import paper, ruled_table
+from builders import EMULATED, paper, ruled_table
 
 
 @pytest.mark.parametrize("kind", ["path", "bytes", "stream"])
@@ -87,6 +87,8 @@ def test_process_tree_is_killed_at_deadline(tmp_path, nested):
     assert not marker.exists()
 
 
+@pytest.mark.skipif(sys.platform == "darwin", reason="macOS cannot limit the address space")
+@pytest.mark.skipif(EMULATED, reason="qemu-user ignores RLIMIT_AS of the emulated process")
 def test_memory_budget_is_enforced():
     script = ("from sailing_pdf._process import child_limits;child_limits(64,10);"
               "data=bytearray(256*1024*1024);print('unbounded')")

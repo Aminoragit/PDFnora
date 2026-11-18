@@ -11,7 +11,7 @@ from reportlab.pdfgen import canvas
 
 import sailing_pdf
 from sailing_pdf import Box, Settings, analyze_pdf
-from builders import article_ids
+from builders import EMULATED, article_ids
 
 
 @pytest.mark.parametrize('angle', [90, 180, 270])
@@ -140,7 +140,8 @@ def test_enormous_native_page_with_stretched_type_stays_bounded_and_intact(pdf, 
             source.drawText(text)
     source.save()
     result = sailing_pdf.extract(pdf, tables=False, isolated=True,
-        settings=Settings(ocr='off', isolation_memory_mb=memory_mb, isolation_timeout=8))
+        settings=Settings(ocr='off', isolation_memory_mb=memory_mb,
+                          isolation_timeout=80 if EMULATED else 8))
     assert article_ids(result.text) == list(range(1, 37))
     assert 'text_scale_normalized' not in result.pages[0].diagnostics.warnings
 

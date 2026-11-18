@@ -18,12 +18,12 @@ from sailing_pdf import _ocr, _ocr_runtime
 
 
 def scan_font(size):
+    """The Type 1 Arial that reportlab ships, so every platform draws identical scans.
+
+    System fonts differ between Windows, Linux and macOS, and OCR results with them.
+    """
     import reportlab
-    candidates = (Path("C:/Windows/Fonts/arial.ttf"),
-                  Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-                  Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
-                  Path(reportlab.__file__).parent / "fonts" / "Vera.ttf")
-    return ImageFont.truetype(str(next(p for p in candidates if p.is_file())), size)
+    return ImageFont.truetype(str(Path(reportlab.__file__).parent / "fonts" / "_a______.pfb"), size)
 
 
 def scanned(path, *, native=False, text="LOCAL OCR TEST 12345"):

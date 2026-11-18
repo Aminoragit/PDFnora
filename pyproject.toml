@@ -37,7 +37,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "reportlab>=4", "pypdf>=5", "psutil"]
+test = ["pytest>=8", "reportlab>=5.1", "pypdf>=5", "psutil"]
 
 [project.urls]
 Repository = "https://github.com/sailingstone-io/sailing_pdf"

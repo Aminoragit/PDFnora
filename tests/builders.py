@@ -15,6 +15,9 @@ WIDTH, HEIGHT = A4
 # Child processes run from the directory the package was imported from (the checkout, or
 # site-packages for an installed wheel), so they import that same package.
 REPO_ROOT = Path(sailing_pdf.__file__).resolve().parents[1]
+# Set by the release workflow for wheels tested under qemu-user (Linux aarch64 on x64):
+# slower by an order of magnitude, and RLIMIT_AS of the emulated process is ignored.
+EMULATED = os.environ.get("SAILING_PDF_TEST_EMULATED") == "1"
 
 
 def article_ids(text: str) -> list[int]:

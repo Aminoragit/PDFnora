@@ -3,3 +3,7 @@
 *.sh text eol=lf
 *.whl binary
 *.pdf binary
+# Frozen inputs whose SHA-256 the tests pin; the hashes were taken from CRLF working
+# copies, so every platform checks them out with CRLF.
+docs/web-real-worker-result-reference.json text eol=crlf
+docs/web-real-hyphen-recovery-after.json text eol=crlf

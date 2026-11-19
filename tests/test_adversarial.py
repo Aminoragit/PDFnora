@@ -16,6 +16,7 @@ from sailing_pdf import Settings
 from sailing_pdf import paper_columnfix as core
 from sailing_pdf.extraction import _Assets
 from test_ocr import executable, scan_font
+from builders import EMULATED
 
 
 @pytest.mark.parametrize('tiles', [6, 12, 24])
@@ -182,7 +183,8 @@ def test_equal_height_glyphs_do_not_take_quadratic_time():
         "rows=c._text_rows(glyphs);"
         "assert len(rows)==3000 and all(len(row)==100 for row in rows);print('ok')"
     )
-    code, output = run_bounded([sys.executable, '-c', script], b'', timeout=4, max_bytes=100)
+    code, output = run_bounded([sys.executable, '-c', script], b'', timeout=40 if EMULATED else 4,
+                               max_bytes=100)
     assert code == 0 and output.strip() == b'ok'
 
 

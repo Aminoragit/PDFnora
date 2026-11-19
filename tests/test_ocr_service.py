@@ -142,8 +142,13 @@ def test_deadline_and_output_limit_stop_the_helper(fake):
     with pytest.raises(ValueError, match="^output_limit_exceeded$"):
         request(prefix, 6, max_bytes=40)
     assert helpers() == []
-    alive = [child for child in psutil.Process().children(recursive=True)
-             if any("fake_tesseract" in part for part in child.cmdline())]
+    alive = []
+    for child in psutil.Process().children(recursive=True):
+        try:
+            if any("fake_tesseract" in part for part in child.cmdline()):
+                alive.append(child)
+        except psutil.NoSuchProcess:
+            pass  # exited between the listing and the read: not alive
     assert alive == []
 
 

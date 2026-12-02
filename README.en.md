@@ -35,7 +35,7 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 
 ## Installation
 
-Requires CPython 3.10–3.15; every version runs the same code and API ([Python versions](docs/guide.en.md#python-versions)). Install version 0.6.0 from GitHub `main`:
+Requires CPython 3.10–3.15; every version runs the same code and API ([Python versions](docs/guide.en.md#python-versions)). Install version 0.6.1 from GitHub `main`:
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

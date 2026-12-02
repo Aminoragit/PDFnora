@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1 — 2026-12-02
+
+- `Page.insert_text` reuses an embedded font across calls and pages, including
+  when the same font file is supplied under different paths. Saving can subset
+  newly embedded fonts using PDFium. Imported PDFs and fonts carried over by an
+  existing-text edit keep their full embedded font programs.
+- If PDFium rejects a line in a multiline insertion, remove earlier lines from
+  that call and respect PDFium's ownership of the rejected object.
+
 ## 0.6.0 — 2026-11-18
 
 - Add `Page.search_for`, `Page.replace_text`, `Page.delete_text` and

@@ -340,10 +340,12 @@ class Page:
         """Write ``text`` with its first baseline starting at ``point``; a newline breaks lines.
 
         Latin-1 text uses the standard Helvetica font. Other scripts (Korean, for
-        example) need ``fontfile``, a TrueType/OpenType file that is embedded whole.
+        example) need ``fontfile``, a TrueType/OpenType file. Insertions within the
+        document share the embedded font. Saving can subset eligible new fonts.
         """
-        pdf = self._document._pdf
-        self._edit(lambda page: _edit.insert_text(pdf, page, point, text, fontsize=fontsize,
+        document = self._document
+        self._edit(lambda page: _edit.insert_text(document._pdf, page, document._fonts,
+                                                  point, text, fontsize=fontsize,
                                                   fontfile=fontfile, color=color))
 
     @serialized
@@ -441,6 +443,7 @@ class Document:
         self._epoch = self._layout_epoch = 0
         self._origin = self._snapshot = None
         self._imports: list = []  # sources of insert_pdf, alive as long as this document
+        self._fonts = _edit.EmbeddedFonts()
         self._settings = settings or Settings()
         source = read_source(source, self.settings)
         if isinstance(source, Path):
@@ -476,9 +479,14 @@ class Document:
         self._snapshot = None
         self._loader.reset()
 
-    def _serialize(self) -> bytes:
+    def _serialize(self, *, subset_fonts: bool = False) -> bytes:
         with io.BytesIO() as buffer:
-            self._pdf.save(buffer, flags=pdfium_raw.FPDF_NO_INCREMENTAL)
+            flags = pdfium_raw.FPDF_NO_INCREMENTAL
+            # PDFium examines top-level text for every new font, including those
+            # imported with pages. An imported font may also paint a nested form.
+            if subset_fonts and self._fonts.has_new_fonts and not self._imports:
+                flags |= getattr(pdfium_raw, "FPDF_SUBSET_NEW_FONTS", 0)
+            self._pdf.save(buffer, flags=flags)
             return buffer.getvalue()
 
     @property
@@ -572,6 +580,7 @@ class Document:
         candidate = open_pdf(self._serialize(), self.settings, self._password)
         updated, occurrences = {}, 0
         try:
+            fonts = self._fonts.for_copy(self._pdf, candidate)
             for index in indexes:
                 replacements, deleted = function(candidate, index)
                 if replacements:
@@ -581,12 +590,14 @@ class Document:
                     updated[index] = (replacements, deleted)
             if updated:
                 original = self._pdf
+                original_fonts = self._fonts
                 loader = PageLoader(candidate, self._current_source, self._password, self.settings)
                 self._loader.reset()
-                self._pdf, self._loader = candidate, loader
+                self._pdf, self._loader, self._fonts = candidate, loader, fonts
                 candidate = None
                 self._changed()
                 original.close()
+                original_fonts.clear()
         finally:
             if candidate is not None:
                 candidate.close()
@@ -707,7 +718,7 @@ class Document:
     def tobytes(self) -> bytes:
         """The document in its current state, edits included, as a new PDF file's bytes."""
         self._ensure_open()
-        return self._serialize()
+        return self._serialize(subset_fonts=True)
 
     @serialized
     def save(self, filename: str | Path, *, overwrite: bool = False) -> None:
@@ -720,7 +731,7 @@ class Document:
         target = Path(filename)
         if isinstance(self._origin, Path) and target.resolve() == self._origin:
             raise ValueError("cannot_overwrite_open_source")
-        data = self._serialize()
+        data = self._serialize(subset_fonts=True)
         if not overwrite:
             with target.open("xb") as stream:
                 stream.write(data)
@@ -755,6 +766,7 @@ class Document:
             try:
                 self._pdf.close()
             finally:
+                self._fonts.clear()
                 self._source, self._password = None, ""
                 imports, self._imports = self._imports, []
                 for other in imports:  # after the document that refers to them

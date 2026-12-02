@@ -14,7 +14,7 @@ from .paper_columnfix import (
 from ._isolated import extract_isolated
 from ._fast_text import extract_text
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
 
 
 def engine_info() -> dict:

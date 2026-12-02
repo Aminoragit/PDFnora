@@ -35,7 +35,7 @@
 
 ## 安装
 
-支持 CPython 3.10–3.15，各版本运行同一套代码和 API（[Python 版本](docs/guide.zh-CN.md#python-版本)）。从 GitHub `main` 安装 0.6.0：
+支持 CPython 3.10–3.15，各版本运行同一套代码和 API（[Python 版本](docs/guide.zh-CN.md#python-版本)）。从 GitHub `main` 安装 0.6.1：
 
 ```bash
 python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"

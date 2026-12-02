@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import ctypes
 import io
+from contextlib import closing
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 
-from ._engine import pdfium, pdfium_raw as raw
+from ._engine import PdfiumError, pdfium, pdfium_raw as raw
 from .paper_columnfix import Box, multiply, visible_matrix
 
 Matrix = tuple
@@ -28,6 +30,77 @@ _MARKUP = {"highlight": raw.FPDF_ANNOT_HIGHLIGHT, "underline": raw.FPDF_ANNOT_UN
 _STANDARD_FONT = b"Helvetica"
 MAX_TEXT_CHARS = 100_000
 MAX_POINTS = 100_000
+
+
+class EmbeddedFonts:
+    """Fonts added by insert_text, owned by the current PDFium document."""
+
+    def __init__(self):
+        self._fonts = {}
+        self.has_new_fonts = False
+
+    def get(self, pdf, filename):
+        data = Path(filename).read_bytes()
+        key = sha256(data).digest()
+        if key not in self._fonts:
+            buffer = (ctypes.c_uint8 * len(data)).from_buffer_copy(data)
+            font = raw.FPDFText_LoadFont(pdf.raw, buffer, len(data), raw.FPDF_FONT_TRUETYPE, True)
+            if not font:
+                raise ValueError("font_load_failed")
+            owned = pdfium.PdfFont(font, parent=pdf, needs_free=True)
+            pdf._add_kid(owned)
+            self._fonts[key] = (font, owned)
+            self.has_new_fonts = True
+        return self._fonts[key][0]
+
+    def for_copy(self, source, destination):
+        """Keep the same font resources when staging edits on a full PDFium copy."""
+        result = EmbeddedFonts()
+        if not self._fonts:
+            return result
+        pending = {ctypes.cast(font, ctypes.c_void_p).value: key
+                   for key, (font, _) in self._fonts.items()}
+        for page_number in range(len(source)):
+            try:
+                source_page = source[page_number]
+            except PdfiumError:
+                continue
+            with closing(source_page) as page:
+                matches = []
+                for index in range(raw.FPDFPage_CountObjects(page.raw)):
+                    obj = raw.FPDFPage_GetObject(page.raw, index)
+                    font = raw.FPDFTextObj_GetFont(obj)
+                    key = pending.get(ctypes.cast(font, ctypes.c_void_p).value)
+                    if key is not None:
+                        matches.append((index, key))
+            if not matches:
+                continue
+            # Before editing, the copy has the same page content and resources.
+            try:
+                destination_page = destination[page_number]
+            except PdfiumError:
+                continue
+            with closing(destination_page) as page:
+                for index, key in matches:
+                    if key in result._fonts:
+                        continue
+                    obj = raw.FPDFPage_GetObject(page.raw, index)
+                    font = raw.FPDFTextObj_GetFont(obj)
+                    holder = raw.FPDFPageObj_CreateTextObj(destination.raw, font, 1)
+                    if not holder:
+                        continue
+                    # A detached text object retains the borrowed font without
+                    # adding it to the page or producing an extra font stream.
+                    owned = pdfium.PdfObject(holder, pdf=destination, tracked=True)
+                    destination._add_kid(owned)
+                    result._fonts[key] = (raw.FPDFTextObj_GetFont(holder), owned)
+            if len(result._fonts) == len(self._fonts):
+                break
+        return result
+
+    def clear(self) -> None:
+        # PdfDocument closes the registered children when the native handle closes.
+        self._fonts.clear()
 
 
 @dataclass(frozen=True)
@@ -324,11 +397,12 @@ def delete_annotation(page, index: int) -> None:
         raise IndexError("annotation_index_out_of_range")
 
 
-def insert_text(pdf, page, point, text: str, *, fontsize: float, fontfile, color) -> None:
+def insert_text(pdf, page, fonts: EmbeddedFonts, point, text: str, *, fontsize: float,
+                fontfile, color) -> None:
     """Text at baseline ``point``, upright as seen; one line per ``\\n``.
 
     Without ``fontfile`` the standard Helvetica (Latin-1 text) is used; any other
-    script needs a TrueType/OpenType file, which is embedded whole.
+    script needs a TrueType/OpenType file, shared by all insertions in the document.
     """
     x, y = _point(point)
     text = _text(text)
@@ -343,12 +417,10 @@ def insert_text(pdf, page, point, text: str, *, fontsize: float, fontfile, color
         except UnicodeEncodeError:
             raise ValueError("fontfile_required_for_text") from None
     else:
-        data = Path(fontfile).read_bytes()
-        buffer = (ctypes.c_uint8 * len(data)).from_buffer_copy(data)
-        font = raw.FPDFText_LoadFont(pdf.raw, buffer, len(data), raw.FPDF_FONT_TRUETYPE, True)
-        if not font:
-            raise ValueError("font_load_failed")
+        text.encode("utf-16-le")  # Reject invalid Unicode before modifying the page.
+        font = fonts.get(pdf, fontfile)
     geometry = _Geometry(page)
+    inserted = []
     try:
         for number, line in enumerate(text.split("\n")):
             if not line:
@@ -367,15 +439,17 @@ def insert_text(pdf, page, point, text: str, *, fontsize: float, fontfile, color
             except BaseException:
                 raw.FPDFPageObj_Destroy(obj)
                 raise
+            # PDFium consumes the object even when insertion fails.
             if not raw.FPDFPage_InsertObject(page.raw, obj):
-                raw.FPDFPageObj_Destroy(obj)
                 raise ValueError("text_object_failed")
-            # The page owns the object from here.
-    finally:
-        if font is not None:
-            raw.FPDFFont_Close(font)
-    if not raw.FPDFPage_GenerateContent(page.raw):
-        raise ValueError("page_content_update_failed")
+            inserted.append(obj)
+        if not raw.FPDFPage_GenerateContent(page.raw):
+            raise ValueError("page_content_update_failed")
+    except BaseException:
+        for obj in reversed(inserted):
+            if raw.FPDFPage_RemoveObject(page.raw, obj):
+                raw.FPDFPageObj_Destroy(obj)
+        raise
 
 
 def insert_image(pdf, page, rect, data: bytes, settings) -> None:

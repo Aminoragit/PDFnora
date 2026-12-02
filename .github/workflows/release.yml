@@ -6,6 +6,12 @@ name: Engine and wheels
 # tag also attaches the wheels, the sdist and the engines to a pre-release.
 on:
   workflow_dispatch:
+    inputs:
+      test_scope:
+        description: Installed-wheel tests to run
+        type: choice
+        default: full
+        options: [full, font-insertion]
 
 permissions:
   contents: read
@@ -206,9 +212,9 @@ jobs:
       # The tests run in the build environment; aarch64 runs under qemu-user (tests/builders.py).
       CIBW_ENVIRONMENT_LINUX: SAILING_PDF_ENGINE_BINARY=/project/engine/${{ matrix.binary }}${{ matrix.archs == 'aarch64' && ' SAILING_PDF_TEST_EMULATED=1' || '' }}
       # CIBW_TEST_REQUIRES is set on the build step, where PYPDFIUM2_VERSION can be read.
-      CIBW_TEST_COMMAND: python -m pytest {project}/tests -q -p no:cacheprovider
-      # Emulated aarch64 is slow: test one Python version there.
-      CIBW_TEST_SKIP: "cp310-manylinux_aarch64 cp311-manylinux_aarch64 cp313-manylinux_aarch64 cp314-manylinux_aarch64 cp315-manylinux_aarch64"
+      CIBW_TEST_COMMAND: python -m pytest {project}/tests${{ inputs.test_scope == 'font-insertion' && '/test_insert_text.py' || '' }} -q -p no:cacheprovider
+      # Focused tests run once per platform. Full tests also run once on emulated aarch64.
+      CIBW_TEST_SKIP: ${{ inputs.test_scope == 'font-insertion' && 'cp310-* cp311-* cp313-* cp314-* cp315-*' || 'cp310-manylinux_aarch64 cp311-manylinux_aarch64 cp313-manylinux_aarch64 cp314-manylinux_aarch64 cp315-manylinux_aarch64' }}
     steps:
       - uses: actions/checkout@v6
         with:

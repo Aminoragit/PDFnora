@@ -1,12 +1,12 @@
 # Installed package verification on Windows and Linux
 
 Built version `0.5.0` from the current sources with `python -m build`. The
-Windows wheel uses the bundled sailing PDFium and the `cp310-abi3` C core.
+Windows wheel uses the bundled pdfnora PDFium and the `cp310-abi3` C core.
 The source archive built a `py3-none-any` fallback wheel in the compiler-free
 Linux container. The Linux fallback resolves PDFium through pypdfium2.
 The follow-up [bundled Linux wheel validation](linux-bundled-wheel-validation-2026-11-12.md)
 also built and verified current `0.5.0` release-format wheels for x86_64 and
-aarch64 using the matching released sailing engines.
+aarch64 using the matching released pdfnora engines.
 
 | Platform | CPython | PDF engine / C core | OCR runtime | Observed result |
 |---|---|---|---|---|
@@ -42,6 +42,6 @@ Local validation artifacts are under `dist/validation-2026-11-12/` and
 
 | Artifact | SHA-256 |
 |---|---|
-| `sailing_pdf-0.5.0-cp310-abi3-win_amd64.whl` | `38dcade6b556a1f5296b59185d05e2905863e904b17a8e427117888a0c197f8b` |
-| `sailing_pdf-0.5.0.tar.gz` | `869ab7ecc13d1d19b1ac47b5eae24c313a6b79649185c398fc0202733b2a4fec` |
-| `sailing_pdf-0.5.0-py3-none-any.whl` | `17d6c805239fd0493c4277b9e5b8f34b0f68a45ce0b10e26075020ab5b09f0ea` |
+| `pdfnora-0.5.0-cp310-abi3-win_amd64.whl` | `38dcade6b556a1f5296b59185d05e2905863e904b17a8e427117888a0c197f8b` |
+| `pdfnora-0.5.0.tar.gz` | `869ab7ecc13d1d19b1ac47b5eae24c313a6b79649185c398fc0202733b2a4fec` |
+| `pdfnora-0.5.0-py3-none-any.whl` | `17d6c805239fd0493c4277b9e5b8f34b0f68a45ce0b10e26075020ab5b09f0ea` |

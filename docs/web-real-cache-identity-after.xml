@@ -5,7 +5,7 @@
         expected = json.loads(
             (ROOT / "docs/web-real-worker-result-reference.json").read_text(encoding="utf-8")
         )["result"]["pages"][0]
-        with sailing_pdf.open(buffer, settings=sailing_pdf.Settings(ocr="off")) as document:
+        with pdfnora.open(buffer, settings=pdfnora.Settings(ocr="off")) as document:
             buffer[:] = b"\x00" * len(buffer)
             page = document[22]
             result = page.extract()
@@ -25,7 +25,7 @@ tests\test_real_cache_identity.py:58: AssertionError</failure></testcase><testca
 monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001FD126D5BA0&gt;
 
     def test_warm_cache_validates_format_and_document_lifetime(source, monkeypatch):
-        document = sailing_pdf.open(source, settings=sailing_pdf.Settings(ocr="off"))
+        document = pdfnora.open(source, settings=pdfnora.Settings(ocr="off"))
         try:
             page = document[22]
             result = page.extract()
@@ -51,10 +51,10 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001FD126D5BA0&g
 
 tests\test_real_cache_identity.py:85: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_lock.py:21: in wrapper
+pdfnora\_lock.py:21: in wrapper
     return function(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\document.py:237: in get_pixmap
+pdfnora\document.py:237: in get_pixmap
     page = self._document._load(self.number)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _

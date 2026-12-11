@@ -15,8 +15,8 @@
     
         monkeypatch.setattr(_ocr, "run_bounded", forbidden)
         monkeypatch.setattr(_process, "run_bounded", forbidden)
-        with sailing_pdf.open(
-            real_pdf("nist-handbook"), settings=sailing_pdf.Settings(ocr="force", ocr_languages="eng")
+        with pdfnora.open(
+            real_pdf("nist-handbook"), settings=pdfnora.Settings(ocr="force", ocr_languages="eng")
         ) as document:
             page = document[40]
             page._memo.update(

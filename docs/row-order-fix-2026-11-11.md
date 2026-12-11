@@ -1,8 +1,8 @@
 # Row-order fix: fragments of one visual row read left to right (2026-11-11)
 
 Fixes defect 1 of [reading-order-audit-2026-11-11.md](reading-order-audit-2026-11-11.md) (section 6.1).
-Changed: `sailing_pdf/paper_columnfix.py` (`_get_lines`, `paragraph_blocks`, three private helpers),
-`sailing_pdf/_native.c` (`lines()`, `paragraph_blocks()`, three static helpers), new
+Changed: `pdfnora/paper_columnfix.py` (`_get_lines`, `paragraph_blocks`, three private helpers),
+`pdfnora/_native.c` (`lines()`, `paragraph_blocks()`, three static helpers), new
 `tests/test_row_order.py`, and seven expectations in five existing tests (section 7).
 Scratch harness and raw data: `.venv/rowfix/` (not versioned; `scripts/` holds every script named below).
 
@@ -12,7 +12,7 @@ Scratch harness and raw data: `.venv/rowfix/` (not versioned; `scripts/` holds e
 box centre, and sorts all fragments by `(y, x0)`; `paragraph_blocks` sorts its lines by `(y, x0)` again.
 The native `lines()` and `paragraph_blocks()` do the same. Centres of one row's fragments differ by
 font metrics or float noise, and that difference outranks x. Traced with `scripts/confirm_mechanism.py`
-on the unchanged package; the native core and `SAILING_PDF_PURE_PYTHON=1` print identical traces:
+on the unchanged package; the native core and `PDFNORA_PURE_PYTHON=1` print identical traces:
 
 | page | fragments in returned order (centre y) | paragraph |
 |---|---|---|
@@ -173,14 +173,14 @@ tests in both cores (row limit at 0.5 / 0.51 pt and 0.15 h, scripts, tight lines
 independence). It passes on the after copy and fails 13 tests on the before copy (the controls pass on both).
 
 71 modules (1,144 tests) were run on both copies, pytest pointed at the real `tests/` and the package
-imported from the copy (`-p no:cacheprovider`, a plugin aborting the run unless `sailing_pdf.__file__`
+imported from the copy (`-p no:cacheprovider`, a plugin aborting the run unless `pdfnora.__file__`
 is in the copy). After: 1,119 passed, 23 failed, 2 skipped; every failure fails identically on the
 before copy. Before (with the updated tests): 1,099 passed, 43 failed.
 
 | module | after pass/fail | note |
 |---|---|---|
 | test_row_order | 25/0 | new |
-| test_native, test_native_differential | 3/0, 11/0 | test_native_differential also 11/0 at `SAILING_PDF_FUZZ_ITERATIONS=20` (seed `rowfix-final-0.5`) |
+| test_native, test_native_differential | 3/0, 11/0 | test_native_differential also 11/0 at `PDFNORA_FUZZ_ITERATIONS=20` (seed `rowfix-final-0.5`) |
 | test_reading_order, test_human_order, test_tables, test_extraction, test_cjk_vertical, test_native_text_clusters | 20/0, 13/0, 18/0, 22/0, 10/0, 6/0 | |
 | test_real_native_paragraphs, test_real_nested_lists, test_real_native_code, test_real_math_structure, test_real_inline_scripts | 9/0, 5/0, 5/0, 9/0, 11/0 | test_real_native_code: expectation updated |
 | test_real_math_encoding, test_real_math_primes, test_real_math_overlays | 13/0, 6/0, 7/0 | expectations updated |
@@ -193,7 +193,7 @@ before copy. Before (with the updated tests): 1,099 passed, 43 failed.
 Pre-existing test_web_real failures: chart-grid hash pins ipcc-38, -91, -92 and samsung-9; plot grids
 [38]; lettered panels [off] and [auto] (extra `_ { }` characters). Not run: test_engine_parity,
 test_install_wheel, test_parallel_resources, test_process_pipe_lifetime. Subprocess tests that start
-`python -m sailing_pdf` with the repository as working directory (2 in test_extraction, 1 in
+`python -m pdfnora` with the repository as working directory (2 in test_extraction, 1 in
 test_web_real, 2 in test_robustness) import the real tree, not the copy; they passed there.
 
 ## 7. Expectations changed (frozen snapshots of the old order, each checked on the render)
@@ -230,8 +230,8 @@ pure Python.
 New `_native.pyd`: `.venv/rowfix/build/after-pyd3/_native.pyd`, SHA-256
 `6704a85f4384252e795473e603a203d54b590bc77652b2f0bf45d8ee15f596c1`, 51,712 bytes, built by
 `build/native-check/build_pyd.py 3.15` (cl 19.51 `/O2 /GL /fp:precise -DPy_LIMITED_API=0x030A0000`, the
-setup.py flags) from `sailing_pdf/_native.c` as it is now (SHA-256 `f5c57baa…aec3`). The in-place
-`sailing_pdf/_native.pyd` is untouched; install the new one in place before running the real tree's tests.
+setup.py flags) from `pdfnora/_native.c` as it is now (SHA-256 `f5c57baa…aec3`). The in-place
+`pdfnora/_native.pyd` is untouched; install the new one in place before running the real tree's tests.
 The one abi3 binary loads on Python 3.10.11, 3.11.9, 3.12.10, 3.13.16 and 3.15.0; on each, native and
 pure-Python results agree and are identical across versions (`scripts/cross_version_check.py`: 300
 seeded layouts and the traced pages' real glyphs). The only cross-version difference is dino p3 symbol

@@ -21,13 +21,13 @@ sys.path.insert(0, str(ROOT))
 
 def runtime_hashes():
     return {str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+            for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
 
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf._process import child_limits
+    import pdfnora
+    from pdfnora._process import child_limits
     child_limits(512, 180)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -36,7 +36,7 @@ def evaluate(job):
     if hashlib.sha256(path.read_bytes()).hexdigest() != job['sha256']:
         raise ValueError('source_hash_changed')
     started, pages = time.perf_counter(), []
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr_languages=job['languages'])) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr_languages=job['languages'])) as document:
         for index in range(len(document)):
             page = document[index]
             result = page.extract()
@@ -77,7 +77,7 @@ def main():
         job = json.loads(sys.stdin.buffer.read())  # Wait until parent's memory job is attached.
         print(json.dumps(evaluate(job)))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = json.loads(args.manifest.read_text(encoding='utf-8'))['sources']
     reports = []
     hashes = runtime_hashes()

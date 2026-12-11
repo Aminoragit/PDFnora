@@ -31,8 +31,8 @@ def baseline(source):
     expected = json.loads((ROOT/'docs/native-header-comparison-review-2026-10-30.json').read_text())['before_human_order_sha256']
     assert expected in {hashlib.sha256(restored.encode()).hexdigest(),
                         hashlib.sha256(restored.replace('\n', '\r\n').encode()).hexdigest()}
-    module = types.ModuleType('sailing_pdf._header_before')
-    module.__package__ = 'sailing_pdf'
+    module = types.ModuleType('pdfnora._header_before')
+    module.__package__ = 'pdfnora'
     sys.modules[module.__name__] = module
     exec(compile(restored, '<authenticated-header-before>', 'exec'), module.__dict__)
     return module.order_elements, expected
@@ -44,8 +44,8 @@ def payload(result):
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _human_order as human, _process
+    import pdfnora
+    from pdfnora import _human_order as human, _process
     _process.child_limits(512, 10)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -90,7 +90,7 @@ def evaluate(job):
     human.order_elements = capture
     sys.settrace(trace)
     try:
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
             document[job['page']-1].extract()
     finally:
         human.order_elements = current
@@ -121,7 +121,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = json.loads((ROOT/'docs/native-header-source-manifest.json').read_text())['sources']
     job = dict(next(s for s in sources if s['id']==args.source),page=1)
     print(json.dumps(dict(source=args.source,original_pages=1,max_root_captures=16,

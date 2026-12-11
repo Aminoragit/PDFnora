@@ -12,9 +12,9 @@ import pytest
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Box, TableCell, tables
-from sailing_pdf.paper_columnfix import visible_matrix
+import pdfnora
+from pdfnora import Box, TableCell, tables
+from pdfnora.paper_columnfix import visible_matrix
 
 LETTERS = (("A", 20, 150), ("B", 80, 150), ("C", 170, 150), ("D", 20, 50), ("E", 80, 50), ("F", 170, 50))
 DIVIDED_AT_100 = [["A", "B C"], ["D", "E F"]]
@@ -33,7 +33,7 @@ def test_open_sides_below_shaded_header_preserve_outer_column_cells(pdf):
         for x, value in zip((40, 210), values):
             doc.drawString(x, y, value)
     doc.save()
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         table = document[0].find_tables()[0]
         assert table.rows == (("Region", "Change"), ("North", "+2.0"), ("South", "-1.0"))
         assert document[0].extract().text.count("North") == 1
@@ -91,15 +91,15 @@ def rows(page) -> list:
 
 def test_tables_do_not_depend_on_page_order(pdf):
     two_pages(pdf)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         first, second = rows(document[0]), rows(document[1])
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         second_first, first_second = rows(document[1]), rows(document[0])
         again = [rows(document[1]), rows(document[0]), rows(document[1])]
     assert first == [DIVIDED_AT_100] and second == [DIVIDED_AT_200]
     assert (second_first, first_second) == (second, first)
     assert again == [second, first, second]
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         assert [list(r) for r in document[1].extract().blocks[0].rows] == DIVIDED_AT_200
 
 
@@ -108,7 +108,7 @@ def test_paths_that_differ_inside_are_told_apart_on_one_page(pdf):
     framed_grid(document, 50, 50, 50)
     framed_grid(document, 330, 50, 150)
     document.save()
-    with sailing_pdf.open(pdf) as opened:
+    with pdfnora.open(pdf) as opened:
         assert rows(opened[0]) == [DIVIDED_AT_100, DIVIDED_AT_200]
 
 
@@ -118,9 +118,9 @@ def test_tables_are_the_same_for_any_worker_count(pdf):
         framed_grid(document, 50, 50, 50 if page % 3 else 150)
         document.showPage()
     document.save()
-    single = sailing_pdf.extract(pdf, workers=1)
-    assert sailing_pdf.extract(pdf, workers=2).to_dict() == single.to_dict()
-    with sailing_pdf.open(pdf) as opened:
+    single = pdfnora.extract(pdf, workers=1)
+    assert pdfnora.extract(pdf, workers=2).to_dict() == single.to_dict()
+    with pdfnora.open(pdf) as opened:
         backwards = [opened[index].extract() for index in reversed(range(len(opened)))]
     assert [page.to_dict() for page in reversed(backwards)] == [p.to_dict() for p in single.pages]
     assert [[list(r) for r in page.blocks[0].rows] for page in single.pages[:3]] == \
@@ -169,7 +169,7 @@ def awkward_paths(path):
 @pytest.mark.skipif(tables._native is None, reason="native core not built")
 def test_native_rules_match_the_python_reader(pdf):
     for path in (two_pages(pdf), awkward_paths(pdf.with_name("awkward.pdf"))):
-        with sailing_pdf.open(path) as document:
+        with pdfnora.open(path) as document:
             for index in range(len(document)):
                 page = document._load(index)
                 try:
@@ -196,11 +196,11 @@ def grid_page(path, lines: int):
                                           ("MAX_TABLE_STEPS", 300)])
 def test_work_limits_end_table_detection_and_keep_the_text(pdf, monkeypatch, limit, value):
     grid_page(pdf, 30)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         result = document[0].extract()
     assert [b.type for b in result.blocks] == ["text", "table"] and result.diagnostics.warnings == ()
     monkeypatch.setattr(tables, limit, value)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         limited = document[0].extract()
         assert document[0].find_tables() == ()
     assert limited.diagnostics.warnings == ("vector_graphics_too_complex_for_tables",)
@@ -211,7 +211,7 @@ def test_work_limits_end_table_detection_and_keep_the_text(pdf, monkeypatch, lim
 
 
 def test_glyph_assignment_is_limited_across_the_page_tables(pdf, monkeypatch):
-    from sailing_pdf import extraction
+    from pdfnora import extraction
     document = canvas.Canvas(str(pdf), pagesize=(600, 300), pageCompression=0)
     framed_grid(document, 50, 50, 50)
     framed_grid(document, 330, 50, 150)
@@ -223,7 +223,7 @@ def test_glyph_assignment_is_limited_across_the_page_tables(pdf, monkeypatch):
         return real(cells, glyphs, raw, taken, budget, owners=owners)
 
     monkeypatch.setattr(extraction, "cell_rows", recording)
-    with sailing_pdf.open(pdf) as opened:
+    with pdfnora.open(pdf) as opened:
         assert len(opened[0].find_tables()) == 2
     assert len(budgets) == 2 and budgets[0] is budgets[1]  # one budget for the page
     needed = tables.MAX_TABLE_STEPS - budgets[0][0]  # both tables' glyph assignment
@@ -233,7 +233,7 @@ def test_glyph_assignment_is_limited_across_the_page_tables(pdf, monkeypatch):
         return real(cells, glyphs, raw, taken, budget, owners=owners)
 
     monkeypatch.setattr(extraction, "cell_rows", short)
-    with sailing_pdf.open(pdf) as opened:
+    with pdfnora.open(pdf) as opened:
         page = opened[0].extract()
     assert page.diagnostics.warnings == ("vector_graphics_too_complex_for_tables",)
     assert {b.type for b in page.blocks} == {"text"}  # all or nothing: no table is kept
@@ -260,7 +260,7 @@ def merged_table(path):
 
 def test_merged_cells_keep_their_spans(pdf, tmp_path):
     merged_table(pdf)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         table, = document[0].find_tables()
     assert table.rows == (("Name", "Scores", ""), ("Kim", "90", ""), ("", "85", "77"))
     assert [(c.row, c.column, c.row_span, c.column_span, c.text) for c in table.cells] == [
@@ -268,13 +268,13 @@ def test_merged_cells_keep_their_spans(pdf, tmp_path):
         (1, 1, 1, 1, "90"), (1, 2, 1, 1, ""), (2, 1, 1, 1, "85"), (2, 2, 1, 1, "77")]
     # "Kim" covers row 2 of column 0; the cell right of "90" is empty: rows cannot tell, cells can.
     assert table.cells[2].bbox.y1 == table.bbox.y1 and table.cells[4].bbox.x1 == table.bbox.x1
-    result = sailing_pdf.extract(pdf, tmp_path / "out", render_pages=False)
+    result = pdfnora.extract(pdf, tmp_path / "out", render_pages=False)
     block, = (b for b in result.pages[0].blocks if b.type == "table")
     assert block.cells == table.cells
     exported = json.loads((tmp_path / "out" / "document.json").read_text("utf-8"))
     cells = next(b for b in exported["pages"][0]["blocks"] if b["type"] == "table")["cells"]
     assert [TableCell(**{**c, "bbox": Box(**c["bbox"])}) for c in cells] == list(table.cells)
-    assert sailing_pdf.extract(pdf, workers=1).to_dict() == result.to_dict()
+    assert pdfnora.extract(pdf, workers=1).to_dict() == result.to_dict()
 
 
 def ruled_then_aligned(path, boxed: bool = False, sparse: bool = False):
@@ -304,7 +304,7 @@ def ruled_then_aligned(path, boxed: bool = False, sparse: bool = False):
 
 def test_ruled_and_borderless_tables_on_one_page(pdf):
     ruled_then_aligned(pdf)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         found = document[0].find_tables()
         page = document[0].extract()
     assert [table.rows for table in found] == [
@@ -320,7 +320,7 @@ def test_ruled_and_borderless_tables_on_one_page(pdf):
 @pytest.mark.parametrize("kind", ["boxed", "sparse"])
 def test_drawings_and_loose_words_beside_a_ruled_table_stay_text(pdf, kind):
     ruled_then_aligned(pdf, **{kind: True})
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         found = document[0].find_tables()
         text = document[0].get_text()
     assert [table.rows[0] for table in found] == [("R00", "R01", "R02")]
@@ -351,7 +351,7 @@ def test_find_tables_tells_no_tables_from_tables_not_extracted(pdf, monkeypatch)
     for text, x, y in (("North", 60, 200), ("East", 160, 200), ("South", 60, 100), ("West", 160, 100)):
         document.drawString(x, y, text)
     document.save()
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         assert document[0].find_tables(strict=True) == ()
         rotated = document[1].find_tables()
         assert rotated[0].rows == (("North", "East"), ("South", "West"))
@@ -362,14 +362,14 @@ def test_find_tables_tells_no_tables_from_tables_not_extracted(pdf, monkeypatch)
             document[2].find_tables(strict=True)
     grid_page(pdf.with_name("grid.pdf"), 30)
     monkeypatch.setattr(tables, "MAX_RULE_CROSSINGS", 200)
-    with sailing_pdf.open(pdf.with_name("grid.pdf")) as document:
+    with pdfnora.open(pdf.with_name("grid.pdf")) as document:
         limited = document[0].find_tables()
         assert limited.warnings == ("vector_graphics_too_complex_for_tables",)
         assert "warnings=('vector_graphics_too_complex_for_tables',)" in repr(limited)
 
 
 def test_page_calls_share_work_in_any_order(pdf, monkeypatch):
-    from sailing_pdf import extraction
+    from pdfnora import extraction
     ruled_then_aligned(pdf)
     calls = {"glyphs": 0, "rules": 0}
     characters, rules = extraction._characters, extraction.ruling_edges
@@ -382,7 +382,7 @@ def test_page_calls_share_work_in_any_order(pdf, monkeypatch):
         calls["rules"] += 1
         return rules(*args)
 
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         fresh = {option: document[0].get_text(option)
                  for option in ("words", "text", "markdown", "blocks", "dict")}
         fresh_tables = document[0].find_tables()

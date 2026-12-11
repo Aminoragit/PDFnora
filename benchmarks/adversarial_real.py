@@ -28,13 +28,13 @@ def main():
     if args.case:
         if args.package_root:
             sys.path.insert(0, str(args.package_root.resolve()))
-        import sailing_pdf
+        import pdfnora
         case = next(c for c in manifest['cases'] if c['id'] == args.case)
-        settings = sailing_pdf.Settings(ocr=case['ocr'], ocr_languages=case['languages'])
-        with sailing_pdf.open(args.cache / manifest['sources'][case['source']]['filename'], settings=settings) as doc:
+        settings = pdfnora.Settings(ocr=case['ocr'], ocr_languages=case['languages'])
+        with pdfnora.open(args.cache / manifest['sources'][case['source']]['filename'], settings=settings) as doc:
             print(json.dumps(doc[case['page'] - 1].extract().to_dict(), ensure_ascii=True))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     from tools.real_document_examples import issue_checks, residual_checks, selected
     for source in manifest['sources'].values():
         if hashlib.sha256((args.cache / source['filename']).read_bytes()).hexdigest() != source['sha256']:
@@ -70,7 +70,7 @@ def main():
                   'Each case has a 30s/384MiB process-tree limit on Windows. No whole-document accuracy claim.',
         'sources': manifest['sources'], 'commands': commands, 'examples': examples,
         'source_sha256': {str(path.relative_to(package_root)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in sorted((package_root / 'sailing_pdf').glob('*')) if path.suffix in ('.py', '.c')},
+            for path in sorted((package_root / 'pdfnora').glob('*')) if path.suffix in ('.py', '.c')},
         'checks': checks, 'summary': {'cases': len(examples), 'reference_checks': len(booleans),
             'passed': sum(booleans.values()), 'failed': [key for key, value in booleans.items() if not value]},
     }

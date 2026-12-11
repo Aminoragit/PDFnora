@@ -7,7 +7,7 @@ kind = 'pixels'
     def test_second_export_reserves_shared_budget_before_decode(poster, tmp_path, monkeypatch, kind):
         page, reference = poster
         pixels = reference["size"][0] * reference["size"][1]
-        settings = sailing_pdf.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
+        settings = pdfnora.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
         assets = _assets(tmp_path, settings, max_pixels=pixels if kind == "pixels" else pixels*2,
                          max_images=1 if kind == "images" else 2)
         decode, calls = extraction._image_bitmap, []
@@ -24,13 +24,13 @@ kind = 'pixels'
 
 tests\test_shared_asset_budget.py:65: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\extraction.py:933: in _image_blocks
+pdfnora\extraction.py:933: in _image_blocks
     assets.reserve_pixels(target_pixels)
-sailing_pdf\extraction.py:604: in reserve_pixels
+pdfnora\extraction.py:604: in reserve_pixels
     self._budget.reserve("pixels", count)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;sailing_pdf._asset_budget.SharedAssetBudget object at 0x0000023153621A90&gt;
+self = &lt;pdfnora._asset_budget.SharedAssetBudget object at 0x0000023153621A90&gt;
 kind = 'pixels', count = 446216
 
     def reserve(self, kind, count):
@@ -54,7 +54,7 @@ kind = 'pixels', count = 446216
 &gt;                   raise ValueError("total_pixel_limit_exceeded" if kind == "pixels" else "image_limit_exceeded")
 E                   ValueError: total_pixel_limit_exceeded
 
-sailing_pdf\_asset_budget.py:57: ValueError</failure></testcase><testcase classname="tests.test_shared_asset_budget" name="test_second_export_reserves_shared_budget_before_decode[images]" time="0.095"><failure message="assert [578, 772] == [578, 771]&#10;  &#10;  At index 1 diff: 772 != 771&#10;  Use -v to get more diff">poster = (&lt;PdfPage 0x231537c3c50&gt;, {'size': [578, 771], 'pptx_pixels_equal': True, 'rgb_pixels_sha256': '97a7a1a72b290834f8fe10...c78926d0c3c0ad756ebd8bcc08076', 'png_sha256': '0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b', ...})
+pdfnora\_asset_budget.py:57: ValueError</failure></testcase><testcase classname="tests.test_shared_asset_budget" name="test_second_export_reserves_shared_budget_before_decode[images]" time="0.095"><failure message="assert [578, 772] == [578, 771]&#10;  &#10;  At index 1 diff: 772 != 771&#10;  Use -v to get more diff">poster = (&lt;PdfPage 0x231537c3c50&gt;, {'size': [578, 771], 'pptx_pixels_equal': True, 'rgb_pixels_sha256': '97a7a1a72b290834f8fe10...c78926d0c3c0ad756ebd8bcc08076', 'png_sha256': '0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b', ...})
 tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1307/test_second_export_reserves_sh1')
 monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000231523F2060&gt;
 kind = 'images'
@@ -63,7 +63,7 @@ kind = 'images'
     def test_second_export_reserves_shared_budget_before_decode(poster, tmp_path, monkeypatch, kind):
         page, reference = poster
         pixels = reference["size"][0] * reference["size"][1]
-        settings = sailing_pdf.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
+        settings = pdfnora.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
         assets = _assets(tmp_path, settings, max_pixels=pixels if kind == "pixels" else pixels*2,
                          max_images=1 if kind == "images" else 2)
         decode, calls = extraction._image_bitmap, []
@@ -98,7 +98,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000231537C5490&g
     def test_failed_decode_releases_reserved_pixels_for_other_worker(poster, tmp_path, monkeypatch):
         page, reference = poster
         pixels = reference["size"][0] * reference["size"][1]
-        settings = sailing_pdf.Settings(ocr="off", max_total_pixels=pixels, max_images=2)
+        settings = pdfnora.Settings(ocr="off", max_total_pixels=pixels, max_images=2)
         assets = _assets(tmp_path, settings, max_pixels=pixels, max_images=2)
         decode = extraction._image_bitmap
     
@@ -113,11 +113,11 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000231537C5490&g
 
 tests\test_shared_asset_budget.py:125: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\extraction.py:933: in _image_blocks
+pdfnora\extraction.py:933: in _image_blocks
     assets.reserve_pixels(target_pixels)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = &lt;sailing_pdf.extraction._Assets object at 0x000002315385E780&gt;
+self = &lt;pdfnora.extraction._Assets object at 0x000002315385E780&gt;
 count = 446216
 
     def reserve_pixels(self, count: int) -&gt; None:
@@ -127,4 +127,4 @@ count = 446216
 &gt;           raise ValueError("total_pixel_limit_exceeded")
 E           ValueError: total_pixel_limit_exceeded
 
-sailing_pdf\extraction.py:602: ValueError</failure></testcase></testsuite></testsuites>
+pdfnora\extraction.py:602: ValueError</failure></testcase></testsuite></testsuites>

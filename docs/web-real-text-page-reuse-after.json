@@ -5592,8 +5592,8 @@
   "memory_limit_mb": 512,
   "timeout_seconds": 20,
   "runtime_sha256": {
-    "sailing_pdf\\_native_text_clusters.py": "cfed91d77b2712318754f7a0eca32b5a449027a12ad2c0ee9003b4a3f54230b0",
-    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
-    "sailing_pdf\\paper_columnfix.py": "2c3d033aa9edf8a90d9d63e7430b46f9cf23808d872d8a137e64ed2245540c09"
+    "pdfnora\\_native_text_clusters.py": "cfed91d77b2712318754f7a0eca32b5a449027a12ad2c0ee9003b4a3f54230b0",
+    "pdfnora\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "pdfnora\\paper_columnfix.py": "2c3d033aa9edf8a90d9d63e7430b46f9cf23808d872d8a137e64ed2245540c09"
   }
 }

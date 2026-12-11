@@ -33,7 +33,7 @@ def paragraph_text(node):
 
 
 def main():
-    import sailing_pdf
+    import pdfnora
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache', type=Path, default=ROOT / '.venv/web-real-corpus')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'docs/web-real-corpus.json')
@@ -53,7 +53,7 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != source['sha256']:
             raise ValueError('source_hash_changed')
         started = time.perf_counter()
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr=case['ocr'], ocr_languages=(
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr=case['ocr'], ocr_languages=(
                 'kor+eng' if case['source'] in ('samsung-korean','kdi-outlook') else 'eng'))) as document:
             page = document[case['page'] - 1]
             result = page.extract()
@@ -112,7 +112,7 @@ def main():
                 warnings=list(result.diagnostics.warnings), text_chars=len(result.text)), ensure_ascii=True))
         return
     if args.manual:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
         cases = json.loads(args.references.read_text(encoding='utf-8'))['cases']
         reports = []
         for case in cases:
@@ -128,7 +128,7 @@ def main():
             reports.append(report)
             print(json.dumps(report,ensure_ascii=False),flush=True)
         hashes = {str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
-                  for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py','.c')}
+                  for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py','.c')}
         args.output.write_text(json.dumps(dict(method='Rendered real-page anchors and visible cell references; '
             'one bounded subprocess per selected original page; not complete-document accuracy.',
             cases=reports,source_sha256=hashes,
@@ -142,8 +142,8 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != sources[key]['sha256']:
             raise ValueError('source_hash_changed')
     shape_checks, table_checks = [], []
-    with zipfile.ZipFile(args.cache / 'tempo-paired.pptx') as archive, sailing_pdf.open(
-            args.cache / 'tempo-paired.pdf', settings=sailing_pdf.Settings(ocr=args.ocr,ocr_languages='eng')) as document:
+    with zipfile.ZipFile(args.cache / 'tempo-paired.pptx') as archive, pdfnora.open(
+            args.cache / 'tempo-paired.pdf', settings=pdfnora.Settings(ocr=args.ocr,ocr_languages='eng')) as document:
         for number in range(1, len(document) + 1):
             root = ET.fromstring(archive.read(f'ppt/slides/slide{number}.xml'))
             page = document[number - 1]
@@ -178,7 +178,7 @@ def main():
                     check['slide_title_outside_table'] = title in body and all(title not in normalized(table.content) for table in tables)
                 table_checks.append(check)
     hashes = {str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py','.c')}
+              for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py','.c')}
     report = dict(method=__doc__, ocr=args.ocr, source_sha256=hashes,
         input_sha256={key:sources[key]['sha256'] for key in ('tempo-paired-pdf','tempo-paired-pptx')},
         shapes=shape_checks, tables=table_checks,

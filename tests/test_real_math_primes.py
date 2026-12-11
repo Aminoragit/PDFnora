@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_math_encoding as mapping, _native_math_shapes as shapes
-from sailing_pdf import _ocr, _process, paper_columnfix as core
-from sailing_pdf import _native_math_structure as structure
+import pdfnora
+from pdfnora import _native_math_encoding as mapping, _native_math_shapes as shapes
+from pdfnora import _ocr, _process, paper_columnfix as core
+from pdfnora import _native_math_structure as structure
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +36,7 @@ def original():
 @pytest.fixture(scope="module")
 def borrowed(original):
     path, _before, source = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             textpage = page.get_textpage()
@@ -64,8 +64,8 @@ def test_original_math_primes_change_only_failed_zeros_without_ocr(
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
     ) as document:
         page = document[2]
         result = page.extract()
@@ -180,7 +180,7 @@ def test_original_digit_zero_ink_cannot_confirm_prime_encoding(monkeypatch, borr
     from contextlib import closing
     import math
     from PIL import Image
-    from sailing_pdf import _native_mapping
+    from pdfnora import _native_mapping
 
     textpage, source = borrowed
     monkeypatch.setattr(mapping, "_OVERLAY_CODES", frozenset())
@@ -229,7 +229,7 @@ def test_original_digit_zero_ink_cannot_confirm_prime_encoding(monkeypatch, borr
 def test_text_only_original_primes_use_current_owner_and_high_resolution(
     monkeypatch, original
 ):
-    from sailing_pdf.extraction import extract_page
+    from pdfnora.extraction import extract_page
 
     def forbidden(*_args, **_kwargs):
         raise AssertionError("text-only prime repair started OCR")
@@ -237,7 +237,7 @@ def test_text_only_original_primes_use_current_owner_and_high_resolution(
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
     path, _before, _raw = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         result = extract_page(document, 2, tables=False)
         assert result.text.count("′") == 3
         assert result.text.count("∑") == 3

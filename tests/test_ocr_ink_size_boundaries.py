@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from sailing_pdf import Box, Settings, Word
-from sailing_pdf._ocr_paragraphs import rejoin_ink_size_boundaries
-from sailing_pdf.paper_columnfix import paragraph_blocks
+from pdfnora import Box, Settings, Word
+from pdfnora._ocr_paragraphs import rejoin_ink_size_boundaries
+from pdfnora.paper_columnfix import paragraph_blocks
 from test_real_ocr_prose_headers import snapshot_lines
 
 

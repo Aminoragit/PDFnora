@@ -9,9 +9,9 @@ import time
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_paragraphs as paragraphs, _ocr, _process
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _native_paragraphs as paragraphs, _ocr, _process
+from pdfnora import paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,8 +94,8 @@ def test_original_korean_report_public_compound_repair(monkeypatch):
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
     started = time.perf_counter()
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="kor+eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="kor+eng")
     ) as document:
         page = document[112]
         result = page.extract()
@@ -121,7 +121,7 @@ def test_original_korean_report_public_compound_repair(monkeypatch):
         assert changed == [4]
         # A mid-Hangul lexical boundary without a connector remains unchanged.
         assert "가격 상승 세가" in result.text
-        if target := os.environ.get("SAILING_PDF_KOREAN_CONNECTOR_EVIDENCE"):
+        if target := os.environ.get("PDFNORA_KOREAN_CONNECTOR_EVIDENCE"):
             Path(target).write_text(
                 json.dumps(
                     dict(
@@ -151,7 +151,7 @@ def test_original_korean_native_analysis_repairs_the_same_connector():
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
     path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source"]["sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(112)
         try:
             result = core.analyze_page(page, 113, document.settings)

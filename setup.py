@@ -2,12 +2,12 @@
 """Build: the optional native layout core, and the bundled PDF engine where one exists.
 
 Without a C compiler the package installs as pure Python. The engine binary (PDFium with
-pdfium/sailing-text-extraction.patch) is not kept in the repository. A wheel gets it from
-SAILING_PDF_ENGINE_BINARY, a local engine build under build/pdfium (Windows x64), or a
+pdfium/pdfnora-text-extraction.patch) is not kept in the repository. A wheel gets it from
+PDFNORA_ENGINE_BINARY, a local engine build under build/pdfium (Windows x64), or a
 copy staged in the checkout; the checkout itself gets a staged copy for in-place use.
-The engine needs bindings generated for the same platform in sailing_pdf/_pdfium
+The engine needs bindings generated for the same platform in pdfnora/_pdfium
 (tools/vendor_pdfium.py). A wheel with the engine runs on it alone; anything built
-without it (the sdist included) depends on pypdfium2 instead (see sailing_pdf/_engine.py).
+without it (the sdist included) depends on pypdfium2 instead (see pdfnora/_engine.py).
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ from setuptools.command.bdist_wheel import bdist_wheel
 from setuptools.dist import Distribution
 
 ROOT = Path(__file__).resolve().parent
-ENGINE_DIR = Path("sailing_pdf", "_pdfium", "_raw")
-LOCAL_ENGINE = ROOT / "build" / "pdfium" / "chromium-8076-sailing-win-x64" / "pdfium.dll"
+ENGINE_DIR = Path("pdfnora", "_pdfium", "_raw")
+LOCAL_ENGINE = ROOT / "build" / "pdfium" / "chromium-8076-pdfnora-win-x64" / "pdfium.dll"
 BASE_REQUIREMENTS = ["Pillow>=10.0", "tesserocr==2.12.0"]
 FALLBACK_ENGINE = "pypdfium2>=5.0,<6"
 
@@ -41,8 +41,8 @@ def target_platform() -> str:
 
 
 def engine_name(system: str) -> str:
-    return {"windows": "sailing_pdfium.dll", "darwin": "libsailing_pdfium.dylib"}.get(
-        system, "libsailing_pdfium.so")
+    return {"windows": "pdfnora_pdfium.dll", "darwin": "libpdfnora_pdfium.dylib"}.get(
+        system, "libpdfnora_pdfium.so")
 
 
 def bindings_platform() -> str | None:
@@ -50,7 +50,7 @@ def bindings_platform() -> str | None:
     version = ROOT / ENGINE_DIR / "version.json"
     if not version.is_file():
         return None
-    return json.loads(version.read_text(encoding="utf-8")).get("sailing_platform")
+    return json.loads(version.read_text(encoding="utf-8")).get("pdfnora_platform")
 
 
 TARGET = target_platform()
@@ -61,10 +61,10 @@ BUILDING_SDIST = "sdist" in sys.argv
 def engine_source() -> Path | None:
     if BUILDING_SDIST:
         return None
-    given = os.environ.get("SAILING_PDF_ENGINE_BINARY")
+    given = os.environ.get("PDFNORA_ENGINE_BINARY")
     if given:
         if not Path(given).is_file():
-            raise SystemExit(f"SAILING_PDF_ENGINE_BINARY does not exist: {given}")
+            raise SystemExit(f"PDFNORA_ENGINE_BINARY does not exist: {given}")
         if bindings_platform() != TARGET:
             raise SystemExit(f"engine bindings are for {bindings_platform()}, not {TARGET}: "
                              "run tools/vendor_pdfium.py with this platform's pypdfium2 first")
@@ -126,7 +126,7 @@ flags = ["/fp:precise"] if sys.platform == "win32" else ["-ffp-contract=off", "-
 # serves CPython 3.10 and every later version. Free-threaded builds have no stable ABI.
 LIMITED_API = not sysconfig.get_config_var("Py_GIL_DISABLED")
 
-setup(ext_modules=[Extension("sailing_pdf._native", ["sailing_pdf/_native.c"],
+setup(ext_modules=[Extension("pdfnora._native", ["pdfnora/_native.c"],
                              extra_compile_args=flags, optional=True, py_limited_api=LIMITED_API,
                              define_macros=[("Py_LIMITED_API", "0x030A0000")] if LIMITED_API else [])],
       options={"bdist_wheel": {"py_limited_api": "cp310"}} if LIMITED_API else {},

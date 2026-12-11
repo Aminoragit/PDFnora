@@ -8,9 +8,9 @@ import json
 
 import pytest
 
-from sailing_pdf.paper_columnfix import Glyph
-from sailing_pdf._vertical_rule_tables import cell_groups
-from sailing_pdf.tables import TooComplex, cell_rows
+from pdfnora.paper_columnfix import Glyph
+from pdfnora._vertical_rule_tables import cell_groups
+from pdfnora.tables import TooComplex, cell_rows
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,8 +108,8 @@ def test_unmatched_physical_rules_do_not_sort_or_visit_glyphs(original):
 def test_original_public_matrix_matches_independent_cells_and_keeps_every_word(monkeypatch, first):
     import hashlib
     from collections import Counter
-    import sailing_pdf
-    from sailing_pdf import Settings, _ocr, _process
+    import pdfnora
+    from pdfnora import Settings, _ocr, _process
 
     manifest = json.loads((ROOT / "docs/web-real-cjk-corpus.json").read_text(encoding="utf-8"))
     source = next(s for s in manifest["sources"] if s["id"] == "jp-romanization")
@@ -123,7 +123,7 @@ def test_original_public_matrix_matches_independent_cells_and_keeps_every_word(m
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("native table started OCR")
     )
     monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
-    with sailing_pdf.open(path, settings=Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=Settings(ocr="off")) as document:
         page = document[2]
         if first == "tables":
             assert len(page.find_tables()) == 1

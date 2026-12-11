@@ -20,14 +20,14 @@
 **0.6.0** 使用以下单条命令安装，同时包含 OCR 引擎及韩语、英语数据，默认配置即可离线识别。
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
 
 自动安装支持 Windows x64、Linux x86_64/aarch64（glibc 2.27+）、macOS 15+（Intel/Apple 芯片），以 OCR 依赖的预编译 wheel 为准。Windows ARM64、32位及更旧系统不在自动安装支持范围内。下文 `0.3.4` 文件名与平台标签是旧发布版的示例。
 
 ### 发布版 wheel
 
-从 [GitHub Releases](https://github.com/sailingstone-io/sailing_pdf/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
+从 [GitHub Releases](https://github.com/Aminoragit/PDFnora/releases) 下载与平台对应的 wheel 并安装（SHA-256 见发布页）。wheel 不放在仓库中。
 
 | 平台 | 文件名中的标签 |
 | --- | --- |
@@ -41,12 +41,12 @@ python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@ma
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install pdfnora-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 ### 只下载需要的 wheel：`tools/install_wheel.py`
 
-读取所运行 Python 的版本、操作系统和 CPU（Linux 还有 glibc，macOS 还有系统版本），**只下载并安装匹配的那一个** wheel。它只用标准库，在什么都没装的 Python 上也能直接运行，并用 GitHub 给出的 SHA-256 校验下载文件。仓库是私有的，请把有读取权限的令牌放进环境变量 `GH_TOKEN`（令牌不会被打印，也不会转发给下载重定向到的存储服务器）。请用要安装 sailing_pdf 的 Python（例如虚拟环境中的 python）运行。
+读取所运行 Python 的版本、操作系统和 CPU（Linux 还有 glibc，macOS 还有系统版本），**只下载并安装匹配的那一个** wheel。它只用标准库，在什么都没装的 Python 上也能直接运行，并用 GitHub 给出的 SHA-256 校验下载文件。仓库是私有的，请把有读取权限的令牌放进环境变量 `GH_TOKEN`（令牌不会被打印，也不会转发给下载重定向到的存储服务器）。请用要安装 pdfnora 的 Python（例如虚拟环境中的 python）运行。
 
 ```bash
 python tools/install_wheel.py                          # 从最新发布版只下载并安装匹配的 wheel
@@ -61,11 +61,11 @@ python tools/install_wheel.py --show                   # 只打印此 Python 需
 
 ### 引擎
 
-当前依赖为 `Pillow>=10.0` 和 `tesserocr==2.12.0`。pip 安装包含 Tesseract、Leptonica 的 OCR wheel，sailing_pdf 自带韩语、英语模型，无需另行安装程序或下载数据。
+当前依赖为 `Pillow>=10.0` 和 `tesserocr==2.12.0`。pip 安装包含 Tesseract、Leptonica 的 OCR wheel，pdfnora 自带韩语、英语模型，无需另行安装程序或下载数据。
 
 - 没有内置引擎的安装（源码安装、其他平台）会把 `pypdfium2`（>=5.0,<6）作为依赖一并安装，并以其中的 PDFium 作为备用引擎。结果相同，只有纯文本提取更慢。
-- 当前引擎见 `sailing_pdf.engine_info()`（版本、引擎，以及是否使用内置引擎、原生核心和纯文本解析器）和结果中的 `engine_version`，可用 `SAILING_PDF_ENGINE=bundled|pypdfium2` 选择。
-- 有 C 编译器时，安装会同时构建可选的版面原生核心（`sailing_pdf._native`）；没有时运行结果相同的纯 Python 代码（可用 `SAILING_PDF_PURE_PYTHON=1` 强制）。
+- 当前引擎见 `pdfnora.engine_info()`（版本、引擎，以及是否使用内置引擎、原生核心和纯文本解析器）和结果中的 `engine_version`，可用 `PDFNORA_ENGINE=bundled|pypdfium2` 选择。
+- 有 C 编译器时，安装会同时构建可选的版面原生核心（`pdfnora._native`）；没有时运行结果相同的纯 Python 代码（可用 `PDFNORA_PURE_PYTHON=1` 强制）。
 
 引擎的构建、补丁以及内置引擎的 wheel 见 [pdfium/README.md](../pdfium/README.md)。
 
@@ -73,7 +73,7 @@ python tools/install_wheel.py --show                   # 只打印此 Python 需
 
 CPython 3.10–3.15 运行同一套代码和 API，无需按版本配置。发布版 wheel 每个平台只有一个 `cp310-abi3`（C 核心使用稳定 ABI），可安装到所有版本。
 
-- import 时选择引擎（内置引擎，没有则用 pypdfium2）并加载 C 核心；C 核心无法加载时，运行结果相同的纯 Python 代码。结果见 `sailing_pdf.engine_info()` 的 `engine`、`bundled_engine`、`text_only_parsing`、`native_core`。
+- import 时选择引擎（内置引擎，没有则用 pypdfium2）并加载 C 核心；C 核心无法加载时，运行结果相同的纯 Python 代码。结果见 `pdfnora.engine_info()` 的 `engine`、`bundled_engine`、`text_only_parsing`、`native_core`。
 - OCR 运行时在首次 OCR 时选择：在单独进程中使用 pip 安装的 tesserocr；无法加载时改用已安装的 `tesseract` 可执行文件，并记录 `ocr_runtime_fallback` 警告。`engine_info()` 不显示 OCR 运行时。
 - `ocr_noise_words_removed` 表示页面排除了经装饰条纹、字符形状或与原有文本遮罩的重叠判定为噪声的 OCR 词项。
 - free-threaded 构建（3.13t 及以后）不接受 abi3 wheel，也不加载 abi3 C 核心：从源码安装并使用 pypdfium2 引擎，由纯 Python 路径在关闭 GIL 的情况下给出相同结果。有编译器时，源码安装会为该构建编译 C 核心；结果相同，但导入时会重新启用 GIL（RuntimeWarning）。
@@ -91,7 +91,7 @@ python tools/check_python_versions.py --installed --python venv/bin/python   # �
 ## 导出结果
 
 ```python
-result = sailing_pdf.extract("document.pdf", "output", workers=8)
+result = pdfnora.extract("document.pdf", "output", workers=8)
 ```
 
 ```text
@@ -104,7 +104,7 @@ output/
 ```
 
 - `output` 必须是新目录或空目录（不存在的上级目录会自动创建），从不覆盖已有文件。相同图片在文档内只保存一次。
-- 除路径外也接受 `bytes` 和二进制流：`sailing_pdf.open(data)`、`sailing_pdf.open(stream=data, filetype="pdf")`、`sailing_pdf.extract(data)`。
+- 除路径外也接受 `bytes` 和二进制流：`pdfnora.open(data)`、`pdfnora.open(stream=data, filetype="pdf")`、`pdfnora.extract(data)`。
 - 传入 `document_files=False` 时不写 `document.json` 和 `document.md`，适用于直接使用返回结果、只需要图片文件的调用方（例如服务）。
 - 块的顺序与 `dpi` 无关，`dpi` 只改变像素坐标和页面图像尺寸。
 - `document.json` 按页依次写出，不在内存中构建整个 JSON（940 页文档写出 JSON 的峰值内存 69 MiB → 1 MiB，输出逐字节相同）。超过上限时立即停止并删除写了一半的文件。返回字符串的 `to_json()` 需要容纳整个字符串的内存。
@@ -151,9 +151,9 @@ for table in page.find_tables():
 
 ### PyMuPDF 对照表
 
-| PyMuPDF | sailing_pdf | 说明 |
+| PyMuPDF | pdfnora | 说明 |
 | --- | --- | --- |
-| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 只读 |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `pdfnora.open(path)` / `pdfnora.open(stream=data, filetype="pdf")` | 只读 |
 | `len(doc)`、`doc.page_count`、`doc[i]`、`doc.load_page(i)` | 相同 | 支持负索引 |
 | `doc.metadata`、`doc.get_toc()` | 相同 | 键名相同（无 `format`/`encryption`/`trapped`），目录为 `[level, title, page]` |
 | `page.get_text()` | 相同 | **按阅读顺序排序**，表格区域输出表格文本 |
@@ -163,7 +163,7 @@ for table in page.find_tables():
 | `page.get_pixmap(dpi=...)`、`pix.save()`、`pix.tobytes("png")` | 相同 | `save()` 不覆盖文件 |
 | `page.rect`、`page.rotation` | 相同 | `rect` 为 `Box(x0, y0, x1, y1)` |
 | 扫描 OCR | 默认内置韩语、英语 OCR | [OCR/THR/隔离指南](ocr-and-isolation.md) |
-| [`page.add_redact_annot(text=...)` 和 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`、`page.delete_text` | PyMuPDF 应用涂黑注释。sailing_pdf 编辑文本绘制操作符。 |
+| [`page.add_redact_annot(text=...)` 和 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`、`page.delete_text` | PyMuPDF 应用涂黑注释。pdfnora 编辑文本绘制操作符。 |
 | 表单填写、签名、其他格式 | 不支持 | |
 
 ### 坐标与编号
@@ -177,14 +177,14 @@ for table in page.find_tables():
 ## 命令行
 
 ```bash
-sailing-pdf document.pdf                         # Markdown 输出到 stdout
-sailing-pdf document.pdf --format text           # 纯文本
-sailing-pdf document.pdf --format json           # 结构化 JSON
-sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/图片
-sailing-pdf big.pdf -o output --workers 8        # 多进程处理
-sailing-pdf big.pdf --format text --no-tables --workers 8   # 最快的纯文本
-sailing-pdf protected.pdf --ask-password
-sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 在隔离进程树中把整个文档限制为 30 秒、1 GiB
+pdfnora document.pdf                         # Markdown 输出到 stdout
+pdfnora document.pdf --format text           # 纯文本
+pdfnora document.pdf --format json           # 结构化 JSON
+pdfnora document.pdf -o output --dpi 144     # Markdown + JSON + PNG/图片
+pdfnora big.pdf -o output --workers 8        # 多进程处理
+pdfnora big.pdf --format text --no-tables --workers 8   # 最快的纯文本
+pdfnora protected.pdf --ask-password
+pdfnora upload.pdf --timeout 30 --memory-mb 1024   # 在隔离进程树中把整个文档限制为 30 秒、1 GiB
 ```
 
 - 自动化场景可用 `--password-stdin` 读取一行 UTF-8 密码；密码不作为命令行参数。
@@ -197,12 +197,12 @@ sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 在隔离进程树中�
 
 ## 并发与 workers
 
-- 即使是不同文档，PDFium 也不是线程安全的。sailing_pdf 用进程级锁串行化所有 PDFium 调用，因此线程池（FastAPI 等）不会使其崩溃，但多线程不会提速。需要吞吐量时请用 `workers=N`。
+- 即使是不同文档，PDFium 也不是线程安全的。pdfnora 用进程级锁串行化所有 PDFium 调用，因此线程池（FastAPI 等）不会使其崩溃，但多线程不会提速。需要吞吐量时请用 `workers=N`。
 - 工作进程以普通 Python 子进程（而非 multiprocessing）启动，因此无需 `if __name__ == "__main__":` 保护；页数较少时会自动顺序处理以避免启动开销。
 - 同一进程中直接调用 pypdfium2 的代码不受此锁保护。
 - `workers` 为 2 及以上时，可用 `Settings(worker_timeout=秒)`（命令行：`--worker-timeout`）限制 worker 进程的总时间（默认不限时）：超时后停止 worker，删除本次调用创建的文件（包括 worker 已写出的文件），并抛出 `TimeoutError("worker_timeout")`。运行中被中断（Ctrl+C）时同样清理。它只计算 worker 阶段；需要整个文档的期限时请使用隔离方式。
 - worker 返回的结果合计不得超过 `max_json_bytes`，超过时停止 worker 并抛出 `output_limit_exceeded`。结果传输时约为其 JSON 大小的一半，因此 JSON 上限内的结果都能通过。
-- worker 的结果只还原为 sailing_pdf 的结果类型，因此即使 worker 中的解析器被攻破，也不能在调用进程中执行代码。
+- worker 的结果只还原为 pdfnora 的结果类型，因此即使 worker 中的解析器被攻破，也不能在调用进程中执行代码。
 
 ## 阅读顺序
 
@@ -272,8 +272,8 @@ sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 在隔离进程树中�
 - 表格检测每页限制为遍历页面/Form 对象 10 万个、嵌套深度 15、路径线段 25 万条、交点 10 万个、各阶段（交点检查、单元格搜索、字符分配）400 万步。文字、图像、空 Form 和空句柄均计入共享对象预算，在获取子对象前扣除。超限或对象数为负时丢弃部分线条，给出 `vector_graphics_too_complex_for_tables`（无框线表格为 `text_too_complex_for_tables`）警告，文字保留在正文中。部分原本的观测余量不代表对所有 PDF 的保证。
 
 ```python
-settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
-result = sailing_pdf.extract("document.pdf", settings=settings)
+settings = pdfnora.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
+result = pdfnora.extract("document.pdf", settings=settings)
 ```
 
 不可信 PDF 可使用 `extract(..., isolated=True)` / `extract_isolated()`（命令行：`--isolated`、`--timeout`、`--memory-mb`）：从打开 PDF 开始隔离，默认限制 60 秒、512 MiB，并终止子进程树。限制整个文档处理时间的设置只有这一方式的 `isolation_timeout`（`worker_timeout` 只限制 worker 阶段）。这不是操作系统权限沙箱（[详情](ocr-and-isolation.md)）。
@@ -284,29 +284,29 @@ result = sailing_pdf.extract("document.pdf", settings=settings)
 python -m pip install -e ".[test]"
 python setup.py build_ext --inplace   # 可选：原生核心（有引擎二进制时一并放置）
 python -m pytest
-SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 备用引擎路径
+PDFNORA_ENGINE=pypdfium2 python -m pytest   # 备用引擎路径
 python benchmarks/reading_order.py
 python benchmarks/tables.py                  # 表格检测、结构与单元格评测（--labels 文件夹：自己的文档）
 python benchmarks/conservation.py your.pdf   # 检查文字有无丢失或重复
 python tools/vendor_pdfium.py   # 重新生成引擎绑定（基于 pypdfium2 5.14.0）
 ```
 
-- 除现有合成 PDF 回归测试外，`tests/test_web_real.py` 会校验 SHA-256 并直接测试官方发布的未修改 PDF。运行 `python benchmarks/web_corpus.py --download` 准备原件缓存；缺少原件时跳过相应测试。新的真实文档精度和性能验证不生成 PDF 输入。韩文测试在 Windows 使用 Malgun Gothic，其他系统请设置 `SAILING_PDF_TEST_FONT`。
+- 除现有合成 PDF 回归测试外，`tests/test_web_real.py` 会校验 SHA-256 并直接测试官方发布的未修改 PDF。运行 `python benchmarks/web_corpus.py --download` 准备原件缓存；缺少原件时跳过相应测试。新的真实文档精度和性能验证不生成 PDF 输入。韩文测试在 Windows 使用 Malgun Gothic，其他系统请设置 `PDFNORA_TEST_FONT`。
 - `tests/test_native.py` 检查原生核心与纯 Python 的结果完全一致。
 - 使用上述命令在本地运行测试。GitHub Actions 仅手动运行，不在 push、PR 或定时计划时触发。需要各平台引擎和 wheel 时手动运行 `release.yml`；手动指定 `v*` 标签运行时附加到发布版。
 
 ## 许可
 
-**sailing_pdf 自有源代码以 Apache License 2.0 发布**（Copyright 2026 Aminoragit）。全文见 [LICENSE](../LICENSE)，来源见 [NOTICE](../NOTICE)，第三方组件见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。这不是法律意见，各种再分发形式的义务请自行确认。
+**pdfnora 自有源代码以 Apache License 2.0 发布**（Copyright 2026 Aminoragit）。全文见 [LICENSE](../LICENSE)，来源见 [NOTICE](../NOTICE)，第三方组件见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。这不是法律意见，各种再分发形式的义务请自行确认。
 
 **未来版本中自有代码的许可可能变更。** 变更会在相应版本中注明，不会追溯撤销已以 Apache-2.0 发布版本所授予的权利，且仅限于版权持有人有权重新许可的代码。外部贡献和第三方依赖保留各自的权利与许可。
 
 | 组件 | 作用 | 许可 |
 | --- | --- | --- |
-| sailing_pdf（含内部 paper_columnfix、tables） | API、布局、表格检测 | Apache-2.0 |
-| sailing 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](../pdfium/README.md) | 内置 PDF 引擎（`sailing_pdf/_pdfium`，发布版 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`sailing_pdf/_pdfium/licenses/pdfium`） |
-| 引擎绑定与辅助代码（取自 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)，仅更改包名） | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause（`sailing_pdf/_pdfium/licenses/pypdfium2`） |
+| pdfnora（含内部 paper_columnfix、tables） | API、布局、表格检测 | Apache-2.0 |
+| pdfnora 引擎：[PDFium](https://pdfium.googlesource.com/pdfium/) + [文本提取补丁](../pdfium/README.md) | 内置 PDF 引擎（`pdfnora/_pdfium`，发布版 wheel） | BSD-3-Clause 及其构建包含的第三方条款（`pdfnora/_pdfium/licenses/pdfium`） |
+| 引擎绑定与辅助代码（取自 [pypdfium2](https://github.com/pypdfium2-team/pypdfium2)，仅更改包名） | `pdfnora/_pdfium` | Apache-2.0 OR BSD-3-Clause（`pdfnora/_pdfium/licenses/pypdfium2`） |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 没有内置引擎时的备用引擎 | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 图像缓冲与编码 | MIT-CMU（HPND 系） |
 
-表格检测在 PDFium 上重新实现了 pdfplumber（MIT）记载的方法，pdfplumber 不是依赖（声明见 THIRD_PARTY_NOTICES.md）。以二进制、wheel、可执行文件或容器再分发时，请保留 LICENSE/NOTICE 以及 `sailing_pdf/_pdfium/licenses` 中的引擎声明。[pypdfium2 许可说明](https://github.com/pypdfium2-team/pypdfium2#licensing)
+表格检测在 PDFium 上重新实现了 pdfplumber（MIT）记载的方法，pdfplumber 不是依赖（声明见 THIRD_PARTY_NOTICES.md）。以二进制、wheel、可执行文件或容器再分发时，请保留 LICENSE/NOTICE 以及 `pdfnora/_pdfium/licenses` 中的引擎声明。[pypdfium2 许可说明](https://github.com/pypdfium2-team/pypdfium2#licensing)

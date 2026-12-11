@@ -12,9 +12,9 @@ from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Settings
-from sailing_pdf import _ocr, _ocr_runtime
+import pdfnora
+from pdfnora import Settings
+from pdfnora import _ocr, _ocr_runtime
 
 
 def scan_font(size):
@@ -43,7 +43,7 @@ def scanned(path, *, native=False, text="LOCAL OCR TEST 12345"):
 
 
 def executable():
-    return (os.environ.get("SAILING_PDF_TEST_TESSERACT") or shutil.which("tesseract")
+    return (os.environ.get("PDFNORA_TEST_TESSERACT") or shutil.which("tesseract")
             or ("C:/Program Files/Tesseract-OCR/tesseract.exe" if
                 os.path.isfile("C:/Program Files/Tesseract-OCR/tesseract.exe") else None)
             or ("auto" if importlib.util.find_spec("tesserocr") is not None else None))
@@ -53,11 +53,11 @@ def test_native_text_never_starts_ocr(pdf, monkeypatch):
     from builders import single_column
     single_column(pdf)
     monkeypatch.setattr(_ocr, "run_bounded", lambda *a, **k: pytest.fail("unexpected OCR"))
-    assert "Paragraph line" in sailing_pdf.extract(pdf, tables=False).text
+    assert "Paragraph line" in pdfnora.extract(pdf, tables=False).text
 
 
 def test_korean_syllable_fragments_use_geometry_for_spacing():
-    from sailing_pdf import Box, Word
+    from pdfnora import Box, Word
     words = [Word("문서", Box(0, 0, 20, 20)), Word("처", Box(30, 0, 40, 20)),
              Word("리", Box(42, 0, 52, 20)), Word("와", Box(54, 0, 64, 20)),
              Word("인식", Box(75, 0, 95, 20))]
@@ -66,7 +66,7 @@ def test_korean_syllable_fragments_use_geometry_for_spacing():
 
 def test_ocr_line_ids_do_not_merge_columns_or_break_sentences():
     from collections import Counter
-    from sailing_pdf import Box, Word
+    from pdfnora import Box, Word
 
     def words(text, x, y):
         return [Word(value, Box(x + i * 20, y, x + i * 20 + 17, y + 8))
@@ -85,7 +85,7 @@ def test_ocr_line_ids_do_not_merge_columns_or_break_sentences():
 
 
 def test_typewritten_double_spaces_do_not_become_false_columns():
-    from sailing_pdf import Box, Word
+    from pdfnora import Box, Word
     # Real NBS typewritten reports use large punctuation spaces but shallow ink
     # bounds. An inline list number must stay after the preceding clause.
     words = [Word("threefold:", Box(10, 10, 66, 18)),
@@ -120,12 +120,12 @@ def test_long_native_header_cannot_hide_a_scanned_body(pdf, nested):
         doc.drawImage(ImageReader(image), 0, 100, width=600, height=600)
     doc.save()
     image.close()
-    with sailing_pdf.open(pdf, settings=Settings(tesseract_command=command)) as document:
+    with pdfnora.open(pdf, settings=Settings(tesseract_command=command)) as document:
         page = document[0]
         result = page.extract()
         assert heading in result.text and "LOCAL OCR TEST 12345" in result.text
         assert "LOCAL" in {word[4] for word in page.get_text("words")}
-    assert "LOCAL OCR TEST 12345" in sailing_pdf.extract(pdf, tables=False,
+    assert "LOCAL OCR TEST 12345" in pdfnora.extract(pdf, tables=False,
         settings=Settings(tesseract_command=command)).text
 
 
@@ -138,15 +138,15 @@ def test_small_logo_does_not_reload_the_heavy_page_or_start_ocr(pdf, monkeypatch
         doc.drawString(40, 740 - row * 25, "Native body text must stay on the fast extraction path.")
     doc.save()
     logo.close()
-    original, loads = sailing_pdf.document.Document._load, []
+    original, loads = pdfnora.document.Document._load, []
 
     def recording(document, index, text_only=False):
         loads.append(text_only)
         return original(document, index, text_only)
 
-    monkeypatch.setattr(sailing_pdf.document.Document, "_load", recording)
+    monkeypatch.setattr(pdfnora.document.Document, "_load", recording)
     monkeypatch.setattr(_ocr, "run_bounded", lambda *a, **k: pytest.fail("unexpected OCR"))
-    assert "Native body text" in sailing_pdf.extract(pdf, tables=False).text
+    assert "Native body text" in pdfnora.extract(pdf, tables=False).text
     assert loads == [True]
 
 
@@ -181,7 +181,7 @@ def test_small_low_resolution_print_respects_pixel_budget_and_coordinates(pdf, m
                    b"5\t1\t1\t1\t60\t60\t30\t20\t95\tTest\n")
 
     monkeypatch.setattr(_ocr, "run_bounded", recognized)
-    page = sailing_pdf.extract(pdf, tables=False, settings=Settings(max_ocr_pixels=budget)).pages[0]
+    page = pdfnora.extract(pdf, tables=False, settings=Settings(max_ocr_pixels=budget)).pages[0]
     assert sizes == [(1200, 1600) if enlarged else (600, 800)]
     assert "ocr_low_resolution" in page.diagnostics.warnings
     assert ("ocr_upscaled" in page.diagnostics.warnings) is enlarged
@@ -190,13 +190,13 @@ def test_small_low_resolution_print_respects_pixel_budget_and_coordinates(pdf, m
 
 def test_missing_optional_engine_is_explicit(pdf):
     scanned(pdf)
-    settings = Settings(tesseract_command="sailing-pdf-missing-tesseract")
-    page = sailing_pdf.extract(pdf, settings=settings).pages[0]
+    settings = Settings(tesseract_command="pdfnora-missing-tesseract")
+    page = pdfnora.extract(pdf, settings=settings).pages[0]
     assert page.text == ""
     assert "ocr_unavailable" in page.diagnostics.warnings
     with pytest.raises(RuntimeError, match="^ocr_unavailable$"):
-        sailing_pdf.extract(pdf, settings=Settings(ocr="force", tesseract_command=settings.tesseract_command))
-    assert "ocr_unavailable" not in sailing_pdf.extract(pdf, settings=Settings(ocr="off")).pages[0].diagnostics.warnings
+        pdfnora.extract(pdf, settings=Settings(ocr="force", tesseract_command=settings.tesseract_command))
+    assert "ocr_unavailable" not in pdfnora.extract(pdf, settings=Settings(ocr="off")).pages[0].diagnostics.warnings
 
 
 def test_timeout_is_reported_and_native_text_preserved(pdf, monkeypatch):
@@ -207,7 +207,7 @@ def test_timeout_is_reported_and_native_text_preserved(pdf, monkeypatch):
         raise TimeoutError("process_timeout")
 
     monkeypatch.setattr(_ocr, "run_bounded", timeout)
-    page = sailing_pdf.extract(pdf).pages[0]
+    page = pdfnora.extract(pdf).pages[0]
     assert page.text == "Native heading"
     assert "ocr_timeout" in page.diagnostics.warnings
 
@@ -216,7 +216,7 @@ def test_ocr_pixel_budget_is_checked_before_rendering(pdf, monkeypatch):
     scanned(pdf)
     monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: "tesseract")
     monkeypatch.setattr(_ocr, "run_bounded", lambda *a, **k: pytest.fail("unexpected OCR"))
-    page = sailing_pdf.extract(pdf, settings=Settings(max_ocr_pixels=10)).pages[0]
+    page = pdfnora.extract(pdf, settings=Settings(max_ocr_pixels=10)).pages[0]
     assert "ocr_pixel_limit_exceeded" in page.diagnostics.warnings
 
 
@@ -233,7 +233,7 @@ def test_real_scan_text_words_cache_and_dpi(pdf, monkeypatch, native):
         return original(*args, **kwargs)
 
     monkeypatch.setattr(_ocr, "run_bounded", recording)
-    with sailing_pdf.open(pdf, settings=Settings(tesseract_command=command)) as doc:
+    with pdfnora.open(pdf, settings=Settings(tesseract_command=command)) as doc:
         page = doc[0]
         first = page.extract()
         second = page.extract(dpi=144)
@@ -255,20 +255,20 @@ def test_blank_page_does_not_require_ocr(pdf, monkeypatch):
     doc.showPage()
     doc.save()
     monkeypatch.setattr(_ocr_runtime.shutil, "which", lambda _: pytest.fail("unexpected OCR probe"))
-    page = sailing_pdf.extract(pdf, tables=False).pages[0]
+    page = pdfnora.extract(pdf, tables=False).pages[0]
     assert page.text == "" and page.diagnostics.warnings == ("no_text_layer",)
 
 
 def test_real_korean_scan(pdf):
     command = executable()
-    data = os.environ.get("SAILING_PDF_TEST_TESSDATA")
-    font = Path(os.environ.get("SAILING_PDF_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
+    data = os.environ.get("PDFNORA_TEST_TESSDATA")
+    font = Path(os.environ.get("PDFNORA_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
                               else "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
     if not command or not data or not font.is_file():
-        pytest.skip("Korean OCR requires SAILING_PDF_TEST_TESSDATA and a Korean test font")
+        pytest.skip("Korean OCR requires PDFNORA_TEST_TESSDATA and a Korean test font")
     from benchmarks.resilience import KOREAN, _cer, _scan
     _scan(pdf, KOREAN, font)
-    result = sailing_pdf.extract(pdf, settings=Settings(tesseract_command=command,
+    result = pdfnora.extract(pdf, settings=Settings(tesseract_command=command,
         tessdata_dir=data, ocr_languages="kor+eng"))
     assert _cer(KOREAN, result.text) <= 0.10
 
@@ -276,11 +276,11 @@ def test_real_korean_scan(pdf):
 def test_real_korean_two_columns_do_not_use_vertical_fragment_segmentation(pdf):
     import re
     command = executable()
-    data = os.environ.get("SAILING_PDF_TEST_TESSDATA")
-    font_path = Path(os.environ.get("SAILING_PDF_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
+    data = os.environ.get("PDFNORA_TEST_TESSDATA")
+    font_path = Path(os.environ.get("PDFNORA_TEST_FONT", "C:/Windows/Fonts/malgun.ttf" if os.name == "nt"
                                    else "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
     if not command or not data or not font_path.is_file():
-        pytest.skip("Korean OCR requires SAILING_PDF_TEST_TESSDATA and a Korean test font")
+        pytest.skip("Korean OCR requires PDFNORA_TEST_TESSDATA and a Korean test font")
     template = "Item {}. 문서의 순서와 내용을 확인합니다."
     with Image.new("L", (1800, 2400), 255) as image:
         draw = ImageDraw.Draw(image)
@@ -292,7 +292,7 @@ def test_real_korean_two_columns_do_not_use_vertical_fragment_segmentation(pdf):
         doc = canvas.Canvas(str(pdf), pagesize=(600, 800))
         doc.drawImage(ImageReader(image), 0, 0, width=600, height=800)
         doc.save()
-    result = sailing_pdf.extract(pdf, tables=False, settings=Settings(tesseract_command=command,
+    result = pdfnora.extract(pdf, tables=False, settings=Settings(tesseract_command=command,
         tessdata_dir=data, ocr_languages="kor+eng"))
     assert [int(value) for value in re.findall(r"Item\s+(\d{3})[.,]", result.text)] == list(range(701, 733))
     from benchmarks.resilience import _cer
@@ -316,7 +316,7 @@ def test_real_scan_columns_use_thr_and_preserve_all_lines(pdf):
     pdf_doc.drawImage(ImageReader(image), 0, 0, width=600, height=800)
     pdf_doc.save()
     image.close()
-    page = sailing_pdf.extract(pdf, tables=False, settings=Settings(tesseract_command=command)).pages[0]
+    page = pdfnora.extract(pdf, tables=False, settings=Settings(tesseract_command=command)).pages[0]
     assert [int(value) for value in re.findall(r"Article\s+(\d+)\.", page.text)] == [
         *range(101, 109), *range(201, 209)]
     assert page.diagnostics.reading_order_strategy == "thr-hierarchical-1"
@@ -342,7 +342,7 @@ def test_cached_ocr_keeps_native_table_words(pdf):
             doc.drawString(50 + col * 140, 100 + row * 40, f"V{row}{col}")
     doc.save()
     image.close()
-    with sailing_pdf.open(pdf, settings=Settings(tesseract_command=command)) as document:
+    with pdfnora.open(pdf, settings=Settings(tesseract_command=command)) as document:
         page = document[0]
         result = page.extract()
         assert any(b.type == "table" for b in result.blocks)

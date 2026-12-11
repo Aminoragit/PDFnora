@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 def hashes():
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+            for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
 
 
 def pixels(page):
@@ -30,9 +30,9 @@ def pixels(page):
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _native_visibility as visibility, _process
-    from sailing_pdf.paper_columnfix import _characters, apply_rect, visible_matrix, Box
+    import pdfnora
+    from pdfnora import _native_visibility as visibility, _process
+    from pdfnora.paper_columnfix import _characters, apply_rect, visible_matrix, Box
     _process.child_limits(512, 55)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -44,7 +44,7 @@ def evaluate(job):
     def no_ocr(*args, **kwargs):
         raise RuntimeError('visibility_started_ocr')
     _process.run_bounded = no_ocr
-    settings = sailing_pdf.Settings(ocr='off')
+    settings = pdfnora.Settings(ocr='off')
     started = time.perf_counter()
     frames = []
     crop = visibility._Renders.crop
@@ -56,7 +56,7 @@ def evaluate(job):
                 size=list(result[0].size), sha256=hashlib.sha256(result[0].tobytes()).hexdigest()))
         return result
     visibility._Renders.crop = traced_crop
-    with sailing_pdf.open(path, settings=settings) as document:
+    with pdfnora.open(path, settings=settings) as document:
         page = document._load(job['page'] - 1)
         textpage = None
         try:
@@ -118,7 +118,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = {s['id']: s for s in json.loads((ROOT / 'docs/web-real-corpus.json').read_text())['sources']}
     runtime, reports = hashes(), []
     for source, number in [('nasa-geos', 8), ('nasa-geos', 9), ('tempo-paired-pdf', 21), ('ipcc-synthesis', 1)]:

@@ -4,8 +4,8 @@
   "page": 41,
   "input_sha256": "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41",
   "runtime_sha256": {
-    "sailing_pdf/_ocr.py": "c44be009d95d1172c971873e794870d5f800d1fee9c37d84453e48e67df6e8a3",
-    "sailing_pdf/_ocr_paragraphs.py": "2b04e6046f8d49357bdc1388bb5e03ba09d0fd9890382915c8e4b73433945a2b"
+    "pdfnora/_ocr.py": "c44be009d95d1172c971873e794870d5f800d1fee9c37d84453e48e67df6e8a3",
+    "pdfnora/_ocr_paragraphs.py": "2b04e6046f8d49357bdc1388bb5e03ba09d0fd9890382915c8e4b73433945a2b"
   },
   "pytest_execution_counts": {
     "web-real-ocr-ink-size-before.xml": 1,

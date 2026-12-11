@@ -2,8 +2,8 @@
 monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000273AB025A70&gt;
 
     def test_warm_cache_cannot_change_page_identity_or_document_settings(source, monkeypatch):
-        settings = sailing_pdf.Settings(ocr="off")
-        with sailing_pdf.open(source, settings=settings) as document:
+        settings = pdfnora.Settings(ocr="off")
+        with pdfnora.open(source, settings=settings) as document:
             page = document[22]
             first = page.extract()
     

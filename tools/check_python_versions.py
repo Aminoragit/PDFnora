@@ -1,23 +1,23 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Check that sailing_pdf behaves the same on every CPython it supports (3.10-3.15).
+"""Check that pdfnora behaves the same on every CPython it supports (3.10-3.15).
 
 Each interpreter runs this file again as a child process (``--child``), once per mode:
 
 * ``native``: the package as it configures itself (bundled engine, C layout core);
-* ``pure``: ``SAILING_PDF_PURE_PYTHON=1``, the pure-Python layout core;
-* ``pypdfium2``: ``SAILING_PDF_ENGINE=pypdfium2``, the fallback engine (skipped when
+* ``pure``: ``PDFNORA_PURE_PYTHON=1``, the pure-Python layout core;
+* ``pypdfium2``: ``PDFNORA_ENGINE=pypdfium2``, the fallback engine (skipped when
   pypdfium2 is not installed for that interpreter).
 
 A child reports its interpreter (version, free-threading, Unicode database, Pillow,
 tesserocr and pypdfium2 versions, whether the tesserocr OCR runtime loads),
-``sailing_pdf.engine_info()`` and the native module it loaded (file name and SHA-256).
+``pdfnora.engine_info()`` and the native module it loaded (file name and SHA-256).
 It extracts a synthetic document built here without any dependency (a title, two text
 columns and a ruled table per page) and every ``--pdf``: ``Page.extract().to_dict()``,
 ``get_text("words")`` and ``find_tables()`` per page, as canonical JSON (sorted keys,
 UTF-8). It also checks that ``extract(workers=2)`` gives the same result as ``workers=1``
-on a 32-page synthetic document, and reports any warning raised from sailing_pdf's own
+on a 32-page synthetic document, and reports any warning raised from pdfnora's own
 code (a DeprecationWarning there names an API a later Python may remove). The
-native-mode child first compiles every ``.py`` file of the checkout (sailing_pdf/,
+native-mode child first compiles every ``.py`` file of the checkout (pdfnora/,
 tests/, tools/, benchmarks/) with its interpreter and reports syntax errors and
 compile-time warnings.
 
@@ -58,9 +58,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ("sailing_pdf", "tests", "tools", "benchmarks")
-MODES = {"native": {}, "pure": {"SAILING_PDF_PURE_PYTHON": "1"},
-         "pypdfium2": {"SAILING_PDF_ENGINE": "pypdfium2"}}
+SOURCE_DIRS = ("pdfnora", "tests", "tools", "benchmarks")
+MODES = {"native": {}, "pure": {"PDFNORA_PURE_PYTHON": "1"},
+         "pypdfium2": {"PDFNORA_ENGINE": "pypdfium2"}}
 OCR_MODES = ("off", "auto", "force")
 PAGES = re.compile(r"all|\d+(-\d+)?(,\d+(-\d+)?)*")
 SUPPORTED = range(10, 16)  # CPython 3.10 ... 3.15
@@ -161,7 +161,7 @@ def _interpreter() -> dict:
             return None
 
     gil = getattr(sys, "_is_gil_enabled", None)
-    # The OCR runtime runs in its own process (sailing_pdf._tesseract); load it the same way.
+    # The OCR runtime runs in its own process (pdfnora._tesseract); load it the same way.
     probe = subprocess.run([sys.executable, "-c", "import tesserocr"], capture_output=True,
                            encoding="utf-8", errors="replace", check=False,
                            env=dict(os.environ, PYTHONIOENCODING="utf-8"))
@@ -185,13 +185,13 @@ def _page_record(page) -> dict:
             "tables": [asdict(table) for table in tables], "table_warnings": list(tables.warnings)}
 
 
-def _document(sailing_pdf, spec: dict, dump: Path | None, tesseract: str) -> dict:
+def _document(pdfnora, spec: dict, dump: Path | None, tesseract: str) -> dict:
     source = synthetic_pdf(spec["synthetic"]) if spec.get("synthetic") else spec["path"]
     # A generous OCR deadline: a loaded machine must not turn into a different result.
-    settings = sailing_pdf.Settings(ocr=spec["ocr"], ocr_timeout=600.0, tesseract_command=tesseract)
+    settings = pdfnora.Settings(ocr=spec["ocr"], ocr_timeout=600.0, tesseract_command=tesseract)
     started = time.perf_counter()
     records = []
-    with sailing_pdf.open(source, settings=settings) as document:
+    with pdfnora.open(source, settings=settings) as document:
         indices = spec["pages"] if spec["pages"] is not None else range(len(document))
         for index in indices:
             records.append([index, _page_record(document[index])])
@@ -204,11 +204,11 @@ def _document(sailing_pdf, spec: dict, dump: Path | None, tesseract: str) -> dic
                       for index, record in records}}
 
 
-def _workers(sailing_pdf) -> dict:
+def _workers(pdfnora) -> dict:
     data = synthetic_pdf(32)  # 16 pages per worker are needed for a second worker
     started = time.perf_counter()
-    one = canonical(sailing_pdf.extract(data, workers=1).to_dict())
-    two = canonical(sailing_pdf.extract(data, workers=2).to_dict())
+    one = canonical(pdfnora.extract(data, workers=1).to_dict())
+    two = canonical(pdfnora.extract(data, workers=2).to_dict())
     return {"equal": one == two, "sha256": hashlib.sha256(one).hexdigest(),
             "seconds": round(time.perf_counter() - started, 2)}
 
@@ -229,7 +229,7 @@ def child() -> None:
             report["skipped"] = "pypdfium2 is not installed"
             sys.stdout.write(json.dumps(report))
             return
-    # Every warning is recorded; those raised from sailing_pdf's own code are reported
+    # Every warning is recorded; those raised from pdfnora's own code are reported
     # (a DeprecationWarning there is an API a later Python version may remove).
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -244,14 +244,14 @@ def child() -> None:
 
 def _child_checks(job: dict, report: dict) -> None:
     try:
-        import sailing_pdf
-        from sailing_pdf import paper_columnfix
+        import pdfnora
+        from pdfnora import paper_columnfix
     except Exception as error:  # an unsupported interpreter reports instead of crashing
-        report["errors"].append(f"import sailing_pdf: {type(error).__name__}: {error}")
+        report["errors"].append(f"import pdfnora: {type(error).__name__}: {error}")
         return
     native = paper_columnfix._native
-    report["package"] = os.path.normcase(os.path.abspath(os.path.dirname(sailing_pdf.__file__)))
-    report["engine_info"] = sailing_pdf.engine_info()
+    report["package"] = os.path.normcase(os.path.abspath(os.path.dirname(pdfnora.__file__)))
+    report["engine_info"] = pdfnora.engine_info()
     gil = getattr(sys, "_is_gil_enabled", None)  # a free-threaded build may turn it back on
     report["gil_after_import"] = gil() if gil else True
     report["native_module"] = None if native is None else {
@@ -261,12 +261,12 @@ def _child_checks(job: dict, report: dict) -> None:
     report["documents"] = {}
     for spec in job["documents"]:
         try:
-            report["documents"][spec["name"]] = _document(sailing_pdf, spec, dump, job["tesseract"])
+            report["documents"][spec["name"]] = _document(pdfnora, spec, dump, job["tesseract"])
         except Exception as error:
             report["errors"].append(f"{spec['name']}: {type(error).__name__}: {error}")
     if job["workers"]:
         try:
-            report["workers"] = _workers(sailing_pdf)
+            report["workers"] = _workers(pdfnora)
         except Exception as error:
             report["errors"].append(f"workers: {type(error).__name__}: {error}")
 
@@ -335,7 +335,7 @@ def probe(python: str) -> dict | None:
 
 def run_child(target: dict, mode: str, job: dict, timeout: float) -> dict:
     env = {key: value for key, value in os.environ.items()
-           if key not in ("SAILING_PDF_PURE_PYTHON", "SAILING_PDF_ENGINE", "PYTHONPATH")}
+           if key not in ("PDFNORA_PURE_PYTHON", "PDFNORA_ENGINE", "PYTHONPATH")}
     env.update(MODES[mode], PYTHONIOENCODING="utf-8")
     job = dict(job, mode=mode, compile=job["compile"] if mode == "native" else [],
                dump=str(Path(job["dump"], target["label"], mode)) if job["dump"] else None)
@@ -486,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {mode}: {error}")
             for warning in reports[target["label"], mode].get("warnings", []):
                 ok = False
-                print(f"  {mode}: warning from sailing_pdf: {warning}")
+                print(f"  {mode}: warning from pdfnora: {warning}")
         if built:
             for problem in built["errors"] + built["warnings"]:
                 ok = False
@@ -495,7 +495,7 @@ def main(argv: list[str] | None = None) -> int:
         pure = reports[target["label"], "pure"].get("engine_info")
         if pure is not None and pure.get("native_core") is not False:
             ok = False
-            print("  pure: SAILING_PDF_PURE_PYTHON=1 did not switch the native core off")
+            print("  pure: PDFNORA_PURE_PYTHON=1 did not switch the native core off")
     print("\ninterpreters:")
     for target in targets:
         interpreter = reports[target["label"], "native"].get("interpreter", {})
@@ -505,7 +505,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {'':8} OCR runtime: {interpreter['ocr_runtime']} "
                   "(OCR pages use the external tesseract fallback)")
         if interpreter.get("free_threaded") and reports[target["label"], "native"].get("gil_after_import"):
-            print(f"  {'':8} free-threaded build: importing sailing_pdf turned the GIL on "
+            print(f"  {'':8} free-threaded build: importing pdfnora turned the GIL on "
                   "(the native core does not declare Py_mod_gil)")
     lines, same = compare(targets, reports, [spec["name"] for spec in documents], run_modes,
                           workers=not args.skip_workers)

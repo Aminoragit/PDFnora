@@ -9,16 +9,16 @@ import time
 from PIL import Image, ImageOps
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _ocr_refine, _ocr_regions
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _ocr_refine, _ocr_regions
+from pdfnora import paper_columnfix as core
 from test_web_real import real_pdf
 
 
 @pytest.fixture(scope="module")
 def published_line():
-    settings = sailing_pdf.Settings(ocr="off", ocr_languages="eng")
-    with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off", ocr_languages="eng")
+    with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
         page = document._load(16)
         try:
             result = core.analyze_page(page, 17, settings)
@@ -87,7 +87,7 @@ def test_retry_closes_temporaries_before_recognition(monkeypatch, published_line
 
     lines = [line]
     usage = {}
-    settings = sailing_pdf.Settings(ocr_languages="eng", ocr_dpi=300)
+    settings = pdfnora.Settings(ocr_languages="eng", ocr_dpi=300)
     kwargs = dict(run=recognize, settings=settings, env={}, deadline=time.monotonic() + 10)
     command = ["unused-ocr", "--psm", "6"]
     if path == "words":
@@ -118,7 +118,7 @@ def test_retry_closes_temporaries_before_recognition(monkeypatch, published_line
 
 
 def test_released_region_frames_still_reduce_context_budget(monkeypatch, published_line):
-    from sailing_pdf.paper_columnfix import Word
+    from pdfnora.paper_columnfix import Word
 
     image, line, target, dimensions = published_line
     frames = []
@@ -135,7 +135,7 @@ def test_released_region_frames_still_reduce_context_budget(monkeypatch, publish
     proposal = Word("OpFcar", target.bbox)
     proposal.__dict__["confidence"] = 90
     monkeypatch.setattr(_ocr_regions, "_frame_words", lambda *_args: {0: [proposal], 1: [proposal]})
-    settings = sailing_pdf.Settings(ocr_languages="eng", ocr_dpi=300)
+    settings = pdfnora.Settings(ocr_languages="eng", ocr_dpi=300)
     transferred = []
 
     def context(_image, _lines, proposals, _dimensions, _command, **kwargs):

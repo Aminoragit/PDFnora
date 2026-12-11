@@ -22,9 +22,9 @@ def digest(value):
 
 def main():
     import psutil
-    import sailing_pdf
-    from sailing_pdf import tables
-    from sailing_pdf.paper_columnfix import visible_matrix
+    import pdfnora
+    from pdfnora import tables
+    from pdfnora.paper_columnfix import visible_matrix
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -38,7 +38,7 @@ def main():
         info = sources[source]
         path = ROOT / '.venv/web-real-corpus' / info['filename']
         assert hashlib.sha256(path.read_bytes()).hexdigest() == info['sha256']
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
             page = document._load(number - 1)
             try:
                 started = time.perf_counter()
@@ -67,7 +67,7 @@ def main():
         print(json.dumps(dict(source=source, page=number, rules=[len(native[0]), len(native[1])],
                               over_budget=native[2])), flush=True)
     runtime = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-               for p in (ROOT / 'sailing_pdf').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
+               for p in (ROOT / 'pdfnora').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
     args.output.write_text(json.dumps(dict(method=__doc__, limits=dict(cpu_affinity=1), cases=reports,
         source_sha256=runtime, note='Six selected originals only. Two rule-reader calls plus one public extraction per page; not whole-document timing or peak memory evidence.'),
         ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

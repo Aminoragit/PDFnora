@@ -31,19 +31,19 @@ def run(command, *, env=None, timeout=120):
 
 
 def prepare(source, work):
-    if (work / "project").exists() or (work / "site/sailing_pdf").exists():
+    if (work / "project").exists() or (work / "site/pdfnora").exists():
         raise RuntimeError("probe_preparation_destination_already_exists")
     project = work / "project"
     project.mkdir()
     for name in ("setup.py", "pyproject.toml", "README.md", "MANIFEST.in", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
         shutil.copyfile(source / name, project / name)
-    shutil.copytree(source / "sailing_pdf", project / "sailing_pdf",
+    shutil.copytree(source / "pdfnora", project / "pdfnora",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyd", "*.dll", "*.so", "*.dylib"))
     run([sys.executable, "-m", "pip", "install", "--no-cache-dir", "--only-binary=:all:",
          "--target", str(work / "site"), "Pillow==12.3.0", "pypdfium2==5.14.0", "tesserocr==2.12.0"])
     run([sys.executable, "-m", "pip", "wheel", "--no-cache-dir", "--no-deps",
          "--wheel-dir", str(work / "wheels"), str(project)])
-    wheels = list((work / "wheels").glob("sailing_pdf-*.whl"))
+    wheels = list((work / "wheels").glob("pdfnora-*.whl"))
     if len(wheels) != 1:
         raise RuntimeError("probe_wheel_count_invalid")
     run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
@@ -63,17 +63,17 @@ def probe(source, work):
     site = work / "site"
     sys.path.insert(0, str(site))
     os.environ["PYTHONPATH"] = str(site)
-    import sailing_pdf
-    from sailing_pdf import _ocr, _ocr_runtime
+    import pdfnora
+    from pdfnora import _ocr, _ocr_runtime
     from importlib.metadata import version
 
-    assert Path(sailing_pdf.__file__).is_relative_to(site)
+    assert Path(pdfnora.__file__).is_relative_to(site)
     assert not shutil.which("tesseract"), "probe must not fall back to a system executable"
     model_dir = Path(_ocr_runtime.TESSDATA)
     models = {name: dict(bytes=(model_dir / (name + ".traineddata")).stat().st_size,
                         sha256=digest(model_dir / (name + ".traineddata"))) for name in ("eng", "kor")}
     assert models["eng"]["sha256"] == "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
-    assert all(models[name]["sha256"] == digest(source / "sailing_pdf/tessdata" / (name + ".traineddata")) for name in models)
+    assert all(models[name]["sha256"] == digest(source / "pdfnora/tessdata" / (name + ".traineddata")) for name in models)
     cases = [("nist-handbook.pdf", 41, "eng", "journals"),
              ("kdi-outlook.pdf", 113, "kor+eng", "소비자물가")]
     korean_source = json.loads((source / "docs/web-real-korean-list-before.json").read_text(encoding="utf-8"))["source"]
@@ -95,7 +95,7 @@ def probe(source, work):
             with Image.open(io.BytesIO(payload)) as frames:
                 count = frames.n_frames
             assert not calls and count == 1, "one model frame per selected language case"
-            assert command[:2] == [sys.executable, str(site / "sailing_pdf/_tesseract.py")]
+            assert command[:2] == [sys.executable, str(site / "pdfnora/_tesseract.py")]
             started = time.perf_counter()
             code, output = actual_run(command, payload, **kwargs)
             calls.append(dict(command=command, frames=count, code=code,
@@ -105,7 +105,7 @@ def probe(source, work):
 
         _ocr.run_bounded = recognize
         started = time.perf_counter()
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+        with pdfnora.open(path, settings=pdfnora.Settings(
             ocr="force", ocr_languages=language, ocr_refine=False, ocr_timeout=15,
         )) as document:
             result = document[page_number - 1].extract()
@@ -118,9 +118,9 @@ def probe(source, work):
                             source_dpi=None, expected_word=expected_word))
         (work / "probe-partial.json").write_text(json.dumps(reports, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     evidence = dict(method="Clean installed current-source wheel in Linux x64 container; native tesserocr only, no external executable; network disabled by container invocation; one selected actual page/frame per language case.",
-                    python=sys.version, platform=sys.platform, package_path=str(sailing_pdf.__file__),
+                    python=sys.version, platform=sys.platform, package_path=str(pdfnora.__file__),
                     cpu_affinity_count=len(os.sched_getaffinity(0)),
-                    engine_info=sailing_pdf.engine_info(), models=models,
+                    engine_info=pdfnora.engine_info(), models=models,
                     dependencies={name: version(name) for name in ("Pillow", "pypdfium2", "tesserocr")},
                     cases=reports, actual_ocr_calls=2, actual_ocr_frames=2,
                     whole_document_accuracy_proven=False)
@@ -133,13 +133,13 @@ def contracts(source, work):
     site = work / "site"
     sys.path.insert(0, str(site))
     os.environ["PYTHONPATH"] = str(site)
-    import sailing_pdf
-    from sailing_pdf._process import run_bounded
+    import pdfnora
+    from pdfnora._process import run_bounded
 
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
-    assert Path(sailing_pdf.__file__).is_relative_to(site)
+    assert Path(pdfnora.__file__).is_relative_to(site)
     evidence = dict(method="Selected Linux installed-wheel native/isolated API and process-boundary controls. No new OCR. Not a complete OS/ABI matrix.",
-                    engine_info=sailing_pdf.engine_info(), cpu_affinity_count=1, cases=[])
+                    engine_info=pdfnora.engine_info(), cpu_affinity_count=1, cases=[])
 
     def record(name, **data):
         evidence["cases"].append(dict(name=name, passed=True, **data))
@@ -149,7 +149,7 @@ def contracts(source, work):
     origin = json.loads((source / "docs/web-real-korean-list-before.json").read_text(encoding="utf-8"))["source"]
     path = source / ".venv/web-real-corpus" / origin["filename"]
     assert digest(path) == origin["sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[112]
         result = page.extract()
         assert result.text == reference["text"]
@@ -160,9 +160,9 @@ def contracts(source, work):
     path = source / ".venv/web-real-corpus/ircc-imm5257e.pdf"
     expected_hash = "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     assert digest(path) == expected_hash
-    settings = sailing_pdf.Settings(ocr="off", isolation_timeout=10)
-    direct = sailing_pdf.extract(path, settings=settings, render_pages=False, extract_images=False)
-    isolated = sailing_pdf.extract_isolated(path, settings=settings, render_pages=False, extract_images=False)
+    settings = pdfnora.Settings(ocr="off", isolation_timeout=10)
+    direct = pdfnora.extract(path, settings=settings, render_pages=False, extract_images=False)
+    isolated = pdfnora.extract_isolated(path, settings=settings, render_pages=False, extract_images=False)
     assert direct.to_dict() == isolated.to_dict()
     assert isolated.pages[0].diagnostics.kind == "unsupported_xfa"
     record("direct_isolated_static_fallback", source_sha256=expected_hash, pages=1,
@@ -190,7 +190,7 @@ def contracts(source, work):
         except ChildProcessError:
             pass
     record("deadline_kills_descendant", seconds=elapsed, descendant_running=False)
-    command = ("from sailing_pdf._process import child_limits;child_limits(64,5);"
+    command = ("from pdfnora._process import child_limits;child_limits(64,5);"
                "data=bytearray(256*1024*1024);print('unbounded')")
     code, output = run_bounded([sys.executable, "-c", command], b"", timeout=5, max_bytes=1000)
     assert code != 0 and b"unbounded" not in output
@@ -211,13 +211,13 @@ def compiled(source, work):
     assert shutil.which("gcc")
     run([sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-cache-dir",
          "--wheel-dir", str(work / "wheels-compiled"), str(project)], timeout=120)
-    wheels = list((work / "wheels-compiled").glob("sailing_pdf-*.whl"))
+    wheels = list((work / "wheels-compiled").glob("pdfnora-*.whl"))
     assert len(wheels) == 1
     run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
          "--target", str(work / "site-compiled"), str(wheels[0])])
     (work / "compiled-build.json").write_text(json.dumps(dict(
         wheel=wheels[0].name, wheel_sha256=digest(wheels[0]),
-        setup_sha256=digest(project / "setup.py"), native_source_sha256=digest(project / "sailing_pdf/_native.c"),
+        setup_sha256=digest(project / "setup.py"), native_source_sha256=digest(project / "pdfnora/_native.c"),
         compiler=subprocess.check_output(["gcc", "--version"], text=True).splitlines()[0],
     ), indent=2) + "\n", encoding="utf-8")
 
@@ -225,30 +225,30 @@ def compiled(source, work):
 def native(source, work):
     """No new OCR; compare a C-core Korean page and table with frozen actual data."""
     sys.path[:0] = [str(work / "site-compiled"), str(work / "site")]
-    import sailing_pdf
-    from sailing_pdf import _native
+    import pdfnora
+    from pdfnora import _native
 
-    assert Path(sailing_pdf.__file__).is_relative_to(work / "site-compiled")
-    assert sailing_pdf.engine_info()["native_core"] is True
+    assert Path(pdfnora.__file__).is_relative_to(work / "site-compiled")
+    assert pdfnora.engine_info()["native_core"] is True
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
     reference = json.loads((source / "docs/web-real-korean-connectors-after.json").read_text(encoding="utf-8"))
     origin = json.loads((source / "docs/web-real-korean-list-before.json").read_text(encoding="utf-8"))["source"]
-    with sailing_pdf.open(source / ".venv/web-real-corpus" / origin["filename"],
-                          settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(source / ".venv/web-real-corpus" / origin["filename"],
+                          settings=pdfnora.Settings(ocr="off")) as document:
         page = document[112]
         text = page.extract().text
         assert text == reference["text"]
         assert len(page.get_text("words")) == 151
     table_reference = json.loads((source / "docs/web-real-worker-result-reference.json").read_text(encoding="utf-8"))["result"]["pages"][0]
-    with sailing_pdf.open(source / ".venv/web-real-corpus/tempo-paired.pdf",
-                          settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(source / ".venv/web-real-corpus/tempo-paired.pdf",
+                          settings=pdfnora.Settings(ocr="off")) as document:
         page = document[22].extract().to_dict()
         # The reference normalized page number 23->1; every other field must match.
         page["number"] = 1
         assert json.loads(json.dumps(page)) == table_reference
     evidence = dict(method="Two different actual native paths after successful Linux C compilation: Korean prose and full table result. No OCR; same original frozen references.",
-                    engine_info=sailing_pdf.engine_info(), native_module=str(_native.__file__),
-                    native_binary_sha256=digest(_native.__file__), native_source_sha256=digest(source / "sailing_pdf/_native.c"),
+                    engine_info=pdfnora.engine_info(), native_module=str(_native.__file__),
+                    native_binary_sha256=digest(_native.__file__), native_source_sha256=digest(source / "pdfnora/_native.c"),
                     korean_page=113, korean_words=151, korean_text_sha256=hashlib.sha256(text.encode()).hexdigest(),
                     table_page=23, table_result_fields_match=True, actual_pdf_page_extractions=2,
                     actual_ocr_calls=0, cpu_affinity_count=1)
@@ -264,7 +264,7 @@ def sdist(source, work):
     for name in ("setup.py", "pyproject.toml", "MANIFEST.in", "README.md", "README.en.md",
                  "README.zh-CN.md", "README.ja.md", "CHANGELOG.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
         shutil.copyfile(source / name, project / name)
-    for name in ("sailing_pdf", "tests", "tools", "benchmarks"):
+    for name in ("pdfnora", "tests", "tools", "benchmarks"):
         shutil.copytree(source / name, project / name,
                         ignore=shutil.ignore_patterns("__pycache__", "*.dll", "*.pyd", "*.so", "*.dylib"))
     (project / "docs").mkdir()

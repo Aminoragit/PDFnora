@@ -2,7 +2,7 @@
   "method": "Clean installed current-source wheel in Linux x64 container; native tesserocr only, no external executable; network disabled by container invocation; one selected actual page/frame per language case.",
   "python": "3.12.15 (main, Oct  6 2026, 02:02:22) [GCC 14.2.0]",
   "platform": "linux",
-  "package_path": "/work/site/sailing_pdf/__init__.py",
+  "package_path": "/work/site/pdfnora/__init__.py",
   "cpu_affinity_count": 1,
   "engine_info": {
     "version": "0.5.0",
@@ -41,7 +41,7 @@
         {
           "command": [
             "/usr/local/bin/python",
-            "/work/site/sailing_pdf/_tesseract.py",
+            "/work/site/pdfnora/_tesseract.py",
             "stdin",
             "stdout",
             "-l",
@@ -53,7 +53,7 @@
             "--dpi",
             "117",
             "--tessdata-dir",
-            "/work/site/sailing_pdf/tessdata",
+            "/work/site/pdfnora/tessdata",
             "-c",
             "tessedit_create_tsv=1"
           ],
@@ -80,7 +80,7 @@
         {
           "command": [
             "/usr/local/bin/python",
-            "/work/site/sailing_pdf/_tesseract.py",
+            "/work/site/pdfnora/_tesseract.py",
             "stdin",
             "stdout",
             "-l",
@@ -92,7 +92,7 @@
             "--dpi",
             "288",
             "--tessdata-dir",
-            "/work/site/sailing_pdf/tessdata",
+            "/work/site/pdfnora/tessdata",
             "-c",
             "tessedit_create_tsv=1"
           ],

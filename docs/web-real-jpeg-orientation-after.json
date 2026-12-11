@@ -20,7 +20,7 @@
     440,
     286
   ],
-  "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-oriented-qqqizlr4\\image-d26625d940da908db1ec940e41c2ea024b97e14bc678b703423519cfaff22c3f.png",
+  "output": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-oriented-qqqizlr4\\image-d26625d940da908db1ec940e41c2ea024b97e14bc678b703423519cfaff22c3f.png",
   "output_bytes": 55202,
   "block_box": [
     599.447998046875,
@@ -46,6 +46,6 @@
   "memory_limit_mb": 512,
   "timeout_seconds": 20,
   "runtime_sha256": {
-    "sailing_pdf/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"
+    "pdfnora/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"
   }
 }

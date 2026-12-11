@@ -11,17 +11,17 @@
 
 在 9 份不同的真实公共文档（非公开，9–940 页）上测得的秒数。
 
-- 环境：Windows 11、Python 3.15、16 逻辑核心、sailing 引擎（基于 PDFium 156.0.8076.0）、PyMuPDF 1.28.2
+- 环境：Windows 11、Python 3.15、16 逻辑核心、pdfnora 引擎（基于 PDFium 156.0.8076.0）、PyMuPDF 1.28.2
 - 这台电脑同时运行其他任务，数据有噪声；每份文档两种引擎连续测量，不含 import 时间。
 - 复现：`python benchmarks/speed.py file.pdf --workers 8`（如已安装 PyMuPDF 会一并测量，只输出耗时）
 
 ### 文本 + 表格、导出
 
-- **+表格**：PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()`（实际耗时）
-- **导出**：在上面基础上写出 96 DPI 页面 PNG 和内嵌图片 / sailing_pdf `extract(output_dir)`
+- **+表格**：PyMuPDF `get_text("blocks")` + `find_tables()` / pdfnora `extract()`（实际耗时）
+- **导出**：在上面基础上写出 96 DPI 页面 PNG 和内嵌图片 / pdfnora `extract(output_dir)`
 - **×8**：`workers=8`
 
-| 文档 | +表格 PyMuPDF | +表格 sailing | +表格 sailing ×8 | 导出 PyMuPDF | 导出 sailing | 导出 sailing ×8 |
+| 文档 | +表格 PyMuPDF | +表格 pdfnora | +表格 pdfnora ×8 | 导出 PyMuPDF | 导出 pdfnora | 导出 pdfnora ×8 |
 |---|---:|---:|---:|---:|---:|---:|
 | 940 页，全部 `/Rotate` | 34.98 | 3.00 | **1.08** | 92.79 | 47.07 | **14.36** |
 | 651 页，大量点线 | 100.13 | 7.96 | **2.40** | 122.42 | 16.57 | **5.08** |
@@ -39,9 +39,9 @@
 
 ### 纯文本提取
 
-单进程、单 worker 下 PyMuPDF `get_text()` 与 sailing_pdf `analyze_pdf()`（含阅读顺序分析）的 CPU 秒数；每份文档在新进程中交替运行 5 次，取最快的一次。
+单进程、单 worker 下 PyMuPDF `get_text()` 与 pdfnora `analyze_pdf()`（含阅读顺序分析）的 CPU 秒数；每份文档在新进程中交替运行 5 次，取最快的一次。
 
-| 文档 | PyMuPDF | 纯 Python（pypdfium2 引擎） | 原生核心（pypdfium2 引擎） | **sailing_pdf（内置引擎）** |
+| 文档 | PyMuPDF | 纯 Python（pypdfium2 引擎） | 原生核心（pypdfium2 引擎） | **pdfnora（内置引擎）** |
 |---|---:|---:|---:|---:|
 | 940 页，全部 `/Rotate` | 1.03 | 4.34 | 1.78 | **0.86** |
 | 651 页，大量点线 | 2.83 | 6.34 | 3.50 | **1.30** |
@@ -54,23 +54,23 @@
 | 9 页 | **0.02** | 0.03 | **0.02** | **0.02** |
 | **合计** | **5.06** | **13.06** | **6.73** | **2.80** |
 
-- **sailing_pdf（内置引擎）**：合计 **0.55 倍**（各次运行中位数 0.56 倍），9 份文档均不慢于 PyMuPDF。只需要文本的调用中，内置引擎使用跳过路径、颜色和图片数据的文本专用解析（见 [pdfium/](../pdfium/README.md)）。
-- **pypdfium2 引擎**（没有内置引擎的安装）：使用原生核心时为 PyMuPDF 用时的 1.3 倍，纯 Python（`SAILING_PDF_PURE_PYTHON=1` 或无编译器）为 2.6 倍，结果与内置引擎逐字节一致。
+- **pdfnora（内置引擎）**：合计 **0.55 倍**（各次运行中位数 0.56 倍），9 份文档均不慢于 PyMuPDF。只需要文本的调用中，内置引擎使用跳过路径、颜色和图片数据的文本专用解析（见 [pdfium/](../pdfium/README.md)）。
+- **pypdfium2 引擎**（没有内置引擎的安装）：使用原生核心时为 PyMuPDF 用时的 1.3 倍，纯 Python（`PDFNORA_PURE_PYTHON=1` 或无编译器）为 2.6 倍，结果与内置引擎逐字节一致。
 - 只比较引擎（加载页面和构建文本页，C++）时，原版 PDFium 需要 PyMuPDF 全部用时的 1.14 倍，内置引擎为 0.40 倍（内存输入，中位数）。小文档上相差约 0.1 秒以内。
 
 ## 准确性
 
 | 项目 | 结果 | 复现 |
 | --- | --- | --- |
-| 阅读顺序（合成） | 打乱绘制顺序的页面上 sailing_pdf **1.000**，PyMuPDF 0.230（`sort=True` 0.549） | `benchmarks/reading_order.py` |
+| 阅读顺序（合成） | 打乱绘制顺序的页面上 pdfnora **1.000**，PyMuPDF 0.230（`sort=True` 0.549） | `benchmarks/reading_order.py` |
 | 表格（9 份真实文档） | pdfplumber 找到的 461 个表格中找到 **458** 个，单元格文本 **98.9%** 一致（PyMuPDF 383 个、93.4%） | — |
 | 表格结构（合成） | 检测、结构、单元格均为 **1.0**（0.3.3：0.875 / 0.5 / 0.72） | `benchmarks/tables.py` |
 | 字形守恒 | 18 份文档 2,343 页中丢失、重复均为 **0** | `benchmarks/conservation.py file.pdf` |
 | 稳健性 | 678 个 pdf.js 语料文件上崩溃、挂起均为 **0** | — |
 
-**阅读顺序。** 生成已知正确顺序的合成页面（双栏、通栏标题、窄栏距、三栏、单栏），用两种方式绘制并按 LCS 比例评分。按栏顺序绘制时 PyMuPDF `get_text()` 得分 0.997，sailing_pdf 1.000；打乱绘制顺序时 PyMuPDF `get_text()` 0.230、`get_text(sort=True)` 0.549，sailing_pdf 1.000。合成页面不能保证所有真实文档的准确性。
+**阅读顺序。** 生成已知正确顺序的合成页面（双栏、通栏标题、窄栏距、三栏、单栏），用两种方式绘制并按 LCS 比例评分。按栏顺序绘制时 PyMuPDF `get_text()` 得分 0.997，pdfnora 1.000；打乱绘制顺序时 PyMuPDF `get_text()` 0.230、`get_text(sort=True)` 0.549，pdfnora 1.000。合成页面不能保证所有真实文档的准确性。
 
-**表格。** 在 9 份不同的真实文档（1,987 页）中，pdfplumber 0.11.9 找到的 461 个表格里，sailing_pdf 在相同区域（IoU 不低于 0.9）找到 458 个，其中 456 个行列结构相同，单元格文本 98.9% 一致。按同一标准，PyMuPDF `find_tables()` 为 383 个、335 个、93.4%，并多报 553 个 pdfplumber 没有的表格（sailing_pdf 为 2 个）。剩余差异主要来自重叠单元格（pdfplumber 在多个单元格中重复同样的文字，sailing_pdf 只放入一个）和 sailing_pdf 有意丢弃的私用区（PUA）符号字形。
+**表格。** 在 9 份不同的真实文档（1,987 页）中，pdfplumber 0.11.9 找到的 461 个表格里，pdfnora 在相同区域（IoU 不低于 0.9）找到 458 个，其中 456 个行列结构相同，单元格文本 98.9% 一致。按同一标准，PyMuPDF `find_tables()` 为 383 个、335 个、93.4%，并多报 553 个 pdfplumber 没有的表格（pdfnora 为 2 个）。剩余差异主要来自重叠单元格（pdfplumber 在多个单元格中重复同样的文字，pdfnora 只放入一个）和 pdfnora 有意丢弃的私用区（PUA）符号字形。
 
 **表格结构。** 在已知答案的合成表格（有线网格、合并与空单元格、两级表头、无线表格、同一页的有线与无线表格）和不含表格的页面（双栏正文、有线表格旁的示意图或零散标签）上，分别评测检测（精确率、召回率）、结构（含合并在内的完全相同网格）和单元格（位置、跨度与文字）。0.3.4 在全部 8 个表格上均为 1.0；按同一标准，0.3.3 的召回率为 0.875、结构 0.5、单元格 0.72。漏检的表格计为失败，不会从平均值中剔除。自己标注的文档可用 `--labels 文件夹` 按文档类别和划分（开发/测试）分别评测（格式见脚本说明）。
 

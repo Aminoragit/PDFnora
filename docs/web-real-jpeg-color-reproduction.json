@@ -8,8 +8,8 @@
   ],
   "mode": "CMYK",
   "colorspace": 3,
-  "export": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\image-7dd64a4c0ba499cd24eb5a08e93efaf58c35508b310c7d045e74d62c7d78a194.jpg",
-  "native_render": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\pdf-render.png",
+  "export": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\image-7dd64a4c0ba499cd24eb5a08e93efaf58c35508b310c7d045e74d62c7d78a194.jpg",
+  "native_render": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-color-case-w_k71qf2\\pdf-render.png",
   "raw_vs_render_mae": [
     141.64456930871347,
     96.29873365267453,

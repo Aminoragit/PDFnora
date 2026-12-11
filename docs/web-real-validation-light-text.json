@@ -16,9 +16,9 @@
     2
   ],
   "runtime_source_sha256": {
-    "sailing_pdf/_ocr.py": "b5061342d60f5476f0a3e1482efcb06bda9cb6d6a3f7661841537586c4241057",
-    "sailing_pdf/_ocr_color_text.py": "171dddeffc20f84ec7a7ec748f4b554e08f9c78605d122df076158ad24dc7aa8",
-    "sailing_pdf/_ocr_light_text.py": "e115575c27a04192e165711b405bf844a7bad7ea73f102b5df449c5ca84a940e"
+    "pdfnora/_ocr.py": "b5061342d60f5476f0a3e1482efcb06bda9cb6d6a3f7661841537586c4241057",
+    "pdfnora/_ocr_color_text.py": "171dddeffc20f84ec7a7ec748f4b554e08f9c78605d122df076158ad24dc7aa8",
+    "pdfnora/_ocr_light_text.py": "e115575c27a04192e165711b405bf844a7bad7ea73f102b5df449c5ca84a940e"
   },
   "test_source": "tests/test_real_light_text.py",
   "test_source_sha256": "7d0f43cb84380d3597415bb3dd1db986423105493b7550bad081056eff469e76",

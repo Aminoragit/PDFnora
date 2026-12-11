@@ -24,19 +24,19 @@ sys.path.insert(0, str(ROOT))
 def probe(number):
     import psutil
     from PIL import Image, ImageOps
-    import sailing_pdf
-    from sailing_pdf import _ocr_runtime
-    from sailing_pdf._process import run_bounded
+    import pdfnora
+    from pdfnora import _ocr_runtime
+    from pdfnora._process import run_bounded
     psutil.Process().cpu_affinity([psutil.Process().cpu_affinity()[0]])
     manifest = json.loads((ROOT / 'docs/web-real-corpus.json').read_text(encoding='utf-8'))
     source = next(source for source in manifest['sources'] if source['id'] == 'tempo-paired-pdf')
     path = ROOT / '.venv/web-real-corpus' / source['filename']
     if hashlib.sha256(path.read_bytes()).hexdigest() != source['sha256']:
         raise ValueError('source_hash_changed')
-    settings = sailing_pdf.Settings(ocr_languages='eng')
+    settings = pdfnora.Settings(ocr_languages='eng')
     frames, cases, pixels = [], [], 0
     try:
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
             page = document[number - 1]
             candidates = [word for word in page.get_text('words') if re.search('[a-z][A-Z][a-z]', word[4])]
             with page.get_pixmap(dpi=216) as pixmap, pixmap.to_pil() as rgb, rgb.convert('L') as image:
@@ -87,7 +87,7 @@ def main():
     if args.page:
         print(json.dumps(probe(args.page)))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     reports = []
     for page in (17, 19, 22, 23):
         started = time.monotonic()

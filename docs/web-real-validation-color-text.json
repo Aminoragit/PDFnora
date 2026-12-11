@@ -11,9 +11,9 @@
   "photo_negative_control_page": 3,
   "original_embedded_pptx_and_pdf_rgb_pixels_equal": true,
   "runtime_sha256": {
-    "sailing_pdf/_ocr.py": "85ff38961ebd50956914d23533c3736ab6e0859f1b9705f0f80216bde0f48ab1",
-    "sailing_pdf/_ocr_color_text.py": "1dc7c23d44835621423dad79caa26317157cb886386eaaef302ad309d9cbabba",
-    "sailing_pdf/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66"
+    "pdfnora/_ocr.py": "85ff38961ebd50956914d23533c3736ab6e0859f1b9705f0f80216bde0f48ab1",
+    "pdfnora/_ocr_color_text.py": "1dc7c23d44835621423dad79caa26317157cb886386eaaef302ad309d9cbabba",
+    "pdfnora/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66"
   },
   "test_source": "tests/test_real_color_text.py",
   "test_source_sha256": "110a9a169c9d57cc3011e83b4265aa6e6683c1e5acb0d950aab65db7156a4572",

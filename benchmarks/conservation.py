@@ -14,15 +14,15 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import sailing_pdf  # noqa: E402
-from sailing_pdf.paper_columnfix import _characters  # noqa: E402
+import pdfnora  # noqa: E402
+from pdfnora.paper_columnfix import _characters  # noqa: E402
 
 CONTENT_ORDER = {"unsupported_rotation", "unsupported_text_direction", "unreadable"}
 
 
 def check(path: Path) -> tuple[int, int, int, int]:
     pages = lost = extra = skipped = 0
-    with sailing_pdf.open(path) as document:
+    with pdfnora.open(path) as document:
         for page in document:
             result = page.extract()
             if result.diagnostics.kind in CONTENT_ORDER:

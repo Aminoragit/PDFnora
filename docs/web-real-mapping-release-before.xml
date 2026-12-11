@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.379" timestamp="2026-11-01T16:55:42.652218+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_mapping_early_release" name="test_encoded_original_word_releases_pixels_before_recognition[success]" time="0.101"><failure message="Failed: DID NOT RAISE ValueError">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000020968772520&gt;
-original_word = (&lt;PdfPage 0x20969a89e80&gt;, ([&lt;sailing_pdf.paper_columnfix.Glyph object at 0x00000209688B5430&gt;, &lt;sailing_pdf.paper_colum...ocr_min_confidence=60.0, tesseract_command='auto', tessdata_dir=None, isolation_timeout=60.0, isolation_memory_mb=512))
+original_word = (&lt;PdfPage 0x20969a89e80&gt;, ([&lt;pdfnora.paper_columnfix.Glyph object at 0x00000209688B5430&gt;, &lt;pdfnora.paper_colum...ocr_min_confidence=60.0, tesseract_command='auto', tessdata_dir=None, isolation_timeout=60.0, isolation_memory_mb=512))
 outcome = 'success'
 
     @pytest.mark.parametrize("outcome", ["success", "timeout", "fallback"])
@@ -57,7 +57,7 @@ outcome = 'success'
 
 tests\test_real_mapping_early_release.py:98: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_native_mapping.py:342: in repair
+pdfnora\_native_mapping.py:342: in repair
     code, data = run_bounded(command, payload, timeout=remaining, max_bytes=output_limit, env=env)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _

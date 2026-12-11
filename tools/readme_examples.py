@@ -4,7 +4,7 @@
 python tools/readme_examples.py --tessdata-dir /path/to/tessdata
 
 Requires the test dependencies. Images are cropped directly from the same PDF
-that sailing_pdf extracts. Outputs contain original results, not retyped text.
+that pdfnora extracts. Outputs contain original results, not retyped text.
 The generated source PDFs are temporary; no private documents are used.
 """
 from __future__ import annotations
@@ -152,7 +152,7 @@ def eye_path(snippet, blocks, crop, font):
 
 
 def main():
-    import sailing_pdf
+    import pdfnora
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font", type=Path, default=Path("C:/Windows/Fonts/malgun.ttf")
                         if sys.platform == "win32" else Path("/usr/share/fonts/truetype/nanum/NanumGothic.ttf"))
@@ -161,12 +161,12 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "docs" / "assets" / "examples")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    settings = sailing_pdf.Settings(ocr_languages="kor+eng", tesseract_command=args.tesseract,
+    settings = pdfnora.Settings(ocr_languages="kor+eng", tesseract_command=args.tesseract,
         tessdata_dir=str(args.tessdata_dir) if args.tessdata_dir else None)
     cases = []
-    with tempfile.TemporaryDirectory(prefix="sailing-readme-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="pdfnora-readme-") as temporary:
         for name, path, crop, source in build(Path(temporary), args.font):
-            result = sailing_pdf.extract(path, settings=settings)
+            result = pdfnora.extract(path, settings=settings)
             page = result.pages[0]
             # Preserve extraction order; expected labels never sort the blocks.
             blocks = [block for block in page.blocks if block.rect is not None and
@@ -175,7 +175,7 @@ def main():
             if not blocks:
                 raise RuntimeError(f"no extracted blocks inside {name} crop")
             nodes = []
-            with sailing_pdf.open(path, settings=settings) as document:
+            with pdfnora.open(path, settings=settings) as document:
                 with document[0].get_pixmap(dpi=144) as pix:
                     image = pix.to_pil()
                     try:
@@ -204,7 +204,7 @@ def main():
                     "reading_zone_path": b.reading_zone_path, "source": b.source,
                     "rect_points": [b.rect.x0, b.rect.y0, b.rect.x1, b.rect.y1], "text": b.content}
                     for b in blocks]})
-    data = {"version": sailing_pdf.__version__, "engine": sailing_pdf.engine_info(),
+    data = {"version": pdfnora.__version__, "engine": pdfnora.engine_info(),
         "method": "Synthetic PDF rendered at 144 DPI and cropped, paired with actual extraction "
                   "blocks inside crop; no retyping or manual correction of results.", "cases": cases}
     (args.output / "results.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

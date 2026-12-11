@@ -24,7 +24,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import sailing_pdf  # noqa: E402
+import pdfnora  # noqa: E402
 
 WIDTH, HEIGHT = A4
 WORDS = ("data model signal layer method result sample error value system order paper "
@@ -121,8 +121,8 @@ def score(pages_text: list[str], truths: list[list[str]]) -> float:
 
 
 def engines() -> dict:
-    found = {"sailing_pdf": lambda data: [p.text for p in sailing_pdf.extract(data).pages]}
-    from sailing_pdf._engine import pdfium
+    found = {"pdfnora": lambda data: [p.text for p in pdfnora.extract(data).pages]}
+    from pdfnora._engine import pdfium
 
     def content_order(data):
         pdf = pdfium.PdfDocument(data)

@@ -9,8 +9,8 @@ import os
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import document as facade, _ocr, _process
+import pdfnora
+from pdfnora import document as facade, _ocr, _process
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +37,7 @@ def test_original_native_page_analyzed_once_across_dpi_and_formats(monkeypatch):
     monkeypatch.setattr(facade, "extract_page", counted)
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         original = document._load
 
         def load(index, text_only=False):
@@ -84,7 +84,7 @@ def test_original_native_page_analyzed_once_across_dpi_and_formats(monkeypatch):
             other.pop("bbox")
             assert values == other
         assert standard.diagnostics == large.diagnostics
-        if target := os.environ.get("SAILING_PDF_DPI_CACHE_EVIDENCE"):
+        if target := os.environ.get("PDFNORA_DPI_CACHE_EVIDENCE"):
             Path(target).write_text(
                 json.dumps(
                     dict(
@@ -107,9 +107,9 @@ def test_original_native_page_analyzed_once_across_dpi_and_formats(monkeypatch):
 
 def test_cached_result_does_not_accept_a_float_dpi_alias(monkeypatch):
     source = json.loads((ROOT / "docs/web-real-korean-list-before.json").read_text())
-    with sailing_pdf.open(
+    with pdfnora.open(
         cached("web-real-corpus", source["source"]["filename"]),
-        settings=sailing_pdf.Settings(ocr="off"),
+        settings=pdfnora.Settings(ocr="off"),
     ) as document:
         page = document[112]
         page.extract()
@@ -140,7 +140,7 @@ def test_original_table_cells_and_source_points_survive_dpi_reuse(monkeypatch):
         return original(*args, **kwargs)
 
     monkeypatch.setattr(facade, "extract_page", counted)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[22]
         tables = page.find_tables()
         assert len(tables) == 1
@@ -163,7 +163,7 @@ def test_original_hybrid_page_reuses_actual_ocr_snapshot_across_dpi(monkeypatch)
     from contextlib import closing
     import io
     from PIL import Image
-    from sailing_pdf import _ocr_runtime
+    from pdfnora import _ocr_runtime
 
     source = json.loads((ROOT / "docs/web-real-light-text-symbol-final.json").read_text(encoding="utf-8"))
     path = cached("web-real-corpus/tempo-paired.pdf")
@@ -193,9 +193,9 @@ def test_original_hybrid_page_reuses_actual_ocr_snapshot_across_dpi(monkeypatch)
         return 0, row["tsv"].encode()
 
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
-    with sailing_pdf.open(
+    with pdfnora.open(
         path,
-        settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10),
+        settings=pdfnora.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10),
     ) as document:
         page = document[1]
         first = page.extract(dpi=144)

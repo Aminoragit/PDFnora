@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from sailing_pdf import DocumentResult
-from sailing_pdf import __main__ as cli
+from pdfnora import DocumentResult
+from pdfnora import __main__ as cli
 from cache_files import cached
 
 PACKAGE = Path(cli.__file__).resolve().parent
@@ -20,15 +20,15 @@ PACKAGE = Path(cli.__file__).resolve().parent
 CODE = re.compile(r"[a-z][a-z0-9_]{0,79}")
 
 # Codes the library raises that cannot reach the CLI, and why. A new code must go
-# either into sailing_pdf.__main__.ERROR_CODES or here.
+# either into pdfnora.__main__.ERROR_CODES or here.
 NOT_FROM_CLI = {
     # Argument checks of APIs the CLI never calls, or whose internal callers satisfy them.
     "document_closed": "Document used after close(); extract() owns its Document for the whole call",
     "invalid_text_format": "Page.get_text() option check; the CLI never calls get_text()",
     "page_index_must_be_integer": "Document.load_page() argument check; extraction uses internal indices",
     "page_index_out_of_range": "Document.load_page() argument check; extraction uses internal indices",
-    "pass_exactly_one_of_source_or_stream": "sailing_pdf.open() argument check; the CLI calls extract()",
-    "unsupported_filetype": "sailing_pdf.open(filetype=...) check; the CLI calls extract()",
+    "pass_exactly_one_of_source_or_stream": "pdfnora.open() argument check; the CLI calls extract()",
+    "unsupported_filetype": "pdfnora.open(filetype=...) check; the CLI calls extract()",
     "pdf_stream_must_be_binary": "stream input check; the CLI passes a file path",
     "pixmap_closed": "Pixmap methods; the CLI never creates a Pixmap",
     "reading_order_duplicate_id": "order_elements() argument check; every caller numbers elements with enumerate()",
@@ -62,7 +62,7 @@ NOT_FROM_CLI = {
     # Existing-text editing (Page.search_for/replace_text/delete_text, Document.replace_text).
     "invalid_text_operator": "text editing API; the CLI never edits documents",
     "text_code_mapping_failed": "text editing API; the CLI never edits documents",
-    "text_editing_needs_sailing_engine": "text editing API; the CLI never edits documents",
+    "text_editing_needs_pdfnora_engine": "text editing API; the CLI never edits documents",
     "text_geometry_failed": "text editing API; the CLI never edits documents",
     "text_source_read_failed": "text editing API; the CLI never edits documents",
     "text_source_span_unsupported": "text editing API; the CLI never edits documents",
@@ -178,7 +178,7 @@ def test_every_library_error_code_is_known_to_the_cli(raised):
     assert {"invalid_settings", "pdf_password_required", "ocr_no_text"} <= set(found)
     unknown = {code: sites for code, sites in found.items()
                if code not in cli.ERROR_CODES and code not in NOT_FROM_CLI}
-    assert not unknown, ("add these codes to sailing_pdf.__main__.ERROR_CODES, or to "
+    assert not unknown, ("add these codes to pdfnora.__main__.ERROR_CODES, or to "
                          f"NOT_FROM_CLI with the reason they cannot reach the CLI: {unknown}")
 
 

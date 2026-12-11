@@ -7,7 +7,7 @@
     "native_core": true,
     "text_only_parsing": false
   },
-  "native_module": "/work/site-compiled/sailing_pdf/_native.abi3.so",
+  "native_module": "/work/site-compiled/pdfnora/_native.abi3.so",
   "native_binary_sha256": "887707cd5a702a696d40dd90555c86c88643c187812e622c53927c32cbebed6b",
   "native_source_sha256": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
   "korean_page": 113,

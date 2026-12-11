@@ -7,9 +7,9 @@
     "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
   },
   "runtime_sha256": {
-    "sailing_pdf/_native_paragraphs.py": "0dd396c548a1553653cd002869244ae3b5a786a742460f8e0a5a087efe27e03f",
-    "sailing_pdf/paper_columnfix.py": "3c4d1b56f548276878cf820afee7a6b793e28aebd073f3de1d819ebc8454f1c9",
-    "sailing_pdf/extraction.py": "dbe74ef4d04f4aadea15d676f21afdf72247894a8323bef0fbcfadedd53457c8"
+    "pdfnora/_native_paragraphs.py": "0dd396c548a1553653cd002869244ae3b5a786a742460f8e0a5a087efe27e03f",
+    "pdfnora/paper_columnfix.py": "3c4d1b56f548276878cf820afee7a6b793e28aebd073f3de1d819ebc8454f1c9",
+    "pdfnora/extraction.py": "dbe74ef4d04f4aadea15d676f21afdf72247894a8323bef0fbcfadedd53457c8"
   },
   "test_source": "tests/test_real_native_paragraphs.py",
   "test_source_sha256": "2498e6d6e31306ba30673ea4e144d68c53a0208ebd2e0cabeb396e1871e9a3e8",

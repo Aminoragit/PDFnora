@@ -18,10 +18,10 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-import sailing_pdf as pdf
-from sailing_pdf import _engine, _text_edit
-from sailing_pdf._content_ops import rewrite
-from sailing_pdf.paper_columnfix import _load_page
+import pdfnora as pdf
+from pdfnora import _engine, _text_edit
+from pdfnora._content_ops import rewrite
+from pdfnora.paper_columnfix import _load_page
 
 from builders import korean_font
 
@@ -292,11 +292,11 @@ def test_unsupported_matches_are_atomic_across_pages(source, form, old, error):
 def test_korean_subset_and_fallback():
     font = korean_font()
     if font is None:
-        pytest.skip("set SAILING_PDF_TEST_FONT to a Korean TrueType font")
-    pdfmetrics.registerFont(TTFont("SailingFixtureKorean", str(font)))
+        pytest.skip("set PDFNORA_TEST_FONT to a Korean TrueType font")
+    pdfmetrics.registerFont(TTFont("PdfnoraFixtureKorean", str(font)))
     buffer = io.BytesIO()
     writer = canvas.Canvas(buffer, pagesize=(340, 220))
-    writer.setFont("SailingFixtureKorean", 18)
+    writer.setFont("PdfnoraFixtureKorean", 18)
     writer.drawString(30, 120, "한글 보고서")
     writer.save()
     with pdf.open(buffer.getvalue()) as doc:
@@ -348,7 +348,7 @@ def test_fallback_reports_missing_editing_capability(tmp_path):
     source.write_bytes(_fixture(b"BT /F1 18 Tf 35 100 Td (XXXX) Tj ET"))
     program = """
 import sys
-import sailing_pdf as pdf
+import pdfnora as pdf
 assert pdf.engine_info()["text_editing"] is False
 with pdf.open(sys.argv[1]) as doc:
     page = doc[0]
@@ -357,10 +357,10 @@ with pdf.open(sys.argv[1]) as doc:
         try:
             method(*args)
         except ValueError as error:
-            assert str(error) == "text_editing_needs_sailing_engine"
+            assert str(error) == "text_editing_needs_pdfnora_engine"
         else:
             raise AssertionError(method)
 """
     run = subprocess.run([sys.executable, "-c", program, str(source)], capture_output=True, text=True,
-                         env=dict(os.environ, SAILING_PDF_ENGINE="pypdfium2"), timeout=30)
+                         env=dict(os.environ, PDFNORA_ENGINE="pypdfium2"), timeout=30)
     assert run.returncode == 0, run.stderr

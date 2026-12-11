@@ -96,7 +96,7 @@ python benchmarks/web_corpus.py --manifest docs/web-real-forms-corpus.json --ben
 python benchmarks/web_word_consistency.py --manifest docs/web-real-forms-corpus.json --output docs/web-real-forms-words.json
 python benchmarks/web_native_reading.py --manifest docs/web-real-forms-corpus.json --output docs/web-real-forms-native.json
 python benchmarks/web_quality.py --manifest docs/web-real-forms-corpus.json --references docs/web-real-forms-labels.json --manual --output docs/web-real-forms-manual.json
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q --durations=5 --tb=short
 ```
 

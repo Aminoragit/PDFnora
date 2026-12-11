@@ -7,9 +7,9 @@ from PIL import Image, ImageDraw
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Box, Settings, TextLine, Word
-from sailing_pdf import _ocr_tables
+import pdfnora
+from pdfnora import Box, Settings, TextLine, Word
+from pdfnora import _ocr_tables
 from test_ocr import executable, scan_font
 
 
@@ -45,7 +45,7 @@ def test_raster_grid_uses_ocr_cells_and_never_the_hidden_native_answers(pdf, vec
             doc.drawText(hidden)
         doc.save()
     settings = Settings(ocr="force", tesseract_command=command)
-    with sailing_pdf.open(pdf, settings=settings) as document:
+    with pdfnora.open(pdf, settings=settings) as document:
         page = document[0]
         found = page.find_tables(strict=True)
         result = page.extract()

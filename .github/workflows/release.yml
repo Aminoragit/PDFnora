@@ -1,6 +1,6 @@
 name: Engine and wheels
 
-# Builds the sailing engine (PDFium chromium/8076 with the sailing patches)
+# Builds the pdfnora engine (PDFium chromium/8076 with the pdfnora patches)
 # for each platform with pdfium-binaries' build steps, then wheels that bundle it for
 # CPython 3.10-3.15. Run manually when release artifacts are needed. Selecting a version
 # tag also attaches the wheels, the sdist and the engines to a pre-release.
@@ -59,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          path: sailing
+          path: pdfnora
           persist-credentials: false
       - name: Log file and engine key
         # The engine depends only on these inputs. key.txt in the engine records them, so
@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p logs
           echo "LOG=$(pwd)/logs/engine-${{ matrix.os }}-${{ matrix.cpu }}.log" >> "$GITHUB_ENV"
-          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-${PDFium_BRANCH#chromium/}-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('sailing/pdfium/sailing-text-extraction.patch', 'sailing/pdfium/sailing-text-editing.patch', 'sailing/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
+          echo "ENGINE_KEY=engine-${{ matrix.os }}-${{ matrix.cpu }}-${PDFium_BRANCH#chromium/}-${{ env.PDFIUM_BINARIES_SHA }}-${{ hashFiles('pdfnora/pdfium/pdfnora-text-extraction.patch', 'pdfnora/pdfium/pdfnora-text-editing.patch', 'pdfnora/.github/scripts/package-engine.sh') }}${{ matrix.os == 'mac' && format('-{0}', env.PDFIUM_BINARIES_8076_SHA) || '' }}" >> "$GITHUB_ENV"
       # A tag build reuses what main built.
       - uses: actions/cache@v5
         id: cache
@@ -87,7 +87,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          ASSET: sailing-engine-${{ matrix.os }}-${{ matrix.cpu }}.tar.gz
+          ASSET: pdfnora-engine-${{ matrix.os }}-${{ matrix.cpu }}.tar.gz
         run: |
           for tag in $(gh release list --repo "$GITHUB_REPOSITORY" --limit 30 --json tagName --jq '.[].tagName'); do
             rm -rf released && mkdir released
@@ -133,13 +133,13 @@ jobs:
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb
         run: steps/03-patch.sh 2>&1 | tee -a "$LOG"
-      - name: Apply the sailing patches
+      - name: Apply the pdfnora patches
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb/pdfium
         # Same tool as steps/03-patch.sh, but no fuzz: every hunk must match chromium/8076.
         run: |
-          patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-extraction.patch 2>&1 | tee -a "$LOG"
-          patch --verbose -p1 --fuzz=0 -i ../../sailing/pdfium/sailing-text-editing.patch 2>&1 | tee -a "$LOG"
+          patch --verbose -p1 --fuzz=0 -i ../../pdfnora/pdfium/pdfnora-text-extraction.patch 2>&1 | tee -a "$LOG"
+          patch --verbose -p1 --fuzz=0 -i ../../pdfnora/pdfium/pdfnora-text-editing.patch 2>&1 | tee -a "$LOG"
       - name: Install (2/2)
         if: env.HAVE_ENGINE != 'true'
         working-directory: pb
@@ -163,7 +163,7 @@ jobs:
       - name: Package the engine
         if: env.HAVE_ENGINE != 'true'
         run: |
-          bash sailing/.github/scripts/package-engine.sh ${{ matrix.os }} ${{ matrix.cpu }} pb/staging engine 2>&1 | tee -a "$LOG"
+          bash pdfnora/.github/scripts/package-engine.sh ${{ matrix.os }} ${{ matrix.cpu }} pb/staging engine 2>&1 | tee -a "$LOG"
           echo "$ENGINE_KEY" > engine/key.txt
       - uses: actions/upload-artifact@v6
         with:
@@ -189,20 +189,20 @@ jobs:
       matrix:
         include:
           - { target: linux_x64, engine: engine-linux-x64, runner: ubuntu-24.04, archs: x86_64,
-              pypdfium2: manylinux_2_17_x86_64, binary: libsailing_pdfium.so }
+              pypdfium2: manylinux_2_17_x86_64, binary: libpdfnora_pdfium.so }
           - { target: linux_arm64, engine: engine-linux-arm64, runner: ubuntu-24.04, archs: aarch64,
-              pypdfium2: manylinux_2_17_aarch64, binary: libsailing_pdfium.so }
+              pypdfium2: manylinux_2_17_aarch64, binary: libpdfnora_pdfium.so }
           - { target: darwin_arm64, engine: engine-mac-arm64, runner: macos-15, archs: arm64,
-              pypdfium2: macosx_13_0_arm64, binary: libsailing_pdfium.dylib }
+              pypdfium2: macosx_13_0_arm64, binary: libpdfnora_pdfium.dylib }
           - { target: darwin_x64, engine: engine-mac-x64, runner: macos-15, archs: x86_64,
-              pypdfium2: macosx_13_0_x86_64, binary: libsailing_pdfium.dylib }
+              pypdfium2: macosx_13_0_x86_64, binary: libpdfnora_pdfium.dylib }
           - { target: windows_x64, engine: engine-win-x64, runner: windows-2022, archs: AMD64,
-              pypdfium2: win_amd64, binary: sailing_pdfium.dll }
+              pypdfium2: win_amd64, binary: pdfnora_pdfium.dll }
     defaults:
       run:
         shell: bash
     env:
-      SAILING_PDF_ENGINE_BINARY: ${{ github.workspace }}/engine/${{ matrix.binary }}
+      PDFNORA_ENGINE_BINARY: ${{ github.workspace }}/engine/${{ matrix.binary }}
       # One abi3 wheel per platform (built on cp310); cibuildwheel tests it on every version.
       CIBW_BUILD: "cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
       CIBW_SKIP: "*-musllinux_*"
@@ -210,7 +210,7 @@ jobs:
       CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
       CIBW_MANYLINUX_AARCH64_IMAGE: manylinux_2_28
       # The tests run in the build environment; aarch64 runs under qemu-user (tests/builders.py).
-      CIBW_ENVIRONMENT_LINUX: SAILING_PDF_ENGINE_BINARY=/project/engine/${{ matrix.binary }}${{ matrix.archs == 'aarch64' && ' SAILING_PDF_TEST_EMULATED=1' || '' }}
+      CIBW_ENVIRONMENT_LINUX: PDFNORA_ENGINE_BINARY=/project/engine/${{ matrix.binary }}${{ matrix.archs == 'aarch64' && ' PDFNORA_TEST_EMULATED=1' || '' }}
       # CIBW_TEST_REQUIRES is set on the build step, where PYPDFIUM2_VERSION can be read.
       CIBW_TEST_COMMAND: python -m pytest {project}/tests${{ inputs.test_scope == 'font-insertion' && '/test_insert_text.py' || '' }} -q -p no:cacheprovider
       # Focused tests run once per platform. Full tests also run once on emulated aarch64.
@@ -263,13 +263,13 @@ jobs:
               assert any(n.endswith("/_pdfium/_raw/" + binary) for n in names), path
               assert not any(r.startswith("pypdfium2") for r in requires), (path, requires)
               assert any(r.startswith("tesserocr==2.12.0") for r in requires), (path, requires)
-              assert "sailing_pdf/tessdata/kor.traineddata" in names, path
-              assert "sailing_pdf/tessdata/eng.traineddata" in names, path
-              assert "sailing_pdf/tessdata/LICENSE" in names, path
-              assert "sailing_pdf/tessdata/NOTICE" in names, path
+              assert "pdfnora/tessdata/kor.traineddata" in names, path
+              assert "pdfnora/tessdata/eng.traineddata" in names, path
+              assert "pdfnora/tessdata/LICENSE" in names, path
+              assert "pdfnora/tessdata/NOTICE" in names, path
               # the engine's license texts inside the package, not only in dist-info
-              assert any(n.startswith("sailing_pdf/_pdfium/licenses/pdfium/") for n in names), path
-              assert any(n.startswith("sailing_pdf/_pdfium/licenses/pypdfium2/") for n in names), path
+              assert any(n.startswith("pdfnora/_pdfium/licenses/pdfium/") for n in names), path
+              assert any(n.startswith("pdfnora/_pdfium/licenses/pypdfium2/") for n in names), path
               print("ok", path.split("/")[-1])
           EOF
       - uses: actions/upload-artifact@v6
@@ -326,7 +326,7 @@ jobs:
         # tar.gz rather than zip: every runner (and Windows' own tar) unpacks it.
         run: |
           cd engines
-          for dir in engine-*; do tar -czf "../dist/sailing-$dir.tar.gz" -C "$dir" .; done
+          for dir in engine-*; do tar -czf "../dist/pdfnora-$dir.tar.gz" -C "$dir" .; done
           ls -la ../dist
       - uses: softprops/action-gh-release@v2
         with:

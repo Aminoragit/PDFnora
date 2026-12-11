@@ -3,7 +3,7 @@
   "runtime_matches_last_verified_state": true,
   "checks": [
     {
-      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_refine.py",
+      "path": "D:\\pdfnora\\pdfnora\\_ocr_refine.py",
       "hunks": 4,
       "current_sha256": "b19f755c37141aa3b1ff8d356c3232da3b4629327d2ab7704ec3b2caeb52fa59",
       "proposed_utf8_sha256": "174b27fc415cdb706ad055f8d9e7286582bf28cc146e75ee45d99aa36ac0b0ee",
@@ -11,7 +11,7 @@
       "proposed_ast_parses": true
     },
     {
-      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_regions.py",
+      "path": "D:\\pdfnora\\pdfnora\\_ocr_regions.py",
       "hunks": 2,
       "current_sha256": "b25f5fd1a7a9a25aca09c44a377718dd82dc8248777a6fd311efdb5f81ba0559",
       "proposed_utf8_sha256": "fe767c7de5a4c7b392b757a5195393319962b4d853bf99adfe8d5d954f203c06",
@@ -19,7 +19,7 @@
       "proposed_ast_parses": true
     },
     {
-      "path": "D:\\sailing_pdf\\sailing_pdf\\_ocr_axes.py",
+      "path": "D:\\pdfnora\\pdfnora\\_ocr_axes.py",
       "hunks": 1,
       "current_sha256": "9c4bdf0118546010eb658fb1e1f54983c20e316fa99d73017b6bb015526a2273",
       "proposed_utf8_sha256": "05c84448d9da31fff2fe604b01546cfcef3eb42d9f2805b83ec98fd407004c8c",

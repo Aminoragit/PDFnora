@@ -30,7 +30,7 @@
         affinity = process.cpu_affinity()
         process.cpu_affinity(affinity[:1])
         try:
-            with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+            with pdfnora.open(path, settings=pdfnora.Settings(
                 ocr="auto", ocr_languages="eng", ocr_timeout=10,
                 tesseract_command=prefix[0],
             )) as document:
@@ -40,7 +40,7 @@
                 snapshot = dict(text=result.text, warnings=result.diagnostics.warnings,
                                 work=page._memo.get("ocr_light_text_work"), calls=batches,
                                 words=words, ocr_lines=[l.text for l in page._memo["ocr_lines"][0]])
-                if target := os.environ.get("SAILING_PDF_LIGHT_TEXT_EVIDENCE"):
+                if target := os.environ.get("PDFNORA_LIGHT_TEXT_EVIDENCE"):
                     Path(target).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 &gt;               assert " ".join(reference["lines"]) in " ".join(result.text.split())
 E               AssertionError: assert 'TEMPO’s concurrent high temporal (hourly) and spatial resolution measurements from geostationary orbit of tropospheri...taset that provides understanding and improves prediction of air quality and climate forcing in Greater North America.' in 'Hourly atmospheric pollution from geostationary Earth orbit PI: Kelly Chance, Smithsonian Astrophysical Observatory I...onitoring of Pollution North American component of an international constellation for air quality observations 6/17/14'

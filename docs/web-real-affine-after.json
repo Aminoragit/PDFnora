@@ -16,7 +16,7 @@
   "queued_byte_weight": 570544,
   "rgb_interior_mae": 1.2449867039310374,
   "alpha_mae": 0.6106733223029249,
-  "output": "D:\\sailing_pdf\\.venv\\web-real-qa\\affine-image-v77izqhj\\image-5ade11790bfeb93a826e9d930cfa3747585270fbfbcd087493009d81ecc6e628.png",
+  "output": "D:\\pdfnora\\.venv\\web-real-qa\\affine-image-v77izqhj\\image-5ade11790bfeb93a826e9d930cfa3747585270fbfbcd087493009d81ecc6e628.png",
   "seconds": 0.04643489990849048,
   "warnings": [],
   "cpu_affinity_count": 1,
@@ -24,7 +24,7 @@
   "memory_limit_mb": 512,
   "timeout_seconds": 20,
   "runtime_sha256": {
-    "sailing_pdf\\extraction.py": "f8dc1d1800e8899e7f3b1defa497b8f372b7429c0d876edfbd155584a2421be8",
-    "sailing_pdf\\_image_orientation.py": "d98809ab90e2eaf0005c6df140b63acd5eda551c07bf0942f9cd4b0a2a6c99ab"
+    "pdfnora\\extraction.py": "f8dc1d1800e8899e7f3b1defa497b8f372b7429c0d876edfbd155584a2421be8",
+    "pdfnora\\_image_orientation.py": "d98809ab90e2eaf0005c6df140b63acd5eda551c07bf0942f9cd4b0a2a6c99ab"
   }
 }

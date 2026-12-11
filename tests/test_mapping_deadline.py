@@ -8,9 +8,9 @@ from types import SimpleNamespace
 from PIL import Image, ImageOps
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _native_mapping as mapping, _ocr_regions, _ocr_runtime, _process
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _native_mapping as mapping, _ocr_regions, _ocr_runtime, _process
+from pdfnora import paper_columnfix as core
 from test_web_real import real_pdf
 
 
@@ -21,8 +21,8 @@ from test_web_real import real_pdf
 def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
     clock = {"now": 2 if case == "before_command" else 0}
     frames, inks, resized_buffers, views, channels, commands, runs = [], [], [], [], [], [], []
-    settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-    with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+    settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
         page = document._load(16)
         try:
             prepared = core._characters(page, settings)
@@ -128,8 +128,8 @@ def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypa
 
 
 def test_real_glyph_ink_probe_closes_its_central_crop(monkeypatch):
-    settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-    with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+    settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
         page = document._load(16)
         textpage = page.get_textpage()
         ink = None

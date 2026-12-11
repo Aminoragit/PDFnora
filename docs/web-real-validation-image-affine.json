@@ -4,8 +4,8 @@
   "page": 4,
   "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
   "runtime_sha256": {
-    "sailing_pdf/extraction.py": "f8dc1d1800e8899e7f3b1defa497b8f372b7429c0d876edfbd155584a2421be8",
-    "sailing_pdf/_image_orientation.py": "d98809ab90e2eaf0005c6df140b63acd5eda551c07bf0942f9cd4b0a2a6c99ab"
+    "pdfnora/extraction.py": "f8dc1d1800e8899e7f3b1defa497b8f372b7429c0d876edfbd155584a2421be8",
+    "pdfnora/_image_orientation.py": "d98809ab90e2eaf0005c6df140b63acd5eda551c07bf0942f9cd4b0a2a6c99ab"
   },
   "pytest_execution_counts": {
     "web-real-affine-initial.xml": 2,

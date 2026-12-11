@@ -89,7 +89,7 @@ PPTX는 계속 **5/5개 표·230/230셀**이 일치합니다. 도형 문단은 1
 - [최종 요약·원본/코드/증거 해시](web-real-validation-merged.json)
 
 ```powershell
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q --durations=5 --tb=short
 python benchmarks/web_form_quality.py --output docs/web-real-merged-form-quality.json
 python benchmarks/web_word_consistency.py --output docs/web-real-words-merged-reports.json

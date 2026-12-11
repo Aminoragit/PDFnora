@@ -1,11 +1,11 @@
 {
-  "wheel": "sailing_pdf-0.5.0-cp310-abi3-linux_x86_64.whl",
+  "wheel": "pdfnora-0.5.0-cp310-abi3-linux_x86_64.whl",
   "wheel_sha256": "f8b346b9b068b0f7e5bfabcb574784d6d0a96c48a19a2d3b227ed1d9024c2ba4",
   "setup_sha256": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152",
   "native_source_sha256": "948e311b7e85cd383209892bbd2bbc7451d78407ef112634a2a80702e398cde6",
   "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
   "wheel_native_members": [
-    "sailing_pdf/_native.abi3.so"
+    "pdfnora/_native.abi3.so"
   ],
   "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: false\nTag: cp310-abi3-linux_x86_64\n\n"
 }

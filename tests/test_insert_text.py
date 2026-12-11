@@ -9,8 +9,8 @@ import reportlab
 from pypdf import PdfReader
 from reportlab.pdfgen.canvas import Canvas
 
-import sailing_pdf
-from sailing_pdf._engine import TEXT_EDITING, pdfium_raw as raw
+import pdfnora
+from pdfnora._engine import TEXT_EDITING, pdfium_raw as raw
 
 
 def _source():
@@ -43,7 +43,7 @@ def test_insertions_share_one_font_subset_across_pages_and_saves(tmp_path):
     font = _font()
     alias = tmp_path / "same-font.ttf"
     alias.write_bytes(font.read_bytes())
-    with sailing_pdf.open(_source()) as doc:
+    with pdfnora.open(_source()) as doc:
         doc[0].insert_text((30, 60), "Café", fontfile=font)
         first = PdfReader(io.BytesIO(doc.tobytes()))
         doc[0].insert_text((30, 90), "Øresund", fontfile=alias, fontsize=15)
@@ -61,9 +61,9 @@ def test_insertions_share_one_font_subset_across_pages_and_saves(tmp_path):
         assert len(program) < len(font.read_bytes()) / 2
 
 
-@pytest.mark.skipif(not TEXT_EDITING, reason="requires the sailing text editing engine")
+@pytest.mark.skipif(not TEXT_EDITING, reason="requires the pdfnora text editing engine")
 def test_insert_text_reuses_font_after_a_text_replacement():
-    with sailing_pdf.open(_source()) as doc:
+    with pdfnora.open(_source()) as doc:
         doc[0].insert_text((30, 60), "Alpha", fontfile=_font())
         assert doc[0].replace_text("Alpha", "Bravo")
         doc[1].insert_text((30, 60), "Jalapeño", fontfile=_font())
@@ -92,7 +92,7 @@ def test_rejected_line_releases_objects_and_leaves_no_partial_text(monkeypatch):
             return False
         return insert(page, obj)
 
-    with sailing_pdf.open(_source()) as doc:
+    with pdfnora.open(_source()) as doc:
         with monkeypatch.context() as patch:
             patch.setattr(raw, "FPDFPage_InsertObject", reject_second)
             patch.setattr(raw, "FPDFPageObj_Destroy", destroy_once)

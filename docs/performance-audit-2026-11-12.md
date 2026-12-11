@@ -1,4 +1,4 @@
-# sailing_pdf speed after the 2026-11-12 changes
+# pdfnora speed after the 2026-11-12 changes
 
 > Later numbers, with the reading-order speed-ups: [2026-11-17](performance-audit-2026-11-17.md).
 
@@ -8,7 +8,7 @@ The working tree after the speed changes (base `76f20b2`, 0.5.0) against the 0.5
 
 ## Setup
 
-- Linux container (Docker on WSL2, kernel 6.18, 4 CPUs), Python 3.12.16. sailing_pdf runs from the 0.5.0 manylinux
+- Linux container (Docker on WSL2, kernel 6.18, 4 CPUs), Python 3.12.16. pdfnora runs from the 0.5.0 manylinux
   x86_64 wheel binaries (bundled PDFium engine and C core) with the Python modules of either the working tree or 0.5.0
   copied over them, so both versions use the same native code. PyMuPDF 1.28.2; Tesseract 5.5.3 through tesserocr.
 - Fresh process per measurement, imports excluded, 3 rounds with the order shuffled in each round, median reported.
@@ -23,7 +23,7 @@ The working tree after the speed changes (base `76f20b2`, 0.5.0) against the 0.5
 
 Sum over the 12 documents, seconds (export: 2 documents).
 
-| Scenario | PyMuPDF 1.28.2 | sailing_pdf, this tree | sailing_pdf 0.5.0 code |
+| Scenario | PyMuPDF 1.28.2 | pdfnora, this tree | pdfnora 0.5.0 code |
 |---|---:|---:|---:|
 | text in content order: `get_text()` / `extract_text()` | 1.90 | **1.18** (1.6x faster; per document 1.14x-3.46x, all 12) | (no such API) |
 | text in reading order: `get_text()` / `analyze_pdf()` | **1.90** | 8.55 (PyMuPDF 4.5x; per document 2.0x-7.4x) | 10.39 |
@@ -33,11 +33,11 @@ Sum over the 12 documents, seconds (export: 2 documents).
 
 Peak memory, range over documents:
 
-| Scenario | PyMuPDF | sailing_pdf |
+| Scenario | PyMuPDF | pdfnora |
 |---|---:|---:|
 | text (`get_text()` / `extract_text()`) | 55-77 MB | **30-57 MB** |
 | text + tables, OCR off | 58-370 MB | **31-69 MB** |
-| default `ocr="auto"` (sailing_pdf with OCR helper) | - | 34-153 MB (0.5.0 code: 33-164 MB) |
+| default `ocr="auto"` (pdfnora with OCR helper) | - | 34-153 MB (0.5.0 code: 33-164 MB) |
 | export | 130-131 MB | **89-92 MB** |
 
 Per document, median seconds:
@@ -80,7 +80,7 @@ group, as one-shot calls do, so stopping it leaves no process behind. A request 
 exits by itself after 60 s without requests or when its parent's pipe closes. Each request sets the page segmentation
 mode, and every Tesseract variable an earlier request changed is reset to its initial value. Recognition is LSTM only
 (`--oem 1`), which keeps no adaptive state between images. A replaced `_process.run_bounded` (a host's or a test's)
-still receives every call, and `SAILING_PDF_OCR_REUSE=0` restores one process per call.
+still receives every call, and `PDFNORA_OCR_REUSE=0` restores one process per call.
 
 Checked on 6 documents: tempo-paired, nasa-eclipse, boe-stability, nist-handbook (24 pages) and kdi-outlook with
 `ocr="auto"`, and krihs-202505 p7 with `ocr="force"`:

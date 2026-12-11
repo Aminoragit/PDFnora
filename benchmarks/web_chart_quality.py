@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (ROOT / 'sailing_pdf').glob('*') if p.suffix in ('.py', '.c')}
+            for p in (ROOT / 'pdfnora').glob('*') if p.suffix in ('.py', '.c')}
 
 
 def normalize(value):
@@ -27,9 +27,9 @@ def normalize(value):
 def evaluate(job):
     import psutil
     from PIL import Image
-    import sailing_pdf
-    from sailing_pdf import _ocr
-    from sailing_pdf._process import child_limits
+    import pdfnora
+    from pdfnora import _ocr
+    from pdfnora._process import child_limits
     child_limits(512, 45)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -53,9 +53,9 @@ def evaluate(job):
         return result
 
     _ocr.run_bounded = traced
-    settings = sailing_pdf.Settings(ocr_languages='eng', ocr_psm=job['psm'])
+    settings = pdfnora.Settings(ocr_languages='eng', ocr_psm=job['psm'])
     started = time.perf_counter()
-    with sailing_pdf.open(path, settings=settings) as document:
+    with pdfnora.open(path, settings=settings) as document:
         page = document[job['page'] - 1]
         result = page.extract()
         words = page.get_text('words')
@@ -99,7 +99,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     manifest = json.loads((ROOT / 'docs/web-real-corpus.json').read_text(encoding='utf-8'))
     sources = {source['id']: source for source in manifest['sources']}
     references = json.loads((ROOT / 'docs/web-real-chart-labels.json').read_text(encoding='utf-8'))

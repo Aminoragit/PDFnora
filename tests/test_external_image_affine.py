@@ -12,8 +12,8 @@ from PIL import Image
 from pypdf import PdfReader
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +39,7 @@ def test_actual_form_affine_shape_matches_independent_opencv(original, tmp_path,
     width, height = source["/Width"], source["/Height"]
     pixels = np.frombuffer(source.get_data(), dtype=np.uint8).reshape(height, width, 3)
     rgba = np.concatenate([pixels, np.full((height, width, 1), 255, dtype=np.uint8)], axis=2)
-    with sailing_pdf.open(original, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(original, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         obj, _ = next(core.page_objects(page, (core.pdfium_raw.FPDF_PAGEOBJ_IMAGE,)))
         form = obj.container
@@ -100,12 +100,12 @@ def test_actual_form_affine_shape_matches_independent_opencv(original, tmp_path,
 
 @pytest.mark.parametrize("kind", ["pixel_limit", "total_limit", "singular"])
 def test_external_affine_limits_stop_before_decode(original, tmp_path, monkeypatch, kind):
-    settings = sailing_pdf.Settings(
+    settings = pdfnora.Settings(
         ocr="off",
         max_image_pixels=1000000 if kind == "total_limit" else 100000,
         max_total_pixels=100000 if kind == "total_limit" else 1000000,
     )
-    with sailing_pdf.open(original, settings=settings) as document:
+    with pdfnora.open(original, settings=settings) as document:
         page = document._load(3)
         obj, _ = next(core.page_objects(page, (core.pdfium_raw.FPDF_PAGEOBJ_IMAGE,)))
         form = obj.container

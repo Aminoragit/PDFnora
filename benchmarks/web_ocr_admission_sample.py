@@ -21,14 +21,14 @@ def digest(value):
 
 def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (ROOT / 'sailing_pdf').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
+            for p in (ROOT / 'pdfnora').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
 
 
 def evaluate(job):
     import psutil
     from PIL import Image
-    import sailing_pdf
-    from sailing_pdf import _ocr, _process
+    import pdfnora
+    from pdfnora import _ocr, _process
     _process.child_limits(512, 40)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -56,16 +56,16 @@ def evaluate(job):
 
     _process.run_bounded = _ocr.run_bounded = run
     started = time.perf_counter()
-    settings = sailing_pdf.Settings(
+    settings = pdfnora.Settings(
         ocr='force' if job['id'] == 'nist-handbook' else 'auto', ocr_languages='eng',
         tesseract_command=job.get('tesseract_command', 'auto'),
         tessdata_dir=job.get('tessdata_dir'), ocr_refine=job.get('ocr_refine', True))
-    from sailing_pdf._ocr_runtime import TESSDATA
+    from pdfnora._ocr_runtime import TESSDATA
     model_dir = Path(settings.tessdata_dir) if settings.tessdata_dir else TESSDATA
     model_files = [model_dir / (language + '.traineddata') for language in settings.ocr_languages.split('+')]
     model_evidence = {p.name: dict(bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest())
                       for p in model_files if p.is_file()}
-    with sailing_pdf.open(path, settings=settings) as document:
+    with pdfnora.open(path, settings=settings) as document:
         page = document[job['page']-1]
         result = page.extract()
         words = page.get_text('words')
@@ -98,7 +98,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = {s['id']: s for s in json.loads((ROOT/'docs/web-real-corpus.json').read_text(encoding='utf-8'))['sources']}
     runtime, reports, used = hashes(), [], 0
     selected = [(source, page) for source, page in CASES if args.source is None or source == args.source]

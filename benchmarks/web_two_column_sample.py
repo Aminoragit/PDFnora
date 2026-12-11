@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT))
 def evaluate():
     import time
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _ocr, _process
+    import pdfnora
+    from pdfnora import _ocr, _process
 
     _process.child_limits(512, 15)
     process = psutil.Process()
@@ -34,8 +34,8 @@ def evaluate():
     _ocr.run_bounded = _process.run_bounded = forbidden
     started = time.perf_counter()
     ocr_mode = "auto" if "--auto" in sys.argv else "off"
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr=ocr_mode, ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr=ocr_mode, ocr_languages="eng")
     ) as document:
         page = document[2]
         result = page.extract()
@@ -89,17 +89,17 @@ def evaluate():
         runtime_sha256={
             str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in (
-                ROOT / "sailing_pdf/_human_order.py",
-                ROOT / "sailing_pdf/paper_columnfix.py",
-                ROOT / "sailing_pdf/_reading_order.py",
-                ROOT / "sailing_pdf/_native_math_encoding.py",
-                ROOT / "sailing_pdf/_native_math_shapes.py",
-                ROOT / "sailing_pdf/_native_mapping.py",
-                ROOT / "sailing_pdf/_native_inline_scripts.py",
-                ROOT / "sailing_pdf/_native_math_overlays.py",
-                ROOT / "sailing_pdf/_native_math_structure.py",
-                ROOT / "sailing_pdf/_native_visibility.py",
-                ROOT / "sailing_pdf/extraction.py",
+                ROOT / "pdfnora/_human_order.py",
+                ROOT / "pdfnora/paper_columnfix.py",
+                ROOT / "pdfnora/_reading_order.py",
+                ROOT / "pdfnora/_native_math_encoding.py",
+                ROOT / "pdfnora/_native_math_shapes.py",
+                ROOT / "pdfnora/_native_mapping.py",
+                ROOT / "pdfnora/_native_inline_scripts.py",
+                ROOT / "pdfnora/_native_math_overlays.py",
+                ROOT / "pdfnora/_native_math_structure.py",
+                ROOT / "pdfnora/_native_visibility.py",
+                ROOT / "pdfnora/extraction.py",
             )
         },
     )
@@ -111,7 +111,7 @@ if __name__ == "__main__":
         sys.stdin.buffer.read()
         print(json.dumps(evaluate()), flush=True)
     else:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
 
         code, output = run_bounded(
             [

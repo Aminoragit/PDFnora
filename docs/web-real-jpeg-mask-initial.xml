@@ -12,7 +12,7 @@ image_index = 0, key = '/Image4'
         references = json.loads((ROOT / "docs/web-real-jpeg-mask-reference.json").read_text())
         reference = next(r for r in references if r["source"] == "cern-poster" and r["key"] == key)
         assert hashlib.sha256(expected_alpha).hexdigest() == reference["mask_sha256"]
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
             page = document._load(0)
             assets = extraction._Assets(tmp_path, document.settings)
             try:

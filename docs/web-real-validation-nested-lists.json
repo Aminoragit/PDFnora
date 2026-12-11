@@ -9,8 +9,8 @@
     14
   ],
   "runtime_source_sha256": {
-    "sailing_pdf/_native_paragraphs.py": "26c52fb4a7ffbe0f6e359220e5b5f7da99ce0d1c1c7ce31c6b8c11dc7c338bf8",
-    "sailing_pdf/_native_code.py": "f56ced8810f97d84fa61f7bc77a1d8ef7bebb5ac56342c64b90fd77eb145d406"
+    "pdfnora/_native_paragraphs.py": "26c52fb4a7ffbe0f6e359220e5b5f7da99ce0d1c1c7ce31c6b8c11dc7c338bf8",
+    "pdfnora/_native_code.py": "f56ced8810f97d84fa61f7bc77a1d8ef7bebb5ac56342c64b90fd77eb145d406"
   },
   "test_source": "tests/test_real_nested_lists.py",
   "test_source_sha256": "0d1407ce3f8fefb8b10a26c81eab32dc3af1a859377bfc57775c8abf243c8d6e",

@@ -8,8 +8,8 @@ import sys
 from types import SimpleNamespace
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr, _ocr_runtime
+import pdfnora
+from pdfnora import _ocr, _ocr_runtime
 from test_real_mapping_early_release import original_word as original_word
 from cache_files import cached
 
@@ -40,7 +40,7 @@ def test_each_page_reports_auto_external_after_native_load_failure(scan, monkeyp
         return (77, b"") if len(calls) == 1 else (0, tsv)
 
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+    with pdfnora.open(path, settings=pdfnora.Settings(
         ocr="force", ocr_languages="eng", ocr_refine=False,
     )) as document:
         first = document[40].extract()
@@ -65,7 +65,7 @@ def test_explicit_external_success_is_not_native_fallback(scan, monkeypatch):
         return 0, tsv
 
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+    with pdfnora.open(path, settings=pdfnora.Settings(
         ocr="force", ocr_languages="eng", ocr_refine=False, tesseract_command="chosen-path",
     )) as document:
         result = document[40].extract()
@@ -85,7 +85,7 @@ def test_missing_runtimes_fail_before_image_preparation(scan, monkeypatch):
 
     monkeypatch.setattr(_ocr, "_scan_scale", forbidden)
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="force")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="force")) as document:
         with pytest.raises(RuntimeError, match="^ocr_unavailable$"):
             document[40].extract()
 
@@ -102,7 +102,7 @@ def test_explicit_external_error_never_retries_a_different_engine(scan, monkeypa
         return 77, b""
 
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+    with pdfnora.open(path, settings=pdfnora.Settings(
         ocr="force", ocr_refine=False, tesseract_command="chosen-path",
     )) as document:
         with pytest.raises(RuntimeError, match="^ocr_failed$"):
@@ -128,7 +128,7 @@ def test_auto_fallback_timeout_retains_attempt_provenance(scan, monkeypatch):
         raise TimeoutError
 
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="auto", ocr_refine=False)) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="auto", ocr_refine=False)) as document:
         result = document[40].extract()
     assert len(calls) == 2
     assert "ocr_timeout" in result.diagnostics.warnings
@@ -136,7 +136,7 @@ def test_auto_fallback_timeout_retains_attempt_provenance(scan, monkeypatch):
 
 
 def test_native_word_runtime_unavailable_is_not_an_ordinary_model_failure(original_word, monkeypatch):
-    from sailing_pdf import _native_mapping as mapping, _process
+    from pdfnora import _native_mapping as mapping, _process
 
     page, prepared, group, _checks, settings = original_word
     monkeypatch.setattr(_ocr_runtime, "_native_unavailable", False)
@@ -160,8 +160,8 @@ def test_native_word_runtime_unavailable_is_not_an_ordinary_model_failure(origin
 
 @pytest.mark.parametrize("outcome", ["success", "error"])
 def test_native_word_repair_external_provenance_survives_worker_json(original_word, monkeypatch, outcome):
-    from sailing_pdf import _native_mapping as mapping, _process, _ocr_regions, _isolated
-    from sailing_pdf.extraction import extract_page, DocumentResult
+    from pdfnora import _native_mapping as mapping, _process, _ocr_regions, _isolated
+    from pdfnora.extraction import extract_page, DocumentResult
 
     page, prepared, group, checks, settings = original_word
     monkeypatch.setattr(_ocr_runtime, "_native_unavailable", True)
@@ -188,8 +188,8 @@ def test_native_word_repair_external_provenance_survives_worker_json(original_wo
     )
     assert revised is prepared if outcome == "error" else revised is not prepared
     memo["prepared"] = revised
-    with sailing_pdf.open(
-        cached("web-real-corpus/tempo-paired.pdf"), settings=sailing_pdf.Settings(ocr="off"),
+    with pdfnora.open(
+        cached("web-real-corpus/tempo-paired.pdf"), settings=pdfnora.Settings(ocr="off"),
     ) as document:
         result = extract_page(document, 22, memo=memo)
     assert result.diagnostics.warnings.count("ocr_runtime_fallback") == 1

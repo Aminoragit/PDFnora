@@ -10,9 +10,9 @@ from types import SimpleNamespace
 from PIL import Image
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _ocr, _ocr_geometry, _ocr_runtime, _ocr_tables
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _ocr, _ocr_geometry, _ocr_runtime, _ocr_tables
+from pdfnora import paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ def mixed_slide():
     path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == native["input_sha256"]
     prepared = ([core.Glyph(*g) for g in native["glyphs"]], native["raw_chars"])
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(1)
         try:
             layout = core._analyze(page, 2, document.settings, prepared=prepared)
@@ -47,7 +47,7 @@ def test_real_mixed_page_checks_deadline_between_preparation_stages(
     memo = {"ocr_has_images": True}
     if phase != "normal":
         memo["ocr_deadline"] = 1
-    settings = sailing_pdf.Settings(
+    settings = pdfnora.Settings(
         ocr="auto", ocr_languages="eng", ocr_timeout=10, ocr_refine=False
     )
     stages, views, images, bitmaps, closes, runs = [], [], [], [], [], []
@@ -158,8 +158,8 @@ def test_real_mixed_page_checks_deadline_between_preparation_stages(
     monkeypatch.setattr(_ocr, "run_bounded", recognize)
     result = _ocr.recover(page, layout, prepared[0], settings, memo)
     if phase == "normal":
-        from sailing_pdf._native_code import preserve
-        from sailing_pdf._native_paragraphs import repair
+        from pdfnora._native_code import preserve
+        from pdfnora._native_paragraphs import repair
 
         result = repair(
             preserve(result, memo), (792, 612), chars=prepared[1], memo=memo
@@ -184,9 +184,9 @@ def test_real_mixed_page_checks_deadline_between_preparation_stages(
 def test_optional_preparation_timeout_keeps_the_original_real_ocr(
     monkeypatch, mixed_slide, retry
 ):
-    from sailing_pdf import _ocr_refine
-    from sailing_pdf._native_code import preserve
-    from sailing_pdf._native_paragraphs import repair
+    from pdfnora import _ocr_refine
+    from pdfnora._native_code import preserve
+    from pdfnora._native_paragraphs import repair
 
     page, prepared, layout, original = mixed_slide
     clock = {"now": 0}
@@ -241,7 +241,7 @@ def test_optional_preparation_timeout_keeps_the_original_real_ocr(
 
     monkeypatch.setattr(_ocr_refine, "refine_words", forbidden)
     memo = {"ocr_has_images": True}
-    settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10)
+    settings = pdfnora.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10)
     result = _ocr.recover(page, layout, prepared[0], settings, memo)
     result = repair(preserve(result, memo), (792, 612), chars=prepared[1], memo=memo)
     assert [p.text for p in result.paragraphs] == [

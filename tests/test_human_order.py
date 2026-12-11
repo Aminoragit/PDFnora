@@ -7,8 +7,8 @@ from collections import Counter
 
 import pytest
 
-from sailing_pdf import Box
-from sailing_pdf._human_order import Element, order_elements
+from pdfnora import Box
+from pdfnora._human_order import Element, order_elements
 
 
 def test_filled_raster_run_cannot_split_a_crossing_text_box():

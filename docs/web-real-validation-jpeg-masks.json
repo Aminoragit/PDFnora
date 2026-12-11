@@ -4,7 +4,7 @@
     "cern-poster": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
     "nasa-geos": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9"
   },
-  "runtime_sha256": {"sailing_pdf/extraction.py": "39f4756ce749cb2c8f166458fe06803506683f1117ccd0f457efdc38ff52fc8f"},
+  "runtime_sha256": {"pdfnora/extraction.py": "39f4756ce749cb2c8f166458fe06803506683f1117ccd0f457efdc38ff52fc8f"},
   "pytest_execution_counts": {
     "web-real-jpeg-mask-initial.xml": 2,
     "web-real-jpeg-mask-reference-recheck.xml": 1,

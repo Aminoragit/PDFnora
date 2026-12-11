@@ -12,15 +12,15 @@ import types
 from PIL import Image, ImageOps
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _ocr, _ocr_axes as axes
+import pdfnora
+from pdfnora import _ocr, _ocr_axes as axes
 from test_web_real import real_pdf
 
 
 @pytest.fixture(scope="module")
 def original_axis():
-    with sailing_pdf.open(
-        real_pdf("nasa-geos"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("nasa-geos"), settings=pdfnora.Settings(ocr="off")
     ) as document:
         page = document._load(7)
         try:
@@ -117,7 +117,7 @@ def test_actual_axis_preparation_closes_owned_buffers(monkeypatch, original_axis
         [axis],
         ["unused-ocr", "--psm", "11"],
         run=recognize,
-        settings=sailing_pdf.Settings(ocr_languages="eng"),
+        settings=pdfnora.Settings(ocr_languages="eng"),
         env={},
         deadline=1,
         frame_budget=8,
@@ -149,8 +149,8 @@ def test_actual_subscript_normalization_preserves_pixels_and_cleans_failure(
                 hashlib.sha256(record["source"].encode()).hexdigest(),
                 hashlib.sha256(record["source"].replace("\n", "\r\n").encode()).hexdigest(),
             }
-            module = types.ModuleType("sailing_pdf._axis_normalize_baseline")
-            module.__package__ = "sailing_pdf"
+            module = types.ModuleType("pdfnora._axis_normalize_baseline")
+            module.__package__ = "pdfnora"
             exec(
                 compile(record["source"], "<axis-normalization-baseline>", "exec"), module.__dict__
             )
@@ -218,8 +218,8 @@ def test_actual_subscript_normalization_preserves_pixels_and_cleans_failure(
 
 @pytest.fixture(scope="module")
 def original_subscript():
-    with sailing_pdf.open(
-        real_pdf("nasa-geos"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("nasa-geos"), settings=pdfnora.Settings(ocr="off")
     ) as document:
         page = document._load(7)
         try:
@@ -244,8 +244,8 @@ def test_actual_tick_probe_closes_crop_if_thresholding_fails(monkeypatch, origin
     image, axis = original_axis
     # Controlled OCR false-letter metadata over one real tick region. No
     # fabricated PDF or pixels; classification accuracy is not asserted here.
-    word = sailing_pdf.Word("I", sailing_pdf.Box(87.5, axis[1], 88.5, axis[1] + 4))
-    line = sailing_pdf.TextLine(word.text, word.bbox)
+    word = pdfnora.Word("I", pdfnora.Box(87.5, axis[1], 88.5, axis[1] + 4))
+    line = pdfnora.TextLine(word.text, word.bbox)
     line.__dict__["words"] = (word,)
     crops = []
     crop = Image.Image.crop

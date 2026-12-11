@@ -64,12 +64,12 @@ case = 'normal'
     
         lines=[]
 &gt;       revised,warnings=axes.refine_axes(image,lines,(792,612),[axis],['unused-ocr','--psm','11'],
-            run=recognize,settings=sailing_pdf.Settings(ocr_languages='eng'),env={},deadline=1,
+            run=recognize,settings=pdfnora.Settings(ocr_languages='eng'),env={},deadline=1,
             frame_budget=8,pixel_budget=1000000)
 
 tests\test_real_axis_buffer_lifetime.py:98: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_ocr_axes.py:287: in refine_axes
+pdfnora\_ocr_axes.py:287: in refine_axes
     code, data = run(retry, payload, timeout=remaining,
 tests\test_real_axis_buffer_lifetime.py:89: in recognize
     assert_closed([buffer for buffer in temporaries if not any(buffer is held for held in owned)])

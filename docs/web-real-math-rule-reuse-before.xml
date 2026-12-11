@@ -20,8 +20,8 @@
         monkeypatch.setattr(tables, "ruling_edges", counted)
         monkeypatch.setattr(_ocr, "run_bounded", forbidden)
         monkeypatch.setattr(_process, "run_bounded", forbidden)
-        with sailing_pdf.open(
-            path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(
+            path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
         ) as document:
             page = document[2]
             result = page.extract()

@@ -32,12 +32,12 @@ GPU, 외부 API, 모델 서버는 필요 없습니다.
 ## 설치와 사용
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
 
 pip가 `tesserocr==2.12.0`의 Tesseract·Leptonica 포함 wheel을 함께 설치합니다.
 공식 [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast)의 한국어·영어
-데이터는 sailing_pdf의 wheel과 소스 패키지에 들어 있습니다. 기본 언어는
+데이터는 pdfnora의 wheel과 소스 패키지에 들어 있습니다. 기본 언어는
 `kor+eng`이며 설치 후 오프라인으로 인식합니다. 별도 실행 파일 설치, PATH 설정,
 언어 데이터 다운로드는 필요 없습니다. [지원 플랫폼](guide.md#설치).
 
@@ -47,9 +47,9 @@ pip가 `tesserocr==2.12.0`의 Tesseract·Leptonica 포함 wheel을 함께 설치
 Windows 호스트의 DLL 정책 차단이나 모든 문서의 문자 정확도까지 해소한 증거는 아닙니다.
 
 ```python
-import sailing_pdf
+import pdfnora
 
-result = sailing_pdf.extract("scan.pdf", isolated=True)
+result = pdfnora.extract("scan.pdf", isolated=True)
 print(result.markdown)
 for page in result.pages:
     print(page.diagnostics.reading_order_strategy, page.diagnostics.warnings)
@@ -57,7 +57,7 @@ for page in result.pages:
         print(block.reading_order, block.reading_zone_path, block.source)
 ```
 
-`sailing_pdf.extract_isolated()`도 같은 인자와 결과를 지원합니다. 열린 문서의
+`pdfnora.extract_isolated()`도 같은 인자와 결과를 지원합니다. 열린 문서의
 `page.get_text()` / `page.extract()` / `page.get_text("words")`에도 OCR을 적용하며,
 한 `Page` 객체에서 DPI를 바꾸거나 단어 좌표를 요청해도 인식 결과를 재사용합니다.
 `analyze_pdf()`는 기존의 네이티브 텍스트 레이아웃 API입니다. 스캔에는 `extract()`를
@@ -79,9 +79,9 @@ for page in result.pages:
 예외로 보고하며 성공 결과로 숨기지 않습니다.
 
 ```bash
-sailing-pdf scan.pdf --isolated
-sailing-pdf scan.pdf -o output --isolated
-sailing-pdf document.pdf --ocr off --no-tables
+pdfnora scan.pdf --isolated
+pdfnora scan.pdf -o output --isolated
+pdfnora document.pdf --ocr off --no-tables
 ```
 
 기본 `tesseract_command="auto"`는 pip의 OCR 런타임을 별도 프로세스에서 실행하며
@@ -96,7 +96,7 @@ sailing-pdf document.pdf --ocr off --no-tables
 `ocr_timeout`과 출력 한도를 그대로 적용하고, 넘으면 프로세스를 강제 종료합니다. 실패한
 요청 뒤에는 그 프로세스를 버리고 다음 요청에 새로 시작합니다. 30초 동안 쓰지 않은
 프로세스는 재사용하지 않고, 60초 동안 요청이 없거나 부모 프로세스가 끝나면 스스로
-종료합니다. 환경 변수 `SAILING_PDF_OCR_REUSE=0`이면 이전처럼 호출마다 새 프로세스를
+종료합니다. 환경 변수 `PDFNORA_OCR_REUSE=0`이면 이전처럼 호출마다 새 프로세스를
 씁니다. 외부 Tesseract 실행 파일은 항상 호출마다 실행합니다.
 
 자동 선택에서 외부 엔진을 사용한 각 페이지는 `ocr_runtime_fallback`을 기록합니다.
@@ -325,7 +325,7 @@ python -m pytest -q
 ```
 
 실제 OCR 테스트는 엔진이 설치된 경우 실행합니다. 한국어 통합 테스트에는
-`SAILING_PDF_TEST_TESSDATA`로 `kor.traineddata`와 `eng.traineddata`가 있는 폴더를
+`PDFNORA_TEST_TESSDATA`로 `kor.traineddata`와 `eng.traineddata`가 있는 폴더를
 지정합니다. THR의 겹친 열·제목·구분선·패널·번호·표/그림 ID 보존 테스트와
 타임아웃·메모리·자식 프로세스 정리 테스트는 별도로 포함되어 있습니다.
 

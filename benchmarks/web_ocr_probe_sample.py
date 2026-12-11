@@ -16,22 +16,22 @@ CASES = [('nist-handbook', 23), ('kdi-outlook', 113), ('irs-1040-2025', 1), ('te
 
 def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (ROOT/'sailing_pdf').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
+            for p in (ROOT/'pdfnora').glob('*') if p.suffix in ('.py', '.c', '.pyd')}
 
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _ocr
-    from sailing_pdf.paper_columnfix import _characters
-    from sailing_pdf._process import child_limits
+    import pdfnora
+    from pdfnora import _ocr
+    from pdfnora.paper_columnfix import _characters
+    from pdfnora._process import child_limits
     child_limits(512, 10)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
     path = ROOT/'.venv/web-real-corpus'/job['filename']
     assert hashlib.sha256(path.read_bytes()).hexdigest() == job['sha256']
-    settings = sailing_pdf.Settings(ocr_refine=False)
-    with sailing_pdf.open(path, settings=settings) as document:
+    settings = pdfnora.Settings(ocr_refine=False)
+    with pdfnora.open(path, settings=settings) as document:
         page = document._load(job['page']-1)
         try:
             glyphs, _ = _characters(page, settings)
@@ -57,7 +57,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = {s['id']: s for name in ('web-real-corpus.json','web-real-forms-corpus.json')
         for s in json.loads((ROOT/'docs'/name).read_text(encoding='utf-8'))['sources']}
     runtime, reports = hashes(), []

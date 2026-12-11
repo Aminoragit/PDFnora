@@ -22,12 +22,12 @@ sys.path.insert(0, str(ROOT))
 
 def check(source, path, number):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _ocr
+    import pdfnora
+    from pdfnora import _ocr
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
     compose = _ocr._compose
-    settings = sailing_pdf.Settings(ocr_languages=(
+    settings = pdfnora.Settings(ocr_languages=(
         'kor+eng' if source in ('samsung-korean', 'kdi-outlook') else 'eng'))
     results, words, native_paragraphs = [], [], []
     for grouped in (False, True):
@@ -35,7 +35,7 @@ def check(source, path, number):
             return compose(page, replace(layout, paragraphs=()), *args, **kwargs)
         _ocr._compose = compose if grouped else ablated
         try:
-            with sailing_pdf.open(path, settings=settings) as document:
+            with pdfnora.open(path, settings=settings) as document:
                 page = document[number - 1]
                 result = page.extract()
                 results.append(result)
@@ -76,11 +76,11 @@ def main():
             raise ValueError('source_hash_changed')
         print(json.dumps(check(source, path, int(number))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     before = {source['id']: source for source in json.loads(args.before.read_text(encoding='utf-8'))['sources']}
     after = json.loads(args.after.read_text(encoding='utf-8'))
     hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+              for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
     reports = []
     for source in after['sources']:
         prior = {page['page']: page for page in before[source['id']]['runs'][0]['pages']}

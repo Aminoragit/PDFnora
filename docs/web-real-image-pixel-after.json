@@ -349,9 +349,9 @@
     "overlapping_text"
   ],
   "seconds": 0.20708349999040365,
-  "output_dir": "D:\\sailing_pdf\\.venv\\web-real-qa\\dinov2-exact-pixels-rycz4zdr",
+  "output_dir": "D:\\pdfnora\\.venv\\web-real-qa\\dinov2-exact-pixels-rycz4zdr",
   "cpu_affinity_count": 1,
   "runtime_sha256": {
-    "sailing_pdf\\extraction.py": "558b35f6aaaae6b4870ca2a5bd4740c6210aa935d59db7cb1ff5d8c4b420c21b"
+    "pdfnora\\extraction.py": "558b35f6aaaae6b4870ca2a5bd4740c6210aa935d59db7cb1ff5d8c4b420c21b"
   }
 }

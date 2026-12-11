@@ -1,4 +1,4 @@
-# sailing_pdf 완료 판정 계약
+# pdfnora 완료 판정 계약
 
 버전: 1.1 · 기준일: 2026-11-02 · 체크리스트: [143개 작업](pdf-100-percent-checklist.md)
 

@@ -8,10 +8,10 @@ from dataclasses import replace
 from collections import Counter
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_inline_scripts as scripts, _ocr, _process
-from sailing_pdf import paper_columnfix as core
-from sailing_pdf import _native_math_structure as structure
+import pdfnora
+from pdfnora import _native_inline_scripts as scripts, _ocr, _process
+from pdfnora import paper_columnfix as core
+from pdfnora import _native_math_structure as structure
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def test_original_inline_scripts_follow_their_bases_without_ocr(monkeypatch):
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[2]
         result = page.extract()
         assert "resolution 224^{2} covering" in result.text
@@ -158,7 +158,7 @@ def test_native_analysis_preserves_nested_script_representation():
     path = cached("web-real-corpus/dino-iccv2021.pdf")
     source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             prepared = (
@@ -180,7 +180,7 @@ def test_native_analysis_preserves_nested_script_representation():
 def test_text_only_native_path_restores_math_and_inline_scripts_without_ocr(
     monkeypatch,
 ):
-    from sailing_pdf.extraction import extract_page
+    from pdfnora.extraction import extract_page
 
     source = json.loads((ROOT / "docs/web-real-two-column-math-shape.json").read_text())
     path = cached("web-real-corpus/dino-iccv2021.pdf")
@@ -191,7 +191,7 @@ def test_text_only_native_path_restores_math_and_inline_scripts_without_ocr(
 
     monkeypatch.setattr(_process, "run_bounded", forbidden)
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         result = extract_page(document, 2, tables=False)
         assert result.text.count("∑") == 3
         assert "resolution 224^{2} covering" in result.text
@@ -274,7 +274,7 @@ def test_restored_chemical_subscripts_read_like_formulas_kept_in_their_lines(mon
     # Restored, they read like the formulas the line builder kept whole (CO2, CH4, N2O),
     # so the characters do not depend on the layout stage. Math scripts keep markup
     # (test_original_inline_scripts_follow_their_bases_without_ocr).
-    from sailing_pdf import _native_plot_panels
+    from pdfnora import _native_plot_panels
 
     manifest = json.loads((ROOT / "docs/web-real-corpus.json").read_text(encoding="utf-8"))
     item = next(s for s in manifest["sources"] if s["id"] == "ipcc-synthesis")
@@ -290,7 +290,7 @@ def test_restored_chemical_subscripts_read_like_formulas_kept_in_their_lines(mon
     runs = []
     for enabled in (False, True):
         monkeypatch.setattr(scripts, "repair", original if enabled else lambda layout, *_a, **_k: layout)
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
             page = document[57]
             result = page.extract()
             words = [w[4] for w in page.get_text("words")]
@@ -306,7 +306,7 @@ def test_restored_chemical_subscripts_read_like_formulas_kept_in_their_lines(mon
     assert runs[0] == runs[1]
 
     monkeypatch.setattr(_native_plot_panels, "layout", lambda *_a: None)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[37]
         result = page.extract()
         assert result.diagnostics.kind == "single_column"

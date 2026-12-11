@@ -22,9 +22,9 @@ def digest(path):
 def evaluate():
     import psutil
     from PIL import Image
-    import sailing_pdf
-    from sailing_pdf import _ocr, _ocr_runtime
-    from sailing_pdf._process import child_limits, run_bounded
+    import pdfnora
+    from pdfnora import _ocr, _ocr_runtime
+    from pdfnora._process import child_limits, run_bounded
 
     child_limits(512, 20)
     process = psutil.Process()
@@ -53,7 +53,7 @@ def evaluate():
 
     _ocr.run_bounded = recognize
     started = time.perf_counter()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+    with pdfnora.open(path, settings=pdfnora.Settings(
         ocr="force", ocr_languages="eng", ocr_refine=False,
         tesseract_command=prefix[0], ocr_timeout=10,
     )) as document:
@@ -67,7 +67,7 @@ def evaluate():
                 executable=prefix[0], executable_sha256=digest(prefix[0]),
                 version=version.decode("utf-8", errors="replace"),
                 models={"eng": digest(_ocr_runtime.TESSDATA / "eng.traineddata")},
-                engine=sailing_pdf.engine_info(), seconds=time.perf_counter() - started,
+                engine=pdfnora.engine_info(), seconds=time.perf_counter() - started,
                 result=result.to_dict(), calls=calls, actual_ocr_calls=1, actual_ocr_frames=1,
                 explicit_external_success_is_native_success=False,
                 whole_page_accuracy_proven=False)
@@ -85,7 +85,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(), ensure_ascii=True))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
 
     print(json.dumps(dict(cases=1, page=41, mode="force", language="eng", refine=False,
                           runtime="explicit existing external", frames=1, cpu_affinity=1,
@@ -98,7 +98,7 @@ def main():
     evidence = json.loads(output)
     evidence["runtime_source_sha256"] = {
         str(p.relative_to(ROOT)).replace("\\", "/"): digest(p)
-        for p in (ROOT / "sailing_pdf").glob("*") if p.suffix in (".py", ".c", ".pyd")
+        for p in (ROOT / "pdfnora").glob("*") if p.suffix in (".py", ".c", ".pyd")
     }
     evidence["probe_source_sha256"] = digest(Path(__file__))
     args.output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

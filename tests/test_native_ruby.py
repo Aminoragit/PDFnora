@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from sailing_pdf import Settings
-from sailing_pdf.paper_columnfix import Glyph, Paragraph, TextLine, _upright_layout
-from sailing_pdf._native_ruby import order_lines
+from pdfnora import Settings
+from pdfnora.paper_columnfix import Glyph, Paragraph, TextLine, _upright_layout
+from pdfnora._native_ruby import order_lines
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,9 +132,9 @@ def test_pages_without_kana_do_not_build_ruby_glyph_candidates():
 
 def test_published_ruby_word_api_and_native_layout_share_the_reordered_line(monkeypatch):
     import hashlib
-    import sailing_pdf
-    from sailing_pdf import _ocr, _process
-    from sailing_pdf.paper_columnfix import analyze_page
+    import pdfnora
+    from pdfnora import _ocr, _process
+    from pdfnora.paper_columnfix import analyze_page
 
     manifest = json.loads((ROOT / "docs/web-real-cjk-corpus.json").read_text(encoding="utf-8"))
     item = next(s for s in manifest["sources"] if s["id"] == "jp-romanization")
@@ -144,7 +144,7 @@ def test_published_ruby_word_api_and_native_layout_share_the_reordered_line(monk
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("ruby order started OCR")
     )
     monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
-    with sailing_pdf.open(path, settings=Settings(ocr_refine=False)) as document:
+    with pdfnora.open(path, settings=Settings(ocr_refine=False)) as document:
         page = document[2]
         result = page.extract()
         words = page.get_text("words")
@@ -164,6 +164,6 @@ def test_published_ruby_word_api_and_native_layout_share_the_reordered_line(monk
         finally:
             native.close()
     # Native analysis has no tables: it matches the public pipeline without them.
-    without_tables = sailing_pdf.extract(path, tables=False, render_pages=False, extract_images=False,
+    without_tables = pdfnora.extract(path, tables=False, render_pages=False, extract_images=False,
                                          settings=Settings(ocr_refine=False))
     assert markdown == without_tables.pages[2].text

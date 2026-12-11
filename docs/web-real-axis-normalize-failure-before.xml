@@ -11,8 +11,8 @@ case = 'composite_failure'
                 record=json.loads((Path(__file__).resolve().parents[1]/'docs/web-real-axis-normalize-baseline.json').read_text())
                 assert record['sha256'] in {hashlib.sha256(record['source'].encode()).hexdigest(),
                     hashlib.sha256(record['source'].replace('\n','\r\n').encode()).hexdigest()}
-                module=types.ModuleType('sailing_pdf._axis_normalize_baseline')
-                module.__package__='sailing_pdf'
+                module=types.ModuleType('pdfnora._axis_normalize_baseline')
+                module.__package__='pdfnora'
                 exec(compile(record['source'],'&lt;axis-normalization-baseline&gt;','exec'),module.__dict__)
                 before=module._normalize(source)
                 assert before is not None and before[2] is not None

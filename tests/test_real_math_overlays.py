@@ -9,10 +9,10 @@ from dataclasses import replace
 from collections import Counter
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr, _process, paper_columnfix as core
-from sailing_pdf import _native_math_structure as structure
-from sailing_pdf import (
+import pdfnora
+from pdfnora import _ocr, _process, paper_columnfix as core
+from pdfnora import _native_math_structure as structure
+from pdfnora import (
     _native_math_encoding as mapping,
     _native_math_overlays as overlays,
 )
@@ -37,7 +37,7 @@ def original():
 @pytest.fixture(scope="module")
 def borrowed(original):
     path, _source, raw = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             textpage = page.get_textpage()
@@ -65,8 +65,8 @@ def test_original_not_equal_changes_presentation_without_losing_source_glyphs(
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
     ) as document:
         page = document[2]
         result = page.extract()
@@ -143,7 +143,7 @@ def test_original_digit_six_ink_does_not_confirm_a_negation_slash(
     import math
     from contextlib import closing
     from PIL import Image
-    from sailing_pdf import _native_mapping
+    from pdfnora import _native_mapping
 
     textpage, source = borrowed
     digit = next(g for g in source["glyphs"] if g[0] == 5196)
@@ -257,8 +257,8 @@ def test_text_only_native_analysis_presents_the_original_overlay_without_ocr(
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        original[0], settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        original[0], settings=pdfnora.Settings(ocr="off")
     ) as document:
         page = document._load(2, text_only=True)
         try:

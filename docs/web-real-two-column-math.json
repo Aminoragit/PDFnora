@@ -59226,10 +59226,10 @@
   "timeout_seconds": 20,
   "actual_ocr_invocations": 0,
   "runtime_sha256": {
-    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
-    "sailing_pdf\\paper_columnfix.py": "8ae027fbac2c916986ccbe764bd040809ae5f0137fe9ecc86fc9323f677723ee",
-    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
-    "sailing_pdf\\_native_math_encoding.py": "ef560dc3e9bbe8082a42e5a95b55cd2e69f339dcc298c5148b20aa540694d453",
-    "sailing_pdf\\extraction.py": "2d934155f9c78ad4ace676ce9d840903333989b935a8fe07c58a565460f42105"
+    "pdfnora\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "pdfnora\\paper_columnfix.py": "8ae027fbac2c916986ccbe764bd040809ae5f0137fe9ecc86fc9323f677723ee",
+    "pdfnora\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "pdfnora\\_native_math_encoding.py": "ef560dc3e9bbe8082a42e5a95b55cd2e69f339dcc298c5148b20aa540694d453",
+    "pdfnora\\extraction.py": "2d934155f9c78ad4ace676ce9d840903333989b935a8fe07c58a565460f42105"
   }
 }

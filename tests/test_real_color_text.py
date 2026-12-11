@@ -15,9 +15,9 @@ import unicodedata
 from PIL import Image, ImageOps
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _ocr, _ocr_color_text as color
-from sailing_pdf.paper_columnfix import Box, Glyph, TextLine, Word
+import pdfnora
+from pdfnora import _ocr, _ocr_color_text as color
+from pdfnora.paper_columnfix import Box, Glyph, TextLine, Word
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ def _lines(rows):
 
 
 def test_original_color_labels_match_independent_reference(monkeypatch):
-    from sailing_pdf import _ocr_light_text
+    from pdfnora import _ocr_light_text
 
     # Keep this color-only control independent of the separately tested white prose.
     monkeypatch.setattr(_ocr_light_text, "refine_light_text", lambda _page, lines, *_a, **_k: (lines, ()))
@@ -83,9 +83,9 @@ def test_original_color_labels_match_independent_reference(monkeypatch):
     monkeypatch.setattr(ImageOps, "expand", expanded)
     monkeypatch.setattr(_ocr, "run_bounded", recognized)
     start = time.perf_counter()
-    with sailing_pdf.open(
+    with pdfnora.open(
         path,
-        settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10),
+        settings=pdfnora.Settings(ocr="auto", ocr_languages="eng", ocr_timeout=10),
     ) as document:
         page = document[1]
         result = page.extract()
@@ -122,7 +122,7 @@ def test_original_color_labels_match_independent_reference(monkeypatch):
         assert "ocr_color_text_restored" in result.diagnostics.warnings
         assert "ocr_low_confidence" in result.diagnostics.warnings
         assert len([c for c in calls if c["code"] == 0]) == 2
-        if target := os.environ.get("SAILING_PDF_COLOR_TEXT_EVIDENCE"):
+        if target := os.environ.get("PDFNORA_COLOR_TEXT_EVIDENCE"):
             Path(target).write_text(
                 json.dumps(
                     dict(
@@ -192,9 +192,9 @@ def test_actual_photo_and_neutral_pixels_do_not_admit_color_ocr(control):
 def original_page():
     before = json.loads((ROOT / "docs/web-real-tempo-bullets-before.json").read_text())
     baseline = json.loads((ROOT / "docs/web-real-tempo-mixed-before.json").read_text())
-    with sailing_pdf.open(
+    with pdfnora.open(
         cached("web-real-corpus/tempo-paired.pdf"),
-        settings=sailing_pdf.Settings(ocr="off"),
+        settings=pdfnora.Settings(ocr="off"),
     ) as document:
         page = document._load(1)
         try:
@@ -224,7 +224,7 @@ def test_color_refinement_rejects_resource_limits_before_rendering(
         baseline["source_dpi"] / 72,
         ["unused", "--psm", "3"],
         run=forbidden,
-        settings=sailing_pdf.Settings(),
+        settings=pdfnora.Settings(),
         env={},
         deadline=time.monotonic() + (-1 if guard == "expired" else 5),
         frame_budget=1 if guard == "frame_budget" else 4,
@@ -281,9 +281,9 @@ def test_color_refinement_requires_agreement_and_does_not_repeat_known_text(
         if row["level"] == "5" and row["page_num"] == "1"
     )
     settings = (
-        sailing_pdf.Settings(max_chars_per_page=char_limit)
+        pdfnora.Settings(max_chars_per_page=char_limit)
         if case == "char_budget"
-        else sailing_pdf.Settings()
+        else pdfnora.Settings()
     )
     out, warnings = color.refine_color_text(
         page,
@@ -357,7 +357,7 @@ def test_partial_color_preparation_reserves_pixels_and_closes_frame(
         baseline["source_dpi"] / 72,
         ["unused", "--psm", "3"],
         run=forbidden,
-        settings=sailing_pdf.Settings(),
+        settings=pdfnora.Settings(),
         env={},
         deadline=1,
         frame_budget=4,

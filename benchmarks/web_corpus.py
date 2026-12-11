@@ -27,7 +27,7 @@ MAX_DOWNLOAD_BYTES = 160 * 1024 * 1024
 
 def runtime_hashes():
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+            for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
 
 
 def download(source, directory):
@@ -87,8 +87,8 @@ def inspect_document(path):
                 slides=slides, media_files=sum(item.filename.startswith('ppt/media/') for item in entries),
                 media_bytes=sum(item.file_size for item in entries if item.filename.startswith('ppt/media/')))
     from pypdf import PdfReader
-    import sailing_pdf
-    from sailing_pdf._engine import pdfium_raw as raw
+    import pdfnora
+    from pdfnora._engine import pdfium_raw as raw
     reader = PdfReader(path, strict=False)
     metadata = {key: str((reader.metadata or {}).get('/' + key, ''))[:500] for key in ('Creator','Producer','Title')}
     tagged = bool(reader.trailer['/Root'].get('/StructTreeRoot'))
@@ -96,7 +96,7 @@ def inspect_document(path):
     del reader
     types = {1:'text', 2:'path', 3:'image', 4:'shading', 5:'form'}
     pages = []
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
         for number in range(len(document)):
             page = document._load(number)
             try:
@@ -148,8 +148,8 @@ def inspect_document(path):
 
 def evaluate_document(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf._process import child_limits
+    import pdfnora
+    from pdfnora._process import child_limits
     child_limits(job['memory_mb'], job['timeout'])
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -159,9 +159,9 @@ def evaluate_document(job):
     if job.get('input_sha256') and hashlib.sha256(Path(job['path']).read_bytes()).hexdigest() != job['input_sha256']:
         raise ValueError('source_hash_changed')
     if os.name != 'nt':
-        os.environ['_SAILING_PDF_GROUP'] = str(os.getpgrp())
-    settings = sailing_pdf.Settings(ocr=job.get('ocr', 'auto'), ocr_languages=job['languages'])
-    from sailing_pdf import extraction, _native_mapping, _native_visibility, _ocr
+        os.environ['_PDFNORA_GROUP'] = str(os.getpgrp())
+    settings = pdfnora.Settings(ocr=job.get('ocr', 'auto'), ocr_languages=job['languages'])
+    from pdfnora import extraction, _native_mapping, _native_visibility, _ocr
     extract_page, repair, visibility = extraction.extract_page, _native_mapping.repair, _native_visibility.filter_glyphs
     run = _ocr.run_bounded
     active_page, mapping_events, visibility_events, ocr_calls = [None], [], [], []
@@ -200,7 +200,7 @@ def evaluate_document(job):
     _ocr.run_bounded = traced_ocr
     started = time.perf_counter()
     try:
-        result = sailing_pdf.extract(job['path'], settings=settings)
+        result = pdfnora.extract(job['path'], settings=settings)
     finally:
         extraction.extract_page, _native_mapping.repair, _native_visibility.filter_glyphs = extract_page, repair, visibility
         _ocr.run_bounded = run
@@ -224,14 +224,14 @@ def evaluate_document(job):
     if hashes != runtime_hashes():
         raise RuntimeError('runtime_changed_during_audit')
     return dict(seconds=seconds, pages=pages, text_chars=sum(page['text_chars'] for page in pages),
-                engine=sailing_pdf.engine_info(), single_core=True, native_mapping_events=mapping_events,
+                engine=pdfnora.engine_info(), single_core=True, native_mapping_events=mapping_events,
                 native_visibility_events=visibility_events, ocr_calls=ocr_calls, runtime_sha256=hashes)
 
 
 def measure(job):
     """Bounded worker tree; no complete document text is sent to the parent."""
     import psutil
-    from sailing_pdf._process import _WindowsJob
+    from pdfnora._process import _WindowsJob
     command = [sys.executable, str(Path(__file__).resolve()), '--child-evaluate']
     process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         start_new_session=os.name != 'nt', creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
@@ -317,7 +317,7 @@ def main():
         return
     if args.child_inspect:
         import psutil
-        from sailing_pdf._process import child_limits
+        from pdfnora._process import child_limits
         child_limits(512, 90)
         process = psutil.Process()
         process.cpu_affinity([process.cpu_affinity()[0]])
@@ -369,7 +369,7 @@ def main():
                        'Completion and box checks do not establish text accuracy or reading order.'),
                 ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if args.inspect:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
         reports = []
         for source in sources:
             path = args.cache / source['filename']

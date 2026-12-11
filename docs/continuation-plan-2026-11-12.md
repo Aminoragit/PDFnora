@@ -1,4 +1,4 @@
-# sailing_pdf 개선 작업 이어가기 계획서
+# pdfnora 개선 작업 이어가기 계획서
 
 작성: 2026-11-12 · 대상 브랜치: `temp1` (재개 기준 HEAD `e07c701`, 커밋 완료) · 패키지 버전 `0.5.0`
 
@@ -42,7 +42,7 @@
 | Python 3.10~3.15 | 6개 버전 × (C 코어, 순수 Python, pypdfium2) 결과 바이트 단위 동일 |
 
 - 확인: 마지막 전체 테스트 로그 `build/verify/final-315.log` = **1307 passed, 2 skipped** (Python 3.15, 2026-11-11 18:15 KST).
-- 확인: 그 테스트가 끝난 뒤 바뀐 파일은 문서 2개(`docs/native-core-2026-11-11.md`, `세션 요약.md`)와 이 계획서뿐이다. `sailing_pdf/`, `tests/`, `tools/`, `benchmarks/`는 그대로이므로 위 테스트 결과는 현재 트리에 유효하다.
+- 확인: 그 테스트가 끝난 뒤 바뀐 파일은 문서 2개(`docs/native-core-2026-11-11.md`, `세션 요약.md`)와 이 계획서뿐이다. `pdfnora/`, `tests/`, `tools/`, `benchmarks/`는 그대로이므로 위 테스트 결과는 현재 트리에 유효하다.
 - 재개 확인(2026-11-12): 기존 변경은 모두 커밋 완료. `git status --short` 출력 없음(깨끗한 작업 트리), HEAD `e07c701`.
 
 ### 1.2 끊긴 지점
@@ -56,8 +56,8 @@ kiro는 기준선을 고정한 뒤 서브 에이전트 4개를 병렬로 띄웠�
 `Sub-agent execution failed: Invalid model ID: claude-opus-5.5` (`InvalidModelError`)로 종료됐다. 세션 상태는 `failed`다.
 
 - 확인: **실제 트리에는 결함 2~8 관련 변경이 하나도 들어가지 않았다.**
-  `diff -rq .venv/defects/baseline/sailing_pdf sailing_pdf` 결과가 비어 있다.
-- 에이전트별 진행분은 각자의 작업 사본 `.venv/defects/<이름>/work/sailing_pdf`에만 있다.
+  `diff -rq .venv/defects/baseline/pdfnora pdfnora` 결과가 비어 있다.
+- 에이전트별 진행분은 각자의 작업 사본 `.venv/defects/<이름>/work/pdfnora`에만 있다.
 - 요청 2(설치 검증)는 시작하지 않았다.
 
 ### 1.3 결함별 진행 상태
@@ -120,7 +120,7 @@ kiro 세션이 에이전트들에게 준 규칙과 프로젝트 계약(`docs/pdf
 ### 0단계. 재개 준비
 
 - [x] `git status --short` 출력 없음. 기존 변경은 `0b775a7`~`e07c701`에 커밋 완료이며, 재개 전 작업 트리는 깨끗하다.
-- [x] 기준선 사본의 Git 추적 파일 107개가 `e07c701`의 `sailing_pdf/` blob과 일치한다(텍스트 줄바꿈 정규화 포함).
+- [x] 기준선 사본의 Git 추적 파일 107개가 `e07c701`의 `pdfnora/` blob과 일치한다(텍스트 줄바꿈 정규화 포함).
 - [x] 검증된 상태(1307 통과)는 이미 주제별 커밋 완료. 아래 8단계에 실제 커밋 이력을 기록했다.
 - [x] 기존 1307건 통과 로그와 통합 단계의 변경 관련 스모크 확인. 아래는 재개 당시 제안 명령이다.
   `C:\Python315\python.exe -m pytest tests/test_native.py tests/test_native_differential.py tests/test_reading_order.py tests/test_human_order.py tests/test_row_order.py -q -p no:cacheprovider`
@@ -129,9 +129,9 @@ kiro 세션이 에이전트들에게 준 규칙과 프로젝트 계약(`docs/pdf
 **기준선 재고정 절차** (결함 하나를 실트리에 반영할 때마다):
 
 ```
-robocopy D:\sailing_pdf\sailing_pdf D:\sailing_pdf\.venv\defects\baseline-N\sailing_pdf /E /XD __pycache__
-C:\Python315\python.exe .venv\rowfix\scripts\dump_corpus.py D:\sailing_pdf\.venv\defects\baseline-N D:\sailing_pdf\.venv\defects\baseline-N-dump
-C:\Python315\python.exe .venv\rowfix\scripts\audit_scores.py D:\sailing_pdf\.venv\defects\baseline-N D:\sailing_pdf\.venv\defects\baseline-N-audit.json
+robocopy D:\pdfnora\pdfnora D:\pdfnora\.venv\defects\baseline-N\pdfnora /E /XD __pycache__
+C:\Python315\python.exe .venv\rowfix\scripts\dump_corpus.py D:\pdfnora\.venv\defects\baseline-N D:\pdfnora\.venv\defects\baseline-N-dump
+C:\Python315\python.exe .venv\rowfix\scripts\audit_scores.py D:\pdfnora\.venv\defects\baseline-N D:\pdfnora\.venv\defects\baseline-N-audit.json
 ```
 
 처음 기준선(`baseline/`)은 지우지 않는다. 6단계의 전체 전후 비교에 쓴다.
@@ -162,7 +162,7 @@ C:\Python315\python.exe .venv\rowfix\scripts\audit_scores.py D:\sailing_pdf\.ven
 
 ### 2단계. 결함 7: THR 세로 괘선 분할
 
-현황(확인): `.venv/defects/thr/work/sailing_pdf/_human_order.py`에 +30줄.
+현황(확인): `.venv/defects/thr/work/pdfnora/_human_order.py`에 +30줄.
 - `_rule_edges`: 래스터 괘선 힌트가 연속된 잉크 열로 오면(채워진 그림·색 막대) 그 묶음의 양 끝만 분할 후보로 쓴다.
 - 분할 조건: 양쪽에 요소 2개 이상, 양쪽이 세로로 겹치는 구간이 있고, 그 구간 안에서 괘선을 가로지르는 상자가 없을 것.
 
@@ -182,7 +182,7 @@ v1에서 순서가 바뀌던 nist-handbook p53은 v2 비교 목록에 없다(기
 
 ### 3단계. 결함 8: 배너 OCR 잡음
 
-현황(확인): `.venv/defects/ocr-banner/work/sailing_pdf/_ocr.py`에 +134줄.
+현황(확인): `.venv/defects/ocr-banner/work/pdfnora/_ocr.py`에 +134줄.
 `_noise_words`가 네 가지 근거로 OCR 단어를 버리고 `ocr_noise_words_removed` 경고를 붙인다.
 
 | 근거 | 조건 |
@@ -336,8 +336,8 @@ C:\Python315\python.exe .venv\rowfix\scripts\audit_scores.py <사본 루트 절�
 C:\Python315\python.exe .venv\rowfix\scripts\compare_audit.py <이전.json> <이후.json>
 
 # 사본 기준으로 테스트 (cwd = 사본 루트, 테스트 경로는 절대경로)
-cd <사본 루트>; C:\Python315\python.exe -m pytest D:\sailing_pdf\tests\<모듈>.py -q -p no:cacheprovider
-#   먼저 sailing_pdf.__file__이 사본을 가리키는지 확인한다
+cd <사본 루트>; C:\Python315\python.exe -m pytest D:\pdfnora\tests\<모듈>.py -q -p no:cacheprovider
+#   먼저 pdfnora.__file__이 사본을 가리키는지 확인한다
 
 # OCR-auto 쪽 비교 (THR 작업 폴더의 도구)
 cd .venv\defects\thr; C:\Python315\python.exe tools\diff_pages.py baseline-ocr-a <새 덤프 폴더>

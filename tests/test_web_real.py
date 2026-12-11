@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-import sailing_pdf
+import pdfnora
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def real_pdf(identifier):
 
 @pytest.fixture
 def published_vertical_unit_source():
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[37]
         page.extract()
         glyphs, chars = page._memo['prepared']
@@ -40,7 +40,7 @@ def published_vertical_unit_source():
                                    'large_distance', 'wrong_direction', 'short_source', 'source_gap_limit', 'budget'])
 def test_published_vertical_unit_subscript_requires_blank_source_gap_and_continuous_geometry(published_vertical_unit_source, defect):
     from collections import Counter
-    from sailing_pdf.paper_columnfix import Glyph, _side_paragraphs
+    from pdfnora.paper_columnfix import Glyph, _side_paragraphs
     glyphs, chars = published_vertical_unit_source
     if defect in ('visible_intervening_text', 'unknown_control'):
         chars = list(chars)
@@ -82,10 +82,10 @@ def test_published_vertical_unit_subscript_requires_blank_source_gap_and_continu
 
 def test_published_vertical_unit_join_preserves_native_and_public_payloads(monkeypatch):
     from collections import Counter
-    from sailing_pdf import _ocr
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _ocr
+    from pdfnora.paper_columnfix import analyze_page
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native vertical unit started OCR'))
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[37]
         result = page.extract()
         body = ''.join(result.text.split())
@@ -105,9 +105,9 @@ def test_published_vertical_unit_join_preserves_native_and_public_payloads(monke
 
 
 def test_published_control_mapped_ligature_needs_pixels_and_keeps_source_coordinates():
-    from sailing_pdf.paper_columnfix import _characters
-    from sailing_pdf import _native_mapping
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='auto')) as document:
+    from pdfnora.paper_columnfix import _characters
+    from pdfnora import _native_mapping
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='auto')) as document:
         native = document._load(37)
         try:
             original = _characters(native, document.settings)
@@ -136,7 +136,7 @@ def test_published_control_mapped_ligature_needs_pixels_and_keeps_source_coordin
 
 @pytest.mark.parametrize('defect', ['low_confidence', 'one_variant', 'neighbor_changed', 'no_ink', 'pixels', 'timeout'])
 def test_published_control_mapping_failure_never_inserts_unconfirmed_characters(monkeypatch, defect):
-    from sailing_pdf import _process, _native_mapping
+    from pdfnora import _process, _native_mapping
     run = _process.run_bounded
     if defect == 'no_ink':
         image = _native_mapping._object_ink
@@ -172,8 +172,8 @@ def test_published_control_mapping_failure_never_inserts_unconfirmed_characters(
             writer.writerows(rows)
             return code, stream.getvalue().encode()
         monkeypatch.setattr(_process, 'run_bounded', altered)
-    settings = sailing_pdf.Settings(max_ocr_pixels=1 if defect == 'pixels' else 40_000_000)
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=settings) as document:
+    settings = pdfnora.Settings(max_ocr_pixels=1 if defect == 'pixels' else 40_000_000)
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=settings) as document:
         page = document[37]
         result = page.extract()
         assert 'di erent' in result.text
@@ -183,15 +183,15 @@ def test_published_control_mapping_failure_never_inserts_unconfirmed_characters(
 
 @pytest.mark.parametrize('mode', ['off', 'refine_disabled', 'no_english'])
 def test_published_control_mapping_opt_out_does_not_start_ocr(monkeypatch, mode):
-    from sailing_pdf import _process, _ocr
+    from pdfnora import _process, _ocr
     def forbidden(*a, **k):
         pytest.fail('disabled native mapping started OCR')
     monkeypatch.setattr(_process, 'run_bounded', forbidden)
     monkeypatch.setattr(_ocr, 'run_bounded', forbidden)
-    settings = sailing_pdf.Settings(ocr='off' if mode == 'off' else 'auto',
+    settings = pdfnora.Settings(ocr='off' if mode == 'off' else 'auto',
                                     ocr_refine=mode != 'refine_disabled',
                                     ocr_languages='kor' if mode == 'no_english' else 'eng')
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=settings) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=settings) as document:
         page = document[37]
         assert 'di erent' in page.extract().text
         assert not page._memo.get('native_mapping_indices')
@@ -204,7 +204,7 @@ def test_published_control_mapping_opt_out_does_not_start_ocr(monkeypatch, mode)
 ])
 def test_native_mapping_alignment_keeps_all_context_and_rejects_ambiguous_expansions(native, recognized, expected):
     from types import SimpleNamespace
-    from sailing_pdf._native_mapping import _expansions
+    from pdfnora._native_mapping import _expansions
     assert _expansions(native, [SimpleNamespace(text=recognized, confidence=99)]) == expected
 
 
@@ -212,15 +212,15 @@ def test_native_mapping_alignment_keeps_all_context_and_rejects_ambiguous_expans
 @pytest.mark.parametrize('defect', ['top_count', 'nested_count', 'negative_top', 'negative_nested', 'cycle', 'shared_budget'])
 def test_published_vector_walk_bounds_all_objects_before_child_fetch(monkeypatch, reader, defect):
     import ctypes
-    from sailing_pdf import tables
-    from sailing_pdf.paper_columnfix import visible_matrix
+    from pdfnora import tables
+    from pdfnora.paper_columnfix import visible_matrix
     if reader == 'native' and tables._native is None:
         pytest.skip('native core not built')
     raw = tables.pdfium_raw
     original = {name: getattr(raw, name) for name in ('FPDFPage_CountObjects', 'FPDFPage_GetObject',
                 'FPDFFormObj_CountObjects', 'FPDFFormObj_GetObject')}
     counts = dict(page_get=0, form_count=0, form_get=0)
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(37)
         try:
             root_count = original['FPDFPage_CountObjects'](page.raw)
@@ -274,9 +274,9 @@ def test_published_vector_walk_bounds_all_objects_before_child_fetch(monkeypatch
 
 @pytest.mark.parametrize('limit_mode', ['exact', 'one_less'])
 def test_published_vector_walk_exact_total_object_limit_includes_nested_forms(monkeypatch, limit_mode):
-    from sailing_pdf import tables
-    from sailing_pdf.paper_columnfix import visible_matrix
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora import tables
+    from pdfnora.paper_columnfix import visible_matrix
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             raw = tables.pdfium_raw
@@ -303,7 +303,7 @@ def test_published_vector_walk_exact_total_object_limit_includes_nested_forms(mo
 
 def test_published_vector_object_limit_reports_table_failure_and_keeps_all_source_text(monkeypatch):
     from collections import Counter
-    from sailing_pdf import tables, _ocr
+    from pdfnora import tables, _ocr
     def forbidden(*a, **k):
         pytest.fail('object limit must not trigger OCR')
     monkeypatch.setattr(_ocr, 'run_bounded', forbidden)
@@ -311,7 +311,7 @@ def test_published_vector_object_limit_reports_table_failure_and_keeps_all_sourc
     for limited in (False, True):
         if limited:
             monkeypatch.setattr(tables, 'MAX_PAGE_OBJECTS', 0)
-        with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
             page = document[0]
             result = page.extract()
             body = ''.join(''.join(w[4] for w in page.get_text('words')).split())
@@ -329,16 +329,16 @@ def test_published_vector_object_limit_reports_table_failure_and_keeps_all_sourc
 @pytest.mark.parametrize('mode', ['off', 'auto', 'force'])
 @pytest.mark.parametrize('tables_first', [False, True])
 def test_published_full_xfa_preserves_fallback_but_never_claims_form_body_or_runs_ocr(monkeypatch, mode, tables_first):
-    from sailing_pdf import _ocr
-    from sailing_pdf._engine import pdfium_raw
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _ocr
+    from pdfnora._engine import pdfium_raw
+    from pdfnora.paper_columnfix import analyze_page
     def forbidden(*a, **k):
         pytest.fail('full XFA must not OCR the fallback or execute its form layout')
     monkeypatch.setattr(_ocr, 'run_bounded', forbidden)
     monkeypatch.setattr(pdfium_raw, 'FPDF_LoadXFA', forbidden)
     path = real_pdf('ircc-imm5257e')
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr=mode)) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr=mode)) as document:
         page = document[0]
         if tables_first:
             assert page.find_tables().warnings == ('xfa_dynamic_content_not_extracted',)
@@ -364,14 +364,14 @@ def test_published_full_xfa_preserves_fallback_but_never_claims_form_body_or_run
 
 
 def test_published_xfa_form_type_probe_is_cached_per_document(monkeypatch):
-    from sailing_pdf import _form_diagnostics
+    from pdfnora import _form_diagnostics
     query = _form_diagnostics.raw.FPDF_GetFormType
     calls = []
     def traced(handle):
         calls.append(True)
         return query(handle)
     monkeypatch.setattr(_form_diagnostics.raw, 'FPDF_GetFormType', traced)
-    with sailing_pdf.open(real_pdf('ircc-imm5257e')) as document:
+    with pdfnora.open(real_pdf('ircc-imm5257e')) as document:
         for _ in range(3):
             assert _form_diagnostics.full_xfa(document._pdf)
         document[0].extract()
@@ -381,7 +381,7 @@ def test_published_xfa_form_type_probe_is_cached_per_document(monkeypatch):
 
 @pytest.mark.parametrize('source', ['irs-1040-2025', 'uscis-i9', 'ipcc-synthesis'])
 def test_published_static_forms_and_reports_do_not_become_unsupported_xfa(source):
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[0 if source != 'ipcc-synthesis' else 9]
         result = page.extract()
         assert result.diagnostics.kind != 'unsupported_xfa'
@@ -392,8 +392,8 @@ def test_published_static_forms_and_reports_do_not_become_unsupported_xfa(source
 
 @pytest.mark.parametrize('workers', [1, 2])
 def test_published_full_xfa_whole_document_and_isolated_worker_diagnostics(workers):
-    result = sailing_pdf.extract(real_pdf('ircc-imm5257e'), workers=workers,
-                                 settings=sailing_pdf.Settings(ocr='force'),
+    result = pdfnora.extract(real_pdf('ircc-imm5257e'), workers=workers,
+                                 settings=pdfnora.Settings(ocr='force'),
                                  render_pages=False, extract_images=False)
     assert len(result.pages) == 1
     assert result.pages[0].diagnostics.kind == 'unsupported_xfa'
@@ -403,7 +403,7 @@ def test_published_full_xfa_whole_document_and_isolated_worker_diagnostics(worke
 
 
 def test_published_full_xfa_native_document_analysis_reports_static_fallback_only():
-    results = sailing_pdf.analyze_pdf(real_pdf('ircc-imm5257e'), settings=sailing_pdf.Settings(ocr='force'))
+    results = pdfnora.analyze_pdf(real_pdf('ircc-imm5257e'), settings=pdfnora.Settings(ocr='force'))
     assert len(results) == 1 and results[0].kind == 'unsupported_xfa'
     assert results[0].warnings == ('xfa_dynamic_content_not_extracted',)
 
@@ -411,7 +411,7 @@ def test_published_full_xfa_native_document_analysis_reports_static_fallback_onl
 def test_published_full_xfa_cli_json_exposes_incomplete_dynamic_content():
     import subprocess
     import sys
-    process = subprocess.run([sys.executable, '-m', 'sailing_pdf', str(real_pdf('ircc-imm5257e')),
+    process = subprocess.run([sys.executable, '-m', 'pdfnora', str(real_pdf('ircc-imm5257e')),
                               '--format', 'json', '--ocr', 'force', '--no-render', '--no-images'],
                              capture_output=True, timeout=20, cwd=ROOT)
     assert process.returncode == 0, process.stderr.decode(errors='replace')
@@ -423,11 +423,11 @@ def test_published_full_xfa_cli_json_exposes_incomplete_dynamic_content():
 @pytest.mark.parametrize(('source', 'number'), [('irs-1040-2025', i) for i in (1, 2)]
                          + [('uscis-i9', i) for i in (1, 2, 3, 4)])
 def test_published_electronic_forms_keep_native_words_cells_and_source_file(monkeypatch, source, number):
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native form started OCR'))
     path = real_pdf(source)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr_languages='eng')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr_languages='eng')) as document:
         page = document[number - 1]
         result = page.extract()
         words = page.get_text('words')
@@ -446,7 +446,7 @@ def test_published_electronic_forms_keep_native_words_cells_and_source_file(monk
 def test_published_form_merged_output_preserves_text_grid_and_real_empty_cells(source, number):
     from html.parser import HTMLParser
     from collections import Counter
-    from sailing_pdf.extraction import _table_strings
+    from pdfnora.extraction import _table_strings
 
     class Reader(HTMLParser):
         def __init__(self):
@@ -469,7 +469,7 @@ def test_published_form_merged_output_preserves_text_grid_and_real_empty_cells(s
                 self.cells.append(self.current)
                 self.current = None
 
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(ocr='off')) as document:
         for table in document[number - 1].find_tables():
             legacy_rows, plain, _ = _table_strings([list(row) for row in table.rows])
             assert legacy_rows == table.rows
@@ -493,8 +493,8 @@ def test_published_form_merged_output_preserves_text_grid_and_real_empty_cells(s
 
 @pytest.mark.parametrize('defect', ['negative', 'outside', 'duplicate', 'covered_text'])
 def test_published_form_ambiguous_merge_keeps_rectangular_text(defect):
-    from sailing_pdf.extraction import _table_strings
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora.extraction import _table_strings
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         table = document[0].find_tables()[0]
         rows = [list(row) for row in table.rows]
         spans = [(c.row, c.column, c.row_span, c.column_span) for c in table.cells]
@@ -513,8 +513,8 @@ def test_published_form_ambiguous_merge_keeps_rectangular_text(defect):
 
 def test_published_form_merge_escapes_markup_and_preserves_literal_text():
     from html import escape
-    from sailing_pdf.extraction import _table_strings
-    with sailing_pdf.open(real_pdf('uscis-i9'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora.extraction import _table_strings
+    with pdfnora.open(real_pdf('uscis-i9'), settings=pdfnora.Settings(ocr='off')) as document:
         table = document[2].find_tables()[0]
         rows = [list(row) for row in table.rows]
         cell = next(c for c in table.cells if c.text)
@@ -528,10 +528,10 @@ def test_published_form_merge_escapes_markup_and_preserves_literal_text():
 
 @pytest.mark.parametrize('extend', [False, True])
 def test_published_dependents_keep_four_headers_and_seven_row_labels(monkeypatch, extend):
-    from sailing_pdf import tables
+    from pdfnora import tables
     if not extend:
         monkeypatch.setattr(tables, '_open_outer_edges', lambda h, v, **kwargs: v)
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[0]
         table = next(t for t in page.find_tables() if 290 < t.bbox.y0 < 300)
         headers = [cell.text for cell in table.cells if cell.row == 0 and cell.text]
@@ -554,9 +554,9 @@ def test_published_dependents_keep_four_headers_and_seven_row_labels(monkeypatch
 
 @pytest.fixture(scope='module')
 def published_open_form_edges():
-    from sailing_pdf import tables, _table_backgrounds
-    from sailing_pdf.paper_columnfix import _characters, visible_matrix
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora import tables, _table_backgrounds
+    from pdfnora.paper_columnfix import _characters, visible_matrix
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             glyphs, raw = _characters(page, document.settings)
@@ -565,7 +565,7 @@ def published_open_form_edges():
             h, v = tables.merge_edges(h), tables.merge_edges(v)
             band = [edge for edge in h if 308 < edge[0] < 424 and 92 < edge[1] < 94 and edge[2] > 575]
             assert len(band) >= 5
-            from sailing_pdf._native_table_sides import support
+            from pdfnora._native_table_sides import support
             return band, v, support((glyphs, raw))
         finally:
             page.close()
@@ -573,7 +573,7 @@ def published_open_form_edges():
 
 @pytest.mark.parametrize('defect', ['none', 'few_rows', 'one_divider', 'broken_dividers', 'unaligned', 'budget'])
 def test_published_open_form_sides_require_repeated_rows_and_complete_dividers(published_open_form_edges, defect):
-    from sailing_pdf import tables
+    from pdfnora import tables
     h, v, support = published_open_form_edges
     top, bottom = min(e[0] for e in h), max(e[0] for e in h)
     if defect == 'few_rows':
@@ -596,7 +596,7 @@ def test_published_open_form_sides_require_repeated_rows_and_complete_dividers(p
 @pytest.mark.parametrize(('source', 'number'), [('ipcc-synthesis', p) for p in (33, 38, 91, 92, 96)]
                          + [('samsung-korean', p) for p in (9, 10)])
 def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without_cell_evidence(monkeypatch, source, number):
-    from sailing_pdf import _native_overprints, _native_grid_words
+    from pdfnora import _native_overprints, _native_grid_words
     # Isolate side inference from the separately verified removal of invisible
     # source lines. The historical hash includes those invisible chart labels.
     monkeypatch.setattr(_native_overprints, 'hidden', lambda *a: set())
@@ -625,12 +625,12 @@ def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without
     }
     # On p33 and p38, the gutter pass completes chart panels and their text before
     # the neighboring panels. The original ink and pin changes are in the re-audit.
-    from sailing_pdf import _native_table_sides
+    from pdfnora import _native_table_sides
     support = _native_table_sides.support
     runs = []
     for side_inference in (True, False):
         monkeypatch.setattr(_native_table_sides, 'support', support if side_inference else lambda *a: None)
-        with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(
+        with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(
                 ocr_languages='kor+eng' if source == 'samsung-korean' else 'eng')) as document:
             words = document[number - 1].get_text('words')
             runs.append(''.join(''.join(word[4] for word in words).split()))
@@ -654,13 +654,13 @@ def test_published_chart_grids_and_other_tables_keep_prior_word_sequence_without
 ])
 def test_published_plot_grids_keep_whole_words_and_all_characters(monkeypatch, number, expected, old_tables, new_tables):
     from collections import Counter
-    from sailing_pdf import _native_grid_words, _ocr
+    from pdfnora import _native_grid_words, _ocr
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native plot started OCR'))
     rejector = _native_grid_words.rejector
     runs = []
     for enabled in (False, True):
         monkeypatch.setattr(_native_grid_words, 'rejector', rejector if enabled else lambda *a, **k: None)
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
             page = document[number - 1]
             result = page.extract()
             words = page.get_text('words')
@@ -678,11 +678,11 @@ def test_published_plot_grids_keep_whole_words_and_all_characters(monkeypatch, n
 
 @pytest.fixture
 def published_plot_grid_ownership(monkeypatch):
-    from sailing_pdf import _native_grid_words, tables
-    from sailing_pdf.extraction import upright_lines
+    from pdfnora import _native_grid_words, tables
+    from pdfnora.extraction import upright_lines
     with monkeypatch.context() as control:
         control.setattr(_native_grid_words, 'rejector', lambda *a, **k: None)
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
             page = document[37]
             grid = page.find_tables()[0]
             prepared = page._memo['prepared']
@@ -702,7 +702,7 @@ def published_plot_grid_ownership(monkeypatch):
                                    'one_seam', 'one_row', 'merged_cell', 'partial_word', 'source_gap', 'source_missing',
                                    'source_alias', 'source_separator', 'budget'])
 def test_published_plot_rejection_requires_multiple_rows_physical_rules_and_exact_owners(published_plot_grid_ownership, defect):
-    from sailing_pdf import _native_grid_words
+    from pdfnora import _native_grid_words
     prepared, lines, vertical, owners = published_plot_grid_ownership
     warnings = []
     if defect == 'missing':
@@ -728,7 +728,7 @@ def test_published_plot_rejection_requires_multiple_rows_physical_rules_and_exac
         prepared = (prepared[0], [])
     elif defect in ('source_gap', 'source_alias', 'source_separator'):
         from dataclasses import replace
-        from sailing_pdf.paper_columnfix import Glyph
+        from pdfnora.paper_columnfix import Glyph
         # Change source-array provenance only. Keep the original physical words,
         # strokes and cell membership, so geometry alone would reject the grid.
         stride = 10 if defect == 'source_gap' else 2
@@ -751,7 +751,7 @@ def test_published_plot_rejection_requires_multiple_rows_physical_rules_and_exac
 
 
 def test_published_plot_ownership_budget_keeps_existing_cells_without_mutating_members(published_plot_grid_ownership):
-    from sailing_pdf import _native_grid_words
+    from pdfnora import _native_grid_words
     prepared, lines, vertical, owners = published_plot_grid_ownership
     work = {}
     assert _native_grid_words.rejector(prepared, lines, vertical, [], _work=work) is not None
@@ -767,11 +767,11 @@ def test_published_plot_ownership_budget_keeps_existing_cells_without_mutating_m
 
 @pytest.fixture
 def published_vertical_plot_ownership(monkeypatch):
-    from sailing_pdf import _native_grid_words, tables
-    from sailing_pdf.extraction import upright_lines
+    from pdfnora import _native_grid_words, tables
+    from pdfnora.extraction import upright_lines
     with monkeypatch.context() as control:
         control.setattr(_native_grid_words, 'rejector', lambda *a, **k: None)
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
             page = document[37]
             grid = page.find_tables()[-1]
             prepared = page._memo['prepared']
@@ -790,7 +790,7 @@ def published_vertical_plot_ownership(monkeypatch):
 @pytest.mark.parametrize('defect', ['none', 'no_horizontal', 'missing_ticks', 'nonlinear_ticks', 'no_turned',
                                    'merged', 'few_labels', 'budget'])
 def test_published_vertical_plot_needs_split_labels_and_physical_numeric_axis(published_vertical_plot_ownership, defect):
-    from sailing_pdf import _native_grid_words
+    from pdfnora import _native_grid_words
     prepared, lines, horizontal, vertical, owners = published_vertical_plot_ownership
     if defect == 'no_horizontal':
         horizontal = []
@@ -822,7 +822,7 @@ def test_published_vertical_plot_needs_split_labels_and_physical_numeric_axis(pu
 
 def test_published_axis_budget_exhaustion_cannot_fall_back_to_partial_horizontal_evidence(
         monkeypatch, published_vertical_plot_ownership, published_plot_grid_ownership):
-    from sailing_pdf import _native_grid_words
+    from pdfnora import _native_grid_words
     prepared, lines, horizontal, vertical, bar_owners = published_vertical_plot_ownership
     plot_owners = published_plot_grid_ownership[-1]
     owners = {**plot_owners, **bar_owners}
@@ -840,9 +840,9 @@ def test_published_axis_budget_exhaustion_cannot_fall_back_to_partial_horizontal
 
 @pytest.fixture
 def published_lettered_plot_page():
-    from sailing_pdf.paper_columnfix import _characters
-    from sailing_pdf._native_visibility import filter_glyphs
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora.paper_columnfix import _characters
+    from pdfnora._native_visibility import filter_glyphs
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(37)
         try:
             prepared = filter_glyphs(page, _characters(page, document.settings), document.settings, {})
@@ -853,7 +853,7 @@ def published_lettered_plot_page():
 
 def test_published_lettered_plot_partitions_every_glyph_and_keeps_subscripts_with_headings(published_lettered_plot_page):
     from collections import Counter
-    from sailing_pdf import _native_plot_panels
+    from pdfnora import _native_plot_panels
     page, (glyphs, chars), settings = published_lettered_plot_page
     lines, paragraphs = _native_plot_panels.layout(page, glyphs, chars, settings)
     actual = [g for line in lines for group in line._groups for g in group]
@@ -873,8 +873,8 @@ def test_published_lettered_plot_partitions_every_glyph_and_keeps_subscripts_wit
 @pytest.mark.parametrize('defect', ['missing_marker', 'repeated_marker', 'nonconsecutive', 'missing_backgrounds',
                                    'overlapping_backgrounds', 'glyph_limit', 'source_limit', 'sparse_panel'])
 def test_published_lettered_plot_requires_complete_nonoverlapping_evidence(monkeypatch, published_lettered_plot_page, defect):
-    from sailing_pdf import _native_plot_panels, _native_panels
-    from sailing_pdf.paper_columnfix import Box
+    from pdfnora import _native_plot_panels, _native_panels
+    from pdfnora.paper_columnfix import Box
     page, (glyphs, chars), settings = published_lettered_plot_page
     if defect == 'missing_marker':
         glyphs = [g for g in glyphs if g.index != 617]
@@ -900,8 +900,8 @@ def test_published_lettered_plot_requires_complete_nonoverlapping_evidence(monke
 @pytest.mark.parametrize('mode', ['off', 'auto'])
 def test_published_lettered_panel_order_matches_native_analysis_and_public_words(monkeypatch, mode):
     from collections import Counter
-    from sailing_pdf import _native_plot_panels, _ocr, _process
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _native_plot_panels, _ocr, _process
+    from pdfnora.paper_columnfix import analyze_page
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native panel order started OCR'))
     monkeypatch.setattr(_process, 'run_bounded', lambda *a, **k: pytest.fail('geometry-only test started OCR'))
     original = _native_plot_panels.layout
@@ -910,7 +910,7 @@ def test_published_lettered_panel_order_matches_native_analysis_and_public_words
         monkeypatch.setattr(_native_plot_panels, 'layout', original if enabled else lambda *a: None)
         # This test isolates geometry from separately tested pixel-based native
         # mapping repairs; native analysis intentionally never invokes OCR.
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr=mode, ocr_refine=False)) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr=mode, ocr_refine=False)) as document:
             page = document[37]
             result = page.extract()
             body = ''.join(result.text.split())
@@ -934,8 +934,8 @@ def test_published_lettered_panel_order_matches_native_analysis_and_public_words
     ('glyph_limit', 0), ('source_limit', 0)])
 def test_published_curved_source_lines_require_complete_continuous_evidence(published_lettered_plot_page, defect, expected):
     from collections import Counter
-    from sailing_pdf import _native_curved_lines
-    from sailing_pdf.paper_columnfix import Glyph
+    from pdfnora import _native_curved_lines
+    from pdfnora.paper_columnfix import Glyph
     _, (glyphs, chars), _ = published_lettered_plot_page
     if defect == 'missing_glyph':
         glyphs = [g for g in glyphs if g.index != 704]
@@ -967,14 +967,14 @@ def test_published_curved_source_lines_require_complete_continuous_evidence(publ
 
 def test_published_curved_labels_keep_native_words_coordinates_and_exact_payload(monkeypatch):
     from collections import Counter
-    from sailing_pdf import _native_curved_lines, _ocr
+    from pdfnora import _native_curved_lines, _ocr
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native curved label started OCR'))
     original = _native_curved_lines.find
     runs = []
     for enabled in (False, True):
         monkeypatch.setattr(_native_curved_lines, 'find', original if enabled else
                             lambda *a, **k: k.get('_work', {}).update(limited=False) or ())
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
             page = document[37]
             result = page.extract()
             words = page.get_text('words')
@@ -991,7 +991,7 @@ def test_published_curved_labels_keep_native_words_coordinates_and_exact_payload
 
 
 def test_published_curved_retry_budget_is_atomic_even_after_a_valid_line(published_lettered_plot_page):
-    from sailing_pdf import _native_curved_lines
+    from pdfnora import _native_curved_lines
     _, (glyphs, chars), _ = published_lettered_plot_page
     full = {}
     assert len(_native_curved_lines.find(glyphs, chars, _work=full)) == 2
@@ -1001,8 +1001,8 @@ def test_published_curved_retry_budget_is_atomic_even_after_a_valid_line(publish
 
 
 def test_published_curved_source_lines_work_without_a_lettered_panel(monkeypatch, published_lettered_plot_page):
-    from sailing_pdf import _native_plot_panels
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _native_plot_panels
+    from pdfnora.paper_columnfix import analyze_page
     page, (glyphs, chars), settings = published_lettered_plot_page
     monkeypatch.setattr(_native_plot_panels, 'layout', lambda *a: None)
     selected = [g for g in glyphs if 694 <= g.index <= 713]
@@ -1013,8 +1013,8 @@ def test_published_curved_source_lines_work_without_a_lettered_panel(monkeypatch
 
 @pytest.fixture
 def published_panel_zone_groups(published_lettered_plot_page):
-    from sailing_pdf._native_panels import _filled_boxes
-    from sailing_pdf.tables import ruling_edges, merge_edges
+    from pdfnora._native_panels import _filled_boxes
+    from pdfnora.tables import ruling_edges, merge_edges
     page, (glyphs, chars), _ = published_lettered_plot_page
     boxes = _filled_boxes(page)
     main = next(b for b in boxes if 127 < b.y0 < 128 and b.x0 < 100)
@@ -1029,7 +1029,7 @@ def published_panel_zone_groups(published_lettered_plot_page):
                                    'source_limit', 'budget', 'no_rules', 'no_ticks', 'displaced_rules'])
 def test_published_panel_zone_split_keeps_source_atoms_and_requires_axis_evidence(published_panel_zone_groups, defect):
     from collections import Counter
-    from sailing_pdf import _native_panel_zones
+    from pdfnora import _native_panel_zones
     glyphs, chars, main, bars, first, second, horizontal = published_panel_zone_groups
     if defect == 'missing_source':
         chars = []
@@ -1072,7 +1072,7 @@ def test_published_panel_zone_split_keeps_source_atoms_and_requires_axis_evidenc
 
 
 def test_published_panel_zone_budget_is_shared_without_mutating_original_members(published_panel_zone_groups):
-    from sailing_pdf import _native_panel_zones
+    from pdfnora import _native_panel_zones
     glyphs, chars, main, _, first, _, _ = published_panel_zone_groups
     limit = len(glyphs) + len(chars) + len(first)*3
     work = {}
@@ -1087,15 +1087,15 @@ def test_published_panel_zone_budget_is_shared_without_mutating_original_members
 @pytest.mark.parametrize('mode', ['off', 'auto'])
 def test_published_panel_explanations_do_not_merge_with_plot_ticks_and_annotations(monkeypatch, mode):
     from collections import Counter
-    from sailing_pdf import _native_panel_zones, _ocr, _process
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _native_panel_zones, _ocr, _process
+    from pdfnora.paper_columnfix import analyze_page
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native panel zone started OCR'))
     monkeypatch.setattr(_process, 'run_bounded', lambda *a, **k: pytest.fail('geometry-only test started OCR'))
     factory = _native_panel_zones.splitter
     counters = []
     for enabled in (False, True):
         monkeypatch.setattr(_native_panel_zones, 'splitter', factory if enabled else lambda *a, **k: None)
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr=mode, ocr_refine=False)) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr=mode, ocr_refine=False)) as document:
             page = document[37]
             result = page.extract()
             words = page.get_text('words')
@@ -1117,7 +1117,7 @@ def test_published_panel_explanations_do_not_merge_with_plot_ticks_and_annotatio
 
 def test_published_panel_zone_limit_retains_original_text_and_reports_fallback(monkeypatch):
     from collections import Counter
-    from sailing_pdf import _native_panel_zones
+    from pdfnora import _native_panel_zones
     original = _native_panel_zones.splitter
     counters = []
     for limited in (False, True):
@@ -1125,7 +1125,7 @@ def test_published_panel_zone_limit_retains_original_text_and_reports_fallback(m
             def exhausted(*a, **k):
                 return original(*a, **k, limit=0)
             monkeypatch.setattr(_native_panel_zones, 'splitter', exhausted)
-        with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
             result = document[37].extract()
             counters.append(Counter(''.join(result.text.split())))
             assert ('native_panel_zone_limit_exceeded' in result.diagnostics.warnings) == limited
@@ -1134,10 +1134,10 @@ def test_published_panel_zone_limit_retains_original_text_and_reports_fallback(m
 
 def test_published_chart_overprints_require_causal_pixels_and_preserve_visible_copies(monkeypatch):
     from collections import Counter
-    from sailing_pdf import _ocr, _native_overprints, _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _ocr, _native_overprints, _native_visibility
+    from pdfnora.paper_columnfix import _characters
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('native chart started OCR'))
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(37)
         try:
             original = _characters(page, document.settings)
@@ -1170,8 +1170,8 @@ def test_published_chart_overprints_require_causal_pixels_and_preserve_visible_c
 
 
 def test_published_overprint_proof_cannot_discard_both_pixel_redundant_copies(monkeypatch):
-    from sailing_pdf import _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _native_visibility
+    from pdfnora.paper_columnfix import _characters
     crop = _native_visibility._Renders.crop
     saved = []
 
@@ -1188,7 +1188,7 @@ def test_published_overprint_proof_cannot_discard_both_pixel_redundant_copies(mo
         return image, offset
 
     monkeypatch.setattr(_native_visibility._Renders, 'crop', redundant)
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(37)
         try:
             original = _characters(page, document.settings)
@@ -1203,8 +1203,8 @@ def test_published_overprint_proof_cannot_discard_both_pixel_redundant_copies(mo
 
 @pytest.mark.parametrize('failure', ['render', 'pixels', 'render_count', 'deadline', 'deactivate', 'restored_pixels', 'restore'])
 def test_published_grouped_overprint_failure_restores_every_attempted_object(monkeypatch, failure):
-    from sailing_pdf import _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _native_visibility
+    from pdfnora.paper_columnfix import _characters
     crop = _native_visibility._Renders.crop
     set_active = _native_visibility.raw.FPDFPageObj_SetIsActive
     calls, deactivated, restored = [], [], []
@@ -1239,7 +1239,7 @@ def test_published_grouped_overprint_failure_restores_every_attempted_object(mon
 
     monkeypatch.setattr(_native_visibility._Renders, 'crop', probe)
     monkeypatch.setattr(_native_visibility.raw, 'FPDFPageObj_SetIsActive', change)
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(37)
         try:
             original = _characters(page, document.settings)
@@ -1259,10 +1259,10 @@ def test_published_grouped_overprint_failure_restores_every_attempted_object(mon
 
 @pytest.mark.parametrize('defect', ['missing', 'numbers_only', 'glyph_limit', 'work_limit'])
 def test_published_open_form_requires_native_labels_with_bounded_work(monkeypatch, published_open_form_edges, defect):
-    from sailing_pdf import _native_table_sides, tables
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _native_table_sides, tables
+    from pdfnora.paper_columnfix import _characters
     h, v, _ = published_open_form_edges
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             glyphs, raw = _characters(page, document.settings)
@@ -1288,11 +1288,11 @@ def test_published_open_form_requires_native_labels_with_bounded_work(monkeypatc
 
 @pytest.mark.parametrize('filter_background', [False, True])
 def test_published_form_background_cannot_cut_seven_complete_field_labels(monkeypatch, filter_background):
-    from sailing_pdf import _table_backgrounds
+    from pdfnora import _table_backgrounds
     if not filter_background:
         monkeypatch.setattr(_table_backgrounds, 'filter_edges', lambda page, glyphs, h, v, *a: (h, v))
     labels = json.loads((ROOT / 'docs/web-real-forms-labels.json').read_text(encoding='utf-8'))['cases'][0]['contains']
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         result = document[0].extract()
         assert all((label in result.text) == filter_background for label in labels)
         assert ('table_background_edges_ignored' in result.diagnostics.warnings) == filter_background
@@ -1305,10 +1305,10 @@ def test_published_form_background_cannot_cut_seven_complete_field_labels(monkey
 
 @pytest.mark.parametrize('defect', ['objects', 'glyphs', 'alpha', 'unreadable_color', 'candidates', 'no_crossing'])
 def test_published_form_background_optional_probe_retains_rules_without_complete_evidence(monkeypatch, defect):
-    from sailing_pdf import _table_backgrounds, tables
-    from sailing_pdf._engine import pdfium_raw as raw
-    from sailing_pdf.paper_columnfix import _characters, visible_matrix
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora import _table_backgrounds, tables
+    from pdfnora._engine import pdfium_raw as raw
+    from pdfnora.paper_columnfix import _characters, visible_matrix
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             glyphs, _ = _characters(page, document.settings)
@@ -1343,9 +1343,9 @@ def test_published_form_background_optional_probe_retains_rules_without_complete
 
 
 def test_published_form_background_keeps_a_separately_owned_coincident_rule():
-    from sailing_pdf import _table_backgrounds, tables
-    from sailing_pdf.paper_columnfix import _characters, visible_matrix
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora import _table_backgrounds, tables
+    from pdfnora.paper_columnfix import _characters, visible_matrix
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             glyphs, _ = _characters(page, document.settings)
@@ -1361,7 +1361,7 @@ def test_published_form_background_keeps_a_separately_owned_coincident_rule():
 
 
 def test_published_slide_title_stays_outside_science_team_grid():
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[18]
         table = page.find_tables(strict=True)[0]
         assert len(table.rows) == 30
@@ -1375,7 +1375,7 @@ def test_published_slide_title_stays_outside_science_team_grid():
 
 @pytest.mark.parametrize('number', [17, 22, 23])
 def test_published_tounicode_hyphen_alias_is_one_visible_character(number):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[number - 1]
         assert '-‐' not in page.get_text()
         assert not any('-‐' in cell.text for table in page.find_tables() for cell in table.cells)
@@ -1383,8 +1383,8 @@ def test_published_tounicode_hyphen_alias_is_one_visible_character(number):
 
 
 def test_published_photo_slide_is_not_forced_into_single_paragraph_ocr():
-    from sailing_pdf._ocr import _segmentation
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    from pdfnora._ocr import _segmentation
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document._load(2)
         try:
             bitmap = page.render(scale=1)
@@ -1401,7 +1401,7 @@ def test_published_photo_slide_is_not_forced_into_single_paragraph_ocr():
 
 
 def test_published_native_eclipse_panels_keep_header_with_its_body():
-    with sailing_pdf.open(real_pdf('nasa-eclipse'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('nasa-eclipse'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[16]
         words = page.get_text('words')
         text = ' '.join(page.get_text().split())
@@ -1416,7 +1416,7 @@ def test_published_native_eclipse_panels_keep_header_with_its_body():
 
 def test_published_korean_horizontal_rules_preserve_emission_and_energy_cells():
     from unicodedata import normalize
-    with sailing_pdf.open(real_pdf('samsung-korean'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('samsung-korean'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[61]
         tables = page.find_tables(strict=True)
         rows = [tuple(normalize('NFKC', cell) for cell in row) for table in tables for row in table.rows]
@@ -1431,7 +1431,7 @@ def test_published_korean_horizontal_rules_preserve_emission_and_energy_cells():
 
 @pytest.mark.parametrize(('number', 'edge_text'), [(39, '))'), (51, '3'), (60, '1'), (72, ') )')])
 def test_published_scan_text_layer_is_clipped_to_visible_page(number, edge_text):
-    with sailing_pdf.open(real_pdf('nist-handbook'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('nist-handbook'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[number - 1]
         words = page.get_text('words')  # Exercise the words-first cache as well.
         result = page.extract()
@@ -1447,8 +1447,8 @@ def test_published_scan_text_layer_is_clipped_to_visible_page(number, edge_text)
 
 @pytest.mark.parametrize('first', ['text', 'words'])
 def test_published_raster_label_does_not_split_a_native_slide_paragraph(first):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'),
-                          settings=sailing_pdf.Settings(ocr_languages='eng')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'),
+                          settings=pdfnora.Settings(ocr_languages='eng')) as document:
         page = document[12]
         page.get_text(first)
         text = ' '.join(page.get_text().split())
@@ -1462,7 +1462,7 @@ def test_published_raster_label_does_not_split_a_native_slide_paragraph(first):
 
 @pytest.mark.parametrize('psm', [3, 6])
 def test_published_low_resolution_scan_rechecks_uncertain_word_with_its_line(psm):
-    with sailing_pdf.open(real_pdf('nist-handbook'), settings=sailing_pdf.Settings(
+    with pdfnora.open(real_pdf('nist-handbook'), settings=pdfnora.Settings(
             ocr='force', ocr_languages='eng', ocr_psm=psm)) as document:
         page = document[40]
         result = page.extract()
@@ -1477,7 +1477,7 @@ def test_published_low_resolution_scan_rechecks_uncertain_word_with_its_line(psm
 
 @pytest.mark.parametrize('defect', ['one_variant', 'low_confidence', 'changed_neighbor'])
 def test_published_scan_rejects_unsafe_context_proposals(monkeypatch, defect):
-    from sailing_pdf import _ocr_regions
+    from pdfnora import _ocr_regions
     original = _ocr_regions._context_retries
 
     def guarded(*args, **kwargs):
@@ -1506,7 +1506,7 @@ def test_published_scan_rejects_unsafe_context_proposals(monkeypatch, defect):
         return original(*args, **kwargs)
 
     monkeypatch.setattr(_ocr_regions, '_context_retries', guarded)
-    with sailing_pdf.open(real_pdf('nist-handbook'), settings=sailing_pdf.Settings(
+    with pdfnora.open(real_pdf('nist-handbook'), settings=pdfnora.Settings(
             ocr='force', ocr_languages='eng')) as document:
         text = document[40].get_text()
         assert 'Aecess to the journals' in text
@@ -1522,7 +1522,7 @@ def test_published_scan_rejects_unsafe_context_proposals(monkeypatch, defect):
 ])
 def test_published_hybrid_words_belong_to_their_reconstructed_blocks(source, number, first):
     languages = 'kor+eng' if source == 'samsung-korean' else 'eng'
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(ocr_languages=languages)) as document:
+    with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(ocr_languages=languages)) as document:
         page = document[number - 1]
         page.get_text(first)
         words = page.get_text('words')
@@ -1541,7 +1541,7 @@ def test_published_hybrid_words_belong_to_their_reconstructed_blocks(source, num
 
 @pytest.mark.parametrize(('number', 'first'), [(17, 'text'), (22, 'words'), (23, 'tables')])
 def test_published_native_mapping_repairs_use_source_glyph_pixels(number, first):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document[number - 1]
         if first == 'tables':
             page.find_tables(strict=True)
@@ -1567,9 +1567,9 @@ def test_published_native_mapping_repairs_use_source_glyph_pixels(number, first)
 
 
 def test_published_native_camel_case_names_do_not_trigger_ocr(monkeypatch):
-    from sailing_pdf import _process
+    from pdfnora import _process
     monkeypatch.setattr(_process, 'run_bounded', lambda *a, **k: pytest.fail('valid names triggered OCR'))
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         text = document[18].get_text()
         assert 'McLinden' in text and 'McElroy' in text
         assert not any('native_mapping' in warning for warning in document[18].extract().diagnostics.warnings)
@@ -1577,7 +1577,7 @@ def test_published_native_camel_case_names_do_not_trigger_ocr(monkeypatch):
 
 @pytest.mark.parametrize('defect', ['one_variant', 'low_confidence', 'numeric_change'])
 def test_published_native_mapping_refuses_unsafe_ocr_output(monkeypatch, defect):
-    from sailing_pdf import _process
+    from pdfnora import _process
     run = _process.run_bounded
 
     def altered(*args, **kwargs):
@@ -1600,7 +1600,7 @@ def test_published_native_mapping_refuses_unsafe_ocr_output(monkeypatch, defect)
 
     monkeypatch.setattr(_process, 'run_bounded', altered)
     number = 23 if defect == 'numeric_change' else 17
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         table = document[number - 1].find_tables(strict=True)[0]
         if number == 17:
             assert table.rows[8][0] == '*Aerosol OpFcal Depth'
@@ -1609,9 +1609,9 @@ def test_published_native_mapping_refuses_unsafe_ocr_output(monkeypatch, defect)
 
 
 def test_published_valid_native_names_survive_even_a_false_width_alarm(monkeypatch):
-    from sailing_pdf import _native_mapping
+    from pdfnora import _native_mapping
     monkeypatch.setattr(_native_mapping, '_width_mismatch', lambda *args: True)
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         text = document[18].get_text()
         assert 'McLinden' in text and 'McElroy' in text
         assert not document[18]._memo.get('native_mapping_indices')
@@ -1619,7 +1619,7 @@ def test_published_valid_native_names_survive_even_a_false_width_alarm(monkeypat
 
 @pytest.mark.parametrize('first', ['words', 'text'])
 def test_published_native_science_team_words_follow_cached_cells(first):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document[18]
         page.get_text(first)
         result = page.extract()
@@ -1632,7 +1632,7 @@ def test_published_native_science_team_words_follow_cached_cells(first):
 @pytest.mark.parametrize('first', ['text', 'words', 'tables'])
 @pytest.mark.parametrize('ocr', ['auto', 'off'])
 def test_published_opaque_table_excludes_covered_footer(first, ocr):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr=ocr)) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr=ocr)) as document:
         page = document[18]
         page.find_tables() if first == 'tables' else page.get_text(first)
         assert 'J. Kim' in page.get_text()
@@ -1644,8 +1644,8 @@ def test_published_opaque_table_excludes_covered_footer(first, ocr):
 
 
 def test_published_no_tables_text_path_checks_the_same_covered_footer():
-    from sailing_pdf.extraction import extract_page
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora.extraction import extract_page
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='off')) as document:
         result = extract_page(document, 18, 96, tables=False)
         assert 'J. Kim' in result.text and '6/17/14' not in result.text
         assert 'native_occluded_text_removed' in result.diagnostics.warnings
@@ -1653,7 +1653,7 @@ def test_published_no_tables_text_path_checks_the_same_covered_footer():
 
 @pytest.mark.parametrize('number', [7, 13, 23])
 def test_published_visible_slide_footer_is_preserved(number):
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document[number - 1]
         assert '6/17/14' in page.get_text()
         assert any(word[4] == '6/17/14' for word in page.get_text('words'))
@@ -1661,7 +1661,7 @@ def test_published_visible_slide_footer_is_preserved(number):
 
 @pytest.mark.parametrize('failure', ['pixels', 'render', 'paint_order'])
 def test_published_covered_text_is_kept_when_visibility_cannot_be_proved(monkeypatch, failure):
-    from sailing_pdf import _native_visibility
+    from pdfnora import _native_visibility
     if failure == 'render':
         def failed_render(*args, **kwargs):
             raise ValueError('injected_render_failure')
@@ -1673,8 +1673,8 @@ def test_published_covered_text_is_kept_when_visibility_cannot_be_proved(monkeyp
             texts, rectangles = covers(page, *args)
             return texts, [(box, color, -1) for box, color, _rank in rectangles]
         monkeypatch.setattr(_native_visibility, '_covers', before_text)
-    settings = sailing_pdf.Settings(max_page_pixels=1 if failure == 'pixels' else 40_000_000)
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=settings) as document:
+    settings = pdfnora.Settings(max_page_pixels=1 if failure == 'pixels' else 40_000_000)
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=settings) as document:
         page = document[18]
         assert '6/17/14' in page.get_text()
         assert 'native_occluded_text_removed' not in page.extract().diagnostics.warnings
@@ -1684,9 +1684,9 @@ def test_published_covered_text_is_kept_when_visibility_cannot_be_proved(monkeyp
 
 def test_published_visible_characters_fail_even_a_false_rectangle_alarm(monkeypatch):
     import ctypes
-    from sailing_pdf import _native_visibility
-    from sailing_pdf._engine import pdfium_raw
-    from sailing_pdf import Box
+    from pdfnora import _native_visibility
+    from pdfnora._engine import pdfium_raw
+    from pdfnora import Box
     inspected = []
     original = _native_visibility._background_only
 
@@ -1705,7 +1705,7 @@ def test_published_visible_characters_fail_even_a_false_rectangle_alarm(monkeypa
 
     monkeypatch.setattr(_native_visibility, '_covers', false_alarm)
     monkeypatch.setattr(_native_visibility, '_background_only', inspect)
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document[22]
         assert '6/17/14' in page.get_text()
         assert not page._memo.get('native_occluded_indices')
@@ -1717,7 +1717,7 @@ def test_published_visible_characters_fail_even_a_false_rectangle_alarm(monkeypa
 @pytest.mark.parametrize('first', ['text', 'words'])
 def test_published_report_words_use_final_paragraph_and_cell_ownership(source, number, first):
     languages = 'kor+eng' if source == 'samsung-korean' else 'eng'
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(ocr_languages=languages)) as document:
+    with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(ocr_languages=languages)) as document:
         page = document[number - 1]
         first_words = page.get_text('words') if first == 'words' else None
         result = page.extract()
@@ -1733,8 +1733,8 @@ def test_published_report_words_use_final_paragraph_and_cell_ownership(source, n
 @pytest.mark.parametrize(('number', 'covered_number'), [(51, '35'), (53, '37'), (57, '41'), (83, '67'),
     (107, '91'), (135, '119'), (147, '131'), (151, '135'), (159, '143'), (175, '159'), (179, '163')])
 def test_published_ipcc_color_panels_cover_only_the_earlier_page_number(number, covered_number):
-    from sailing_pdf.paper_columnfix import _characters
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora.paper_columnfix import _characters
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         original_page = document._load(number - 1)
         try:
             original, _chars = _characters(original_page, document.settings)
@@ -1752,7 +1752,7 @@ def test_published_ipcc_color_panels_cover_only_the_earlier_page_number(number, 
 
 @pytest.mark.parametrize('failure', ['timeout', 'pixels', 'unavailable', 'malformed'])
 def test_published_mapping_failure_keeps_all_native_text(monkeypatch, failure):
-    from sailing_pdf import _process, _ocr_runtime, _native_mapping
+    from pdfnora import _process, _ocr_runtime, _native_mapping
     if failure == 'timeout':
         def timed_out(*args, **kwargs):
             raise TimeoutError
@@ -1765,10 +1765,10 @@ def test_published_mapping_failure_keeps_all_native_text(monkeypatch, failure):
     else:
         monkeypatch.setattr(_native_mapping.raw, 'FPDFTextObj_GetRenderedBitmap',
                             lambda *args: pytest.fail('allocated beyond the pixel budget'))
-    settings = sailing_pdf.Settings(max_ocr_pixels=1 if failure == 'pixels' else 8_000_000)
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    settings = pdfnora.Settings(max_ocr_pixels=1 if failure == 'pixels' else 8_000_000)
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='off')) as document:
         expected = document[16].get_text()
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=settings) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=settings) as document:
         result = document[16].extract()
         assert result.text == expected
         warning = {'timeout': 'native_mapping_timeout', 'pixels': 'native_mapping_limit_exceeded',
@@ -1782,7 +1782,7 @@ def published_native_analysis():
 
     def analyze(source):
         if source not in cached:
-            cached[source] = sailing_pdf.analyze_pdf(real_pdf(source), settings=sailing_pdf.Settings(ocr='off'))
+            cached[source] = pdfnora.analyze_pdf(real_pdf(source), settings=pdfnora.Settings(ocr='off'))
         return cached[source]
 
     return analyze
@@ -1820,13 +1820,13 @@ def test_published_native_poster_uses_the_verified_section_order(published_nativ
     (107, '91'), (135, '119'), (147, '131'), (151, '135'), (159, '143'), (175, '159'), (179, '163')])
 def test_published_native_analysis_checks_covered_numbers_including_sparse_pages(
         published_native_analysis, number, covered_number):
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora.paper_columnfix import _characters
     result = published_native_analysis('ipcc-synthesis')[number - 1]
     visible = {glyph.index for line in result.lines for group in line._groups for glyph in group}
-    with sailing_pdf.open(real_pdf('ipcc-synthesis')) as document:
+    with pdfnora.open(real_pdf('ipcc-synthesis')) as document:
         page = document._load(number - 1)
         try:
-            glyphs, _chars = _characters(page, sailing_pdf.Settings(ocr='off'))
+            glyphs, _chars = _characters(page, pdfnora.Settings(ocr='off'))
         finally:
             page.close()
     footer = [g for g in glyphs if 550 < g.x0 < 575 and 750 < g.y0 < 765]
@@ -1836,15 +1836,15 @@ def test_published_native_analysis_checks_covered_numbers_including_sparse_pages
 
 
 def test_published_native_apis_do_not_start_ocr_even_with_force_setting(monkeypatch):
-    from sailing_pdf import _process
+    from pdfnora import _process
     monkeypatch.setattr(_process, 'run_bounded', lambda *a, **k: pytest.fail('native API started OCR'))
-    results = sailing_pdf.analyze_pdf(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='force'))
+    results = pdfnora.analyze_pdf(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='force'))
     assert '6/17/14' not in results[18].markdown
     assert 'OpFcal' in results[16].markdown  # Native API never rewrites mappings using OCR.
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf')) as document:
         page = document._load(18)
         try:
-            result = sailing_pdf.analyze_page(page, 19)
+            result = pdfnora.analyze_page(page, 19)
             assert result.markdown == results[18].markdown
             assert 'native_occluded_text_removed' in result.warnings
         finally:
@@ -1862,12 +1862,12 @@ def _original_page_pixels(page):
 
 @pytest.mark.parametrize('number', [8, 9])
 def test_published_chart_lines_do_not_keep_fully_hidden_native_letters(monkeypatch, number):
-    from sailing_pdf import _process, _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _process, _native_visibility
+    from pdfnora.paper_columnfix import _characters
     monkeypatch.setattr(_process, 'run_bounded', lambda *a, **k: pytest.fail('visibility started OCR'))
     path = real_pdf('nasa-geos')
     before_file = hashlib.sha256(path.read_bytes()).hexdigest()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
         original_page = document._load(number - 1)
         try:
             before_pixels = _original_page_pixels(original_page)
@@ -1894,7 +1894,7 @@ def test_published_chart_lines_do_not_keep_fully_hidden_native_letters(monkeypat
 
 
 def test_published_covered_date_is_not_the_other_labels_ink():
-    with sailing_pdf.open(real_pdf('tempo-paired-pdf'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('tempo-paired-pdf'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document[20]
         assert 'Transboundary Air Pollution' in page.get_text()
         assert set(range(7)) <= page._memo['native_occluded_indices']
@@ -1903,9 +1903,9 @@ def test_published_covered_date_is_not_the_other_labels_ink():
 
 
 def test_published_cover_logo_does_not_keep_a_hidden_page_number():
-    from sailing_pdf import _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
-    with sailing_pdf.open(real_pdf('ipcc-synthesis'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    from pdfnora import _native_visibility
+    from pdfnora.paper_columnfix import _characters
+    with pdfnora.open(real_pdf('ipcc-synthesis'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             original = _characters(page, document.settings)
@@ -1925,8 +1925,8 @@ def test_published_cover_logo_does_not_keep_a_hidden_page_number():
 
 @pytest.mark.parametrize('failure', ['render', 'pixels', 'render_count', 'deadline', 'deactivate', 'restored_pixels'])
 def test_published_differential_failure_restores_objects_and_keeps_original_glyphs(monkeypatch, failure):
-    from sailing_pdf import _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _native_visibility
+    from pdfnora.paper_columnfix import _characters
     crop = _native_visibility._Renders.crop
     set_active = _native_visibility.raw.FPDFPageObj_SetIsActive
     calls, restorations = [], []
@@ -1958,7 +1958,7 @@ def test_published_differential_failure_restores_objects_and_keeps_original_glyp
 
     monkeypatch.setattr(_native_visibility._Renders, 'crop', probe)
     monkeypatch.setattr(_native_visibility.raw, 'FPDFPageObj_SetIsActive', change)
-    with sailing_pdf.open(real_pdf('nasa-geos'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('nasa-geos'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(7)
         try:
             original = _characters(page, document.settings)
@@ -1975,10 +1975,10 @@ def test_published_differential_failure_restores_objects_and_keeps_original_glyp
 
 
 def test_published_differential_unavailable_keeps_uncertain_chart_letters(monkeypatch):
-    from sailing_pdf import _native_visibility
-    from sailing_pdf.paper_columnfix import _characters
+    from pdfnora import _native_visibility
+    from pdfnora.paper_columnfix import _characters
     monkeypatch.setattr(_native_visibility.raw, 'FPDFPageObj_SetIsActive', None)
-    with sailing_pdf.open(real_pdf('nasa-geos'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('nasa-geos'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(7)
         try:
             original = _characters(page, document.settings)
@@ -1996,7 +1996,7 @@ def test_published_differential_unavailable_keeps_uncertain_chart_letters(monkey
 @pytest.mark.parametrize('number', [8, 9])
 @pytest.mark.parametrize('language', ['eng', 'kor+eng'])
 def test_published_sparse_chart_retains_legends_and_reads_each_axis_before_the_next(monkeypatch, number, language):
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     calls, run = [], _ocr.run_bounded
 
     def traced(command, payload, **kwargs):
@@ -2004,7 +2004,7 @@ def test_published_sparse_chart_retains_legends_and_reads_each_axis_before_the_n
         return run(command, payload, **kwargs)
 
     monkeypatch.setattr(_ocr, 'run_bounded', traced)
-    with sailing_pdf.open(real_pdf('nasa-geos'), settings=sailing_pdf.Settings(ocr_languages=language)) as document:
+    with pdfnora.open(real_pdf('nasa-geos'), settings=pdfnora.Settings(ocr_languages=language)) as document:
         page = document[number - 1]
         result = page.extract()
         words = page.get_text('words')
@@ -2044,7 +2044,7 @@ def test_published_sparse_chart_retains_legends_and_reads_each_axis_before_the_n
 
 @pytest.fixture(scope='module')
 def published_unrefined_sparse_chart():
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     captured, run = [], _ocr.run_bounded
 
     def traced(command, payload, **kwargs):
@@ -2053,7 +2053,7 @@ def published_unrefined_sparse_chart():
 
     _ocr.run_bounded = traced
     try:
-        with sailing_pdf.open(real_pdf('nasa-geos'), settings=sailing_pdf.Settings(
+        with pdfnora.open(real_pdf('nasa-geos'), settings=pdfnora.Settings(
                 ocr_languages='eng', ocr_refine=False)) as document:
             page = document[7]
             page.extract()
@@ -2069,7 +2069,7 @@ def published_unrefined_sparse_chart():
 def published_axis_retry(published_unrefined_sparse_chart):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr, _ocr_axes
+    from pdfnora import _ocr, _ocr_axes
     (command, payload, env), lines = published_unrefined_sparse_chart
     replies, state, memo = [], {}, {}
 
@@ -2081,7 +2081,7 @@ def published_axis_retry(published_unrefined_sparse_chart):
     with Image.open(io.BytesIO(payload)) as image:
         _ocr._layout_hints(image, (792, 612), sparse=True, state=state)
         revised, warnings = _ocr_axes.refine_axes(image, lines, (792, 612), state['ocr_axis_ticks'], command,
-            run=traced, settings=sailing_pdf.Settings(ocr_languages='eng'), env=env,
+            run=traced, settings=pdfnora.Settings(ocr_languages='eng'), env=env,
             deadline=time.monotonic() + 30, memo=memo)
     assert len(replies) == 1 and replies[0][0] == 0
     assert warnings == ('ocr_axis_refined',) and memo['ocr_axis_work']['accepted'] == 4
@@ -2096,7 +2096,7 @@ def test_published_axis_labels_require_two_readings_and_independent_subscript_pi
         published_unrefined_sparse_chart, published_axis_retry, defect):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr_axes
+    from pdfnora import _ocr_axes
     (command, payload, env), lines = published_unrefined_sparse_chart
     axes, (code, output) = published_axis_retry
     rows = list(csv.DictReader(io.StringIO(output.decode('utf-8-sig')), delimiter='\t', quoting=csv.QUOTE_NONE))
@@ -2129,7 +2129,7 @@ def test_published_axis_labels_require_two_readings_and_independent_subscript_pi
 
     with Image.open(io.BytesIO(payload)) as image:
         revised, warnings = _ocr_axes.refine_axes(image, lines, (792, 612), axes, command,
-            run=retry, settings=sailing_pdf.Settings(ocr_languages='eng'), env=env, deadline=time.monotonic() + 30)
+            run=retry, settings=pdfnora.Settings(ocr_languages='eng'), env=env, deadline=time.monotonic() + 30)
     labels = [line.text for line in revised if getattr(line, 'axis_label', False)]
     if defect.startswith('glyph_') or defect == 'line_value':
         assert labels == ['Ozone (ppbv)', 'CO (ppbv)']
@@ -2143,14 +2143,14 @@ def test_published_axis_checks_limits_before_any_crop(monkeypatch, published_unr
                                                      published_axis_retry, limit):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr_axes
+    from pdfnora import _ocr_axes
     (command, payload, env), lines = published_unrefined_sparse_chart
     axes, _ = published_axis_retry
     with Image.open(io.BytesIO(payload)) as image:
         monkeypatch.setattr(Image.Image, 'crop', lambda *a, **k: pytest.fail('axis crop allocated past budget'))
         revised, warnings = _ocr_axes.refine_axes(image, lines, (792, 612), axes, command,
             run=lambda *a, **k: pytest.fail('axis OCR started past budget'),
-            settings=sailing_pdf.Settings(ocr_languages='eng'), env=env,
+            settings=pdfnora.Settings(ocr_languages='eng'), env=env,
             deadline=0 if limit == 'deadline' else time.monotonic() + 30,
             frame_budget=3 if limit == 'frames' else 64, pixel_budget=1 if limit == 'pixels' else 8_000_000)
     assert revised is lines
@@ -2161,13 +2161,13 @@ def test_published_axis_partial_budget_keeps_actual_frame_and_pixel_cost_bounded
         published_unrefined_sparse_chart, published_axis_retry):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr_axes
+    from pdfnora import _ocr_axes
     (command, payload, env), lines = published_unrefined_sparse_chart
     axes, reply = published_axis_retry
     memo = {}
     with Image.open(io.BytesIO(payload)) as image:
         _revised, warnings = _ocr_axes.refine_axes(image, lines, (792, 612), axes, command,
-            run=lambda *a, **k: reply, settings=sailing_pdf.Settings(ocr_languages='eng'), env=env,
+            run=lambda *a, **k: reply, settings=pdfnora.Settings(ocr_languages='eng'), env=env,
             deadline=time.monotonic() + 30, frame_budget=4, pixel_budget=250_000, memo=memo)
     work = memo['ocr_axis_work']
     assert work['frames'] <= 4 and work['pixels'] <= 250_000 and work['probe_pixels'] <= 250_000
@@ -2179,13 +2179,13 @@ def test_published_axis_label_metadata_and_word_order_survive_geometry_frames(
         published_unrefined_sparse_chart, published_axis_retry, angle):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr_axes, _ocr_geometry
-    from sailing_pdf.paper_columnfix import TextLine, Word
+    from pdfnora import _ocr_axes, _ocr_geometry
+    from pdfnora.paper_columnfix import TextLine, Word
     (command, payload, env), lines = published_unrefined_sparse_chart
     axes, reply = published_axis_retry
     with Image.open(io.BytesIO(payload)) as image:
         revised, _ = _ocr_axes.refine_axes(image, lines, (792, 612), axes, command,
-            run=lambda *a, **k: reply, settings=sailing_pdf.Settings(ocr_languages='eng'), env=env,
+            run=lambda *a, **k: reply, settings=pdfnora.Settings(ocr_languages='eng'), env=env,
             deadline=time.monotonic() + 30)
         rotated, frame = _ocr_geometry.rotate(image, (792, 612), angle, 8_000_000)
         rotated.close()
@@ -2210,7 +2210,7 @@ def test_published_axis_label_metadata_and_word_order_survive_geometry_frames(
 def test_published_sparse_code_refuses_unproven_retry_output(published_unrefined_sparse_chart, defect):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr, _ocr_regions
+    from pdfnora import _ocr, _ocr_regions
     (command, payload, env), lines = published_unrefined_sparse_chart
 
     def retry(args, pixels, **kwargs):
@@ -2239,7 +2239,7 @@ def test_published_sparse_code_refuses_unproven_retry_output(published_unrefined
 
     with Image.open(io.BytesIO(payload)) as image:
         revised, warnings = _ocr_regions.refine_regions(image, lines, (792, 612), [], command,
-            run=retry, settings=sailing_pdf.Settings(ocr_languages='eng'), env=env,
+            run=retry, settings=pdfnora.Settings(ocr_languages='eng'), env=env,
             deadline=time.monotonic() + 30, sparse=True)
     assert revised is lines
     assert 'ocr_region_refined' not in warnings
@@ -2251,9 +2251,9 @@ def test_published_sparse_code_refuses_unproven_retry_output(published_unrefined
 def test_published_sparse_code_checks_budget_before_cropping(monkeypatch, published_unrefined_sparse_chart, limit):
     import time
     from PIL import Image
-    from sailing_pdf import _ocr_regions
+    from pdfnora import _ocr_regions
     (command, payload, env), lines = published_unrefined_sparse_chart
-    settings = sailing_pdf.Settings(ocr_languages='eng', max_ocr_pixels=1 if limit == 'pixels' else 8_000_000)
+    settings = pdfnora.Settings(ocr_languages='eng', max_ocr_pixels=1 if limit == 'pixels' else 8_000_000)
     with Image.open(io.BytesIO(payload)) as image:
         monkeypatch.setattr(Image.Image, 'crop', lambda *a, **k: pytest.fail('crop allocated past budget'))
         revised, warnings = _ocr_regions.refine_regions(image, lines, (792, 612), [], command,
@@ -2266,7 +2266,7 @@ def test_published_sparse_code_checks_budget_before_cropping(monkeypatch, publis
 @pytest.mark.parametrize(('number', 'title'), [(22, 'The Sun-Earth Relationship'),
     (39, 'NASA Observes Solar Eclipses'), (44, 'NASA Key Messages')])
 def test_published_white_page_margins_do_not_classify_photographs_as_sparse_charts(monkeypatch, number, title):
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     calls, run = [], _ocr.run_bounded
 
     def traced(command, payload, **kwargs):
@@ -2274,7 +2274,7 @@ def test_published_white_page_margins_do_not_classify_photographs_as_sparse_char
         return run(command, payload, **kwargs)
 
     monkeypatch.setattr(_ocr, 'run_bounded', traced)
-    with sailing_pdf.open(real_pdf('nasa-eclipse'), settings=sailing_pdf.Settings(ocr_languages='eng')) as document:
+    with pdfnora.open(real_pdf('nasa-eclipse'), settings=pdfnora.Settings(ocr_languages='eng')) as document:
         page = document[number - 1]
         assert title in page.get_text()
         assert calls and calls[0] == '3' and '11' not in calls
@@ -2282,7 +2282,7 @@ def test_published_white_page_margins_do_not_classify_photographs_as_sparse_char
 
 
 def test_published_korean_assurance_grid_keeps_table_segmentation(monkeypatch):
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     calls, run = [], _ocr.run_bounded
 
     def traced(command, payload, **kwargs):
@@ -2290,7 +2290,7 @@ def test_published_korean_assurance_grid_keeps_table_segmentation(monkeypatch):
         return run(command, payload, **kwargs)
 
     monkeypatch.setattr(_ocr, 'run_bounded', traced)
-    with sailing_pdf.open(real_pdf('samsung-korean')) as document:
+    with pdfnora.open(real_pdf('samsung-korean')) as document:
         page = document[71]
         page.extract()
         assert calls and calls[0] == '6' and '11' not in calls

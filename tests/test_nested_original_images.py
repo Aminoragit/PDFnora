@@ -9,8 +9,8 @@ from pathlib import Path
 
 from PIL import Image
 
-import sailing_pdf
-from sailing_pdf import extraction
+import pdfnora
+from pdfnora import extraction
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def test_original_form_image_placements_match_independent_content_stream(tmp_pat
     assert reference["input_sha256"] == source["sha256"]
     assert len(reference["images"]) == 26
     assert all(len(i["path"]) == 2 for i in reference["images"])
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         assets = extraction._Assets(tmp_path, document.settings)
         try:
             result = extraction.extract_page(

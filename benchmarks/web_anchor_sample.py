@@ -15,8 +15,8 @@ sys.path.insert(0, str(ROOT))
 
 def evaluate(page_number):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _human_order as human, _process
+    import pdfnora
+    from pdfnora import _human_order as human, _process
 
     _process.child_limits(512, 10)
     process = psutil.Process()
@@ -68,7 +68,7 @@ def evaluate(page_number):
     _process.run_bounded = forbidden
     human.order_elements = capture
     try:
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
             document[page_number - 1].extract()
     finally:
         human.order_elements = original
@@ -86,9 +86,9 @@ def evaluate(page_number):
         original_page_executions=1,
         postcapture_anchor_queries=len(calls),
         actual_ocr_invocations=0,
-        before_runtime_source=(ROOT / "sailing_pdf/_human_order.py").read_text(),
+        before_runtime_source=(ROOT / "pdfnora/_human_order.py").read_text(),
         before_runtime_sha256=hashlib.sha256(
-            (ROOT / "sailing_pdf/_human_order.py").read_bytes()
+            (ROOT / "pdfnora/_human_order.py").read_bytes()
         ).hexdigest(),
     )
 
@@ -99,7 +99,7 @@ if __name__ == "__main__":
         sys.stdin.buffer.read()
         print(json.dumps(evaluate(page_number)), flush=True)
     else:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
 
         status, data = run_bounded(
             [

@@ -3,7 +3,7 @@
   "source": "nasa-geos",
   "page": 8,
   "input_sha256": "dd62ee651aca33479ade00094da52911f4fb8caee0b701ffb2737ff45624a1a9",
-  "runtime_sha256": {"sailing_pdf/_ocr_axes.py": "45f0d82327b0642c0eb85173541269fcc6ea7bec4d41832de87fde024d7ec5c6"},
+  "runtime_sha256": {"pdfnora/_ocr_axes.py": "45f0d82327b0642c0eb85173541269fcc6ea7bec4d41832de87fde024d7ec5c6"},
   "main_source_dpi": 144,
   "main_source_pixels": [1584, 1224],
   "main_selected_axis": [54.45, 341.6504854368932, 266.31, 82.19417475728156],

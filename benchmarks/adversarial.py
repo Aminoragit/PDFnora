@@ -269,10 +269,10 @@ def child(job, single_core):
         process.cpu_affinity([process.cpu_affinity()[0]])
     if job.get('package_root'):
         sys.path.insert(0, job['package_root'])
-    import sailing_pdf
+    import pdfnora
     if job.get('sweep_probe'):
         import tracemalloc
-        from sailing_pdf import paper_columnfix as core
+        from pdfnora import paper_columnfix as core
         lines = [core.TextLine('The original sentence contains enough prose words.',
                     core.Box(50000 + column * 300000, row * 20,
                              200000 + column * 300000, row * 20 + 10))
@@ -288,7 +288,7 @@ def child(job, single_core):
             'package_file': str(core.__file__), 'source_sha256': hashlib.sha256(Path(core.__file__).read_bytes()).hexdigest()}))
         return
     if job.get('median_probe'):
-        from sailing_pdf import paper_columnfix as core
+        from pdfnora import paper_columnfix as core
         count = 200000
         glyphs = [core.Glyph(i, 'M', i % 100, i // 100 * 20,
                              i % 100 + .5, i // 100 * 20 + 10) for i in range(count)]
@@ -303,17 +303,17 @@ def child(job, single_core):
         import subprocess
         import tempfile
         from PIL import Image
-        from sailing_pdf import extraction
+        from pdfnora import extraction
         asset_class = extraction._Assets
         if job['queue_probe'] == 'head':
-            source = subprocess.check_output(['git', 'show', 'HEAD:sailing_pdf/extraction.py'], cwd=ROOT)
+            source = subprocess.check_output(['git', 'show', 'HEAD:pdfnora/extraction.py'], cwd=ROOT)
             node = next(n for n in ast.parse(source).body if isinstance(n, ast.ClassDef) and n.name == '_Assets')
             namespace = vars(extraction).copy()
             exec(compile(ast.Module(body=[node], type_ignores=[]), '<HEAD _Assets>', 'exec'), namespace)
             asset_class = namespace['_Assets']
         started = time.perf_counter()
-        with tempfile.TemporaryDirectory(prefix='sailing-queue-') as directory:
-            assets = asset_class(Path(directory), sailing_pdf.Settings())
+        with tempfile.TemporaryDirectory(prefix='pdfnora-queue-') as directory:
+            assets = asset_class(Path(directory), pdfnora.Settings())
             def slow_encoder(image, _name):
                 try:
                     time.sleep(.2)  # A slow encoder/disk makes queue residency observable.
@@ -331,8 +331,8 @@ def child(job, single_core):
     options.update(job.get('settings', {}))
     started = time.perf_counter()
     try:
-        result = sailing_pdf.extract(job['path'], password=job.get('password', ''),
-            settings=sailing_pdf.Settings(**options), tables=job.get('tables', True), isolated=True)
+        result = pdfnora.extract(job['path'], password=job.get('password', ''),
+            settings=pdfnora.Settings(**options), tables=job.get('tables', True), isolated=True)
         value = {'text': result.text, 'pages': len(result.pages), 'warnings': sorted({
             warning for page in result.pages for warning in page.diagnostics.warnings})}
     except Exception as error:
@@ -344,7 +344,7 @@ def child(job, single_core):
 def measure(job, single_core):
     import psutil
     import subprocess
-    from sailing_pdf._process import _WindowsJob
+    from pdfnora._process import _WindowsJob
     child_job = {key: value for key, value in job.items() if key not in ('expected',)}
     command = [sys.executable, str(Path(__file__).resolve()), '--child', json.dumps(child_job)]
     if single_core:
@@ -412,7 +412,7 @@ def main():
     if args.repeats < 1:
         parser.error('--repeats must be positive')
     from benchmarks.resilience import _cer
-    import sailing_pdf
+    import pdfnora
     results = []
     cases = [case for case in fixtures(args.keep)
              if args.case_prefix is None or case['name'].startswith(args.case_prefix)]
@@ -480,14 +480,14 @@ def main():
             sweep_comparison[version] = [measure(job, args.single_core) for _ in range(args.repeats)]
     package_root = args.package_root.resolve() if args.package_root else ROOT
     sources = {str(path.relative_to(package_root)): hashlib.sha256(path.read_bytes()).hexdigest()
-               for path in sorted((package_root / 'sailing_pdf').glob('*')) if path.suffix in ('.py', '.c')}
+               for path in sorted((package_root / 'pdfnora').glob('*')) if path.suffix in ('.py', '.c')}
     models = {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-              for path in sorted((package_root / 'sailing_pdf/tessdata').glob('*.traineddata'))}
+              for path in sorted((package_root / 'pdfnora/tessdata').glob('*.traineddata'))}
     report = dict(date=datetime.now(timezone(timedelta(hours=9))).date().isoformat(),
         python=platform.python_version(), platform=platform.platform(), model_sha256=models,
         runtime_versions={name: package_version(name) for name in ('Pillow', 'reportlab', 'pypdf', 'psutil', 'tesserocr')},
         cpu=platform.processor(), logical_cpus=os.cpu_count(), single_core=args.single_core,
-        engine=sailing_pdf.engine_info(), repeats=args.repeats, source_sha256=sources,
+        engine=pdfnora.engine_info(), repeats=args.repeats, source_sha256=sources,
         case_prefix=args.case_prefix,
         method='Cold child per run; isolated extraction 384MiB/15s; outer process tree 512MiB/25s. '
                '10ms RSS/CPU sampling includes wrapper, parser and OCR processes; shared RSS may be counted twice. '

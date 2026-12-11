@@ -9,9 +9,9 @@ import threading
 import weakref
 
 import pytest
-import sailing_pdf
-from sailing_pdf import document as facade
-from sailing_pdf.paper_columnfix import _map_file
+import pdfnora
+from pdfnora import document as facade
+from pdfnora.paper_columnfix import _map_file
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ def test_concurrent_formats_share_one_analysis_and_release_mapped_input(original
     source = _map_file(original)
     assert not isinstance(source, Path), "Selected host must support mapped input"
     reference = weakref.ref(source)
-    document = sailing_pdf.open(source, settings=sailing_pdf.Settings(ocr="off"))
+    document = pdfnora.open(source, settings=pdfnora.Settings(ocr="off"))
     del source
     try:
         page = document[22]
@@ -92,7 +92,7 @@ def test_failed_analysis_can_retry_without_publishing_partial_result(original, m
         return result
 
     monkeypatch.setattr(facade, "extract_page", interrupted)
-    with sailing_pdf.open(original, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(original, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[22]
         with pytest.raises(RuntimeError, match="^injected failure after analysis$"):
             page.extract()

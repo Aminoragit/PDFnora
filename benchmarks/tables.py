@@ -24,7 +24,7 @@ Each score stands on its own:
 A missed table counts against recall, structure and cells alike: it is never left
 out to lift an average.
 
-Answer file (coordinates are visible-page top-left points, as sailing_pdf reports):
+Answer file (coordinates are visible-page top-left points, as pdfnora reports):
 
     {"family": "invoice", "split": "test", "source": "where it came from, its rights",
      "pages": {"1": [{"bbox": [x0, y0, x1, y1],
@@ -49,7 +49,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import sailing_pdf  # noqa: E402
+import pdfnora  # noqa: E402
 
 MATCH_IOU = 0.9
 
@@ -73,7 +73,7 @@ def _grid(table: dict) -> set:
 
 
 def answer(table) -> dict:
-    """A sailing_pdf Table in the answer format."""
+    """A pdfnora Table in the answer format."""
     return {"bbox": [table.bbox.x0, table.bbox.y0, table.bbox.x1, table.bbox.y1],
             "cells": [{"row": c.row, "column": c.column, "row_span": c.row_span,
                        "column_span": c.column_span, "text": c.text} for c in table.cells]}
@@ -113,7 +113,7 @@ def summary(counts: Counter) -> dict:
 
 
 def found_tables(source, page: int) -> list[dict]:
-    with sailing_pdf.open(source) as document:
+    with pdfnora.open(source) as document:
         return [answer(table) for table in document[page - 1].find_tables()]
 
 
@@ -261,7 +261,7 @@ def _with_box(data: bytes, table: dict) -> dict:
     if "bbox" in table:
         return table
     texts = {cell["text"] for cell in table["cells"] if cell["text"]}
-    with sailing_pdf.open(data) as document:
+    with pdfnora.open(data) as document:
         boxes = [w[:4] for w in document[0].get_text("words") if w[4] in texts]
     return {"bbox": [min(b[0] for b in boxes), min(b[1] for b in boxes),
                      max(b[2] for b in boxes), max(b[3] for b in boxes)],

@@ -9,15 +9,15 @@ from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
+import pdfnora
 
 WIDTH, HEIGHT = A4
 # Child processes run from the directory the package was imported from (the checkout, or
 # site-packages for an installed wheel), so they import that same package.
-REPO_ROOT = Path(sailing_pdf.__file__).resolve().parents[1]
+REPO_ROOT = Path(pdfnora.__file__).resolve().parents[1]
 # Set by the release workflow for wheels tested under qemu-user (Linux aarch64 on x64):
 # slower by an order of magnitude, and RLIMIT_AS of the emulated process is ignored.
-EMULATED = os.environ.get("SAILING_PDF_TEST_EMULATED") == "1"
+EMULATED = os.environ.get("PDFNORA_TEST_EMULATED") == "1"
 
 
 def article_ids(text: str) -> list[int]:
@@ -79,7 +79,7 @@ def ruled_table(path: Path) -> Path:
 
 
 def korean_font() -> Path | None:
-    candidates = [os.environ.get("SAILING_PDF_TEST_FONT", ""),
+    candidates = [os.environ.get("PDFNORA_TEST_FONT", ""),
                   "C:/Windows/Fonts/malgun.ttf",
                   "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
                   "/Library/Fonts/NanumGothic.ttf"]

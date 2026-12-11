@@ -4,7 +4,7 @@
     python tools/native_sanitizer.py [--image python:3.12-slim] [--iterations N]
                                      [--source PATH] [--site DIR] [--no-control]
 
-Docker compiles sailing_pdf/_native.c (or --source) with gcc -fsanitize=address,undefined
+Docker compiles pdfnora/_native.c (or --source) with gcc -fsanitize=address,undefined
 into a copy of the package inside the container (the checkout is mounted read-only and
 never changes), then runs tests/test_native_differential.py and tests/test_native.py with
 the ASan runtime preloaded. CPython itself is not instrumented: PYTHONMALLOC=malloc sends
@@ -14,7 +14,7 @@ UBSan); one in a subprocess the tests start fails that test. Positive controls f
 check that an out-of-bounds write and a signed overflow in a throwaway library are
 reported; --no-control skips them.
 
-SAILING_PDF_FUZZ_ITERATIONS=N in the container scales the fuzz cases (--iterations).
+PDFNORA_FUZZ_ITERATIONS=N in the container scales the fuzz cases (--iterations).
 Needs Docker with a Linux engine, and network access for apt (gcc) and pip (pytest,
 reportlab, pypdfium2, Pillow). --site adds a Linux site-packages directory for the image's
 Python to the path first, so packages already there are not downloaded.
@@ -44,18 +44,18 @@ EOF
 if [ -n "$missing" ]; then python -m pip install -q $missing; fi
 
 mkdir -p /work/tests /work/control
-cp -r /src/sailing_pdf /work/sailing_pdf
-find /work/sailing_pdf -name __pycache__ -prune -exec rm -rf {} +
-rm -f /work/sailing_pdf/_native*.pyd /work/sailing_pdf/_native*.so
+cp -r /src/pdfnora /work/pdfnora
+find /work/pdfnora -name __pycache__ -prune -exec rm -rf {} +
+rm -f /work/pdfnora/_native*.pyd /work/pdfnora/_native*.so
 for name in $TESTS; do cp "/src/tests/$name" /work/tests/; done
 include=$(python -c "import sysconfig; print(sysconfig.get_paths()['include'])")
 flags="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all"
 # As setup.py builds it: the stable ABI, no floating-point contraction.
 gcc -shared -fPIC $flags -ffp-contract=off -fno-fast-math -Wall -Wextra -DPy_LIMITED_API=0x030A0000 \
-    -I"$include" "$SOURCE" -o /work/sailing_pdf/_native.abi3.so
+    -I"$include" "$SOURCE" -o /work/pdfnora/_native.abi3.so
 gcc --version | head -n 1
 python --version
-sha256sum "$SOURCE" /work/sailing_pdf/_native.abi3.so
+sha256sum "$SOURCE" /work/pdfnora/_native.abi3.so
 
 export PYTHONMALLOC=malloc LD_PRELOAD="$(gcc -print-file-name=libasan.so)"
 export ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:exitcode=86:detect_stack_use_after_return=1:check_initialization_order=1:strict_string_checks=1
@@ -79,7 +79,7 @@ EOF
     done
 fi
 cd /work
-python -c "import sailing_pdf.paper_columnfix as p; print('native core:', p._native.__file__)"
+python -c "import pdfnora.paper_columnfix as p; print('native core:', p._native.__file__)"
 # --capture=sys: a report written to stderr by the test process itself stays visible; reports
 # of the subprocesses the tests start come back in their failure messages.
 python -m pytest tests/test_native_differential.py tests/test_native.py -q -p no:cacheprovider --capture=sys
@@ -89,15 +89,15 @@ python -m pytest tests/test_native_differential.py tests/test_native.py -q -p no
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--image", default="python:3.12-slim", help="a Debian-based CPython image")
-    parser.add_argument("--iterations", type=int, default=1, help="SAILING_PDF_FUZZ_ITERATIONS")
-    parser.add_argument("--source", type=Path, default=ROOT / "sailing_pdf" / "_native.c",
+    parser.add_argument("--iterations", type=int, default=1, help="PDFNORA_FUZZ_ITERATIONS")
+    parser.add_argument("--source", type=Path, default=ROOT / "pdfnora" / "_native.c",
                         help="the _native.c to build (default: the checkout's)")
     parser.add_argument("--site", type=Path, help="Linux site-packages with the test requirements")
     parser.add_argument("--no-control", action="store_true", help="skip the positive control")
     args = parser.parse_args()
     source = args.source.resolve()
     command = ["docker", "run", "--rm", "-v", f"{ROOT}:/src:ro", "-v", f"{source.parent}:/source:ro",
-               "-e", f"SAILING_PDF_FUZZ_ITERATIONS={args.iterations}", "-e", f"TESTS={' '.join(TESTS)}",
+               "-e", f"PDFNORA_FUZZ_ITERATIONS={args.iterations}", "-e", f"TESTS={' '.join(TESTS)}",
                "-e", f"SOURCE=/source/{source.name}", "-e", f"CONTROL={0 if args.no_control else 1}"]
     if args.site:
         command += ["-v", f"{args.site.resolve()}:/deps:ro"]

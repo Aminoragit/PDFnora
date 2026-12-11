@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Regenerate sailing_pdf's PDF engine package, ``sailing_pdf/_pdfium``.
+"""Regenerate pdfnora's PDF engine package, ``pdfnora/_pdfium``.
 
-The engine is sailing's own PDFium build (see pdfium/README.md) with Python bindings and
+The engine is pdfnora's own PDFium build (see pdfium/README.md) with Python bindings and
 helpers taken from pypdfium2 (Apache-2.0 OR BSD-3-Clause) under a private package name,
 so that it never collides with a pypdfium2 the application loads itself.
 
@@ -21,15 +21,15 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET = ROOT / "sailing_pdf" / "_pdfium"
-ENGINE_NAME = "sailing_pdfium"  # file name stem of the engine binary
+TARGET = ROOT / "pdfnora" / "_pdfium"
+ENGINE_NAME = "pdfnora_pdfium"  # file name stem of the engine binary
 PDFIUM_BUILD = 8076
 
 # Package renames: pypdfium2's own top-level packages become private subpackages.
 RENAMES = (
-    ("pypdfium2_raw", "sailing_pdf._pdfium._raw"),
-    ("pypdfium2_cfg", "sailing_pdf._pdfium._cfg"),
-    ("pypdfium2", "sailing_pdf._pdfium"),
+    ("pypdfium2_raw", "pdfnora._pdfium._raw"),
+    ("pypdfium2_cfg", "pdfnora._pdfium._cfg"),
+    ("pypdfium2", "pdfnora._pdfium"),
 )
 IMPORT_LINE = re.compile(r"^(\s*)(import|from)\s+(pypdfium2(?:_raw|_cfg)?)\b")
 
@@ -47,8 +47,8 @@ def rewrite(text: str) -> str:
                             if plain else line.replace(old, new, 1))
                     break
             # "from pypdfium2 import raw, internal" style lines may name more packages
-            line = re.sub(r"\bpypdfium2_raw\b", "sailing_pdf._pdfium._raw", line)
-        line = line.replace('logging.getLogger("pypdfium2")', 'logging.getLogger("sailing_pdf.engine")')
+            line = re.sub(r"\bpypdfium2_raw\b", "pdfnora._pdfium._raw", line)
+        line = line.replace('logging.getLogger("pypdfium2")', 'logging.getLogger("pdfnora.engine")')
         out.append(line)
     return "".join(out)
 
@@ -131,8 +131,8 @@ def main() -> None:
             raise SystemExit("unexpected platform check in _raw/__init__.py")
         text = text.replace(old, new)
     init.write_text(text, encoding="utf-8", newline="\n")
-    version.update(origin="sailing", flags=["sailing-text-extraction"],
-                   sailing_platform=wheel_platform(site))
+    version.update(origin="pdfnora", flags=["pdfnora-text-extraction"],
+                   pdfnora_platform=wheel_platform(site))
     (TARGET / "_raw" / "version.json").write_text(json.dumps(version, indent=2) + "\n", encoding="utf-8")
 
     licenses = TARGET / "licenses"

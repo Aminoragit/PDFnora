@@ -11,7 +11,7 @@ import types
 
 import pytest
 
-from sailing_pdf import _human_order as human
+from pdfnora import _human_order as human
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,8 +24,8 @@ def snapshots():
         hashlib.sha256(source.encode()).hexdigest(),
         hashlib.sha256(source.replace("\n", "\r\n").encode()).hexdigest(),
     }
-    module = types.ModuleType("sailing_pdf._anchor_baseline")
-    module.__package__ = "sailing_pdf"
+    module = types.ModuleType("pdfnora._anchor_baseline")
+    module.__package__ = "pdfnora"
     sys.modules[module.__name__] = module
     exec(compile(source, "<authenticated-anchor-baseline>", "exec"), module.__dict__)
     component = json.loads((ROOT / "docs/web-real-anchor-word-component.json").read_text())

@@ -1,4 +1,4 @@
-# sailing_pdf speed after the 2026-11-17 changes
+# pdfnora speed after the 2026-11-17 changes
 
 The working tree after the reading-order and OCR speed-ups (base `76f20b2`, 0.5.0, with the Unreleased changes)
 against the 0.5.0 code and PyMuPDF 1.28.2, on the 12 public documents of the
@@ -15,7 +15,7 @@ one table. The effect of each change is measured separately below.
 
 Sum over the 12 documents, seconds (export: 2 documents).
 
-| Scenario | PyMuPDF 1.28.2 | sailing_pdf, this tree | sailing_pdf 0.5.0 code |
+| Scenario | PyMuPDF 1.28.2 | pdfnora, this tree | pdfnora 0.5.0 code |
 |---|---:|---:|---:|
 | text in content order: `get_text()` / `extract_text()` | 1.89 | **1.15** (1.6x faster; per document 1.24x-3.32x, all 12) | (no such API) |
 | text in reading order: `get_text()` / `analyze_pdf()` | **1.89** | 7.58 (PyMuPDF 4.0x; per document 2.2x-5.7x) | 10.23 |

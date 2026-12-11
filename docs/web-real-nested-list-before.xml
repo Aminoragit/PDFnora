@@ -10,7 +10,7 @@
     
         monkeypatch.setattr(_ocr, "run_bounded", forbidden)
         monkeypatch.setattr(_process, "run_bounded", forbidden)
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
             page = document[13]
             result = page.extract()
             blocks = [b for b in result.blocks if b.type == "text"]

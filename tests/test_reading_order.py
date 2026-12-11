@@ -13,8 +13,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import analyze_page, analyze_pdf
+import pdfnora
+from pdfnora import analyze_page, analyze_pdf
 from builders import HEIGHT, WIDTH, article_ids, korean_font, paper, single_column
 
 
@@ -51,7 +51,7 @@ def _scaled_columns(path: Path, starts, width_for_row, text):
 def test_justified_lines_do_not_merge_across_established_gutter(pdf):
     _scaled_columns(pdf, (50, 310), lambda row: 240 if 8 <= row < 12 else 220,
                     "Article {:03d}. Each column keeps independent reading order.")
-    page = sailing_pdf.extract(pdf).pages[0]
+    page = pdfnora.extract(pdf).pages[0]
     assert page.diagnostics.kind == "two_column"
     assert article_ids(page.text) == list(range(1, 37))
 
@@ -59,7 +59,7 @@ def test_justified_lines_do_not_merge_across_established_gutter(pdf):
 def test_narrow_gutter_with_no_previously_separated_rows(pdf):
     _scaled_columns(pdf, (54, 315), lambda row: 243,
                     "Article {:03d}. Keep all lines within their own column.")
-    page = sailing_pdf.extract(pdf).pages[0]
+    page = pdfnora.extract(pdf).pages[0]
     assert page.diagnostics.kind == "two_column"
     assert article_ids(page.text) == list(range(1, 37))
 
@@ -131,10 +131,10 @@ def test_korean_text_preservation(pdf):
     from reportlab.pdfbase.ttfonts import TTFont
     font = korean_font()
     if font is None:
-        pytest.skip("Set SAILING_PDF_TEST_FONT to a Korean TrueType font")
-    pdfmetrics.registerFont(TTFont("SailingKoreanTest", str(font)))
+        pytest.skip("Set PDFNORA_TEST_FONT to a Korean TrueType font")
+    pdfmetrics.registerFont(TTFont("PdfnoraKoreanTest", str(font)))
     document = canvas.Canvas(str(pdf), pagesize=A4)
-    document.setFont("SailingKoreanTest", 9)
+    document.setFont("PdfnoraKoreanTest", 9)
     for row in range(10):
         document.drawString(45, HEIGHT - 65 - row * 17,
                             f"왼쪽 문단 {row + 1:02d} 논문 첫 번째 열을 정확하게 읽어야 합니다.")
@@ -172,14 +172,14 @@ def test_supplementary_unicode_pair_is_preserved():
         rect.left, rect.bottom, rect.right, rect.top = 10, 80, 20, 90
         return True
 
-    with patch("sailing_pdf.paper_columnfix.pdfium_raw.FPDFText_GetUnicode",
-               side_effect=[0xD842, 0xDFB7]),             patch("sailing_pdf.paper_columnfix.pdfium_raw.FPDFText_GetLooseCharBox", loose_box),             patch("sailing_pdf.paper_columnfix.pdfium_raw.FPDFText_GetCharAngle", return_value=0.0), \
-            patch("sailing_pdf.paper_columnfix.pdfium_raw.FPDFText_GetText", return_value=0):
+    with patch("pdfnora.paper_columnfix.pdfium_raw.FPDFText_GetUnicode",
+               side_effect=[0xD842, 0xDFB7]),             patch("pdfnora.paper_columnfix.pdfium_raw.FPDFText_GetLooseCharBox", loose_box),             patch("pdfnora.paper_columnfix.pdfium_raw.FPDFText_GetCharAngle", return_value=0.0), \
+            patch("pdfnora.paper_columnfix.pdfium_raw.FPDFText_GetText", return_value=0):
         assert analyze_page(page, 1).markdown == "𠮷"
 
 
 def test_no_pymupdf_imports():
-    package = Path(sailing_pdf.__file__).resolve().parent
+    package = Path(pdfnora.__file__).resolve().parent
     forbidden = re.compile(r"(?:from|import)\s+(?:fitz|pymupdf|pymupdf4llm)\b")
     for path in package.glob("*.py"):
         assert forbidden.search(path.read_text(encoding="utf-8")) is None, path.name
@@ -205,7 +205,7 @@ def test_changing_magazine_columns_with_shuffled_content(pdf):
         line.textLine(text)
         document.drawText(line)
     document.save()
-    result = sailing_pdf.extract(pdf, tables=False).pages[0]
+    result = pdfnora.extract(pdf, tables=False).pages[0]
     assert result.diagnostics.kind == "regional"
     assert article_ids(result.text) == list(range(1, token))
 
@@ -217,15 +217,15 @@ def test_duplicate_overprint_is_removed_without_losing_other_text(pdf):
         document.drawString(50 + offset, 700, "Repeated overprint stays readable.")
     document.drawString(50, 670, "Separate text survives.")
     document.save()
-    page = sailing_pdf.extract(pdf, tables=False).pages[0]
+    page = pdfnora.extract(pdf, tables=False).pages[0]
     assert page.text.count("Repeated overprint stays readable.") == 1
     assert "Separate text survives." in page.text
     # Some PDFium builds already remove these overprints before returning glyphs.
 
 
 def test_nonconsecutive_duplicate_glyphs_are_removed():
-    from sailing_pdf._reading_order import clean_glyphs
-    from sailing_pdf.paper_columnfix import Glyph
+    from pdfnora._reading_order import clean_glyphs
+    from pdfnora.paper_columnfix import Glyph
     glyphs = [Glyph(0, "A", 10, 10, 20, 20), Glyph(1, "B", 30, 10, 40, 20),
               Glyph(2, "A", 10.15, 10, 20.15, 20)]
     kept, duplicates, overlap = clean_glyphs(glyphs)
@@ -239,7 +239,7 @@ def test_different_overlapping_letters_warn_instead_of_disappearing(pdf):
     document.drawString(50, 700, "AAAA")
     document.drawString(50, 700, "BBBB")
     document.save()
-    page = sailing_pdf.extract(pdf, tables=False).pages[0]
+    page = pdfnora.extract(pdf, tables=False).pages[0]
     assert page.text.count("A") == 4 and page.text.count("B") == 4
     assert "overlapping_text" in page.diagnostics.warnings
     assert page.diagnostics.confidence <= 0.25

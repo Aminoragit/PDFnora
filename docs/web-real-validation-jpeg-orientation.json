@@ -4,7 +4,7 @@
   "page": 1,
   "selected_image_index": 8,
   "input_sha256": "98cf6bd2b904cd2c3e3e33524079fb077f6bbd75c9b09ae2f48b6b2bb9fe0610",
-  "runtime_sha256": {"sailing_pdf/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"},
+  "runtime_sha256": {"pdfnora/extraction.py": "4128dd851ec5fcc25ed6aceca1fef6e9d759d6b585583d8aab96ee32d45256cb"},
   "pytest_execution_counts": {
     "web-real-jpeg-orientation-initial.xml": 2,
     "web-real-jpeg-orientation-reflection.xml": 1,

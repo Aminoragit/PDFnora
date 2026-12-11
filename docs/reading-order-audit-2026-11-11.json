@@ -1,5 +1,5 @@
 {
- "title": "Reading-order audit of sailing_pdf 0.5.0",
+ "title": "Reading-order audit of pdfnora 0.5.0",
  "date": "2026-11-11",
  "measured_code": {
   "git_head": "3983b65a6c4edff0bd1cb010feb54f3606adb69f",
@@ -121,7 +121,7 @@
    "tables.py": "b71a4bd88f782a5120daa0d294beffeb039df8a7a346f1ef1db1f9fb65e9a743"
   },
   "engines": {
-   "sailing_pdf": "0.5.0 (bundled sailing-pdfium 156.0.8076.0, native core on, default Settings: ocr=auto, ocr_languages=kor+eng)",
+   "pdfnora": "0.5.0 (bundled pdfnora-pdfium 156.0.8076.0, native core on, default Settings: ocr=auto, ocr_languages=kor+eng)",
    "pymupdf": "1.28.2, page.get_text(\"blocks\", sort=True) order, words regrouped by block",
    "pdfium_raw": "pypdfium2 5.14.0 (stock PDFium 156.0.8076.0), text-page character order",
    "python": "3.15.0 (Windows x64)"
@@ -159,7 +159,7 @@
   "line_lcs": "LCS of the engine sequence of reference lines (consecutive repeats collapsed) against the reference line sequence, divided by reference lines. Lines are geometric rows inside internally ordered regions (columns right-to-left for vertical text).",
   "word_lcs": "LCS of the engine word sequence against the same words re-sorted into reference order, divided by word count. Each engine is scored on its own words, so tokenization and completeness do not enter the order scores.",
   "completeness": "Non-space NFKC character multisets: engine output vs stock PDFium text page (and vs PPTX text for the slides); reported separately from order.",
-  "sailing_words": "page.get_text(\"words\") of sailing_pdf (block order; same order as PageResult.blocks)."
+  "pdfnora_words": "page.get_text(\"words\") of pdfnora (block order; same order as PageResult.blocks)."
  },
  "benchmarks": {
   "synthetic_reading_order": {
@@ -169,7 +169,7 @@
     "shuffled"
    ],
    "results": {
-    "sailing_pdf": [
+    "pdfnora": [
      1.0,
      1.0
     ],
@@ -2549,7 +2549,7 @@
  ],
  "headline": {
   "overall": {
-   "sailing_pdf": {
+   "pdfnora": {
     "pages": 21,
     "region_pairs_concordant": 829,
     "region_pairs": 880,
@@ -2603,7 +2603,7 @@
   },
   "by_group": {
    "reports": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 4,
      "region_pairs_concordant": 219,
      "region_pairs": 224,
@@ -2656,7 +2656,7 @@
     }
    },
    "poster": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 1,
      "region_pairs_concordant": 422,
      "region_pairs": 467,
@@ -2709,7 +2709,7 @@
     }
    },
    "academic two-column": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 3,
      "region_pairs_concordant": 130,
      "region_pairs": 130,
@@ -2762,7 +2762,7 @@
     }
    },
    "form": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 1,
      "region_pairs_concordant": 1,
      "region_pairs": 1,
@@ -2815,7 +2815,7 @@
     }
    },
    "vertical CJK": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 1,
      "region_pairs_concordant": 15,
      "region_pairs": 15,
@@ -2868,7 +2868,7 @@
     }
    },
    "slides (PPTX reference)": {
-    "sailing_pdf": {
+    "pdfnora": {
      "pages": 11,
      "region_pairs_concordant": 42,
      "region_pairs": 43,
@@ -3054,7 +3054,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "two_column",
     "strategy": "paper-columnfix",
     "split_x": 297.65877532958984,
@@ -3066,7 +3066,7 @@
     "seconds": 0.14
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 485,
      "assigned": 485,
      "unassigned": 0,
@@ -3172,8 +3172,8 @@
      "chars_extra_vs_stock_pdfium": 6
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -3641,7 +3641,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "two_column",
     "strategy": "paper-columnfix",
     "split_x": 298.37133026123047,
@@ -3658,7 +3658,7 @@
     "seconds": 0.071
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 812,
      "assigned": 812,
      "unassigned": 0,
@@ -3855,8 +3855,8 @@
      "chars_extra_vs_stock_pdfium": 10
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -4177,7 +4177,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "two_column",
     "strategy": "paper-columnfix",
     "split_x": 302.0086956521739,
@@ -4187,7 +4187,7 @@
     "seconds": 0.045
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 799,
      "assigned": 799,
      "unassigned": 0,
@@ -4290,8 +4290,8 @@
      "chars_extra_vs_stock_pdfium": 3
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -4564,7 +4564,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "hybrid_ocr",
     "strategy": "thr-hierarchical-1",
     "split_x": null,
@@ -4580,7 +4580,7 @@
     "seconds": 1.966
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 172,
      "assigned": 172,
      "unassigned": 0,
@@ -4671,8 +4671,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -4997,7 +4997,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -5007,7 +5007,7 @@
     "seconds": 0.008
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 40,
      "assigned": 40,
      "unassigned": 0,
@@ -5098,8 +5098,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -5252,7 +5252,7 @@
      "Rectangle 8"
     ]
    ],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "hybrid_ocr",
     "strategy": "thr-hierarchical-1",
     "split_x": null,
@@ -5266,7 +5266,7 @@
     "seconds": 5.803
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 137,
      "assigned": 107,
      "unassigned": 30,
@@ -5384,7 +5384,7 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [
+   "pdfnora_discordant_details": [
     {
      "expected_first": "plot-top",
      "expected_second": "plot-bottom",
@@ -5463,7 +5463,7 @@
      ]
     }
    ],
-   "sailing_blocks": [
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -5869,7 +5869,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -5879,7 +5879,7 @@
     "seconds": 0.014
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 27,
      "assigned": 27,
      "unassigned": 0,
@@ -5970,8 +5970,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -6128,7 +6128,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -6140,7 +6140,7 @@
     "seconds": 0.012
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 62,
      "assigned": 62,
      "unassigned": 0,
@@ -6231,8 +6231,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -6339,7 +6339,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "hybrid_ocr",
     "strategy": "thr-hierarchical-1",
     "split_x": null,
@@ -6352,7 +6352,7 @@
     "seconds": 0.564
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 25,
      "assigned": 25,
      "unassigned": 0,
@@ -6443,8 +6443,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -6540,7 +6540,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -6552,7 +6552,7 @@
     "seconds": 0.013
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 117,
      "assigned": 117,
      "unassigned": 0,
@@ -6643,8 +6643,8 @@
      "pptx_char_lcs": 1.0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -6878,7 +6878,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -6891,7 +6891,7 @@
     "seconds": 0.394
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 215,
      "assigned": 215,
      "unassigned": 0,
@@ -7006,8 +7006,8 @@
      "pptx_char_lcs": 0.8186
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -7307,7 +7307,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -7320,7 +7320,7 @@
     "seconds": 0.023
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 64,
      "assigned": 64,
      "unassigned": 0,
@@ -7439,8 +7439,8 @@
      "pptx_char_lcs": 0.8
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -7609,7 +7609,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -7622,7 +7622,7 @@
     "seconds": 0.525
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 170,
      "assigned": 170,
      "unassigned": 0,
@@ -7717,8 +7717,8 @@
      "pptx_char_lcs": 0.9828
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -7942,7 +7942,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -7954,7 +7954,7 @@
     "seconds": 0.988
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 174,
      "assigned": 174,
      "unassigned": 0,
@@ -8045,8 +8045,8 @@
      "pptx_char_lcs": 0.9788
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -8288,7 +8288,7 @@
      "chart4-title"
     ]
    ],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -8298,7 +8298,7 @@
     "seconds": 0.054
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 157,
      "assigned": 157,
      "unassigned": 0,
@@ -8417,7 +8417,7 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [
+   "pdfnora_discordant_details": [
     {
      "expected_first": "chart1-title",
      "expected_second": "chart2-title",
@@ -8602,7 +8602,7 @@
      ]
     }
    ],
-   "sailing_blocks": [
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -8894,7 +8894,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -8904,7 +8904,7 @@
     "seconds": 0.022
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 158,
      "assigned": 158,
      "unassigned": 0,
@@ -8986,8 +8986,8 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -9240,7 +9240,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "two_column",
     "strategy": "paper-columnfix",
     "split_x": 547.2285095214843,
@@ -9250,7 +9250,7 @@
     "seconds": 0.07
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 477,
      "assigned": 477,
      "unassigned": 0,
@@ -9408,7 +9408,7 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [
+   "pdfnora_discordant_details": [
     {
      "expected_first": "sidebar-title",
      "expected_second": "body-heading",
@@ -9463,7 +9463,7 @@
      ]
     }
    ],
-   "sailing_blocks": [
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -10037,7 +10037,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "two_column",
     "strategy": "thr-hierarchical-1",
     "split_x": 325.9565217391304,
@@ -10049,7 +10049,7 @@
     "seconds": 0.199
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 853,
      "assigned": 317,
      "unassigned": 536,
@@ -10218,8 +10218,8 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -11252,7 +11252,7 @@
      "d-box-right"
     ]
    ],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "single_column",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -11264,7 +11264,7 @@
     "seconds": 0.096
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 677,
      "assigned": 677,
      "unassigned": 0,
@@ -11663,7 +11663,7 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [
+   "pdfnora_discordant_details": [
     {
      "expected_first": "d-box-left",
      "expected_second": "d-box-right",
@@ -11710,7 +11710,7 @@
      ]
     }
    ],
-   "sailing_blocks": [
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -12282,7 +12282,7 @@
    ],
    "extra_precedences": [],
    "relaxed_pairs": [],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "native_vertical_cjk",
     "strategy": "paper-columnfix",
     "split_x": null,
@@ -12295,7 +12295,7 @@
     "seconds": 0.04
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 74,
      "assigned": 74,
      "unassigned": 0,
@@ -12398,8 +12398,8 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [],
-   "sailing_blocks": [
+   "pdfnora_discordant_details": [],
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -14067,7 +14067,7 @@
      "K-body"
     ]
    ],
-   "sailing_diagnostics": {
+   "pdfnora_diagnostics": {
     "kind": "regional",
     "strategy": "thr-hierarchical-1",
     "split_x": null,
@@ -14077,7 +14077,7 @@
     "seconds": 0.189
    },
    "scores": {
-    "sailing_pdf": {
+    "pdfnora": {
      "words": 1204,
      "assigned": 1204,
      "unassigned": 0,
@@ -14899,7 +14899,7 @@
      "chars_extra_vs_stock_pdfium": 0
     }
    },
-   "sailing_discordant_details": [
+   "pdfnora_discordant_details": [
     {
      "expected_first": "A-cms",
      "expected_second": "M-head",
@@ -17502,7 +17502,7 @@
      ]
     }
    ],
-   "sailing_blocks": [
+   "pdfnora_blocks": [
     {
      "i": 0,
      "type": "text",
@@ -19575,10 +19575,10 @@
    "scores": "boe-p5 word LCS 0.968 (PyMuPDF and PDFium 1.000); dino-p5 word LCS 0.967 (PDFium 1.000); kdi-p19 chart1-title vs chart2-title discordant (0 of word pairs in order)",
    "stage": "line building and paragraph assembly",
    "suspected_code": [
-    "sailing_pdf/paper_columnfix.py:764-766 _get_lines sorts fragments by (line.y, x0)",
-    "sailing_pdf/paper_columnfix.py:849 paragraph_blocks sorts lines by (line.y, x0)",
-    "sailing_pdf/_native.c lines() (HEAD:1121) and paragraph_blocks() (HEAD:1619) mirror both sorts",
-    "pure-Python reference (SAILING_PDF_PURE_PYTHON=1) gives identical output: not a native/Python divergence"
+    "pdfnora/paper_columnfix.py:764-766 _get_lines sorts fragments by (line.y, x0)",
+    "pdfnora/paper_columnfix.py:849 paragraph_blocks sorts lines by (line.y, x0)",
+    "pdfnora/_native.c lines() (HEAD:1121) and paragraph_blocks() (HEAD:1619) mirror both sorts",
+    "pure-Python reference (PDFNORA_PURE_PYTHON=1) gives identical output: not a native/Python divergence"
    ],
    "hypothesis": "_get_lines splits a visual row from _text_rows into fragments at gaps wider than max(20, 4.7 x glyph width) (paper_columnfix.py:737); each fragment gets its own bbox centre. Sorting by exact centre first lets descenders, brackets or a different font reorder fragments of the same row; x0 only breaks exact float ties.",
    "fix_class": "small change (sort key: row index from _text_rows or a row tolerance, then x0) in Python and C; broad blast radius, so rerun tests and this audit"
@@ -19616,10 +19616,10 @@
    "scores": "kdi-p19 sailing 73/76 region pairs, line LCS 0.909; ipcc-p33 line LCS 0.719, 96 extra region switches",
    "stage": "column detection (paper-columnfix) on native pages",
    "suspected_code": [
-    "sailing_pdf/paper_columnfix.py:1322-1375 _upright_layout: no split -> paragraph_blocks(lines)",
-    "sailing_pdf/paper_columnfix.py:777 _column_split needs >= 6 lines of >= 14 characters per side (Settings lines 141-143); chart labels are shorter",
-    "sailing_pdf/_reading_order.py:76 changing_columns declines non-prose regions",
-    "sailing_pdf/paper_columnfix.py:1106-1108 panel_layout is tried only for two_column/unsupported_layout",
+    "pdfnora/paper_columnfix.py:1322-1375 _upright_layout: no split -> paragraph_blocks(lines)",
+    "pdfnora/paper_columnfix.py:777 _column_split needs >= 6 lines of >= 14 characters per side (Settings lines 141-143); chart labels are shorter",
+    "pdfnora/_reading_order.py:76 changing_columns declines non-prose regions",
+    "pdfnora/paper_columnfix.py:1106-1108 panel_layout is tried only for two_column/unsupported_layout",
     "extraction.py HEAD:1216 THR is not used for native single-column pages without tables"
    ],
    "hypothesis": "every column detector is gated on prose lines, so figure grids fall through to one y-sorted column",
@@ -19653,9 +19653,9 @@
    "scores": "cern-poster: sailing line LCS 0.537 / word LCS 0.613 vs stock PDFium 0.839 / 0.866; region pairs 422/467 for both",
    "stage": "line building, then regional XY cut and THR",
    "suspected_code": [
-    "sailing_pdf/paper_columnfix.py:737 split gap max(20.0, line_gap_factor * median glyph width), line_gap_factor 4.7 (line 146)",
-    "sailing_pdf/_reading_order.py:23-48 spatial_blocks needs whitespace no line crosses",
-    "sailing_pdf/_human_order.py:207-300 visit: no x gap exists once merged blocks span the gutter"
+    "pdfnora/paper_columnfix.py:737 split gap max(20.0, line_gap_factor * median glyph width), line_gap_factor 4.7 (line 146)",
+    "pdfnora/_reading_order.py:23-48 spatial_blocks needs whitespace no line crosses",
+    "pdfnora/_human_order.py:207-300 visit: no x gap exists once merged blocks span the gutter"
    ],
    "hypothesis": "the gap threshold scales with glyph width, so at 22.5 pt type a 2-em gutter is not a split; downstream cutters cannot recover a column that the line builder already crossed",
    "fix_class": "design change (gutter detection across rows before merging fragments); lowering the factor globally is a one-line change but risks splitting justified or spaced text"
@@ -19681,9 +19681,9 @@
    "scores": "samsung-p12 sailing 14/15 region pairs, line LCS 0.862, 7 extra switches, 2 intrusions (sidebar links into the goals table)",
    "stage": "column detection (one split) and left-column paragraph assembly",
    "suspected_code": [
-    "sailing_pdf/paper_columnfix.py:777 _column_split returns one split",
-    "sailing_pdf/paper_columnfix.py:878-918 _two_column_blocks: all lines left of the split go through one paragraph_blocks call (y order; breaks at type-size changes)",
-    "sailing_pdf/paper_columnfix.py:1307 _wide_rows gate keeps 3+ column pages with a short sidebar out of _prose_columns (1212)"
+    "pdfnora/paper_columnfix.py:777 _column_split returns one split",
+    "pdfnora/paper_columnfix.py:878-918 _two_column_blocks: all lines left of the split go through one paragraph_blocks call (y order; breaks at type-size changes)",
+    "pdfnora/paper_columnfix.py:1307 _wide_rows gate keeps 3+ column pages with a short sidebar out of _prose_columns (1212)"
    ],
    "hypothesis": "narrow sidebars do not have enough wide prose rows to be a third column",
    "fix_class": "design change (k-column detection that admits sparse sidebars)"
@@ -19718,8 +19718,8 @@
    "stage": "ColumnFix paragraphs, then THR re-ordering of those paragraphs",
    "suspected_code": [
     "extraction.py HEAD:1217-1226 forms rule switches to THR but feeds ColumnFix paragraphs",
-    "sailing_pdf/paper_columnfix.py:878-918 two_column paragraphs merge left halves of several form rows and the margin box",
-    "sailing_pdf/_human_order.py:46-58 _rows: a leaf is sorted by centre y; the 1.8x height-ratio guard keeps the tall merged block out of the rows of the short right-half blocks"
+    "pdfnora/paper_columnfix.py:878-918 two_column paragraphs merge left halves of several form rows and the margin box",
+    "pdfnora/_human_order.py:46-58 _rows: a leaf is sorted by centre y; the 1.8x height-ratio guard keeps the tall merged block out of the rows of the short right-half blocks"
    ],
    "hypothesis": "THR can only permute blocks; when a block already spans several form rows, no permutation is right",
    "fix_class": "design change (order lines or rule-bounded cells on THR pages instead of ColumnFix paragraphs)"
@@ -19760,9 +19760,9 @@
    "scores": "dino-p1 word LCS 0.979 (all region pairs right; stock PDFium 0.998); tempo-s9 word LCS 0.981",
    "stage": "row grouping and inline-script repair",
    "suspected_code": [
-    "sailing_pdf/paper_columnfix.py:673 _text_rows tolerance max(0.1, min(1.8, t*.5), min(4.5, t*.38)) with t = page-median glyph height (body text), smaller than the script offset on larger type",
-    "sailing_pdf/paper_columnfix.py:849 the script row sorts before (superscript) or after (subscript) its base line",
-    "sailing_pdf/_native_inline_scripts.py:14 _SCRIPT accepts 1-4 alphanumerics, not \"1,2\" or \"∗\"; why the single \"2\" on tempo p9 is not attached was not traced"
+    "pdfnora/paper_columnfix.py:673 _text_rows tolerance max(0.1, min(1.8, t*.5), min(4.5, t*.38)) with t = page-median glyph height (body text), smaller than the script offset on larger type",
+    "pdfnora/paper_columnfix.py:849 the script row sorts before (superscript) or after (subscript) its base line",
+    "pdfnora/_native_inline_scripts.py:14 _SCRIPT accepts 1-4 alphanumerics, not \"1,2\" or \"∗\"; why the single \"2\" on tempo p9 is not attached was not traced"
    ],
    "hypothesis": "script rows of larger-than-body lines become separate lines; the repair does not cover comma lists and symbol marks",
    "fix_class": "small to medium (row tolerance relative to the line's own type size, or attach script rows to the overlapping base row; extend _SCRIPT to comma lists and ∗†‡)"
@@ -19792,7 +19792,7 @@
    "scores": "tempo-s7 sailing 5/6 region pairs; PyMuPDF/PDFium have no text in the raster plots",
    "stage": "THR hierarchical ordering (_human_order.order_elements)",
    "suspected_code": [
-    "sailing_pdf/_human_order.py:270-276 the largest x whitespace gap is cut before the y gap (284) whenever it is >= max(5, 0.8% of page width)"
+    "pdfnora/_human_order.py:270-276 the largest x whitespace gap is cut before the y gap (284) whenever it is >= max(5, 0.8% of page width)"
    ],
    "hypothesis": "a narrow column of y-axis tick labels (and the footer in the same x range) forms its own x zone for both stacked plots",
    "fix_class": "design change in THR cut selection (prefer y cuts when the x cut isolates short numeric labels; keep page furniture out of figure zones)"
@@ -19815,8 +19815,8 @@
    ],
    "stage": "OCR recovery on mixed pages (not the ordering code)",
    "suspected_code": [
-    "extraction.py HEAD:1164 recover(...) / sailing_pdf/_ocr.py:538 recover admits OCR words from decorative images",
-    "sailing_pdf/paper_columnfix.py:160 default ocr_languages \"kor+eng\""
+    "extraction.py HEAD:1164 recover(...) / pdfnora/_ocr.py:538 recover admits OCR words from decorative images",
+    "pdfnora/paper_columnfix.py:160 default ocr_languages \"kor+eng\""
    ],
    "hypothesis": "OCR admission does not reject low-information banner graphics",
    "fix_class": "medium (OCR admission policy); outside the ordering pipeline"
@@ -19827,7 +19827,7 @@
   "21 pages from 9 documents. 11 are slides with few constraints, so per-page macro means weight slides heavily; the poster contributes 467 of 880 region pairs, so micro totals are dominated by it.",
   "Figure, chart, table and equation internals are mostly \"internal free\" and therefore not scored at line/word level; tables are scored only where rows are single lines (dino p5, boe p5 contents rows).",
   "OCR text exists only in sailing output (PyMuPDF/PDFium see no raster text), so OCR-only regions are scored for sailing alone.",
-  "The PDFium baseline is stock pypdfium2 5.14.0, not sailing's bundled engine.",
+  "The PDFium baseline is stock pypdfium2 5.14.0, not pdfnora's bundled engine.",
   "The same-row detector is a heuristic proxy: it also fires for other right-before-left emissions inside one block (for example the Samsung sidebar case); 680 of its 1,291 hits have centre offsets below 0.5 pt.",
   "Root-cause statements are hypotheses from code reading plus the minimized traces listed per case; no library code was changed to confirm a fix."
  ],

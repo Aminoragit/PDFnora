@@ -7,12 +7,12 @@ import json
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _isolated
+import pdfnora
+from pdfnora import _isolated
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE_SHA256 = "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
+REFERENCE_SHA256 = "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b"
 
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def _table(result):
 
 
 def test_actual_table_result_roundtrips_without_changing_metadata(actual_result):
-    restored = _isolated._decode_result(actual_result, sailing_pdf.Settings())
+    restored = _isolated._decode_result(actual_result, pdfnora.Settings())
     assert json.loads(restored.to_json()) == actual_result
 
 
@@ -45,7 +45,7 @@ def test_mutated_actual_worker_result_is_rejected(actual_result, fault):
     else:
         _table(actual_result)["cells"][0]["text"] = ["not text"]
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
-        _isolated._decode_result(actual_result, sailing_pdf.Settings())
+        _isolated._decode_result(actual_result, pdfnora.Settings())
 
 
 def test_public_isolation_rejects_bad_geometry_before_publishing(
@@ -57,9 +57,9 @@ def test_public_isolation_rejects_bad_geometry_before_publishing(
     output = tmp_path / "output"
     path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
-        sailing_pdf.extract_isolated(
+        pdfnora.extract_isolated(
             path, output,
-            settings=sailing_pdf.Settings(ocr="off"), render_pages=False,
+            settings=pdfnora.Settings(ocr="off"), render_pages=False,
             extract_images=False,
         )
     assert not output.exists()
@@ -70,8 +70,8 @@ def test_actual_single_page_isolated_result_keeps_xfa_diagnostic():
     assert hashlib.sha256(source.read_bytes()).hexdigest() == (
         "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     )
-    result = sailing_pdf.extract_isolated(
-        source, settings=sailing_pdf.Settings(ocr="off", isolation_timeout=10),
+    result = pdfnora.extract_isolated(
+        source, settings=pdfnora.Settings(ocr="off", isolation_timeout=10),
         render_pages=False, extract_images=False,
     )
     assert len(result.pages) == 1
@@ -84,16 +84,16 @@ def test_actual_single_page_isolated_result_keeps_xfa_diagnostic():
 
 @pytest.mark.parametrize("fault", ["unknown_block", "page_limit", "text_limit"])
 def test_actual_worker_result_types_and_limits_are_distinct(actual_result, fault):
-    settings = sailing_pdf.Settings()
+    settings = pdfnora.Settings()
     expected = "worker_result_invalid"
     if fault == "unknown_block":
         actual_result["pages"][0]["blocks"][0]["type"] = "unknown"
     elif fault == "page_limit":
         actual_result["pages"].append(deepcopy(actual_result["pages"][0]))
-        settings = sailing_pdf.Settings(max_pages=1)
+        settings = pdfnora.Settings(max_pages=1)
         expected = "page_limit_exceeded"
     else:
-        settings = sailing_pdf.Settings(max_output_chars=1)
+        settings = pdfnora.Settings(max_output_chars=1)
         expected = "output_limit_exceeded"
     with pytest.raises(ValueError, match="^" + expected + "$"):
         _isolated._decode_result(actual_result, settings)
@@ -115,13 +115,13 @@ def test_public_worker_json_parser_rejects_ambiguous_payload(monkeypatch, actual
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
     path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(error, match="^worker_result_invalid$"):
-        sailing_pdf.extract_isolated(path)
+        pdfnora.extract_isolated(path)
 
 
 def test_public_worker_json_parser_preserves_actual_table_result(monkeypatch, actual_result):
     payload = json.dumps({"status": "ok", "result": actual_result}).encode()
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
-    result = sailing_pdf.extract_isolated(cached("web-real-corpus/tempo-paired.pdf"))
+    result = pdfnora.extract_isolated(cached("web-real-corpus/tempo-paired.pdf"))
     assert json.loads(result.to_json()) == actual_result
 
 
@@ -136,6 +136,6 @@ def test_public_result_geometry_must_match_requested_dpi(monkeypatch, actual_res
     monkeypatch.setattr(_isolated, "run_bounded", lambda *_a, **_k: (0, payload))
     path = cached("web-real-corpus/tempo-paired.pdf")
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
-        sailing_pdf.extract_isolated(
+        pdfnora.extract_isolated(
             path, dpi=requested,
         )

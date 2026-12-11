@@ -14,9 +14,9 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 from test_ocr import scanned
 
-import sailing_pdf
-from sailing_pdf import Settings, _ocr, _ocr_runtime
-from sailing_pdf._process import run_bounded
+import pdfnora
+from pdfnora import Settings, _ocr, _ocr_runtime
+from pdfnora._process import run_bounded
 
 
 def test_default_runtime_and_models_need_no_path_or_environment(monkeypatch):
@@ -48,7 +48,7 @@ def test_native_runtime_failure_reuses_existing_engine_with_the_same_deadline(pd
         return 0, (b'level\tpage_num\tblock_num\tpar_num\tline_num\tleft\ttop\twidth\theight\tconf\ttext\n'
                    b'5\t1\t1\t1\t1\t10\t20\t30\t20\t99\tLOCAL\n')
     monkeypatch.setattr(_ocr, 'run_bounded', run)
-    page = sailing_pdf.extract(pdf).pages[0]
+    page = pdfnora.extract(pdf).pages[0]
     assert 'LOCAL' in page.text and 'ocr_runtime_fallback' in page.diagnostics.warnings
     assert len(calls) == 2 and calls[1][0][0] == 'existing-tesseract'
     assert 0 < calls[1][1]['timeout'] <= calls[0][1]['timeout']
@@ -68,15 +68,15 @@ def test_pip_runtime_recognizes_with_empty_path_and_invalid_external_data(pdf, m
     assert code == 0
     monkeypatch.setattr(_ocr_runtime, 'external_command', lambda *args: pytest.fail('external runtime requested'))
     scanned(pdf)
-    result = sailing_pdf.extract(pdf)
+    result = pdfnora.extract(pdf)
     assert 'LOCAL OCR TEST 12345' in result.text
     assert 'ocr_runtime_fallback' not in result.pages[0].diagnostics.warnings
-    isolated = sailing_pdf.extract(pdf, isolated=True)
+    isolated = pdfnora.extract(pdf, isolated=True)
     assert isolated.text == result.text
 
 
 def test_pip_runtime_korean_and_english_use_the_packaged_models(pdf, monkeypatch):
-    font_path = next((p for p in (Path(os.environ.get('SAILING_PDF_TEST_FONT', '')),
+    font_path = next((p for p in (Path(os.environ.get('PDFNORA_TEST_FONT', '')),
         Path('C:/Windows/Fonts/malgun.ttf'), Path('/usr/share/fonts/truetype/nanum/NanumGothic.ttf')) if p.is_file()), None)
     if font_path is None:
         pytest.skip('A Korean fixture font is required')
@@ -93,7 +93,7 @@ def test_pip_runtime_korean_and_english_use_the_packaged_models(pdf, monkeypatch
         writer.save()
     monkeypatch.setenv('PATH', '')
     monkeypatch.setenv('TESSDATA_PREFIX', '/missing/external/tessdata')
-    result = sailing_pdf.extract(pdf)
+    result = pdfnora.extract(pdf)
     assert '한국어 문서 인식' in result.text and 'English OCR 12345' in result.text
 
 
@@ -109,6 +109,6 @@ def test_private_runtime_rejects_invalid_images_and_cumulative_pixel_overflow(in
             image.save(stream, format='TIFF', save_all=True, append_images=[image.copy()])
             payload = stream.getvalue()
     code, output = run_bounded([*prefix, 'stdin', 'stdout'], payload, timeout=20,
-        max_bytes=4096, env=dict(os.environ, SAILING_PDF_OCR_PIXEL_LIMIT='1500'))
+        max_bytes=4096, env=dict(os.environ, PDFNORA_OCR_PIXEL_LIMIT='1500'))
     assert code == 1
     assert output == b''

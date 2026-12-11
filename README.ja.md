@@ -1,11 +1,13 @@
 <div align="center">
 
-# sailing_pdf
+<img src="docs/assets/pdfnora-cover.webp" width="960" alt="pdfnora が PDF の本文と表を構造化するイメージ">
+
+# pdfnora
 
 **PDF からテキスト・表・画像を読み順どおりに取り出す高速なローカルライブラリ**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](pdfium/README.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語**
@@ -19,7 +21,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>非公開の文書セット: 公共文書 9 件（9–940 ページ）を 2026 年 10 月にバージョン 0.2.0 で計測した合計秒数で、短いほど良い結果です（<a href="docs/benchmarks.ja.md">計測方法</a>）。公開文書 12 件（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 の計測</a>）では、表を含む抽出は sailing_pdf が 6.3 倍、PDF の記録順のテキストのみでも 1.6 倍速でした。読み順への並べ替えまで行う場合は PyMuPDF が速くなります。</sub></p>
+<p align="center"><sub>非公開の文書セット: 公共文書 9 件（9–940 ページ）を 2026 年 10 月にバージョン 0.2.0 で計測した合計秒数で、短いほど良い結果です（<a href="docs/benchmarks.ja.md">計測方法</a>）。公開文書 12 件（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 の計測</a>）では、表を含む抽出は pdfnora が 6.3 倍、PDF の記録順のテキストのみでも 1.6 倍速でした。読み順への並べ替えまで行う場合は PyMuPDF が速くなります。</sub></p>
 
 ## 特長
 
@@ -38,17 +40,19 @@
 CPython 3.10–3.15 に対応し、どのバージョンでも同じコードと API で動作します（[Python のバージョン](docs/guide.ja.md#python-のバージョン)）。GitHub `main` の 0.6.1 をインストールします。
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
+
+非公開リポジトリへのアクセス権を持つ Git 認証が必要です。
 
 **pip で OCR エンジンと韓国語・英語データもインストールします。** 標準設定のままオフラインで認識できます。[対応環境](docs/guide.ja.md#インストール)。
 
 ## クイックスタート
 
 ```python
-import sailing_pdf
+import pdfnora
 
-with sailing_pdf.open("document.pdf") as doc:
+with pdfnora.open("document.pdf") as doc:
     page = doc[0]
     print(page.get_text())              # 読み順に並べたテキスト
     print(page.get_text("markdown"))    # 表は Markdown の表として
@@ -63,10 +67,10 @@ with sailing_pdf.open("document.pdf") as doc:
 文書全体をメモリ上で抽出するか、フォルダを渡してファイルに書き出します。
 
 ```python
-result = sailing_pdf.extract("document.pdf")              # テキストと表のみ、ファイルは作らない
+result = pdfnora.extract("document.pdf")              # テキストと表のみ、ファイルは作らない
 print(result.markdown)
 
-sailing_pdf.extract("document.pdf", "output", workers=8)  # 大きな文書は並列で
+pdfnora.extract("document.pdf", "output", workers=8)  # 大きな文書は並列で
 ```
 
 ```text
@@ -80,9 +84,9 @@ output/
 コマンドラインからも使えます。
 
 ```bash
-sailing-pdf document.pdf                          # Markdown を stdout へ
-sailing-pdf document.pdf --format json            # 構造化 JSON
-sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
+pdfnora document.pdf                          # Markdown を stdout へ
+pdfnora document.pdf --format json            # 構造化 JSON
+pdfnora document.pdf -o output --workers 8    # ファイルに書き出し
 ```
 
 ## 主なメソッド
@@ -131,30 +135,25 @@ sailing-pdf document.pdf -o output --workers 8    # ファイルに書き出し
 **既存テキストの置換と削除**。 `pages=[0]` は最初のページを選択します。`pages` を省略すると全ページを検索します。
 
 ```python
-with sailing_pdf.open("examples/report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].replace_text("120", "125")
     doc[0].delete_text("strong ")
     doc.save("revised.pdf")
 ```
 
-<img src="docs/assets/readme-text-edit.png" width="520" alt="保存した revised.pdf の全ページ。見出しは Quarterly Sales Review となり、本文の strong が削除されています。">
+<img src="docs/assets/readme-text-edit.png" width="760" alt="見出し・削除した語・表の値を比較した編集前後の画像">
 
 ```python
-with sailing_pdf.open("report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     page = doc[0]
-    blocks = page.extract().blocks
-    page.add_highlight_annot(blocks[0].rect, content="確認")   # 抽出座標をそのまま
-    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
-    page.add_text_annot((545, 60), "数値を再確認")
-    page.insert_text((60, 450), "Reviewed", fontsize=13)
-
-    doc.insert_pdf("appendix.pdf")       # 結合: 別の PDF のページを末尾に追加
-    doc.move_page(-1, 0)
-    doc.delete_page(1)
-    doc.save("reviewed.pdf")             # 入力ファイルは変更されません
+    page.add_highlight_annot(page.search_for("Quarterly Sales Report"))
+    page.add_rect_annot(page.find_tables()[0].bbox, color=(0.12, 0.44, 0.4))
+    page.insert_text((60, 450), "Reviewed with pdfnora", fontsize=11)
+    doc.save("annotated.pdf")
 ```
 
-<img src="docs/assets/readme-edit.png" width="520" alt="編集例を examples/report.pdf に実行して保存した結果: タイトルのハイライト、表の枠、メモアイコン、挿入した文">
+<img src="docs/assets/readme-edit.png" width="660" alt="注釈付きのサンプル PDF。見出しのハイライト、表の枠、挿入した文">
 
 座標は `block.rect`・`get_text("words")` と同じ表示上の左上原点ポイントで、回転ページでも同じです。注釈は外観ストリームと一緒に保存するため、どのビューアでも表示されます。Latin-1 以外の文字（韓国語など）を挿入するには `fontfile=` に TrueType/OpenType フォントを指定します（フォント全体を埋め込みます）。
 
@@ -162,7 +161,7 @@ with sailing_pdf.open("report.pdf") as doc:
 
 - **[利用ガイド](docs/guide.ja.md)**: インストールの選択肢、API と座標系、CLI、並行性、診断コード、処理上限
 - **[ベンチマーク](docs/benchmarks.ja.md)**: 速度・精度の計測方法と文書ごとの結果
-- **[sailing エンジン](pdfium/README.md)**: PDFium のテキスト抽出パッチとビルド
+- **[pdfnora エンジン](pdfium/README.md)**: PDFium のテキスト抽出パッチとビルド
 - **[変更履歴](CHANGELOG.md)**: バージョンごとの変更
 
 ## 制限事項

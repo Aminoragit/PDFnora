@@ -11,8 +11,8 @@ from pathlib import Path
 from pypdf import PdfReader
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _native_hyphens, _ocr, _process, paper_columnfix as core
+import pdfnora
+from pdfnora import _native_hyphens, _ocr, _process, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +36,7 @@ def test_original_hidden_line_end_hyphens_keep_visible_text_and_physical_words(
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("hyphen started OCR")
     )
     monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[3]
         result = page.extract()
         assert result.text == before["text"].replace("Wein zaepfel", "Wein-zaepfel").replace(
@@ -73,7 +73,7 @@ def test_original_hyphen_metadata_rejection_keeps_input_atomic(original, monkeyp
     )
     glyphs = [core.Glyph(*row) for row in baseline["geometry"]]
     chars = baseline["raw_chars"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         textpage = page.get_textpage()
         try:
@@ -114,7 +114,7 @@ def test_hyphen_metadata_failure_does_not_return_a_partially_changed_page(origin
     )
     glyphs = [core.Glyph(*row) for row in baseline["geometry"]]
     chars = baseline["raw_chars"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         textpage = page.get_textpage()
         try:

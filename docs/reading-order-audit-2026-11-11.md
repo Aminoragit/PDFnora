@@ -1,6 +1,6 @@
-# Reading-order audit: sailing_pdf 0.5.0 (2026-11-11)
+# Reading-order audit: pdfnora 0.5.0 (2026-11-11)
 
-Measurement only. No file under `sailing_pdf/`, `tests/`, `benchmarks/` or `.github/` was changed.
+Measurement only. No file under `pdfnora/`, `tests/`, `benchmarks/` or `.github/` was changed.
 Machine-readable data: [reading-order-audit-2026-11-11.json](reading-order-audit-2026-11-11.json)
 (per-page scores for three engines, the region references, the corpus scans and the cases below).
 
@@ -8,12 +8,12 @@ Machine-readable data: [reading-order-audit-2026-11-11.json](reading-order-audit
 
 Measured facts:
 
-- On 21 reference pages from 9 documents, sailing_pdf puts 98.2% of required region pairs in order
+- On 21 reference pages from 9 documents, pdfnora puts 98.2% of required region pairs in order
   (page average), against 95.2% for PyMuPDF `get_text("blocks", sort=True)` and 89.1% for stock PDFium
   text order. Word-level order (LCS) is 0.952, 0.944 and 0.914.
-- sailing_pdf is exact or near exact on two-column papers (3 pages), the vertical Japanese page and
+- pdfnora is exact or near exact on two-column papers (3 pages), the vertical Japanese page and
   10 of 11 PPTX-paired slides. It loses on chart grids, a poster, a tax form and a three-region
-  report spread. On the poster and the form, stock PDFium content order scores higher than sailing_pdf
+  report spread. On the poster and the form, stock PDFium content order scores higher than pdfnora
   (word LCS 0.866 vs 0.613 and 0.991 vs 0.826).
 - One defect is widespread: fragments of one visual row are emitted in y-centre order, so the right
   part of a row can come first. An automatic scan finds this on 338 of 776 horizontal-text pages (43.6%).
@@ -32,7 +32,7 @@ sort key used everywhere.
 | item | value |
 |---|---|
 | commit | `3983b65` (HEAD). Concurrent edits existed in `__main__.py`, `_isolated.py`, `_native.c`, `_worker.py`, `extraction.py` (worker code after line 1339 only). `paper_columnfix.py`, `_human_order.py`, `_reading_order.py` and the compiled `_native.pyd` matched HEAD at start and end (hashes in the JSON). `extraction.py` line numbers below are HEAD lines. |
-| sailing_pdf | 0.5.0, bundled sailing-pdfium 156.0.8076.0, native core on, default `Settings()` (`ocr="auto"`, `ocr_languages="kor+eng"`) |
+| pdfnora | 0.5.0, bundled pdfnora-pdfium 156.0.8076.0, native core on, default `Settings()` (`ocr="auto"`, `ocr_languages="kor+eng"`) |
 | baselines | PyMuPDF 1.28.2 `page.get_text("blocks", sort=True)` (words regrouped by that block order); stock pypdfium2 5.14.0 (PDFium 156.0.8076.0) text-page character order |
 | corpus | `.venv/web-real-corpus`, all 20 files match their pinned SHA-256 |
 | compute | about 20 minutes in total (benchmarks, two corpus scans, scoring) |
@@ -66,7 +66,7 @@ chart and equation internals are mostly marked "internal free" and are scored on
 Page averages (macro). Region pair totals are dominated by the poster (467 of 880 pairs), so per-page
 means are the fairer summary; totals are in the JSON.
 
-| pages | sailing_pdf: region / word-pair / line LCS / word LCS | PyMuPDF sort=True | stock PDFium |
+| pages | pdfnora: region / word-pair / line LCS / word LCS | PyMuPDF sort=True | stock PDFium |
 |---|---|---|---|
 | all 21 | 0.982 / 0.987 / 0.941 / 0.952 | 0.952 / 0.964 / 0.918 / 0.944 | 0.891 / 0.902 / 0.887 / 0.914 |
 | 10 non-slide pages | 0.979 / 0.977 / 0.877 / 0.913 | 0.899 / 0.924 / 0.827 / 0.883 | 0.930 / 0.968 / 0.852 / 0.875 |
@@ -77,7 +77,7 @@ means are the fairer summary; totals are in the JSON.
 | 1 form (Income section) | 1.000 / 0.958 / 0.744 / 0.826 | 1.000 / 1.000 / 0.744 / 0.948 | 1.000 / 1.000 / 0.949 / 0.991 |
 | 1 vertical Japanese | 1.000 / 1.000 / 1.000 / 1.000 | 0.800 / 0.918 / 0.900 / 0.915 | 1.000 / 1.000 / 0.288 / 0.186 |
 
-Pages with every required region pair right: sailing_pdf 16/21, PyMuPDF 13/21, PDFium 15/21. Pages
+Pages with every required region pair right: pdfnora 16/21, PyMuPDF 13/21, PDFium 15/21. Pages
 with word LCS ≥ 0.99: 11, 12 and 14. Extra region switches (interleaving) summed over all pages:
 237, 136 and 27.
 
@@ -85,7 +85,7 @@ Synthetic benchmark (`benchmarks/reading_order.py`, LCS of line tokens):
 
 | engine | in order | shuffled |
 |---|---|---|
-| sailing_pdf | 1.0000 | 1.0000 |
+| pdfnora | 1.0000 | 1.0000 |
 | PDFium (content order, bundled engine) | 0.9965 | 0.2303 |
 | PyMuPDF get_text() | 0.9965 | 0.2303 |
 | PyMuPDF get_text(sort=True) | 0.5493 | 0.5493 |
@@ -94,7 +94,7 @@ Synthetic benchmark (`benchmarks/reading_order.py`, LCS of line tokens):
 
 Cells: region pairs in order / word-pair agreement / line LCS / word LCS.
 
-| page | layout | sailing kind / strategy | sailing_pdf | PyMuPDF sort=True | stock PDFium |
+| page | layout | pdfnora kind / strategy | pdfnora | PyMuPDF sort=True | stock PDFium |
 |---|---|---|---|---|---|
 | dino-iccv2021 p1 | paper title page | two_column / paper-columnfix | 36/36 / 1.000 / 1.000 / 0.979 | 34/36 / 0.901 / 0.820 / 0.835 | 36/36 / 1.000 / 1.000 / 0.998 |
 | dino-iccv2021 p3 | two columns, algorithm, equations | two_column / paper-columnfix | 66/66 / 1.000 / 1.000 / 1.000 | 44/66 / 0.787 / 0.768 / 0.771 | 66/66 / 1.000 / 1.000 / 0.998 |
@@ -112,8 +112,8 @@ Cells: region pairs in order / word-pair agreement / line LCS / word LCS.
 | tempo-paired p17 | slide, table + note + bullets | single_column / paper-columnfix | 5/5 / 1.000 / 1.000 / 1.000 | 5/5 / 1.000 / 1.000 / 1.000 | 1/5 / 0.627 / 0.545 / 0.731 |
 | tempo-paired p21 | slide, map labels + text | single_column / paper-columnfix | 11/11 / 1.000 / 1.000 / 1.000 | 11/11 / 1.000 / 1.000 / 0.985 | 6/11 / 0.303 / 0.706 / 0.754 |
 
-On tempo p7 only sailing_pdf has words in the raster plots (OCR), so it alone is scored on the
-plot regions. Against the PPTX text of the ranked shapes, sailing_pdf misses no character on any of
+On tempo p7 only pdfnora has words in the raster plots (OCR), so it alone is scored on the
+plot regions. Against the PPTX text of the ranked shapes, pdfnora misses no character on any of
 the 11 slides (PyMuPDF and stock PDFium miss 1 on p17), and its character-level LCS against the PPTX
 text in reference order is at least 0.995 on every slide (stock PDFium: 0.800 on p21, 0.819 on p17).
 
@@ -154,9 +154,9 @@ Measured:
 Diagnostics: single_column or two_column, paper-columnfix, no warnings. The traced fragments have
 centres 45.961 vs 46.107 (BoE header), 205.694 / 205.712 / 205.739 (Table 2 row, bracket descent),
 198.994 vs 199.033 (KDI titles); the BoE contents rows tie to three decimals and still invert.
-The pure-Python path (`SAILING_PDF_PURE_PYTHON=1`) gives the same output.
+The pure-Python path (`PDFNORA_PURE_PYTHON=1`) gives the same output.
 
-Frequency (scan of sailing words, all corpus pages with horizontal text): 338 of 776 pages have at
+Frequency (scan of pdfnora words, all corpus pages with horizontal text): 338 of 776 pages have at
 least one same-row backward jump inside a block, 1,291 jumps in total. 680 of the jumps (270 pages)
 have a centre offset below 0.5 pt, the tie-break signature. 99 of boe-stability's 100 pages show it
 in the running header. The detector also counts some right-before-left emissions from other causes
@@ -300,7 +300,7 @@ Source: OCR recovery (`extraction.py` HEAD:1164, `_ocr.py:538`), outside the ord
 
 ## 7. Lost and duplicated text
 
-`benchmarks/conservation.py` over the whole corpus (expected = sailing's own PDFium glyphs):
+`benchmarks/conservation.py` over the whole corpus (expected = pdfnora's own PDFium glyphs):
 
 | document | pages | lost | repeated | OCR/hybrid characters on pages with a difference | repeated in native blocks |
 |---|---|---|---|---|---|
@@ -325,10 +325,10 @@ ipcc-synthesis p38 (93 lost letters): the stock text holds a second copy of labe
 global greenhouse gas (GHG) emissions" 5 pt away that the render does not show, so the removal is
 correct. I did not trace every page.
 
-On the 21 reference pages, sailing_pdf's character differences against stock PDFium are explained the
+On the 21 reference pages, pdfnora's character differences against stock PDFium are explained the
 same way (dino p3: +162 markup; tempo p7: +212 OCR; ipcc p33: −19 duplicate axis digits; tempo p17/22/23:
 mapping fixes; tempo p21: −7, the date `6/17/14` hidden under a text box). Against the PPTX text
-sailing_pdf misses no character on any slide.
+pdfnora misses no character on any slide.
 
 ## 8. What looks safe to fix next
 
@@ -352,8 +352,8 @@ installation outcomes are in the [November 12 re-audit](reading-order-reaudit-20
   the region pairs. Per-page scores matter more than the totals.
 - Tables, charts and equations are mostly scored at region level only. Within-table order is scored
   only where rows are single lines (dino p5, the BoE contents rows).
-- OCR words exist only in sailing_pdf output, so OCR-only regions score sailing_pdf alone.
-- The PDFium baseline is stock pypdfium2, not sailing's bundled engine.
+- OCR words exist only in pdfnora output, so OCR-only regions score pdfnora alone.
+- The PDFium baseline is stock pypdfium2, not pdfnora's bundled engine.
 - The same-row scan is a heuristic proxy, not a hand-checked count.
 - Causes in section 6 are hypotheses supported by traces; none was confirmed by changing code.
 

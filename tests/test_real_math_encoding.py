@@ -7,12 +7,12 @@ import json
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_math_encoding as mapping, _ocr, _process
-from sailing_pdf import _native_math_shapes as shapes
-from sailing_pdf import _native_inline_scripts as scripts
-from sailing_pdf import _native_math_structure as structure
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _native_math_encoding as mapping, _ocr, _process
+from pdfnora import _native_math_shapes as shapes
+from pdfnora import _native_inline_scripts as scripts
+from pdfnora import _native_math_structure as structure
+from pdfnora import paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def original():
 @pytest.fixture(scope="module")
 def borrowed_textpage(original):
     path, source = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             textpage = page.get_textpage()
@@ -69,7 +69,7 @@ def test_actual_public_math_symbols_use_one_embedded_font_read(
     monkeypatch.setattr(mapping, "_PRIME_CODES", frozenset())
     monkeypatch.setattr(mapping, "_OVERLAY_CODES", frozenset())
     monkeypatch.setattr(structure, "repair", lambda _page, layout, **_kwargs: layout)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[2]
         result = page.extract()
         glyphs, chars = page._memo["prepared"]
@@ -123,7 +123,7 @@ def test_native_analysis_exposes_confirmed_font_mapping_warning(
     textpage, source = borrowed_textpage
     restored = mapping.restore(textpage, prepared(source))
     path, _ = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             result = core.analyze_page(page, 3, document.settings, prepared=restored)
@@ -140,8 +140,8 @@ def test_default_auto_mode_restores_math_without_starting_ocr(monkeypatch, origi
     monkeypatch.setattr(_process, "run_bounded", forbidden)
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     path, _source = original
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
     ) as document:
         result = document[2].extract()
         assert result.text.count("∑") == 3
@@ -216,7 +216,7 @@ def test_actual_ordinary_p_ink_cannot_confirm_a_math_encoding(
     monkeypatch, borrowed_textpage
 ):
     from contextlib import closing
-    from sailing_pdf import _native_mapping
+    from pdfnora import _native_mapping
 
     textpage, source = borrowed_textpage
     monkeypatch.setattr(mapping, "_PRIME_CODES", frozenset())

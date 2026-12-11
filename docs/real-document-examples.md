@@ -1,6 +1,6 @@
 # 실제 업무 PDF의 추출·읽기 순서·시간 검증
 
-2026-10-28, sailing_pdf **0.4.2**, Windows x64·Python 3.15·Tesseract 5.4.0에서 다시 실행했습니다. 2026-11-12에 각 사례의 Markdown 출력(`assets/real/*.md`)과 README의 예시 출력을 현재 코드(0.5.0 이후, W-9 양식 순서·OCR 표 병합 셀 수정 포함)로 다시 만들었습니다. 아래 시간과 `results.json`은 0.4.2 측정입니다. 합성 문서 대신 공개된 한글 통계 보고서, 업무 양식, 오래된 타자기 스캔을 사용했습니다. [측정·출력·좌표 JSON](assets/real/results.json)에는 모든 실행 시간과 출력 해시, 선택 쪽의 전체 추출 블록을 보관합니다. [한글 라벨·타자기 오독 수정](ocr-label-repair.md), [이전 구조·순서 수정](real-document-fixes.md)과 각 버전 원자료도 제공합니다.
+2026-10-28, pdfnora **0.4.2**, Windows x64·Python 3.15·Tesseract 5.4.0에서 다시 실행했습니다. 2026-11-12에 각 사례의 Markdown 출력(`assets/real/*.md`)과 README의 예시 출력을 현재 코드(0.5.0 이후, W-9 양식 순서·OCR 표 병합 셀 수정 포함)로 다시 만들었습니다. 아래 시간과 `results.json`은 0.4.2 측정입니다. 합성 문서 대신 공개된 한글 통계 보고서, 업무 양식, 오래된 타자기 스캔을 사용했습니다. [측정·출력·좌표 JSON](assets/real/results.json)에는 모든 실행 시간과 출력 해시, 선택 쪽의 전체 추출 블록을 보관합니다. [한글 라벨·타자기 오독 수정](ocr-label-repair.md), [이전 구조·순서 수정](real-document-fixes.md)과 각 버전 원자료도 제공합니다.
 
 ## 문서와 이용 조건
 
@@ -10,7 +10,7 @@
 | U.S. Internal Revenue Service, Form W-9, Rev. March 2024 | 입력 칸·체크박스·서명란, 세로 안내 문구, 2단 설명, 본문 속 조건표 | **6쪽**. 연방정부 저작물, 출처 표시. [원본](https://www.irs.gov/pub/irs-pdf/fw9.pdf) · [이용 조건](https://www.irs.gov/about-irs/use-of-content-from-irsgov) |
 | Lynn G. Llewellyn and P. Clare Peiser, *NEPA and the Environmental Movement: A Brief History*, NBSIR 73-218, National Bureau of Standards, 1973 | 누런 종이·타자기·기울어진 행·넓은 문장 간격·불완전한 기존 OCR 텍스트 층 | **46쪽**. Republished courtesy of the National Institute of Standards and Technology. [원본](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir73-218.pdf) · [NIST Technical Series 이용 조건](https://www.nist.gov/open/license) |
 
-저장소에는 원본 PDF 전체를 넣지 않고 부분 렌더링과 추출 결과를 넣습니다. 2026-10-28에 원본 일부를 자르고 순서·좌표를 덧그렸습니다. 기관이 sailing_pdf를 승인·후원한다는 의미는 아닙니다. [파일 해시·출처 manifest](real-document-cases.json).
+저장소에는 원본 PDF 전체를 넣지 않고 부분 렌더링과 추출 결과를 넣습니다. 2026-10-28에 원본 일부를 자르고 순서·좌표를 덧그렸습니다. 기관이 pdfnora를 승인·후원한다는 의미는 아닙니다. [파일 해시·출처 manifest](real-document-cases.json).
 
 ## 처리 시간과 범위
 

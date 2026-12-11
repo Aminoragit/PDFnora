@@ -146,7 +146,7 @@ python benchmarks/web_quality.py --manual --output docs/web-real-manual-differen
 python benchmarks/web_native_reading.py --output docs/web-real-native-reading-differential.json
 python benchmarks/web_word_consistency.py --output docs/web-real-words-differential.json
 python benchmarks/web_corpus.py --benchmark --repeats 2 --output docs/web-real-benchmark-differential.json
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q --durations=5 --tb=short
 ```
 

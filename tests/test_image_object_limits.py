@@ -9,8 +9,8 @@ from pathlib import Path
 from PIL import Image
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from test_web_real import real_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_published_slide_image_metadata_and_export_are_preserved(tmp_path, page_number):
     before = json.loads((ROOT / "docs/web-real-image-walk-before.json").read_text())
     expected = next(r["objects"] for r in before["reports"] if r["page"] == page_number)
-    with sailing_pdf.open(
-        real_pdf("tempo-paired-pdf"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("tempo-paired-pdf"), settings=pdfnora.Settings(ocr="off")
     ) as doc:
         page = doc._load(page_number - 1)
         assets = extraction._Assets(tmp_path, doc.settings)
@@ -58,7 +58,7 @@ def test_published_nasa_image_metadata_is_preserved():
     expected = json.loads((ROOT / "docs/web-real-image-walk-nested-before.json").read_text())[
         "objects"
     ]
-    with sailing_pdf.open(real_pdf("nasa-geos"), settings=sailing_pdf.Settings(ocr="off")) as doc:
+    with pdfnora.open(real_pdf("nasa-geos"), settings=pdfnora.Settings(ocr="off")) as doc:
         page = doc._load(7)
         try:
             actual = [
@@ -81,8 +81,8 @@ def test_published_nasa_image_metadata_is_preserved():
 )
 def test_published_form_image_export_faults_are_bounded(tmp_path, monkeypatch, defect):
     raw = core.pdfium_raw
-    with sailing_pdf.open(
-        real_pdf("irs-1040-2025"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("irs-1040-2025"), settings=pdfnora.Settings(ocr="off")
     ) as doc:
         page = doc._load(0)
         assets = extraction._Assets(tmp_path, doc.settings)
@@ -160,8 +160,8 @@ def test_image_traversal_limit_keeps_original_text_and_public_warning(tmp_path, 
         yield
 
     monkeypatch.setattr(extraction, "page_objects", limited)
-    with sailing_pdf.open(
-        real_pdf("tempo-paired-pdf"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("tempo-paired-pdf"), settings=pdfnora.Settings(ocr="off")
     ) as doc:
         assets = extraction._Assets(tmp_path, doc.settings)
         try:

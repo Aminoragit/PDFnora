@@ -41,13 +41,13 @@ def main():
                           cpu_affinity=1, container_memory_mb=512, expected_seconds=3)), flush=True)
     affinity = os.sched_getaffinity(0)
     os.sched_setaffinity(0, {min(affinity)})
-    import sailing_pdf
-    from sailing_pdf import _process, extraction
+    import pdfnora
+    from pdfnora import _process, extraction
 
     pdf = ROOT / ".venv/web-real-corpus/tempo-paired.pdf"
     reference = ROOT / "docs/web-real-worker-result-reference.json"
     assert digest(pdf) == "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
-    assert digest(reference) == "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
+    assert digest(reference) == "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b"
     reports = []
     script = ("import pathlib,sys;sys.stdout.buffer.write(pathlib.Path(sys.argv[1]).read_bytes());"
               "sys.stdout.buffer.flush();data=sys.stdin.buffer.read();assert len(data)==int(sys.argv[2])")
@@ -59,7 +59,7 @@ def main():
         assert code == 0 and output == reference.read_bytes()
         reports.append(dict(case="duplex_real_payload", passed=True, input_bytes=pdf.stat().st_size,
                             output_bytes=len(output), output_sha256=digest(reference)))
-    with tempfile.TemporaryDirectory(prefix="sailing-process-probe-") as directory:
+    with tempfile.TemporaryDirectory(prefix="pdfnora-process-probe-") as directory:
         launch = extraction.subprocess.Popen
         processes = []
         script = (
@@ -77,7 +77,7 @@ def main():
         extraction.subprocess.Popen = start
         started = time.monotonic()
         try:
-            with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.6)) as document:
+            with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=.6)) as document:
                 try:
                     extraction._run_workers(document, 2, 96, None, False, False, False)
                 except TimeoutError as error:
@@ -108,7 +108,7 @@ def main():
                         os.kill(pid, 9)
     path = ROOT / ".venv/web-real-corpus/ircc-imm5257e.pdf"
     assert digest(path) == "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off", worker_timeout=5)) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off", worker_timeout=5)) as document:
         expected = document[0].extract()
         actual = extraction._run_workers(document, 2, 96, None, False, False, True)
     assert actual == [expected]
@@ -116,11 +116,11 @@ def main():
                         extractions=2, full_result_equal=True,
                         warnings=expected.diagnostics.warnings, dynamic_xfa_recovered=False))
     evidence = dict(method=__doc__, python=sys.version, platform=sys.platform, cpu_affinity_count=1,
-                    engine=sailing_pdf.engine_info(), cases=reports, actual_ocr_calls=0,
+                    engine=pdfnora.engine_info(), cases=reports, actual_ocr_calls=0,
                     new_pdf_downloads=0, dummy_pdfs_created=0, actual_native_page_extractions=2,
                     source_sha256={p.name: digest(p) for p in (pdf, reference, path)},
                     runtime_source_sha256={str(p.relative_to(ROOT)).replace("\\", "/"): digest(p)
-                                           for p in (ROOT / "sailing_pdf").glob("*") if p.suffix in (".py", ".c")},
+                                           for p in (ROOT / "pdfnora").glob("*") if p.suffix in (".py", ".c")},
                     probe_source_sha256=digest(Path(__file__)), whole_product_complete=False)
     args.output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(passed=len(reports), actual_ocr=0, actual_native_page_extractions=2)), flush=True)

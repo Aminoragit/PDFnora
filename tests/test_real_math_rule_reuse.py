@@ -5,9 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 
-import sailing_pdf
-from sailing_pdf import _ocr, _process, extraction, tables
-from sailing_pdf import _table_backgrounds
+import pdfnora
+from pdfnora import _ocr, _process, extraction, tables
+from pdfnora import _table_backgrounds
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +43,8 @@ def _check_original_rule_reuse(monkeypatch, *, filter_fraction_for_tables=False)
             return kept, vertical
 
         monkeypatch.setattr(_table_backgrounds, "filter_edges", filtered)
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
     ) as document:
         page = document[2]
         result = page.extract()

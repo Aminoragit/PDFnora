@@ -124,7 +124,7 @@ python benchmarks/web_corpus.py --benchmark --repeats 2 --output docs/web-real-b
 python benchmarks/web_order_ablation.py --after docs/web-real-benchmark-followup-before-words.json
 python benchmarks/web_mapping_ocr_probe.py
 python -m pytest -q tests/test_web_real.py
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q
 ```
 

@@ -59215,8 +59215,8 @@
   "timeout_seconds": 20,
   "actual_ocr_invocations": 0,
   "runtime_sha256": {
-    "sailing_pdf\\_human_order.py": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0",
-    "sailing_pdf\\paper_columnfix.py": "9e92736bf50209c28e75e16225671522552741c4d57e2ba568ec3ac906d6c23c",
-    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca"
+    "pdfnora\\_human_order.py": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0",
+    "pdfnora\\paper_columnfix.py": "9e92736bf50209c28e75e16225671522552741c4d57e2ba568ec3ac906d6c23c",
+    "pdfnora\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca"
   }
 }

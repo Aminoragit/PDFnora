@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from sailing_pdf import _tesseract
+from pdfnora import _tesseract
 
 
 class MetadataFrames:
@@ -63,7 +63,7 @@ def test_over_budget_frames_are_rejected_before_model_initialization(count, limi
     frames = MetadataFrames(count)
     monkeypatch.setattr(Image, 'open', lambda *_: frames)
     monkeypatch.setattr(sys, 'stdin', SimpleNamespace(buffer=io.BytesIO(b'original-input-placeholder')))
-    monkeypatch.setenv('SAILING_PDF_OCR_PIXEL_LIMIT', str(limit))
+    monkeypatch.setenv('PDFNORA_OCR_PIXEL_LIMIT', str(limit))
     initialized = []
 
     def api(**kwargs):
@@ -81,10 +81,10 @@ def test_over_budget_frames_are_rejected_before_model_initialization(count, limi
 def test_original_scan_tiff_preflight_resets_frames_and_initializes_only_once(overflow, monkeypatch):
     """Real Pillow decoding with a stub engine; this is not recognition accuracy."""
     import hashlib
-    import sailing_pdf
+    import pdfnora
     from test_web_real import real_pdf
 
-    with sailing_pdf.open(real_pdf('nist-handbook'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('nist-handbook'), settings=pdfnora.Settings(ocr='off')) as document:
         native = document._load(40)
         try:
             bitmap = native.render(scale=.5, grayscale=True)
@@ -131,7 +131,7 @@ def test_original_scan_tiff_preflight_resets_frames_and_initializes_only_once(ov
     monkeypatch.setattr(sys, 'stdin', SimpleNamespace(buffer=io.BytesIO(payload)))
     monkeypatch.setattr(sys, 'stdout', SimpleNamespace(buffer=output))
     monkeypatch.setattr(sys, 'stderr', errors)
-    monkeypatch.setenv('SAILING_PDF_OCR_PIXEL_LIMIT', str(pixels-1 if overflow else pixels))
+    monkeypatch.setenv('PDFNORA_OCR_PIXEL_LIMIT', str(pixels-1 if overflow else pixels))
     monkeypatch.setitem(sys.modules, 'tesserocr', SimpleNamespace(PyTessBaseAPI=API))
     assert _tesseract.main(['stdin', 'stdout']) == (1 if overflow else 0)
     assert len(initialized) == (0 if overflow else 1)

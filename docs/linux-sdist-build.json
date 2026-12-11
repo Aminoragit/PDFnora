@@ -1,11 +1,11 @@
 {
-  "archive": "sailing_pdf-0.5.0.tar.gz",
+  "archive": "pdfnora-0.5.0.tar.gz",
   "archive_sha256": "5535f19e7d5405bdcf295e3d4ad11e449cc56908294606e5e6664b59828646ba",
   "setup_sha256": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152",
   "manifest_sha256": "92f5d8324cea0ef420253fb17eb3e8bba747a0b24e084eb9c229e8186e6694f3",
   "wheel_from_sdist": [
     {
-      "name": "sailing_pdf-0.5.0-py3-none-any.whl",
+      "name": "pdfnora-0.5.0-py3-none-any.whl",
       "sha256": "83b09a4834bd6bdbe25855174b1a1b998b863603da4b403c489887936ad1a667"
     }
   ],

@@ -20,14 +20,14 @@ CPython **3.10–3.15**. Not yet on PyPI.
 Install **0.6.0** with one command. pip also installs the OCR runtime and Korean/English data; default recognition works offline.
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
 
 Automatic installation supports Windows x64, Linux x86_64/aarch64 (glibc 2.27+), and macOS 15+ (Intel/Apple silicon), based on the OCR dependency's prebuilt wheels. Windows ARM64, 32-bit systems and older OS versions are outside this automatic-installation matrix. The `0.3.4` filenames and platform tags below describe previous releases.
 
 ### Release wheels
 
-Download the wheel for your platform from the [GitHub releases](https://github.com/sailingstone-io/sailing_pdf/releases) (SHA-256 on the release page) and install it. Wheels are not kept in the repository.
+Download the wheel for your platform from the [GitHub releases](https://github.com/Aminoragit/PDFnora/releases) (SHA-256 on the release page) and install it. Wheels are not kept in the repository.
 
 | Platform | Tag in the file name |
 | --- | --- |
@@ -41,12 +41,12 @@ From 0.3.3 on there is one wheel per platform (`cp310-abi3`), for CPython 3.10 a
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install pdfnora-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 ### Only the wheel you need: `tools/install_wheel.py`
 
-It reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get sailing_pdf (a venv's python, for example).
+It reads the running Python's version, the OS and the CPU (and the glibc or macOS version) and downloads and installs **just the one** matching wheel. It uses only the standard library, so it runs on a bare Python, and it checks the download against the SHA-256 that GitHub reports. The repository is private: put a token that can read it in `GH_TOKEN` (the token is never printed and is not sent on to the storage host downloads redirect to). Run it with the Python that should get pdfnora (a venv's python, for example).
 
 ```bash
 python tools/install_wheel.py                          # newest release: download and install the one matching wheel
@@ -61,11 +61,11 @@ Download the repository and run `python -m pip install .` in its root.
 
 ### Engine
 
-Current installations require `Pillow>=10.0` and `tesserocr==2.12.0`. pip installs the OCR wheel containing Tesseract and Leptonica; sailing_pdf ships Korean/English models. No separate executable installation or data download is required.
+Current installations require `Pillow>=10.0` and `tesserocr==2.12.0`. pip installs the OCR wheel containing Tesseract and Leptonica; pdfnora ships Korean/English models. No separate executable installation or data download is required.
 
 - Installations without the engine (source installs, other platforms) get `pypdfium2` (>=5.0,<6) as a dependency and use its PDFium as a fallback engine. Results are identical; only text-only extraction is slower.
-- `sailing_pdf.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `SAILING_PDF_ENGINE=bundled|pypdfium2` chooses one.
-- With a C compiler, installation also builds an optional native layout core (`sailing_pdf._native`); without one, identical pure-Python code runs (`SAILING_PDF_PURE_PYTHON=1` forces it).
+- `pdfnora.engine_info()` (version, engine, and whether the bundled engine, the native core and the text-only parser are in use) and a result's `engine_version` name the engine in use; `PDFNORA_ENGINE=bundled|pypdfium2` chooses one.
+- With a C compiler, installation also builds an optional native layout core (`pdfnora._native`); without one, identical pure-Python code runs (`PDFNORA_PURE_PYTHON=1` forces it).
 
 Building the engine, its patch and wheels that bundle it: [pdfium/README.md](../pdfium/README.md).
 
@@ -73,7 +73,7 @@ Building the engine, its patch and wheels that bundle it: [pdfium/README.md](../
 
 CPython 3.10–3.15 run the same code and API; nothing is set up per version. Release wheels are one `cp310-abi3` wheel per platform (the C core uses the stable ABI) that installs on every version.
 
-- At import the package picks its engine (the bundled one, else pypdfium2) and loads the C core; if the C core cannot load, the pure-Python code runs with identical results. `sailing_pdf.engine_info()` reports the outcome: `engine`, `bundled_engine`, `text_only_parsing`, `native_core`.
+- At import the package picks its engine (the bundled one, else pypdfium2) and loads the C core; if the C core cannot load, the pure-Python code runs with identical results. `pdfnora.engine_info()` reports the outcome: `engine`, `bundled_engine`, `text_only_parsing`, `native_core`.
 - The OCR runtime is chosen when OCR first runs: the pip-installed tesserocr in a helper process or, if it cannot load, an installed `tesseract` executable, with the warning `ocr_runtime_fallback`. `engine_info()` does not report it.
 - `ocr_noise_words_removed` means the page's OCR rejected decorative stripes or words whose shape or overlap with masked text identified an artifact.
 - Free-threaded builds (3.13t and later) neither take the abi3 wheel nor load the abi3 C core: they install from source with the pypdfium2 engine and run the pure-Python path, with the GIL off and the same results. With a compiler, a source install builds a C core for such a build; it gives the same results but turns the GIL back on when imported (RuntimeWarning).
@@ -91,7 +91,7 @@ python tools/check_python_versions.py --installed --python venv/bin/python   # t
 ## Export output
 
 ```python
-result = sailing_pdf.extract("document.pdf", "output", workers=8)
+result = pdfnora.extract("document.pdf", "output", workers=8)
 ```
 
 ```text
@@ -104,7 +104,7 @@ output/
 ```
 
 - `output` must be new or empty (missing parent directories are created); existing files are never overwritten. Each image is stored once per document.
-- Besides paths, `bytes` and binary streams are accepted: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
+- Besides paths, `bytes` and binary streams are accepted: `pdfnora.open(data)`, `pdfnora.open(stream=data, filetype="pdf")`, `pdfnora.extract(data)`.
 - `document_files=False` leaves out `document.json` and `document.md`, for callers that use the returned result and need only the image files (a service, say).
 - The order of blocks does not depend on `dpi`; `dpi` changes only pixel boxes and page image sizes.
 - `document.json` is written page by page, so the whole JSON is never built in memory (peak memory of writing it for a 940-page document: 69 MiB to 1 MiB, byte for byte the same output). Past its limit the write stops at once and the partial file is removed. `to_json()` returns one string and needs memory for all of it.
@@ -180,10 +180,10 @@ points**, as in extraction, also on rotated pages, so `block.rect`, `TableCell.b
 
 ### PyMuPDF mapping
 
-| PyMuPDF | sailing_pdf | Notes |
+| PyMuPDF | pdfnora | Notes |
 | --- | --- | --- |
-| [`page.add_redact_annot(text=...)` and `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`, `page.delete_text` | PyMuPDF applies redaction annotations. sailing_pdf edits text-showing operators. |
-| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | no empty new document (`fitz.open()`) |
+| [`page.add_redact_annot(text=...)` and `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`, `page.delete_text` | PyMuPDF applies redaction annotations. pdfnora edits text-showing operators. |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `pdfnora.open(path)` / `pdfnora.open(stream=data, filetype="pdf")` | no empty new document (`fitz.open()`) |
 | `len(doc)`, `doc.page_count`, `doc[i]`, `doc.load_page(i)` | same | negative indices |
 | `doc.metadata`, `doc.get_toc()` | same | same key names (no `format`/`encryption`/`trapped`); TOC as `[level, title, page]` |
 | `page.get_text()` | same | **sorted into reading order**; table areas as table text |
@@ -210,14 +210,14 @@ points**, as in extraction, also on rotated pages, so `block.rect`, `TableCell.b
 ## CLI
 
 ```bash
-sailing-pdf document.pdf                         # Markdown on stdout
-sailing-pdf document.pdf --format text           # plain text
-sailing-pdf document.pdf --format json           # structured JSON
-sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/images
-sailing-pdf big.pdf -o output --workers 8        # several processes
-sailing-pdf big.pdf --format text --no-tables --workers 8   # fastest plain text
-sailing-pdf protected.pdf --ask-password
-sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # isolated tree: 30 s and 1 GiB for the whole document
+pdfnora document.pdf                         # Markdown on stdout
+pdfnora document.pdf --format text           # plain text
+pdfnora document.pdf --format json           # structured JSON
+pdfnora document.pdf -o output --dpi 144     # Markdown + JSON + PNG/images
+pdfnora big.pdf -o output --workers 8        # several processes
+pdfnora big.pdf --format text --no-tables --workers 8   # fastest plain text
+pdfnora protected.pdf --ask-password
+pdfnora upload.pdf --timeout 30 --memory-mb 1024   # isolated tree: 30 s and 1 GiB for the whole document
 ```
 
 - For automation, `--password-stdin` reads one UTF-8 password line; passwords are never command-line arguments.
@@ -230,12 +230,12 @@ sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # isolated tree: 30 s and
 
 ## Concurrency and workers
 
-- PDFium is not thread-safe, even across documents. sailing_pdf serializes every PDFium call with a process-wide lock, so thread pools (FastAPI and similar) cannot crash it, but threads do not add speed. For throughput use `workers=N`.
+- PDFium is not thread-safe, even across documents. pdfnora serializes every PDFium call with a process-wide lock, so thread pools (FastAPI and similar) cannot crash it, but threads do not add speed. For throughput use `workers=N`.
 - Workers start as plain Python subprocesses, not multiprocessing, so no `if __name__ == "__main__":` guard is needed; small documents run sequentially to avoid the start-up cost.
 - Direct pypdfium2 calls in the same process are outside this lock.
 - With `workers` of 2 or more, `Settings(worker_timeout=seconds)` (CLI: `--worker-timeout`) bounds the worker processes (no limit by default): past it they are stopped, the files of the call are removed, including those the workers already wrote, and `TimeoutError("worker_timeout")` is raised. An interrupt (Ctrl+C) cleans up the same way. It times the worker phase only; for a whole-document limit use the isolated path.
 - The workers' results together may not exceed `max_json_bytes`; past it the workers are stopped and `output_limit_exceeded` is raised. Results travel at about half their JSON size, so any result within the JSON limit passes.
-- Worker results are read back as sailing_pdf result types only, so a subverted parser in a worker cannot run code in the calling process.
+- Worker results are read back as pdfnora result types only, so a subverted parser in a worker cannot run code in the calling process.
 
 ## Reading order
 
@@ -322,8 +322,8 @@ Original JPEG bytes are retained only for confirmed DeviceRGB/DeviceGray. Comple
 - Table detection limits each page to 100,000 traversed page/Form objects, nesting depth 15, 250,000 path segments, 100,000 rule crossings and 4 million steps per stage (crossing tests, cell search, glyph assignment). Text, images, empty Forms and null handles count toward the shared object budget, reserved before fetching children. Exceeding a limit or a negative object count discards partial rules and emits `vector_graphics_too_complex_for_tables` (`text_too_complex_for_tables` for borderless tables); text remains in the prose. Headroom observed on selected originals is not a guarantee for all PDFs.
 
 ```python
-settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
-result = sailing_pdf.extract("document.pdf", settings=settings)
+settings = pdfnora.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
+result = pdfnora.extract("document.pdf", settings=settings)
 ```
 
 Use `extract(..., isolated=True)` / `extract_isolated()` (CLI: `--isolated`, `--timeout`, `--memory-mb`) for untrusted PDFs. Even opening happens in the child, with a default 60 s deadline, 512 MiB budget and process-tree cleanup. This path's `isolation_timeout` is the only whole-document time limit; `worker_timeout` covers the worker phase only. This is not an OS permission sandbox ([details](ocr-and-isolation.md)).
@@ -334,29 +334,29 @@ Use `extract(..., isolated=True)` / `extract_isolated()` (CLI: `--isolated`, `--
 python -m pip install -e ".[test]"
 python setup.py build_ext --inplace   # optional: native core (and the engine binary, when present)
 python -m pytest
-SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # the fallback engine
+PDFNORA_ENGINE=pypdfium2 python -m pytest   # the fallback engine
 python benchmarks/reading_order.py
 python benchmarks/tables.py                  # table detection, structure and cells (--labels folder: your own)
 python benchmarks/conservation.py your.pdf   # no lost or repeated text
 python tools/vendor_pdfium.py   # regenerate the engine bindings (from pypdfium2 5.14.0)
 ```
 
-- Existing synthetic regression tests are supplemented by `tests/test_web_real.py`, which verifies SHA-256 hashes and reads unmodified PDFs from official publishers. Run `python benchmarks/web_corpus.py --download` to prepare the cache; these tests skip if sources are absent. New real-document accuracy and performance audits do not generate PDF inputs. Korean regression tests use Malgun Gothic on Windows; elsewhere set `SAILING_PDF_TEST_FONT`.
+- Existing synthetic regression tests are supplemented by `tests/test_web_real.py`, which verifies SHA-256 hashes and reads unmodified PDFs from official publishers. Run `python benchmarks/web_corpus.py --download` to prepare the cache; these tests skip if sources are absent. New real-document accuracy and performance audits do not generate PDF inputs. Korean regression tests use Malgun Gothic on Windows; elsewhere set `PDFNORA_TEST_FONT`.
 - `tests/test_native.py` checks that the native core and pure Python give identical results.
 - Run tests locally using the commands above. GitHub Actions runs manually only, with no push, PR or scheduled triggers. Start `release.yml` when platform engines/wheels are needed; manually selecting a `v*` tag attaches them to a release.
 
 ## License
 
-**sailing_pdf's own code is released under the Apache License 2.0** (Copyright 2026 Aminoragit). See [LICENSE](../LICENSE), provenance in [NOTICE](../NOTICE) and third-party components in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). This is not legal advice; check the duties for your form of redistribution.
+**pdfnora's own code is released under the Apache License 2.0** (Copyright 2026 Aminoragit). See [LICENSE](../LICENSE), provenance in [NOTICE](../NOTICE) and third-party components in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). This is not legal advice; check the duties for your form of redistribution.
 
 **The license of project-owned code may change in future releases.** Any change will be stated for that release and does not retroactively revoke rights granted for versions already released under Apache-2.0. It is limited to code the copyright holders have the right to relicense. Contributions and third-party dependencies keep their own rights and licenses.
 
 | Component | Role | License |
 | --- | --- | --- |
-| sailing_pdf (including internal paper_columnfix and tables) | API, layout, table detection | Apache-2.0 |
-| sailing engine: [PDFium](https://pdfium.googlesource.com/pdfium/) + [text-extraction patch](../pdfium/README.md) | bundled PDF engine (`sailing_pdf/_pdfium`, release wheels) | BSD-3-Clause plus the third-party terms of its build (`sailing_pdf/_pdfium/licenses/pdfium`) |
-| engine bindings and helpers (taken from [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), package names changed) | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause (`sailing_pdf/_pdfium/licenses/pypdfium2`) |
+| pdfnora (including internal paper_columnfix and tables) | API, layout, table detection | Apache-2.0 |
+| pdfnora engine: [PDFium](https://pdfium.googlesource.com/pdfium/) + [text-extraction patch](../pdfium/README.md) | bundled PDF engine (`pdfnora/_pdfium`, release wheels) | BSD-3-Clause plus the third-party terms of its build (`pdfnora/_pdfium/licenses/pdfium`) |
+| engine bindings and helpers (taken from [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), package names changed) | `pdfnora/_pdfium` | Apache-2.0 OR BSD-3-Clause (`pdfnora/_pdfium/licenses/pypdfium2`) |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | fallback engine where none is bundled | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | image buffers and encoding | MIT-CMU (HPND family) |
 
-Table detection re-implements the method documented by pdfplumber (MIT) on PDFium; pdfplumber is not a dependency (notice in THIRD_PARTY_NOTICES.md). When redistributing binaries, wheels, executables or containers, keep LICENSE/NOTICE and the engine notices in `sailing_pdf/_pdfium/licenses`. [pypdfium2 licensing](https://github.com/pypdfium2-team/pypdfium2#licensing)
+Table detection re-implements the method documented by pdfplumber (MIT) on PDFium; pdfplumber is not a dependency (notice in THIRD_PARTY_NOTICES.md). When redistributing binaries, wheels, executables or containers, keep LICENSE/NOTICE and the engine notices in `pdfnora/_pdfium/licenses`. [pypdfium2 licensing](https://github.com/pypdfium2-team/pypdfium2#licensing)

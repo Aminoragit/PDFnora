@@ -6,9 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 
-import sailing_pdf
-from sailing_pdf import Box, TextLine, Word, _ocr, _process
-from sailing_pdf._human_order import Element, order_elements
+import pdfnora
+from pdfnora import Box, TextLine, Word, _ocr, _process
+from pdfnora._human_order import Element, order_elements
 from test_web_real import real_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,8 +87,8 @@ def test_public_nist_extraction_reuses_frozen_ocr_and_joins_wrapped_prose(monkey
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        real_pdf("nist-handbook"), settings=sailing_pdf.Settings(ocr="force", ocr_languages="eng")
+    with pdfnora.open(
+        real_pdf("nist-handbook"), settings=pdfnora.Settings(ocr="force", ocr_languages="eng")
     ) as document:
         page = document[40]
         page._memo.update(

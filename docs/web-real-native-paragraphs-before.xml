@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.666" timestamp="2026-11-01T17:13:49.191279+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_native_paragraphs" name="test_original_slide_preserves_explicit_paragraphs" time="0.344"><failure message="AssertionError: native paragraph boundaries started OCR">tests\test_real_native_paragraphs.py:41: in test_original_slide_preserves_explicit_paragraphs
     result = page.extract()
              ^^^^^^^^^^^^^^
-sailing_pdf\_lock.py:21: in wrapper
+pdfnora\_lock.py:21: in wrapper
     return function(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\document.py:140: in extract
+pdfnora\document.py:140: in extract
     results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\extraction.py:1128: in extract_page
+pdfnora\extraction.py:1128: in extract_page
     layout = recover(page, layout, prepared[0], settings, memo)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\_ocr.py:625: in recover
+pdfnora\_ocr.py:625: in recover
     code, output = run_bounded(command, pixels, timeout=remaining,
 tests\test_real_native_paragraphs.py:33: in forbidden
     raise AssertionError("native paragraph boundaries started OCR")

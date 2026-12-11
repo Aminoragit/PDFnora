@@ -8,10 +8,10 @@ import os
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_paragraphs as paragraphs, _ocr, _process
-from sailing_pdf import paper_columnfix as core
-from sailing_pdf._native_code import paragraph_markdown
+import pdfnora
+from pdfnora import _native_paragraphs as paragraphs, _ocr, _process
+from pdfnora import paper_columnfix as core
+from pdfnora._native_code import paragraph_markdown
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +44,7 @@ def test_original_nested_list_matches_pptx_and_preserves_native_records(monkeypa
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[13]
         result = page.extract()
         blocks = [b for b in result.blocks if b.type == "text"]
@@ -60,7 +60,7 @@ def test_original_nested_list_matches_pptx_and_preserves_native_records(monkeypa
         ] == source["glyphs"]
         assert chars == source["raw_chars"]
         assert all(b.source == "native" for b in blocks)
-        if target := os.environ.get("SAILING_PDF_NESTED_LIST_EVIDENCE"):
+        if target := os.environ.get("PDFNORA_NESTED_LIST_EVIDENCE"):
             Path(target).write_text(
                 json.dumps(dict(
                     page=14, text=result.text, markdown=result.markdown,

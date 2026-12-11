@@ -5,8 +5,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import sailing_pdf
-from sailing_pdf import _native_regions as regions, paper_columnfix as core
+import pdfnora
+from pdfnora import _native_regions as regions, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def source(name):
 
 
 def page(name, number):
-    with sailing_pdf.open(source(name), settings=sailing_pdf.Settings(ocr='off')) as doc:
+    with pdfnora.open(source(name), settings=pdfnora.Settings(ocr='off')) as doc:
         p = doc[number - 1]
         result, words = p.extract(), p.get_text('words')
     return result, words
@@ -71,7 +71,7 @@ def test_form_rows_and_margin_notes_have_separate_ownership():
     assert any(b.content == 'Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld.'
                for b in result.blocks)
     # No glyph disappears through row decomposition or note grouping.
-    with sailing_pdf.open(source('irs-1040-2025.pdf'), settings=sailing_pdf.Settings(ocr='off')) as doc:
+    with pdfnora.open(source('irs-1040-2025.pdf'), settings=pdfnora.Settings(ocr='off')) as doc:
         p = doc._load(0)
         try:
             glyphs, _ = core._characters(p, doc.settings)
@@ -86,7 +86,7 @@ def test_form_instruction_text_precedes_the_field_labels_beside_it():
     path = cached('real-docs', 'w9.pdf')
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         '2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53')
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as doc:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as doc:
         blocks = [b.content for b in doc[0].extract().blocks]
     tin = next(i for i, b in enumerate(blocks) if b.startswith('Enter your TIN'))
     assert blocks[tin].endswith('see How to get a TIN, later.')

@@ -2,7 +2,7 @@
 
 This change implements rows 1, 2 and 3 of section 5 of
 [performance-audit-2026-11-11.md](performance-audit-2026-11-11.md), in Python only. Three files changed:
-`sailing_pdf/_reading_order.py`, `sailing_pdf/_native_visibility.py` and `sailing_pdf/_table_backgrounds.py`.
+`pdfnora/_reading_order.py`, `pdfnora/_native_visibility.py` and `pdfnora/_table_backgrounds.py`.
 One test module was added: `tests/test_perf_equivalence.py`.
 
 - Old and new code were compared in the same process, over 19 corpus PDFs (815 pages, OCR off) and 6 tempo-paired
@@ -55,7 +55,7 @@ One test module was added: `tests/test_perf_equivalence.py`.
 - **Proof for `_Narrow`:**
   - **Containment:** for an unstroked path, PDFium's bounds come from `CPDF_PathObject::CalcBoundingBox`. That is
     the box of all path points (`CFX_Path::GetBoundingBox`), mapped corner by corner through the path matrix
-    (`TransformRect`). Every mapped point therefore lies inside the bounds. The sailing PDFium patch does not touch
+    (`TransformRect`). Every mapped point therefore lies inside the bounds. The pdfnora PDFium patch does not touch
     this code.
   - **Float32 error:** PDFium computes the bounds in float32. The proof needs at most one non-zero entry per matrix
     row (`a` or `c`, and `b` or `d`), which covers scales, flips and quarter turns. Each bound is then
@@ -94,7 +94,7 @@ One test module was added: `tests/test_perf_equivalence.py`.
 
 ## Exactness evidence
 
-The HEAD versions of the three modules were loaded from `git show HEAD:...` as `sailing_pdf._head_*`, inside the
+The HEAD versions of the three modules were loaded from `git show HEAD:...` as `pdfnora._head_*`, inside the
 live package. Old and new were swapped through the entry points (`clean_glyphs`, `filter_glyphs`, `filter_edges`) in
 the same process, so the concurrent `paper_columnfix`/`_native` changes affected both sides equally. Harness:
 `.venv/perf-impl/ab_check.py`, `ab_corpus.py`. The corpus run was repeated after the last code edit. That edit was an
@@ -112,7 +112,7 @@ the same process, so the concurrent `paper_columnfix`/`_native` changes affected
 | `_covered_glyphs` (result and memo; 48 calls removed glyphs) | 1,904 | 0 |
 | `filter_edges` (edge lists and identity; 6 calls changed edges) | 1,602 | 0 |
 | `_Narrow` skips re-read: old `_rectangle` is None, or the old `filter_edges` size test rejects, and point extent < limit | 91,438 (36,420 covers, 55,018 edges) of 110,899 queries | 0 |
-| Pure-Python core (`SAILING_PDF_PURE_PYTHON=1`), dinov2-v2, tempo-paired, irs-1040: all checks above | 58 pages | 0 |
+| Pure-Python core (`PDFNORA_PURE_PYTHON=1`), dinov2-v2, tempo-paired, irs-1040: all checks above | 58 pages | 0 |
 
 `tests/test_perf_equivalence.py` (38 cases, 0.7 s) keeps verbatim copies of the replaced code as references:
 
@@ -200,7 +200,7 @@ between old and new.
 
 - **Upstream code:** the containment argument relies on PDFium's `CalcBoundingBox`/`TransformRect`, read from
   upstream sources. It was checked empirically on 91,438 skips, but there is no proof inside the binary itself.
-- **pypdfium2 engine:** the pypdfium2 engine (`SAILING_PDF_ENGINE`) was not run. The changes use only the same raw
+- **pypdfium2 engine:** the pypdfium2 engine (`PDFNORA_ENGINE`) was not run. The changes use only the same raw
   functions.
 - **Timing-dependent behaviour:** `_Renders` has a 2-second deadline. The new code can change a result only on a
   page where the old code would have run out of that time budget, which no corpus page did.

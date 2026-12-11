@@ -8,9 +8,9 @@ from dataclasses import replace
 from collections import Counter
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr, _process
-from sailing_pdf import _native_math_structure as math_layout, paper_columnfix as core
+import pdfnora
+from pdfnora import _ocr, _process
+from pdfnora import _native_math_structure as math_layout, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +31,8 @@ def test_original_numbered_equations_keep_fraction_and_operator_limits(monkeypat
 
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
     monkeypatch.setattr(_process, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="auto", ocr_languages="eng")
     ) as document:
         page = document[2]
         result = page.extract()
@@ -210,8 +210,8 @@ def test_actual_white_margin_pixels_do_not_prove_a_fraction_line(frozen):
 
 
 def test_selected_text_only_page_loads_fraction_geometry_once(monkeypatch):
-    from sailing_pdf.extraction import extract_page
-    from sailing_pdf import _native_visibility
+    from pdfnora.extraction import extract_page
+    from pdfnora import _native_visibility
 
     def forbidden(*_args, **_kwargs):
         raise AssertionError("equation reconstruction started OCR")
@@ -225,7 +225,7 @@ def test_selected_text_only_page_loads_fraction_geometry_once(monkeypatch):
     path = cached("web-real-corpus/dino-iccv2021.pdf")
     source = json.loads((ROOT / "docs/web-real-two-column-negation.json").read_text())
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         loads = []
         native = document._load
 

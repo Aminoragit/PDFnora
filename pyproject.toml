@@ -3,21 +3,21 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sailing-pdf"
+name = "pdfnora"
 dynamic = ["version", "dependencies"]  # dependencies: setup.py (engine or not)
 description = "Local PDF text, tables, images and OCR with hierarchical reading order and bounded process isolation"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 authors = [{ name = "Aminoragit" }]
-license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "sailing_pdf/_pdfium/licenses/*/*", "sailing_pdf/tessdata/LICENSE", "sailing_pdf/tessdata/NOTICE"]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "pdfnora/_pdfium/licenses/*/*", "pdfnora/tessdata/LICENSE", "pdfnora/tessdata/NOTICE"]
 keywords = [
     "pdf", "pdfium", "pdf-extraction", "text-extraction", "table-extraction",
     "reading-order", "pymupdf-alternative", "rag", "document-parsing",
 ]
 # Dependencies (setup.py): Pillow>=10.0 and the native tesserocr OCR runtime, plus
 # pypdfium2>=5.0,<6 as the PDF engine for any
-# build that does not bundle the sailing engine. Lower bounds are the oldest versions the
+# build that does not bundle the pdfnora engine. Lower bounds are the oldest versions the
 # test suite has passed with.
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -40,21 +40,21 @@ classifiers = [
 test = ["pytest>=8", "reportlab>=5.1", "pypdf>=5", "psutil"]
 
 [project.urls]
-Repository = "https://github.com/sailingstone-io/sailing_pdf"
-Issues = "https://github.com/sailingstone-io/sailing_pdf/issues"
-Changelog = "https://github.com/sailingstone-io/sailing_pdf/blob/main/CHANGELOG.md"
+Repository = "https://github.com/Aminoragit/PDFnora"
+Issues = "https://github.com/Aminoragit/PDFnora/issues"
+Changelog = "https://github.com/Aminoragit/PDFnora/blob/main/CHANGELOG.md"
 
 [project.scripts]
-sailing-pdf = "sailing_pdf.__main__:main"
+pdfnora = "pdfnora.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["sailing_pdf*"]
+include = ["pdfnora*"]
 
 [tool.setuptools.dynamic]
-version = { attr = "sailing_pdf.__version__" }
+version = { attr = "pdfnora.__version__" }
 
 [tool.setuptools.package-data]
-sailing_pdf = [
+pdfnora = [
     "py.typed",
     "_pdfium/*.json", "_pdfium/_raw/*.json",
     "_pdfium/licenses/*/*",
@@ -62,7 +62,7 @@ sailing_pdf = [
 ]
 
 [tool.setuptools.exclude-package-data]
-sailing_pdf = ["*.c"]  # compiled into _native; the source ships in the sdist
+pdfnora = ["*.c"]  # compiled into _native; the source ships in the sdist
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -5,8 +5,8 @@
   "source_line": "*Aerosol OpFcal Depth",
   "input_sha256": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
   "runtime_sha256": {
-    "sailing_pdf/_ocr_refine.py": "ac16eece9c2cea712af316881e8ec4a7e1689c22b976cb63f1f6637a1b6b9a0c",
-    "sailing_pdf/_ocr_regions.py": "a602effc52c2eda4cb121f63500396d8835f321379008af270b44ae84d326791"
+    "pdfnora/_ocr_refine.py": "ac16eece9c2cea712af316881e8ec4a7e1689c22b976cb63f1f6637a1b6b9a0c",
+    "pdfnora/_ocr_regions.py": "a602effc52c2eda4cb121f63500396d8835f321379008af270b44ae84d326791"
   },
   "pytest_execution_counts": {
     "web-real-ocr-buffer-before.xml": 1,

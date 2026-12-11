@@ -92,7 +92,7 @@
   현재 소스와 모델 SHA-256을 포함합니다.
 
 ```powershell
-$env:SAILING_PDF_TEST_TESSDATA="D:\sailing_pdf\.venv\tessdata"
+$env:PDFNORA_TEST_TESSDATA="D:\pdfnora\.venv\tessdata"
 python -m pytest -q
 python benchmarks/self_audit.py --holdout --repeats 3 --output docs/self-audit-quality-after.json
 ```

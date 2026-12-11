@@ -1,12 +1,12 @@
 {
- "title": "sailing_pdf performance audit, 2026-11-11 (measurement only)",
+ "title": "pdfnora performance audit, 2026-11-11 (measurement only)",
  "environment": {
   "python": "3.15.0 (tags/v3.15.0:d220409, Oct  9 2026, 11:55:56) [MSC v.1951 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26200-SP0",
   "logical_cpus": 16,
   "machine_note": "shared machine: other agents ran tests concurrently; system CPU load during runs is recorded per run",
-  "sailing_pdf": "0.5.0 (frozen snapshot of the working tree, see provenance)",
-  "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing, native C core loaded, text-only parsing available",
+  "pdfnora": "0.5.0 (frozen snapshot of the working tree, see provenance)",
+  "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora, native C core loaded, text-only parsing available",
   "pymupdf": "1.28.2",
   "provenance": {
    "git_head": "3983b65a6c4edff0bd1cb010feb54f3606adb69f",
@@ -17,8 +17,8 @@
  },
  "method": {
   "speed": "fresh process per measurement (bench_child.py mirrors benchmarks/speed.py measure(): imports excluded from wall); 3 rounds, order shuffled per round; Windows Job object for exact process-tree CPU and peak commit; process-tree RSS sampled every 10 ms",
-  "text": "PyMuPDF page.get_text() vs sailing_pdf.analyze_pdf(path[, Settings(ocr=...)])",
-  "tables": "PyMuPDF get_text('blocks') + find_tables() + extract() vs sailing_pdf.extract(path[, settings])",
+  "text": "PyMuPDF page.get_text() vs pdfnora.analyze_pdf(path[, Settings(ocr=...)])",
+  "tables": "PyMuPDF get_text('blocks') + find_tables() + extract() vs pdfnora.extract(path[, settings])",
   "export": "speed.py export scenario (PNG pages at 96 dpi + embedded images to a temporary directory)",
   "pages": "whole documents except nist-handbook (first 24 pages, as its OCR=auto run exceeds 60 s whole)",
   "ocrprobe": "pages on which OCR=auto launches no OCR helper (from a survey run), OCR=auto vs off, 5 interleaved rounds",
@@ -294,7 +294,7 @@
  ],
  "speed_runs": [
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -333,7 +333,7 @@
    "at": "12:11:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -371,7 +371,7 @@
    "at": "12:11:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -409,7 +409,7 @@
    "at": "12:11:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -447,7 +447,7 @@
    "at": "12:11:24"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -485,7 +485,7 @@
    "at": "12:11:25"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -559,7 +559,7 @@
    "at": "12:11:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -738,7 +738,7 @@
    "at": "12:11:41"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -775,7 +775,7 @@
    "at": "12:11:42"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -813,7 +813,7 @@
    "at": "12:11:42"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -852,7 +852,7 @@
    "at": "12:11:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -890,7 +890,7 @@
    "at": "12:11:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -930,7 +930,7 @@
    "at": "12:12:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -1037,7 +1037,7 @@
    "at": "12:12:25"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -1077,7 +1077,7 @@
    "at": "12:12:26"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -1152,7 +1152,7 @@
    "at": "12:12:27"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -1296,7 +1296,7 @@
    "at": "12:12:32"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -1334,7 +1334,7 @@
    "at": "12:12:32"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -1374,7 +1374,7 @@
    "at": "12:12:33"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -1453,7 +1453,7 @@
    "at": "12:12:45"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -1491,7 +1491,7 @@
    "at": "12:13:24"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -1534,7 +1534,7 @@
    "at": "12:13:28"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -1572,7 +1572,7 @@
    "at": "12:13:29"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -1615,7 +1615,7 @@
    "at": "12:13:32"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -1654,7 +1654,7 @@
    "at": "12:13:33"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -1764,7 +1764,7 @@
    "at": "12:13:54"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -1801,7 +1801,7 @@
    "at": "12:13:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -1839,7 +1839,7 @@
    "at": "12:13:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -1876,7 +1876,7 @@
    "at": "12:13:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -1915,7 +1915,7 @@
    "at": "12:13:57"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -1989,7 +1989,7 @@
    "at": "12:13:57"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -2027,7 +2027,7 @@
    "at": "12:13:57"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -2170,7 +2170,7 @@
    "at": "12:14:00"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -2209,7 +2209,7 @@
    "at": "12:14:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -2249,7 +2249,7 @@
    "at": "12:14:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -2286,7 +2286,7 @@
    "at": "12:14:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -2359,7 +2359,7 @@
    "at": "12:14:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -2432,7 +2432,7 @@
    "at": "12:14:25"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -2470,7 +2470,7 @@
    "at": "12:14:26"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -2508,7 +2508,7 @@
    "at": "12:14:40"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -2616,7 +2616,7 @@
    "at": "12:15:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -2726,7 +2726,7 @@
    "at": "12:15:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -2834,7 +2834,7 @@
    "at": "12:15:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -2873,7 +2873,7 @@
    "at": "12:15:30"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -2916,7 +2916,7 @@
    "at": "12:15:34"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -2956,7 +2956,7 @@
    "at": "12:15:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -2994,7 +2994,7 @@
    "at": "12:15:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -3032,7 +3032,7 @@
    "at": "12:15:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -3070,7 +3070,7 @@
    "at": "12:15:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -3110,7 +3110,7 @@
    "at": "12:15:54"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -3150,7 +3150,7 @@
    "at": "12:15:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -3188,7 +3188,7 @@
    "at": "12:15:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -3261,7 +3261,7 @@
    "at": "12:15:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -3299,7 +3299,7 @@
    "at": "12:15:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -3337,7 +3337,7 @@
    "at": "12:15:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -3375,7 +3375,7 @@
    "at": "12:15:57"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -3518,7 +3518,7 @@
    "at": "12:16:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -3556,7 +3556,7 @@
    "at": "12:16:03"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -3701,7 +3701,7 @@
    "at": "12:16:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -3774,7 +3774,7 @@
    "at": "12:16:17"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -3847,7 +3847,7 @@
    "at": "12:17:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -3921,7 +3921,7 @@
    "at": "12:17:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -3993,7 +3993,7 @@
    "at": "12:17:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -4036,7 +4036,7 @@
    "at": "12:17:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -4079,7 +4079,7 @@
    "at": "12:17:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -4119,7 +4119,7 @@
    "at": "12:18:04"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -4192,7 +4192,7 @@
    "at": "12:18:05"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -4231,7 +4231,7 @@
    "at": "12:18:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -4271,7 +4271,7 @@
    "at": "12:18:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -4309,7 +4309,7 @@
    "at": "12:18:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -4346,7 +4346,7 @@
    "at": "12:18:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -4384,7 +4384,7 @@
    "at": "12:18:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -4421,7 +4421,7 @@
    "at": "12:18:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -4459,7 +4459,7 @@
    "at": "12:18:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -4497,7 +4497,7 @@
    "at": "12:18:17"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -4540,7 +4540,7 @@
    "at": "12:18:21"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -4580,7 +4580,7 @@
    "at": "12:18:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -4619,7 +4619,7 @@
    "at": "12:18:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -4659,7 +4659,7 @@
    "at": "12:18:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -4767,7 +4767,7 @@
    "at": "12:19:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -4805,7 +4805,7 @@
    "at": "12:19:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -4843,7 +4843,7 @@
    "at": "12:19:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -4952,7 +4952,7 @@
    "at": "12:19:09"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -4990,7 +4990,7 @@
    "at": "12:19:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -5029,7 +5029,7 @@
    "at": "12:19:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -5068,7 +5068,7 @@
    "at": "12:19:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -5143,7 +5143,7 @@
    "at": "12:19:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -5180,7 +5180,7 @@
    "at": "12:19:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -5323,7 +5323,7 @@
    "at": "12:20:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -5363,7 +5363,7 @@
    "at": "12:20:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -5435,7 +5435,7 @@
    "at": "12:20:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -5473,7 +5473,7 @@
    "at": "12:20:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -5546,7 +5546,7 @@
    "at": "12:20:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -5590,7 +5590,7 @@
    "at": "12:20:30"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -5628,7 +5628,7 @@
    "at": "12:20:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -5668,7 +5668,7 @@
    "at": "12:20:32"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -5742,7 +5742,7 @@
    "at": "12:20:33"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -5815,7 +5815,7 @@
    "at": "12:20:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -5855,7 +5855,7 @@
    "at": "12:20:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -5928,7 +5928,7 @@
    "at": "12:20:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -5967,7 +5967,7 @@
    "at": "12:20:54"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -6041,7 +6041,7 @@
    "at": "12:20:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -6079,7 +6079,7 @@
    "at": "12:20:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -6118,7 +6118,7 @@
    "at": "12:20:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -6158,7 +6158,7 @@
    "at": "12:20:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -6198,7 +6198,7 @@
    "at": "12:20:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -6236,7 +6236,7 @@
    "at": "12:21:00"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -6274,7 +6274,7 @@
    "at": "12:21:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -6388,7 +6388,7 @@
    "at": "12:21:08"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -6460,7 +6460,7 @@
    "at": "12:21:09"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -6500,7 +6500,7 @@
    "at": "12:21:30"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -6537,7 +6537,7 @@
    "at": "12:21:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -6576,7 +6576,7 @@
    "at": "12:21:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -6613,7 +6613,7 @@
    "at": "12:21:32"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -6652,7 +6652,7 @@
    "at": "12:21:33"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -6690,7 +6690,7 @@
    "at": "12:21:46"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -6798,7 +6798,7 @@
    "at": "12:22:03"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -6873,7 +6873,7 @@
    "at": "12:22:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -6982,7 +6982,7 @@
    "at": "12:23:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -7020,7 +7020,7 @@
    "at": "12:23:27"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": 0,
@@ -7060,7 +7060,7 @@
    "at": "12:23:28"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -7132,7 +7132,7 @@
    "at": "12:23:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -7170,7 +7170,7 @@
    "at": "12:23:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -7209,7 +7209,7 @@
    "at": "12:23:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -7319,7 +7319,7 @@
    "at": "12:23:39"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -7358,7 +7358,7 @@
    "at": "12:23:40"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -7396,7 +7396,7 @@
    "at": "12:23:40"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -7433,7 +7433,7 @@
    "at": "12:23:42"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -7511,7 +7511,7 @@
    "at": "12:23:46"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -7654,7 +7654,7 @@
    "at": "12:23:49"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -7694,7 +7694,7 @@
    "at": "12:24:04"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -7732,7 +7732,7 @@
    "at": "12:24:45"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -7775,7 +7775,7 @@
    "at": "12:24:50"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -7815,7 +7815,7 @@
    "at": "12:24:51"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -7853,7 +7853,7 @@
    "at": "12:24:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -7891,7 +7891,7 @@
    "at": "12:24:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -8000,7 +8000,7 @@
    "at": "12:24:59"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -8038,7 +8038,7 @@
    "at": "12:24:59"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": 0,
@@ -8078,7 +8078,7 @@
    "at": "12:25:12"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -8116,7 +8116,7 @@
    "at": "12:25:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "export",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -8154,7 +8154,7 @@
    "at": "12:25:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -8192,7 +8192,7 @@
    "at": "12:25:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "uscis-i9.pdf",
    "pages_limit": 0,
@@ -8232,7 +8232,7 @@
    "at": "12:25:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -8306,7 +8306,7 @@
    "at": "12:25:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -8344,7 +8344,7 @@
    "at": "12:25:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "boe-stability.pdf",
    "pages_limit": 0,
@@ -8382,7 +8382,7 @@
    "at": "12:25:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -8420,7 +8420,7 @@
    "at": "12:25:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -8493,7 +8493,7 @@
    "at": "12:25:34"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -8567,7 +8567,7 @@
    "at": "12:25:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": 0,
@@ -8605,7 +8605,7 @@
    "at": "12:25:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": 0,
@@ -8678,7 +8678,7 @@
    "at": "12:25:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": 0,
@@ -8756,7 +8756,7 @@
    "at": "12:25:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "tempo-paired.pdf",
    "pages_limit": 0,
@@ -8830,7 +8830,7 @@
    "at": "12:25:46"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "samsung-korean.pdf",
    "pages_limit": 0,
@@ -8905,7 +8905,7 @@
    "at": "12:25:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": 0,
@@ -8979,7 +8979,7 @@
    "at": "12:25:48"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": 0,
@@ -9053,7 +9053,7 @@
    "rerun_of_invalid_round3": true
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -9130,7 +9130,7 @@
    "invalid_reason": "0 pages processed (harness edited mid-run); re-measured"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "nist-handbook.pdf",
    "pages_limit": 24,
@@ -9232,7 +9232,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "export",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 100,
    "pages_limit": 0,
@@ -9294,7 +9294,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "export",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 100,
    "pages_limit": 0,
@@ -9418,7 +9418,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 100,
    "pages_limit": 0,
@@ -9480,7 +9480,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 100,
    "pages_limit": 0,
@@ -9604,7 +9604,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 100,
    "pages_limit": 0,
@@ -9666,7 +9666,7 @@
   {
    "doc": "boe-stability.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 100,
    "pages_limit": 0,
@@ -9790,7 +9790,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "export",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 11,
    "pages_limit": 0,
@@ -9852,7 +9852,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "export",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 11,
    "pages_limit": 0,
@@ -9976,7 +9976,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 11,
    "pages_limit": 0,
@@ -10038,7 +10038,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 11,
    "pages_limit": 0,
@@ -10162,7 +10162,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 11,
    "pages_limit": 0,
@@ -10224,7 +10224,7 @@
   {
    "doc": "dino-iccv2021.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 11,
    "pages_limit": 0,
@@ -10348,7 +10348,7 @@
   {
    "doc": "dinov2-v2.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 32,
    "pages_limit": 0,
@@ -10410,7 +10410,7 @@
   {
    "doc": "dinov2-v2.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 32,
    "pages_limit": 0,
@@ -10534,7 +10534,7 @@
   {
    "doc": "dinov2-v2.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 32,
    "pages_limit": 0,
@@ -10596,7 +10596,7 @@
   {
    "doc": "dinov2-v2.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 32,
    "pages_limit": 0,
@@ -10720,7 +10720,7 @@
   {
    "doc": "ipcc-synthesis.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 186,
    "pages_limit": 0,
@@ -10782,7 +10782,7 @@
   {
    "doc": "ipcc-synthesis.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 186,
    "pages_limit": 0,
@@ -10906,7 +10906,7 @@
   {
    "doc": "ipcc-synthesis.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 186,
    "pages_limit": 0,
@@ -10968,7 +10968,7 @@
   {
    "doc": "ipcc-synthesis.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 186,
    "pages_limit": 0,
@@ -11092,7 +11092,7 @@
   {
    "doc": "irs-1040-2025.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 2,
    "pages_limit": 0,
@@ -11154,7 +11154,7 @@
   {
    "doc": "irs-1040-2025.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 2,
    "pages_limit": 0,
@@ -11278,7 +11278,7 @@
   {
    "doc": "irs-1040-2025.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 2,
    "pages_limit": 0,
@@ -11340,7 +11340,7 @@
   {
    "doc": "irs-1040-2025.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 2,
    "pages_limit": 0,
@@ -11464,7 +11464,7 @@
   {
    "doc": "jp-constitution-vertical.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 16,
    "pages_limit": 0,
@@ -11526,7 +11526,7 @@
   {
    "doc": "jp-constitution-vertical.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 16,
    "pages_limit": 0,
@@ -11650,7 +11650,7 @@
   {
    "doc": "jp-constitution-vertical.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 16,
    "pages_limit": 0,
@@ -11712,7 +11712,7 @@
   {
    "doc": "jp-constitution-vertical.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 16,
    "pages_limit": 0,
@@ -11836,7 +11836,7 @@
   {
    "doc": "kdi-outlook.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 181,
    "pages_limit": 0,
@@ -11898,7 +11898,7 @@
   {
    "doc": "kdi-outlook.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 181,
    "pages_limit": 0,
@@ -12022,7 +12022,7 @@
   {
    "doc": "kdi-outlook.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 181,
    "pages_limit": 0,
@@ -12084,7 +12084,7 @@
   {
    "doc": "kdi-outlook.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 181,
    "pages_limit": 0,
@@ -12208,7 +12208,7 @@
   {
    "doc": "nasa-eclipse.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 47,
    "pages_limit": 0,
@@ -12270,7 +12270,7 @@
   {
    "doc": "nasa-eclipse.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 47,
    "pages_limit": 0,
@@ -12394,7 +12394,7 @@
   {
    "doc": "nasa-eclipse.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 47,
    "pages_limit": 0,
@@ -12456,7 +12456,7 @@
   {
    "doc": "nasa-eclipse.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 47,
    "pages_limit": 0,
@@ -12580,7 +12580,7 @@
   {
    "doc": "nist-handbook.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 24,
    "pages_limit": 24,
@@ -12642,7 +12642,7 @@
   {
    "doc": "nist-handbook.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 24,
    "pages_limit": 24,
@@ -12766,7 +12766,7 @@
   {
    "doc": "nist-handbook.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 24,
    "pages_limit": 24,
@@ -12828,7 +12828,7 @@
   {
    "doc": "nist-handbook.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 24,
    "pages_limit": 24,
@@ -12952,7 +12952,7 @@
   {
    "doc": "samsung-korean.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 83,
    "pages_limit": 0,
@@ -13014,7 +13014,7 @@
   {
    "doc": "samsung-korean.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 83,
    "pages_limit": 0,
@@ -13138,7 +13138,7 @@
   {
    "doc": "samsung-korean.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 83,
    "pages_limit": 0,
@@ -13200,7 +13200,7 @@
   {
    "doc": "samsung-korean.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 83,
    "pages_limit": 0,
@@ -13324,7 +13324,7 @@
   {
    "doc": "tempo-paired.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 24,
    "pages_limit": 0,
@@ -13386,7 +13386,7 @@
   {
    "doc": "tempo-paired.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 24,
    "pages_limit": 0,
@@ -13510,7 +13510,7 @@
   {
    "doc": "tempo-paired.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 24,
    "pages_limit": 0,
@@ -13572,7 +13572,7 @@
   {
    "doc": "tempo-paired.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 24,
    "pages_limit": 0,
@@ -13696,7 +13696,7 @@
   {
    "doc": "uscis-i9.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 4,
    "pages_limit": 0,
@@ -13758,7 +13758,7 @@
   {
    "doc": "uscis-i9.pdf",
    "scenario": "tables",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 4,
    "pages_limit": 0,
@@ -13882,7 +13882,7 @@
   {
    "doc": "uscis-i9.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "default",
    "pages": 4,
    "pages_limit": 0,
@@ -13944,7 +13944,7 @@
   {
    "doc": "uscis-i9.pdf",
    "scenario": "text",
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "ocr": "off",
    "pages": 4,
    "pages_limit": 0,
@@ -14006,7 +14006,7 @@
  ],
  "ocr_probe_runs": [
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -14043,7 +14043,7 @@
    "at": "12:26:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -14081,7 +14081,7 @@
    "at": "12:26:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -14124,7 +14124,7 @@
    "at": "12:27:00"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -14161,7 +14161,7 @@
    "at": "12:27:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -14198,7 +14198,7 @@
    "at": "12:27:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -14236,7 +14236,7 @@
    "at": "12:27:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -14273,7 +14273,7 @@
    "at": "12:27:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -14311,7 +14311,7 @@
    "at": "12:27:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -14349,7 +14349,7 @@
    "at": "12:27:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -14388,7 +14388,7 @@
    "at": "12:27:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -14425,7 +14425,7 @@
    "at": "12:27:08"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -14464,7 +14464,7 @@
    "at": "12:27:09"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -14502,7 +14502,7 @@
    "at": "12:27:10"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -14541,7 +14541,7 @@
    "at": "12:27:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -14578,7 +14578,7 @@
    "at": "12:27:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -14616,7 +14616,7 @@
    "at": "12:27:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -14655,7 +14655,7 @@
    "at": "12:27:12"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -14693,7 +14693,7 @@
    "at": "12:27:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -14732,7 +14732,7 @@
    "at": "12:27:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -14769,7 +14769,7 @@
    "at": "12:27:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -14806,7 +14806,7 @@
    "at": "12:27:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -14844,7 +14844,7 @@
    "at": "12:27:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -14886,7 +14886,7 @@
    "at": "12:27:25"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -14929,7 +14929,7 @@
    "at": "12:27:29"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -14971,7 +14971,7 @@
    "at": "12:27:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -15008,7 +15008,7 @@
    "at": "12:27:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -15045,7 +15045,7 @@
    "at": "12:27:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -15084,7 +15084,7 @@
    "at": "12:27:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -15122,7 +15122,7 @@
    "at": "12:27:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -15159,7 +15159,7 @@
    "at": "12:27:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -15197,7 +15197,7 @@
    "at": "12:27:38"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -15234,7 +15234,7 @@
    "at": "12:27:39"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -15272,7 +15272,7 @@
    "at": "12:27:39"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -15310,7 +15310,7 @@
    "at": "12:27:40"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -15348,7 +15348,7 @@
    "at": "12:27:46"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -15386,7 +15386,7 @@
    "at": "12:27:46"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -15423,7 +15423,7 @@
    "at": "12:27:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -15461,7 +15461,7 @@
    "at": "12:27:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -15504,7 +15504,7 @@
    "at": "12:27:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -15542,7 +15542,7 @@
    "at": "12:27:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -15581,7 +15581,7 @@
    "at": "12:27:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -15618,7 +15618,7 @@
    "at": "12:27:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -15656,7 +15656,7 @@
    "at": "12:27:58"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -15694,7 +15694,7 @@
    "at": "12:27:59"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -15731,7 +15731,7 @@
    "at": "12:27:59"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -15773,7 +15773,7 @@
    "at": "12:28:04"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -15811,7 +15811,7 @@
    "at": "12:28:05"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -15848,7 +15848,7 @@
    "at": "12:28:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -15890,7 +15890,7 @@
    "at": "12:28:10"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -15928,7 +15928,7 @@
    "at": "12:28:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -15971,7 +15971,7 @@
    "at": "12:28:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -16008,7 +16008,7 @@
    "at": "12:28:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -16047,7 +16047,7 @@
    "at": "12:28:17"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -16084,7 +16084,7 @@
    "at": "12:28:18"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -16122,7 +16122,7 @@
    "at": "12:28:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -16159,7 +16159,7 @@
    "at": "12:28:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -16196,7 +16196,7 @@
    "at": "12:28:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -16233,7 +16233,7 @@
    "at": "12:28:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -16272,7 +16272,7 @@
    "at": "12:28:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -16311,7 +16311,7 @@
    "at": "12:28:21"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -16350,7 +16350,7 @@
    "at": "12:28:21"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -16389,7 +16389,7 @@
    "at": "12:28:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -16426,7 +16426,7 @@
    "at": "12:28:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -16464,7 +16464,7 @@
    "at": "12:28:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -16502,7 +16502,7 @@
    "at": "12:28:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -16539,7 +16539,7 @@
    "at": "12:28:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -16576,7 +16576,7 @@
    "at": "12:28:24"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -16614,7 +16614,7 @@
    "at": "12:28:25"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -16653,7 +16653,7 @@
    "at": "12:28:26"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -16690,7 +16690,7 @@
    "at": "12:28:27"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -16727,7 +16727,7 @@
    "at": "12:28:27"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -16766,7 +16766,7 @@
    "at": "12:28:28"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -16803,7 +16803,7 @@
    "at": "12:28:28"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -16842,7 +16842,7 @@
    "at": "12:28:29"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -16885,7 +16885,7 @@
    "at": "12:28:33"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -16923,7 +16923,7 @@
    "at": "12:28:34"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -16962,7 +16962,7 @@
    "at": "12:28:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -17000,7 +17000,7 @@
    "at": "12:28:39"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -17042,7 +17042,7 @@
    "at": "12:28:45"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -17079,7 +17079,7 @@
    "at": "12:28:45"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -17117,7 +17117,7 @@
    "at": "12:28:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -17155,7 +17155,7 @@
    "at": "12:28:47"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -17198,7 +17198,7 @@
    "at": "12:28:51"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -17236,7 +17236,7 @@
    "at": "12:28:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -17273,7 +17273,7 @@
    "at": "12:28:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -17311,7 +17311,7 @@
    "at": "12:28:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -17348,7 +17348,7 @@
    "at": "12:28:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -17385,7 +17385,7 @@
    "at": "12:28:53"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -17422,7 +17422,7 @@
    "at": "12:28:54"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -17459,7 +17459,7 @@
    "at": "12:28:54"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -17497,7 +17497,7 @@
    "at": "12:28:55"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -17536,7 +17536,7 @@
    "at": "12:28:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -17573,7 +17573,7 @@
    "at": "12:28:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -17611,7 +17611,7 @@
    "at": "12:28:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -17653,7 +17653,7 @@
    "at": "12:29:00"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -17691,7 +17691,7 @@
    "at": "12:29:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -17728,7 +17728,7 @@
    "at": "12:29:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -17765,7 +17765,7 @@
    "at": "12:29:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -17803,7 +17803,7 @@
    "at": "12:29:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -17842,7 +17842,7 @@
    "at": "12:29:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -17880,7 +17880,7 @@
    "at": "12:29:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -17918,7 +17918,7 @@
    "at": "12:29:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -17955,7 +17955,7 @@
    "at": "12:29:07"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -17992,7 +17992,7 @@
    "at": "12:29:08"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -18029,7 +18029,7 @@
    "at": "12:29:08"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -18066,7 +18066,7 @@
    "at": "12:29:09"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -18103,7 +18103,7 @@
    "at": "12:29:09"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -18146,7 +18146,7 @@
    "at": "12:29:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -18183,7 +18183,7 @@
    "at": "12:29:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -18221,7 +18221,7 @@
    "at": "12:29:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -18258,7 +18258,7 @@
    "at": "12:29:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -18296,7 +18296,7 @@
    "at": "12:29:18"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -18334,7 +18334,7 @@
    "at": "12:29:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -18371,7 +18371,7 @@
    "at": "12:29:19"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -18409,7 +18409,7 @@
    "at": "12:29:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -18447,7 +18447,7 @@
    "at": "12:29:21"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -18486,7 +18486,7 @@
    "at": "12:29:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -18528,7 +18528,7 @@
    "at": "12:29:26"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -18566,7 +18566,7 @@
    "at": "12:29:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -18604,7 +18604,7 @@
    "at": "12:29:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -18641,7 +18641,7 @@
    "at": "12:29:31"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -18684,7 +18684,7 @@
    "at": "12:29:35"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -18723,7 +18723,7 @@
    "at": "12:29:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -18761,7 +18761,7 @@
    "at": "12:29:36"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -18799,7 +18799,7 @@
    "at": "12:29:37"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -18841,7 +18841,7 @@
    "at": "12:29:41"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -18880,7 +18880,7 @@
    "at": "12:29:41"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -18917,7 +18917,7 @@
    "at": "12:29:41"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -18956,7 +18956,7 @@
    "at": "12:29:42"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -18993,7 +18993,7 @@
    "at": "12:29:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -19031,7 +19031,7 @@
    "at": "12:29:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -19068,7 +19068,7 @@
    "at": "12:29:43"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -19107,7 +19107,7 @@
    "at": "12:29:44"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -19145,7 +19145,7 @@
    "at": "12:29:44"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -19184,7 +19184,7 @@
    "at": "12:29:44"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -19222,7 +19222,7 @@
    "at": "12:29:45"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -19260,7 +19260,7 @@
    "at": "12:29:49"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -19297,7 +19297,7 @@
    "at": "12:29:50"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -19334,7 +19334,7 @@
    "at": "12:29:50"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -19373,7 +19373,7 @@
    "at": "12:29:51"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "boe-stability.pdf",
    "pages_limit": "x1,17,33,40,43,48,63,65,68,89",
@@ -19410,7 +19410,7 @@
    "at": "12:29:52"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "x1,2",
@@ -19448,7 +19448,7 @@
    "at": "12:29:56"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -19490,7 +19490,7 @@
    "at": "12:30:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "uscis-i9.pdf",
    "pages_limit": "0",
@@ -19527,7 +19527,7 @@
    "at": "12:30:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -19564,7 +19564,7 @@
    "at": "12:30:01"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -19603,7 +19603,7 @@
    "at": "12:30:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -19640,7 +19640,7 @@
    "at": "12:30:02"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -19683,7 +19683,7 @@
    "at": "12:30:06"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "0",
@@ -19726,7 +19726,7 @@
    "at": "12:30:10"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -19763,7 +19763,7 @@
    "at": "12:30:11"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "text",
    "doc": "kdi-outlook.pdf",
    "pages_limit": "0",
@@ -19802,7 +19802,7 @@
    "at": "12:30:12"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -19840,7 +19840,7 @@
    "at": "12:30:12"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nasa-eclipse.pdf",
    "pages_limit": "x2,4,7,10,11,12,13,14,15,16,21,22,23,27,32,37,39,40,44,45",
@@ -19879,7 +19879,7 @@
    "at": "12:30:13"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -19917,7 +19917,7 @@
    "at": "12:30:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -19955,7 +19955,7 @@
    "at": "12:30:14"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "eci-altona-visual.pdf",
    "pages_limit": "0",
@@ -19992,7 +19992,7 @@
    "at": "12:30:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "cern-poster.pdf",
    "pages_limit": "0",
@@ -20029,7 +20029,7 @@
    "at": "12:30:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -20067,7 +20067,7 @@
    "at": "12:30:15"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -20105,7 +20105,7 @@
    "at": "12:30:16"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "ipcc-synthesis.pdf",
    "pages_limit": "x1,38,61,99,110",
@@ -20147,7 +20147,7 @@
    "at": "12:30:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -20184,7 +20184,7 @@
    "at": "12:30:20"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -20223,7 +20223,7 @@
    "at": "12:30:21"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dinov2-v2.pdf",
    "pages_limit": "x1,3,9,10,17,18,19",
@@ -20262,7 +20262,7 @@
    "at": "12:30:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-romanization.pdf",
    "pages_limit": "0",
@@ -20299,7 +20299,7 @@
    "at": "12:30:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "jp-constitution-vertical.pdf",
    "pages_limit": "0",
@@ -20337,7 +20337,7 @@
    "at": "12:30:22"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "irs-1040-2025.pdf",
    "pages_limit": "0",
@@ -20375,7 +20375,7 @@
    "at": "12:30:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "tempo-paired.pdf",
    "pages_limit": "x1,2,3,4,6,7,10,11,12,13,15,16,17,22,23",
@@ -20412,7 +20412,7 @@
    "at": "12:30:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "dino-iccv2021.pdf",
    "pages_limit": "x8",
@@ -20450,7 +20450,7 @@
    "at": "12:30:23"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "nist-handbook.pdf",
    "pages_limit": "x2,4,6,8,10,12,13,14,17,20,22,23,25,26,28,30,36,42,44,46,48,53,56,66,73,74",
@@ -20488,7 +20488,7 @@
    "at": "12:30:24"
   },
   {
-   "engine": "sailing_pdf",
+   "engine": "pdfnora",
    "scenario": "tables",
    "doc": "samsung-korean.pdf",
    "pages_limit": "r1-69",
@@ -37620,7 +37620,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "D:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "D:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 7.100000000000001e-06,
@@ -37628,7 +37628,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 276,
      "tottime": 0.0035673000000000002,
@@ -37636,7 +37636,7 @@
     },
     {
      "function": "analyze_pdf",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1721,
      "calls": 1,
      "tottime": 0.0126426,
@@ -37644,7 +37644,7 @@
     },
     {
      "function": "analyze_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 973,
      "calls": 274,
      "tottime": 0.0162978,
@@ -37652,7 +37652,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 276,
      "tottime": 0.036536900000000004,
@@ -37660,7 +37660,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 274,
      "tottime": 0.1873137,
@@ -37668,7 +37668,7 @@
     },
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 200,
      "tottime": 3.6999997000000002,
@@ -37684,7 +37684,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 6913000,
      "tottime": 1.8321264000000002,
@@ -37692,7 +37692,7 @@
     },
     {
      "function": "find",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 10,
      "calls": 274,
      "tottime": 0.5942269,
@@ -37708,7 +37708,7 @@
     },
     {
      "function": "needs_geometry",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 22,
      "calls": 186,
      "tottime": 0.0165708,
@@ -37716,7 +37716,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 268,
      "tottime": 0.2983612,
@@ -37740,7 +37740,7 @@
     },
     {
      "function": "markers",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 10,
      "calls": 453,
      "tottime": 0.0773007,
@@ -37748,7 +37748,7 @@
     },
     {
      "function": "layout",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 31,
      "calls": 274,
      "tottime": 0.0039269000000000005,
@@ -37756,7 +37756,7 @@
     },
     {
      "function": "_characters",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 446,
      "calls": 186,
      "tottime": 0.009633000000000001,
@@ -37764,7 +37764,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 274,
      "tottime": 0.0012373,
@@ -37772,7 +37772,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 274,
      "tottime": 0.3557997,
@@ -37780,7 +37780,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 88,
      "tottime": 0.0056276,
@@ -37788,7 +37788,7 @@
     },
     {
      "function": "_upright_layout",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1322,
      "calls": 273,
      "tottime": 0.0072131,
@@ -37796,7 +37796,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 13,
      "calls": 1548998,
      "tottime": 0.43068490000000004,
@@ -37804,7 +37804,7 @@
     },
     {
      "function": "_filled_boxes",
-     "file": "sailing_pdf/_native_panels.py",
+     "file": "pdfnora/_native_panels.py",
      "line": 12,
      "calls": 116,
      "tottime": 0.3388355,
@@ -37812,7 +37812,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 52,
      "calls": 722650,
      "tottime": 0.284455,
@@ -37820,7 +37820,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 49,
      "calls": 848880,
      "tottime": 0.2644437,
@@ -37828,7 +37828,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 44,
      "calls": 884703,
      "tottime": 0.24739940000000002,
@@ -37844,7 +37844,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 22,
      "calls": 860433,
      "tottime": 0.24370960000000003,
@@ -37862,7 +37862,7 @@
    "top_self": [
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 200,
      "tottime": 3.6999997000000002,
@@ -37878,7 +37878,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 6913000,
      "tottime": 1.8321264000000002,
@@ -37910,7 +37910,7 @@
     },
     {
      "function": "find",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 10,
      "calls": 274,
      "tottime": 0.5942269,
@@ -37918,7 +37918,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 13,
      "calls": 1548998,
      "tottime": 0.43068490000000004,
@@ -37934,7 +37934,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 274,
      "tottime": 0.3557997,
@@ -37950,7 +37950,7 @@
     },
     {
      "function": "_filled_boxes",
-     "file": "sailing_pdf/_native_panels.py",
+     "file": "pdfnora/_native_panels.py",
      "line": 12,
      "calls": 116,
      "tottime": 0.3388355,
@@ -37958,7 +37958,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 88,
      "tottime": 0.3052201,
@@ -37966,7 +37966,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 268,
      "tottime": 0.2983612,
@@ -37974,7 +37974,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 52,
      "calls": 722650,
      "tottime": 0.284455,
@@ -37990,7 +37990,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 49,
      "calls": 848880,
      "tottime": 0.2644437,
@@ -38006,7 +38006,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 44,
      "calls": 884703,
      "tottime": 0.24739940000000002,
@@ -38014,7 +38014,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 22,
      "calls": 860433,
      "tottime": 0.24370960000000003,
@@ -38030,7 +38030,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 27,
      "calls": 672408,
      "tottime": 0.2172907,
@@ -38038,7 +38038,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1547,
      "calls": 187,
      "tottime": 0.2076587,
@@ -38046,7 +38046,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 274,
      "tottime": 0.1873137,
@@ -38062,14 +38062,14 @@
     },
     {
      "function": "_visible_glyphs",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 569,
      "calls": 186,
      "tottime": 0.1543893,
      "cumtime": 0.1543893
     },
     {
-     "function": "<built-in method sailing_pdf._native.lines>",
+     "function": "<built-in method pdfnora._native.lines>",
      "file": "~",
      "line": 0,
      "calls": 415,
@@ -38078,7 +38078,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 37,
      "calls": 570291,
      "tottime": 0.1079793,
@@ -38086,7 +38086,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 15,
      "calls": 732059,
      "tottime": 0.1059495,
@@ -38094,7 +38094,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_panels.py",
+     "file": "pdfnora/_native_panels.py",
      "line": 17,
      "calls": 61632,
      "tottime": 0.1036711,
@@ -38108,7 +38108,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "D:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "D:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 2.33e-05,
@@ -38116,7 +38116,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 7,
      "tottime": 4.5900000000000004e-05,
@@ -38124,7 +38124,7 @@
     },
     {
      "function": "extract",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1720,
      "calls": 1,
      "tottime": 1.2600000000000001e-05,
@@ -38132,7 +38132,7 @@
     },
     {
      "function": "extract_document",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1645,
      "calls": 1,
      "tottime": 0.00012330000000000002,
@@ -38140,7 +38140,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1688,
      "calls": 33,
      "tottime": 0.0021077,
@@ -38148,7 +38148,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 32,
      "tottime": 0.0037769,
@@ -38156,7 +38156,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 32,
      "tottime": 0.0027985,
@@ -38164,7 +38164,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 32,
      "tottime": 0.014456900000000002,
@@ -38172,7 +38172,7 @@
     },
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 31,
      "tottime": 0.24828160000000002,
@@ -38188,7 +38188,7 @@
     },
     {
      "function": "page_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1051,
      "calls": 32,
      "tottime": 0.0004689,
@@ -38196,7 +38196,7 @@
     },
     {
      "function": "detect_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 526,
      "calls": 32,
      "tottime": 0.0001999,
@@ -38204,7 +38204,7 @@
     },
     {
      "function": "find_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 444,
      "calls": 32,
      "tottime": 0.0025128000000000004,
@@ -38212,7 +38212,7 @@
     },
     {
      "function": "page_glyphs",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1010,
      "calls": 64,
      "tottime": 0.0003283,
@@ -38220,7 +38220,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 875510,
      "tottime": 0.1268342,
@@ -38228,7 +38228,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 32,
      "tottime": 0.0008533000000000001,
@@ -38236,7 +38236,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 32,
      "tottime": 0.014717200000000001,
@@ -38268,7 +38268,7 @@
     },
     {
      "function": "_characters",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 446,
      "calls": 32,
      "tottime": 0.0014463000000000002,
@@ -38276,7 +38276,7 @@
     },
     {
      "function": "_accept",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 395,
      "calls": 105,
      "tottime": 0.0010382,
@@ -38284,7 +38284,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 37,
      "tottime": 0.0168186,
@@ -38300,7 +38300,7 @@
     },
     {
      "function": "_load",
-     "file": "sailing_pdf/document.py",
+     "file": "pdfnora/document.py",
      "line": 279,
      "calls": 32,
      "tottime": 7.060000000000001e-05,
@@ -38308,7 +38308,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 32,
      "tottime": 0.00011990000000000001,
@@ -38316,7 +38316,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 32,
      "tottime": 3.72e-05,
@@ -38324,7 +38324,7 @@
     },
     {
      "function": "__getitem__",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 132,
      "calls": 32,
      "tottime": 2.72e-05,
@@ -38332,7 +38332,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 32,
      "tottime": 0.0438573,
@@ -38340,7 +38340,7 @@
     },
     {
      "function": "find_cell_groups",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 318,
      "calls": 41,
      "tottime": 0.00043210000000000004,
@@ -38350,7 +38350,7 @@
    "top_self": [
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 31,
      "tottime": 0.24828160000000002,
@@ -38358,7 +38358,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 875510,
      "tottime": 0.1268342,
@@ -38390,7 +38390,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 32,
      "tottime": 0.0438573,
@@ -38430,7 +38430,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 190,
      "calls": 32,
      "tottime": 0.0204231,
@@ -38438,7 +38438,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 52,
      "calls": 89749,
      "tottime": 0.018692,
@@ -38446,7 +38446,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 49,
      "calls": 104781,
      "tottime": 0.0177052,
@@ -38454,7 +38454,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 37,
      "tottime": 0.0168186,
@@ -38478,7 +38478,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 44,
      "calls": 107052,
      "tottime": 0.015566300000000002,
@@ -38486,7 +38486,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 13,
      "calls": 104933,
      "tottime": 0.015390500000000001,
@@ -38494,7 +38494,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 32,
      "tottime": 0.014717200000000001,
@@ -38502,7 +38502,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 32,
      "tottime": 0.014456900000000002,
@@ -38518,7 +38518,7 @@
     },
     {
      "function": "_visible_glyphs",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 569,
      "calls": 32,
      "tottime": 0.012521500000000001,
@@ -38533,7 +38533,7 @@
      "cumtime": 0.0109254
     },
     {
-     "function": "<built-in method sailing_pdf._native.lines>",
+     "function": "<built-in method pdfnora._native.lines>",
      "file": "~",
      "line": 0,
      "calls": 89,
@@ -38550,7 +38550,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 457,
      "calls": 19600,
      "tottime": 0.0098364,
@@ -38558,7 +38558,7 @@
     },
     {
      "function": "restore",
-     "file": "sailing_pdf/_native_hyphens.py",
+     "file": "pdfnora/_native_hyphens.py",
      "line": 13,
      "calls": 32,
      "tottime": 0.007863400000000001,
@@ -38566,7 +38566,7 @@
     },
     {
      "function": "_cluster",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 201,
      "calls": 430,
      "tottime": 0.007791900000000001,
@@ -38574,7 +38574,7 @@
     },
     {
      "function": "_word",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 630,
      "calls": 3392,
      "tottime": 0.0067607000000000006,
@@ -38582,7 +38582,7 @@
     },
     {
      "function": "_appearance_may_add_text",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1392,
      "calls": 32,
      "tottime": 0.0066159,
@@ -38596,7 +38596,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "D:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "D:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 2.2800000000000002e-05,
@@ -38604,7 +38604,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 7,
      "tottime": 5.380000000000001e-05,
@@ -38612,7 +38612,7 @@
     },
     {
      "function": "extract",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1720,
      "calls": 1,
      "tottime": 1.62e-05,
@@ -38620,7 +38620,7 @@
     },
     {
      "function": "extract_document",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1645,
      "calls": 1,
      "tottime": 0.0009368000000000001,
@@ -38628,7 +38628,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1688,
      "calls": 187,
      "tottime": 0.016367700000000002,
@@ -38636,7 +38636,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 186,
      "tottime": 0.036987400000000004,
@@ -38644,7 +38644,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 187,
      "tottime": 0.0328062,
@@ -38652,7 +38652,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 186,
      "tottime": 0.15041400000000002,
@@ -38660,7 +38660,7 @@
     },
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 145,
      "tottime": 2.8366715,
@@ -38676,7 +38676,7 @@
     },
     {
      "function": "page_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1051,
      "calls": 186,
      "tottime": 0.0059832,
@@ -38684,7 +38684,7 @@
     },
     {
      "function": "detect_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 526,
      "calls": 186,
      "tottime": 0.0045534,
@@ -38692,7 +38692,7 @@
     },
     {
      "function": "find_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 444,
      "calls": 186,
      "tottime": 0.029436900000000002,
@@ -38700,7 +38700,7 @@
     },
     {
      "function": "page_glyphs",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1010,
      "calls": 372,
      "tottime": 0.0029736000000000003,
@@ -38708,7 +38708,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 5325910,
      "tottime": 1.4011465,
@@ -38716,7 +38716,7 @@
     },
     {
      "function": "find",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 10,
      "calls": 186,
      "tottime": 0.44033300000000003,
@@ -38724,7 +38724,7 @@
     },
     {
      "function": "rejector",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 12,
      "calls": 83,
      "tottime": 0.1309694,
@@ -38732,7 +38732,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 186,
      "tottime": 0.0203995,
@@ -38748,7 +38748,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 186,
      "tottime": 0.22091870000000002,
@@ -38772,7 +38772,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 241,
      "tottime": 0.24031740000000001,
@@ -38780,7 +38780,7 @@
     },
     {
      "function": "_characters",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 446,
      "calls": 186,
      "tottime": 0.0097509,
@@ -38788,7 +38788,7 @@
     },
     {
      "function": "layout",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 31,
      "calls": 186,
      "tottime": 0.0034619000000000004,
@@ -38796,7 +38796,7 @@
     },
     {
      "function": "find_cell_groups",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 318,
      "calls": 191,
      "tottime": 0.0038554,
@@ -38804,7 +38804,7 @@
     },
     {
      "function": "_load",
-     "file": "sailing_pdf/document.py",
+     "file": "pdfnora/document.py",
      "line": 279,
      "calls": 186,
      "tottime": 0.0005336000000000001,
@@ -38812,7 +38812,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 186,
      "tottime": 0.0007881,
@@ -38820,7 +38820,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 186,
      "tottime": 0.0003017,
@@ -38828,7 +38828,7 @@
     },
     {
      "function": "__getitem__",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 132,
      "calls": 186,
      "tottime": 0.0002459,
@@ -38838,7 +38838,7 @@
    "top_self": [
     {
      "function": "_clean_nearby",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 110,
      "calls": 145,
      "tottime": 2.8366715,
@@ -38854,7 +38854,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 117,
      "calls": 5325910,
      "tottime": 1.4011465,
@@ -38878,7 +38878,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 186,
      "tottime": 0.5787996000000001,
@@ -38894,7 +38894,7 @@
     },
     {
      "function": "find",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 10,
      "calls": 186,
      "tottime": 0.44033300000000003,
@@ -38902,7 +38902,7 @@
     },
     {
      "function": "_filled_boxes",
-     "file": "sailing_pdf/_native_panels.py",
+     "file": "pdfnora/_native_panels.py",
      "line": 12,
      "calls": 60,
      "tottime": 0.3147261,
@@ -38950,7 +38950,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 241,
      "tottime": 0.24031740000000001,
@@ -38966,7 +38966,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 52,
      "calls": 552661,
      "tottime": 0.2230996,
@@ -38974,7 +38974,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 186,
      "tottime": 0.22091870000000002,
@@ -38982,7 +38982,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 190,
      "calls": 205,
      "tottime": 0.2205611,
@@ -38990,7 +38990,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 49,
      "calls": 644526,
      "tottime": 0.19729390000000002,
@@ -39006,7 +39006,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 13,
      "calls": 667314,
      "tottime": 0.18482520000000002,
@@ -39014,7 +39014,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 44,
      "calls": 667829,
      "tottime": 0.18449290000000002,
@@ -39022,7 +39022,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 22,
      "calls": 646748,
      "tottime": 0.1776976,
@@ -39038,7 +39038,7 @@
     },
     {
      "function": "_visible_glyphs",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 569,
      "calls": 186,
      "tottime": 0.16404000000000002,
@@ -39046,7 +39046,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_curved_lines.py",
+     "file": "pdfnora/_native_curved_lines.py",
      "line": 27,
      "calls": 493290,
      "tottime": 0.1575685,
@@ -39054,7 +39054,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 457,
      "calls": 34346,
      "tottime": 0.15154420000000002,
@@ -39062,7 +39062,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 186,
      "tottime": 0.15041400000000002,
@@ -39070,7 +39070,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 51,
      "calls": 372569,
      "tottime": 0.1324477,
@@ -39084,7 +39084,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "D:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "D:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 1.4900000000000001e-05,
@@ -39092,7 +39092,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 8,
      "tottime": 4.5600000000000004e-05,
@@ -39100,7 +39100,7 @@
     },
     {
      "function": "extract",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1720,
      "calls": 1,
      "tottime": 1.48e-05,
@@ -39108,7 +39108,7 @@
     },
     {
      "function": "extract_document",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1645,
      "calls": 1,
      "tottime": 2.92e-05,
@@ -39116,7 +39116,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1688,
      "calls": 3,
      "tottime": 0.00029140000000000004,
@@ -39124,7 +39124,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 2,
      "tottime": 0.0006187,
@@ -39132,7 +39132,7 @@
     },
     {
      "function": "page_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1051,
      "calls": 2,
      "tottime": 5.2400000000000007e-05,
@@ -39140,7 +39140,7 @@
     },
     {
      "function": "detect_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 526,
      "calls": 2,
      "tottime": 9.020000000000001e-05,
@@ -39148,7 +39148,7 @@
     },
     {
      "function": "find_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 444,
      "calls": 2,
      "tottime": 0.0004601,
@@ -39156,7 +39156,7 @@
     },
     {
      "function": "_load",
-     "file": "sailing_pdf/document.py",
+     "file": "pdfnora/document.py",
      "line": 279,
      "calls": 2,
      "tottime": 9.100000000000001e-06,
@@ -39164,7 +39164,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 2,
      "tottime": 3.1400000000000004e-05,
@@ -39172,7 +39172,7 @@
     },
     {
      "function": "page_glyphs",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1010,
      "calls": 4,
      "tottime": 4.85e-05,
@@ -39180,7 +39180,7 @@
     },
     {
      "function": "_flatten",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1606,
      "calls": 2,
      "tottime": 0.0077311,
@@ -39188,7 +39188,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 2,
      "tottime": 0.0001562,
@@ -39196,7 +39196,7 @@
     },
     {
      "function": "find_cell_groups",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 318,
      "calls": 2,
      "tottime": 0.0001518,
@@ -39204,7 +39204,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 2,
      "tottime": 0.0006741000000000001,
@@ -39212,7 +39212,7 @@
     },
     {
      "function": "_covered_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 301,
      "calls": 2,
      "tottime": 5.75e-05,
@@ -39220,7 +39220,7 @@
     },
     {
      "function": "_covers",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 108,
      "calls": 2,
      "tottime": 0.0055541,
@@ -39228,7 +39228,7 @@
     },
     {
      "function": "rejector",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 12,
      "calls": 2,
      "tottime": 0.0009592000000000001,
@@ -39236,7 +39236,7 @@
     },
     {
      "function": "__getitem__",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 132,
      "calls": 8,
      "tottime": 9.7e-06,
@@ -39244,7 +39244,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 8,
      "tottime": 0.021593,
@@ -39252,7 +39252,7 @@
     },
     {
      "function": "_open_outer_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 327,
      "calls": 4,
      "tottime": 0.0023553000000000003,
@@ -39260,7 +39260,7 @@
     },
     {
      "function": "_accept",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 395,
      "calls": 6,
      "tottime": 0.0002456,
@@ -39268,7 +39268,7 @@
     },
     {
      "function": "filter_edges",
-     "file": "sailing_pdf/_table_backgrounds.py",
+     "file": "pdfnora/_table_backgrounds.py",
      "line": 9,
      "calls": 2,
      "tottime": 0.0099326,
@@ -39276,7 +39276,7 @@
     },
     {
      "function": "_visible_characters",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1381,
      "calls": 4,
      "tottime": 5.3200000000000006e-05,
@@ -39284,7 +39284,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 4,
      "tottime": 0.004826400000000001,
@@ -39292,7 +39292,7 @@
     },
     {
      "function": "_rectangle",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 62,
      "calls": 842,
      "tottime": 0.009513800000000001,
@@ -39326,7 +39326,7 @@
    "top_self": [
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 8,
      "tottime": 0.021593,
@@ -39334,7 +39334,7 @@
     },
     {
      "function": "filter_edges",
-     "file": "sailing_pdf/_table_backgrounds.py",
+     "file": "pdfnora/_table_backgrounds.py",
      "line": 9,
      "calls": 2,
      "tottime": 0.0099326,
@@ -39342,7 +39342,7 @@
     },
     {
      "function": "_rectangle",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 62,
      "calls": 842,
      "tottime": 0.009513800000000001,
@@ -39350,7 +39350,7 @@
     },
     {
      "function": "_flatten",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1606,
      "calls": 2,
      "tottime": 0.0077311,
@@ -39358,7 +39358,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 190,
      "calls": 6,
      "tottime": 0.0077038,
@@ -39374,7 +39374,7 @@
     },
     {
      "function": "_covers",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 108,
      "calls": 2,
      "tottime": 0.0055541,
@@ -39382,7 +39382,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1389,
      "calls": 15858,
      "tottime": 0.005448700000000001,
@@ -39406,7 +39406,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 457,
      "calls": 4519,
      "tottime": 0.0051178000000000005,
@@ -39430,7 +39430,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 4,
      "tottime": 0.004826400000000001,
@@ -39438,7 +39438,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 2,
      "tottime": 0.004652900000000001,
@@ -39454,7 +39454,7 @@
     },
     {
      "function": "_close_impl",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 41,
      "calls": 8,
      "tottime": 0.0036409000000000003,
@@ -39462,7 +39462,7 @@
     },
     {
      "function": "_segments",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 97,
      "calls": 243,
      "tottime": 0.0035888,
@@ -39486,7 +39486,7 @@
     },
     {
      "function": "_cluster",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 201,
      "calls": 268,
      "tottime": 0.0028944,
@@ -39494,7 +39494,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 2,
      "tottime": 0.0025861,
@@ -39502,7 +39502,7 @@
     },
     {
      "function": "merge_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 216,
      "calls": 16,
      "tottime": 0.0025694000000000003,
@@ -39518,7 +39518,7 @@
     },
     {
      "function": "_open_outer_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 327,
      "calls": 4,
      "tottime": 0.0023553000000000003,
@@ -39526,7 +39526,7 @@
     },
     {
      "function": "_filled_boxes",
-     "file": "sailing_pdf/_native_panels.py",
+     "file": "pdfnora/_native_panels.py",
      "line": 12,
      "calls": 1,
      "tottime": 0.0023431000000000003,
@@ -39534,7 +39534,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 16,
      "tottime": 0.0022902,
@@ -39572,7 +39572,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "d:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "d:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 342,
      "calls": 1,
      "tottime": 3.09e-05,
@@ -39580,7 +39580,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 7,
      "tottime": 7.2e-05,
@@ -39588,7 +39588,7 @@
     },
     {
      "function": "extract",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1720,
      "calls": 1,
      "tottime": 2.32e-05,
@@ -39596,7 +39596,7 @@
     },
     {
      "function": "extract_document",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1645,
      "calls": 1,
      "tottime": 0.0007942,
@@ -39604,7 +39604,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1688,
      "calls": 182,
      "tottime": 0.014283200000000001,
@@ -39612,7 +39612,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 181,
      "tottime": 0.0253291,
@@ -39620,7 +39620,7 @@
     },
     {
      "function": "page_glyphs",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1010,
      "calls": 362,
      "tottime": 0.0024330000000000003,
@@ -39628,7 +39628,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 181,
      "tottime": 0.0040583,
@@ -39636,7 +39636,7 @@
     },
     {
      "function": "_covered_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 301,
      "calls": 181,
      "tottime": 0.9611747,
@@ -39644,7 +39644,7 @@
     },
     {
      "function": "page_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1051,
      "calls": 181,
      "tottime": 0.0046937,
@@ -39652,7 +39652,7 @@
     },
     {
      "function": "detect_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 526,
      "calls": 181,
      "tottime": 0.0076607,
@@ -39660,7 +39660,7 @@
     },
     {
      "function": "find_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 444,
      "calls": 181,
      "tottime": 0.0215482,
@@ -39668,7 +39668,7 @@
     },
     {
      "function": "_covers",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 108,
      "calls": 168,
      "tottime": 0.4025363,
@@ -39676,7 +39676,7 @@
     },
     {
      "function": "_rectangle",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 62,
      "calls": 55662,
      "tottime": 1.1749040000000002,
@@ -39684,7 +39684,7 @@
     },
     {
      "function": "filter_edges",
-     "file": "sailing_pdf/_table_backgrounds.py",
+     "file": "pdfnora/_table_backgrounds.py",
      "line": 9,
      "calls": 181,
      "tottime": 0.3303207,
@@ -39692,7 +39692,7 @@
     },
     {
      "function": "find_cell_groups",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 318,
      "calls": 211,
      "tottime": 0.0060492,
@@ -39700,7 +39700,7 @@
     },
     {
      "function": "_load",
-     "file": "sailing_pdf/document.py",
+     "file": "pdfnora/document.py",
      "line": 279,
      "calls": 181,
      "tottime": 0.0005543000000000001,
@@ -39708,7 +39708,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 181,
      "tottime": 0.0008249,
@@ -39716,7 +39716,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 181,
      "tottime": 0.0003104,
@@ -39724,7 +39724,7 @@
     },
     {
      "function": "__getitem__",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 132,
      "calls": 181,
      "tottime": 0.00022830000000000002,
@@ -39732,7 +39732,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 181,
      "tottime": 0.7726291000000001,
@@ -39740,7 +39740,7 @@
     },
     {
      "function": "_segments",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 97,
      "calls": 23528,
      "tottime": 0.5511439,
@@ -39748,7 +39748,7 @@
     },
     {
      "function": "merge_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 216,
      "calls": 1235,
      "tottime": 0.12072060000000001,
@@ -39756,7 +39756,7 @@
     },
     {
      "function": "_accept",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 395,
      "calls": 573,
      "tottime": 0.0086982,
@@ -39772,7 +39772,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 181,
      "tottime": 0.016134700000000002,
@@ -39780,7 +39780,7 @@
     },
     {
      "function": "_open_outer_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 327,
      "calls": 366,
      "tottime": 0.0300009,
@@ -39796,7 +39796,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 285,
      "tottime": 0.0868187,
@@ -39804,7 +39804,7 @@
     },
     {
      "function": "_cluster",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 201,
      "calls": 4994,
      "tottime": 0.1346727,
@@ -39814,7 +39814,7 @@
    "top_self": [
     {
      "function": "_rectangle",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 62,
      "calls": 55662,
      "tottime": 1.1749040000000002,
@@ -39822,7 +39822,7 @@
     },
     {
      "function": "_covered_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 301,
      "calls": 181,
      "tottime": 0.9611747,
@@ -39830,7 +39830,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 181,
      "tottime": 0.7726291000000001,
@@ -39838,7 +39838,7 @@
     },
     {
      "function": "_segments",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 97,
      "calls": 23528,
      "tottime": 0.5511439,
@@ -39846,7 +39846,7 @@
     },
     {
      "function": "_covers",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 108,
      "calls": 168,
      "tottime": 0.4025363,
@@ -39854,7 +39854,7 @@
     },
     {
      "function": "filter_edges",
-     "file": "sailing_pdf/_table_backgrounds.py",
+     "file": "pdfnora/_table_backgrounds.py",
      "line": 9,
      "calls": 181,
      "tottime": 0.3303207,
@@ -39886,7 +39886,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 327,
      "calls": 457035,
      "tottime": 0.20616520000000002,
@@ -39902,7 +39902,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 190,
      "calls": 323,
      "tottime": 0.1588493,
@@ -39910,7 +39910,7 @@
     },
     {
      "function": "_cluster",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 201,
      "calls": 4994,
      "tottime": 0.1346727,
@@ -39926,7 +39926,7 @@
     },
     {
      "function": "_add_rule",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 46,
      "calls": 117640,
      "tottime": 0.129445,
@@ -39950,7 +39950,7 @@
     },
     {
      "function": "merge_edges",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 216,
      "calls": 1235,
      "tottime": 0.12072060000000001,
@@ -39958,7 +39958,7 @@
     },
     {
      "function": "apply_rect",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 305,
      "calls": 91407,
      "tottime": 0.1176987,
@@ -39974,7 +39974,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 332,
      "calls": 457035,
      "tottime": 0.1151178,
@@ -39990,7 +39990,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 285,
      "tottime": 0.0868187,
@@ -39998,7 +39998,7 @@
     },
     {
      "function": "_matrix",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 90,
      "calls": 47020,
      "tottime": 0.08610960000000001,
@@ -40014,7 +40014,7 @@
     },
     {
      "function": "_cells",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 255,
      "calls": 198,
      "tottime": 0.0760745,
@@ -40022,14 +40022,14 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 94,
      "calls": 117394,
      "tottime": 0.07573110000000001,
      "cumtime": 0.11528530000000001
     },
     {
-     "function": "<built-in method sailing_pdf._native.path_rules>",
+     "function": "<built-in method pdfnora._native.path_rules>",
      "file": "~",
      "line": 0,
      "calls": 181,
@@ -40038,7 +40038,7 @@
     },
     {
      "function": "_key",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 58,
      "calls": 126132,
      "tottime": 0.074438,
@@ -40060,7 +40060,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "d:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "d:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 0.000174,
@@ -40068,7 +40068,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 1,
      "tottime": 0.001111,
@@ -40076,7 +40076,7 @@
     },
     {
      "function": "recover",
-     "file": "sailing_pdf/_ocr.py",
+     "file": "pdfnora/_ocr.py",
      "line": 538,
      "calls": 1,
      "tottime": 0.0011119,
@@ -40084,7 +40084,7 @@
     },
     {
      "function": "run_bounded",
-     "file": "sailing_pdf/_process.py",
+     "file": "pdfnora/_process.py",
      "line": 77,
      "calls": 2,
      "tottime": 0.0001049,
@@ -40196,7 +40196,7 @@
     },
     {
      "function": "receive",
-     "file": "sailing_pdf/_process.py",
+     "file": "pdfnora/_process.py",
      "line": 110,
      "calls": 2,
      "tottime": 7.55e-05,
@@ -40212,7 +40212,7 @@
     },
     {
      "function": "_recognition_input",
-     "file": "sailing_pdf/_ocr.py",
+     "file": "pdfnora/_ocr.py",
      "line": 483,
      "calls": 1,
      "tottime": 0.0010270000000000001,
@@ -40220,7 +40220,7 @@
     },
     {
      "function": "refine_words",
-     "file": "sailing_pdf/_ocr_refine.py",
+     "file": "pdfnora/_ocr_refine.py",
      "line": 194,
      "calls": 1,
      "tottime": 0.00024170000000000002,
@@ -40228,7 +40228,7 @@
     },
     {
      "function": "render",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 353,
      "calls": 1,
      "tottime": 0.21663990000000002,
@@ -40236,7 +40236,7 @@
     },
     {
      "function": "raster_rules",
-     "file": "sailing_pdf/_ocr_tables.py",
+     "file": "pdfnora/_ocr_tables.py",
      "line": 12,
      "calls": 2,
      "tottime": 0.0001851,
@@ -40244,7 +40244,7 @@
     },
     {
      "function": "probe",
-     "file": "sailing_pdf/_ocr_tables.py",
+     "file": "pdfnora/_ocr_tables.py",
      "line": 24,
      "calls": 4,
      "tottime": 0.12578530000000002,
@@ -40310,7 +40310,7 @@
     },
     {
      "function": "render",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 353,
      "calls": 1,
      "tottime": 0.21663990000000002,
@@ -40318,7 +40318,7 @@
     },
     {
      "function": "probe",
-     "file": "sailing_pdf/_ocr_tables.py",
+     "file": "pdfnora/_ocr_tables.py",
      "line": 24,
      "calls": 4,
      "tottime": 0.12578530000000002,
@@ -40406,7 +40406,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 1,
      "tottime": 0.0067809,
@@ -40430,7 +40430,7 @@
     },
     {
      "function": "_layout_hints",
-     "file": "sailing_pdf/_ocr.py",
+     "file": "pdfnora/_ocr.py",
      "line": 292,
      "calls": 1,
      "tottime": 0.0058972,
@@ -40548,7 +40548,7 @@
    "top_cumulative": [
     {
      "function": "run",
-     "file": "D:/sailing_pdf/.venv/perf-audit/profile_run.py",
+     "file": "D:/pdfnora/.venv/perf-audit/profile_run.py",
      "line": 353,
      "calls": 1,
      "tottime": 1.5e-05,
@@ -40556,7 +40556,7 @@
     },
     {
      "function": "wrapper",
-     "file": "sailing_pdf/_lock.py",
+     "file": "pdfnora/_lock.py",
      "line": 18,
      "calls": 8,
      "tottime": 4.5600000000000004e-05,
@@ -40564,7 +40564,7 @@
     },
     {
      "function": "extract",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1720,
      "calls": 1,
      "tottime": 1.1900000000000001e-05,
@@ -40572,7 +40572,7 @@
     },
     {
      "function": "extract_document",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1645,
      "calls": 1,
      "tottime": 3.09e-05,
@@ -40580,7 +40580,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1688,
      "calls": 5,
      "tottime": 0.0003775,
@@ -40588,7 +40588,7 @@
     },
     {
      "function": "extract_page",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1084,
      "calls": 4,
      "tottime": 0.0005289,
@@ -40596,7 +40596,7 @@
     },
     {
      "function": "page_glyphs",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1010,
      "calls": 8,
      "tottime": 6.500000000000001e-05,
@@ -40604,7 +40604,7 @@
     },
     {
      "function": "filter_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 380,
      "calls": 4,
      "tottime": 0.00016920000000000002,
@@ -40612,7 +40612,7 @@
     },
     {
      "function": "_load",
-     "file": "sailing_pdf/document.py",
+     "file": "pdfnora/document.py",
      "line": 279,
      "calls": 4,
      "tottime": 1.36e-05,
@@ -40620,7 +40620,7 @@
     },
     {
      "function": "load",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1590,
      "calls": 4,
      "tottime": 4.5400000000000006e-05,
@@ -40628,7 +40628,7 @@
     },
     {
      "function": "page_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 1051,
      "calls": 4,
      "tottime": 9.460000000000001e-05,
@@ -40636,7 +40636,7 @@
     },
     {
      "function": "detect_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 526,
      "calls": 4,
      "tottime": 6.6e-05,
@@ -40644,7 +40644,7 @@
     },
     {
      "function": "find_tables",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 444,
      "calls": 4,
      "tottime": 0.00043840000000000003,
@@ -40652,7 +40652,7 @@
     },
     {
      "function": "_covered_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 301,
      "calls": 4,
      "tottime": 0.0220097,
@@ -40660,7 +40660,7 @@
     },
     {
      "function": "__getitem__",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 132,
      "calls": 10,
      "tottime": 1.0300000000000001e-05,
@@ -40668,7 +40668,7 @@
     },
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 10,
      "tottime": 0.0452416,
@@ -40676,7 +40676,7 @@
     },
     {
      "function": "_flatten",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1606,
      "calls": 2,
      "tottime": 0.0056128,
@@ -40684,7 +40684,7 @@
     },
     {
      "function": "_load_page",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1559,
      "calls": 6,
      "tottime": 6.200000000000001e-06,
@@ -40692,7 +40692,7 @@
     },
     {
      "function": "_accept",
-     "file": "sailing_pdf/extraction.py",
+     "file": "pdfnora/extraction.py",
      "line": 395,
      "calls": 12,
      "tottime": 0.00040100000000000004,
@@ -40700,7 +40700,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 4,
      "tottime": 0.0049617,
@@ -40708,7 +40708,7 @@
     },
     {
      "function": "rejector",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 12,
      "calls": 4,
      "tottime": 0.0003041,
@@ -40716,7 +40716,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 4,
      "tottime": 0.0045616,
@@ -40724,7 +40724,7 @@
     },
     {
      "function": "_analyze",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1019,
      "calls": 4,
      "tottime": 0.0009249000000000001,
@@ -40732,7 +40732,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 12,
      "tottime": 0.003225,
@@ -40764,7 +40764,7 @@
     },
     {
      "function": "_visible_characters",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1381,
      "calls": 4,
      "tottime": 4.72e-05,
@@ -40772,7 +40772,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 4,
      "tottime": 0.0055599,
@@ -40790,7 +40790,7 @@
    "top_self": [
     {
      "function": "get_page",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 397,
      "calls": 10,
      "tottime": 0.0452416,
@@ -40798,7 +40798,7 @@
     },
     {
      "function": "_covered_glyphs",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 301,
      "calls": 4,
      "tottime": 0.0220097,
@@ -40806,7 +40806,7 @@
     },
     {
      "function": "get_textpage",
-     "file": "sailing_pdf/_pdfium/_helpers/page.py",
+     "file": "pdfnora/_pdfium/_helpers/page.py",
      "line": 190,
      "calls": 9,
      "tottime": 0.0065221,
@@ -40822,7 +40822,7 @@
     },
     {
      "function": "_close_impl",
-     "file": "sailing_pdf/_pdfium/_helpers/document.py",
+     "file": "pdfnora/_pdfium/_helpers/document.py",
      "line": 110,
      "calls": 2,
      "tottime": 0.0056217,
@@ -40830,7 +40830,7 @@
     },
     {
      "function": "_flatten",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1606,
      "calls": 2,
      "tottime": 0.0056128,
@@ -40838,7 +40838,7 @@
     },
     {
      "function": "clean_glyphs",
-     "file": "sailing_pdf/_reading_order.py",
+     "file": "pdfnora/_reading_order.py",
      "line": 85,
      "calls": 4,
      "tottime": 0.0055599,
@@ -40846,7 +40846,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 327,
      "calls": 16665,
      "tottime": 0.0054816000000000005,
@@ -40854,7 +40854,7 @@
     },
     {
      "function": "candidates",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 40,
      "calls": 4,
      "tottime": 0.0049617,
@@ -40878,7 +40878,7 @@
     },
     {
      "function": "collect",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 46,
      "calls": 4,
      "tottime": 0.0045616,
@@ -40910,7 +40910,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 457,
      "calls": 8902,
      "tottime": 0.0036155000000000002,
@@ -40918,7 +40918,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1389,
      "calls": 10446,
      "tottime": 0.0033283,
@@ -40926,7 +40926,7 @@
     },
     {
      "function": "_appearance_may_add_text",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 1392,
      "calls": 4,
      "tottime": 0.0032694,
@@ -40934,7 +40934,7 @@
     },
     {
      "function": "cell_rows",
-     "file": "sailing_pdf/tables.py",
+     "file": "pdfnora/tables.py",
      "line": 439,
      "calls": 12,
      "tottime": 0.003225,
@@ -40950,7 +40950,7 @@
     },
     {
      "function": "apply_rect",
-     "file": "sailing_pdf/paper_columnfix.py",
+     "file": "pdfnora/paper_columnfix.py",
      "line": 305,
      "calls": 3334,
      "tottime": 0.0029401,
@@ -40958,7 +40958,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_visibility.py",
+     "file": "pdfnora/_native_visibility.py",
      "line": 332,
      "calls": 16665,
      "tottime": 0.0027908,
@@ -40966,7 +40966,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 52,
      "calls": 12165,
      "tottime": 0.0025247,
@@ -40998,7 +40998,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_grid_words.py",
+     "file": "pdfnora/_native_grid_words.py",
      "line": 51,
      "calls": 14160,
      "tottime": 0.0023438,
@@ -41006,7 +41006,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 49,
      "calls": 14141,
      "tottime": 0.0023369000000000003,
@@ -41014,7 +41014,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_overprints.py",
+     "file": "pdfnora/_native_overprints.py",
      "line": 44,
      "calls": 14566,
      "tottime": 0.0021456,
@@ -41022,7 +41022,7 @@
     },
     {
      "function": "<genexpr>",
-     "file": "sailing_pdf/_native_plot_panels.py",
+     "file": "pdfnora/_native_plot_panels.py",
      "line": 13,
      "calls": 14566,
      "tottime": 0.0021182,
@@ -41122,22 +41122,22 @@
    },
    "retained_top_lines": [
     {
-     "where": "sailing_pdf/paper_columnfix.py:465",
+     "where": "pdfnora/paper_columnfix.py:465",
      "kib": 43409.4,
      "blocks": 555899
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:725",
+     "where": "pdfnora/paper_columnfix.py:725",
      "kib": 9797.1,
      "blocks": 98252
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:848",
+     "where": "pdfnora/paper_columnfix.py:848",
      "kib": 1572.0,
      "blocks": 16443
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1139",
+     "where": "pdfnora/paper_columnfix.py:1139",
      "kib": 1015.4,
      "blocks": 152
     },
@@ -41152,47 +41152,47 @@
      "blocks": 710
     },
     {
-     "where": "sailing_pdf/_reading_order.py:141",
+     "where": "pdfnora/_reading_order.py:141",
      "kib": 114.5,
      "blocks": 1833
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1208",
+     "where": "pdfnora/paper_columnfix.py:1208",
      "kib": 105.8,
      "blocks": 1311
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1204",
+     "where": "pdfnora/paper_columnfix.py:1204",
      "kib": 95.1,
      "blocks": 1220
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1130",
+     "where": "pdfnora/paper_columnfix.py:1130",
      "kib": 90.8,
      "blocks": 167
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:915",
+     "where": "pdfnora/paper_columnfix.py:915",
      "kib": 84.5,
      "blocks": 1138
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1206",
+     "where": "pdfnora/paper_columnfix.py:1206",
      "kib": 64.9,
      "blocks": 1311
     },
     {
-     "where": "sailing_pdf/_native_inline_scripts.py:268",
+     "where": "pdfnora/_native_inline_scripts.py:268",
      "kib": 42.4,
      "blocks": 6
     },
     {
-     "where": "sailing_pdf/_native_paragraphs.py:385",
+     "where": "pdfnora/_native_paragraphs.py:385",
      "kib": 31.2,
      "blocks": 5
     },
     {
-     "where": "D:/sailing_pdf/.venv/perf-audit/profile_run.py:475",
+     "where": "D:/pdfnora/.venv/perf-audit/profile_run.py:475",
      "kib": 30.2,
      "blocks": 547
     }
@@ -41302,22 +41302,22 @@
      "blocks": 3959
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:848",
+     "where": "pdfnora/paper_columnfix.py:848",
      "kib": 200.0,
      "blocks": 2414
     },
     {
-     "where": "sailing_pdf/extraction.py:436",
+     "where": "pdfnora/extraction.py:436",
      "kib": 74.2,
      "blocks": 656
     },
     {
-     "where": "sailing_pdf/extraction.py:1196",
+     "where": "pdfnora/extraction.py:1196",
      "kib": 72.5,
      "blocks": 433
     },
     {
-     "where": "sailing_pdf/_reading_order.py:96",
+     "where": "pdfnora/_reading_order.py:96",
      "kib": 61.1,
      "blocks": 977
     },
@@ -41327,7 +41327,7 @@
      "blocks": 683
     },
     {
-     "where": "sailing_pdf/extraction.py:221",
+     "where": "pdfnora/extraction.py:221",
      "kib": 53.1,
      "blocks": 495
     },
@@ -41337,37 +41337,37 @@
      "blocks": 2
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:725",
+     "where": "pdfnora/paper_columnfix.py:725",
      "kib": 47.1,
      "blocks": 872
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:465",
+     "where": "pdfnora/paper_columnfix.py:465",
      "kib": 33.3,
      "blocks": 431
     },
     {
-     "where": "sailing_pdf/_native_visibility.py:116",
+     "where": "pdfnora/_native_visibility.py:116",
      "kib": 29.5,
      "blocks": 210
     },
     {
-     "where": "sailing_pdf/tables.py:229",
+     "where": "pdfnora/tables.py:229",
      "kib": 24.3,
      "blocks": 345
     },
     {
-     "where": "sailing_pdf/tables.py:283",
+     "where": "pdfnora/tables.py:283",
      "kib": 22.0,
      "blocks": 282
     },
     {
-     "where": "sailing_pdf/extraction.py:292",
+     "where": "pdfnora/extraction.py:292",
      "kib": 18.0,
      "blocks": 71
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:110",
+     "where": "pdfnora/paper_columnfix.py:110",
      "kib": 15.6,
      "blocks": 199
     }
@@ -41478,7 +41478,7 @@
    },
    "retained_top_lines": [
     {
-     "where": "sailing_pdf/paper_columnfix.py:848",
+     "where": "pdfnora/paper_columnfix.py:848",
      "kib": 1180.4,
      "blocks": 12026
     },
@@ -41488,32 +41488,32 @@
      "blocks": 8493
     },
     {
-     "where": "sailing_pdf/extraction.py:1196",
+     "where": "pdfnora/extraction.py:1196",
      "kib": 455.1,
      "blocks": 2766
     },
     {
-     "where": "sailing_pdf/extraction.py:436",
+     "where": "pdfnora/extraction.py:436",
      "kib": 328.0,
      "blocks": 2976
     },
     {
-     "where": "sailing_pdf/extraction.py:221",
+     "where": "pdfnora/extraction.py:221",
      "kib": 312.6,
      "blocks": 3050
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:725",
+     "where": "pdfnora/paper_columnfix.py:725",
      "kib": 286.9,
      "blocks": 4553
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:465",
+     "where": "pdfnora/paper_columnfix.py:465",
      "kib": 173.9,
      "blocks": 2245
     },
     {
-     "where": "sailing_pdf/_reading_order.py:141",
+     "where": "pdfnora/_reading_order.py:141",
      "kib": 121.5,
      "blocks": 1950
     },
@@ -41523,12 +41523,12 @@
      "blocks": 708
     },
     {
-     "where": "sailing_pdf/extraction.py:1286",
+     "where": "pdfnora/extraction.py:1286",
      "kib": 54.0,
      "blocks": 355
     },
     {
-     "where": "sailing_pdf/_native_grid_words.py:149",
+     "where": "pdfnora/_native_grid_words.py:149",
      "kib": 52.9,
      "blocks": 752
     },
@@ -41538,17 +41538,17 @@
      "blocks": 2
     },
     {
-     "where": "sailing_pdf/extraction.py:275",
+     "where": "pdfnora/extraction.py:275",
      "kib": 49.2,
      "blocks": 26
     },
     {
-     "where": "sailing_pdf/tables.py:227",
+     "where": "pdfnora/tables.py:227",
      "kib": 48.2,
      "blocks": 685
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:1206",
+     "where": "pdfnora/paper_columnfix.py:1206",
      "kib": 44.5,
      "blocks": 900
     }
@@ -41643,17 +41643,17 @@
      "blocks": 3957
     },
     {
-     "where": "sailing_pdf/_reading_order.py:96",
+     "where": "pdfnora/_reading_order.py:96",
      "kib": 100.8,
      "blocks": 1613
     },
     {
-     "where": "sailing_pdf/extraction.py:436",
+     "where": "pdfnora/extraction.py:436",
      "kib": 52.1,
      "blocks": 454
     },
     {
-     "where": "sailing_pdf/tables.py:149",
+     "where": "pdfnora/tables.py:149",
      "kib": 51.1,
      "blocks": 727
     },
@@ -41663,32 +41663,32 @@
      "blocks": 2
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:465",
+     "where": "pdfnora/paper_columnfix.py:465",
      "kib": 49.1,
      "blocks": 630
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:725",
+     "where": "pdfnora/paper_columnfix.py:725",
      "kib": 32.5,
      "blocks": 603
     },
     {
-     "where": "sailing_pdf/tables.py:227",
+     "where": "pdfnora/tables.py:227",
      "kib": 29.3,
      "blocks": 417
     },
     {
-     "where": "sailing_pdf/tables.py:229",
+     "where": "pdfnora/tables.py:229",
      "kib": 22.9,
      "blocks": 325
     },
     {
-     "where": "sailing_pdf/extraction.py:275",
+     "where": "pdfnora/extraction.py:275",
      "kib": 18.1,
      "blocks": 8
     },
     {
-     "where": "sailing_pdf/_native_grid_words.py:149",
+     "where": "pdfnora/_native_grid_words.py:149",
      "kib": 16.0,
      "blocks": 227
     },
@@ -41698,17 +41698,17 @@
      "blocks": 153
     },
     {
-     "where": "sailing_pdf/extraction.py:287",
+     "where": "pdfnora/extraction.py:287",
      "kib": 13.6,
      "blocks": 67
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:848",
+     "where": "pdfnora/paper_columnfix.py:848",
      "kib": 12.6,
      "blocks": 233
     },
     {
-     "where": "sailing_pdf/extraction.py:221",
+     "where": "pdfnora/extraction.py:221",
      "kib": 11.4,
      "blocks": 84
     }
@@ -41810,32 +41810,32 @@
    },
    "retained_top_lines": [
     {
-     "where": "sailing_pdf/extraction.py:436",
+     "where": "pdfnora/extraction.py:436",
      "kib": 2205.7,
      "blocks": 20144
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:848",
+     "where": "pdfnora/paper_columnfix.py:848",
      "kib": 610.8,
      "blocks": 11594
     },
     {
-     "where": "sailing_pdf/extraction.py:1196",
+     "where": "pdfnora/extraction.py:1196",
      "kib": 349.9,
      "blocks": 2124
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:697",
+     "where": "pdfnora/paper_columnfix.py:697",
      "kib": 349.4,
      "blocks": 6769
     },
     {
-     "where": "sailing_pdf/extraction.py:275",
+     "where": "pdfnora/extraction.py:275",
      "kib": 244.8,
      "blocks": 98
     },
     {
-     "where": "sailing_pdf/extraction.py:221",
+     "where": "pdfnora/extraction.py:221",
      "kib": 225.5,
      "blocks": 2192
     },
@@ -41845,42 +41845,42 @@
      "blocks": 3956
     },
     {
-     "where": "sailing_pdf/extraction.py:292",
+     "where": "pdfnora/extraction.py:292",
      "kib": 132.2,
      "blocks": 724
     },
     {
-     "where": "sailing_pdf/tables.py:149",
+     "where": "pdfnora/tables.py:149",
      "kib": 107.6,
      "blocks": 1531
     },
     {
-     "where": "sailing_pdf/paper_columnfix.py:725",
+     "where": "pdfnora/paper_columnfix.py:725",
      "kib": 92.4,
      "blocks": 1188
     },
     {
-     "where": "sailing_pdf/extraction.py:287",
+     "where": "pdfnora/extraction.py:287",
      "kib": 86.9,
      "blocks": 719
     },
     {
-     "where": "sailing_pdf/extraction.py:435",
+     "where": "pdfnora/extraction.py:435",
      "kib": 81.9,
      "blocks": 69
     },
     {
-     "where": "sailing_pdf/_reading_order.py:96",
+     "where": "pdfnora/_reading_order.py:96",
      "kib": 72.1,
      "blocks": 1154
     },
     {
-     "where": "sailing_pdf/tables.py:492",
+     "where": "pdfnora/tables.py:492",
      "kib": 67.1,
      "blocks": 859
     },
     {
-     "where": "sailing_pdf/extraction.py:288",
+     "where": "pdfnora/extraction.py:288",
      "kib": 51.6,
      "blocks": 20
     }
@@ -42235,104 +42235,104 @@
   "extract": {
    "doc": "irs-1040-2025.pdf",
    "ocr": "off",
-   "import_sailing_pdf_s_median": 0.08617020002566278,
+   "import_pdfnora_s_median": 0.08617020002566278,
    "first_call_s_median": 0.1377195999957621,
    "warm_call_s_median": 0.11845700000412762,
    "one_off_s_median": 0.019262599991634488,
    "lazy_modules": 28,
    "lazy_sample": [
-    "sailing_pdf._form_diagnostics",
-    "sailing_pdf._horizontal_tables",
-    "sailing_pdf._human_order",
-    "sailing_pdf._native_code",
-    "sailing_pdf._native_curved_lines",
-    "sailing_pdf._native_geometry",
-    "sailing_pdf._native_grid_words",
-    "sailing_pdf._native_hyphens",
-    "sailing_pdf._native_inline_scripts",
-    "sailing_pdf._native_math_encoding",
-    "sailing_pdf._native_math_overlays",
-    "sailing_pdf._native_math_shapes",
-    "sailing_pdf._native_math_structure",
-    "sailing_pdf._native_overprints",
-    "sailing_pdf._native_panels",
-    "sailing_pdf._native_paragraphs",
-    "sailing_pdf._native_plot_panels",
-    "sailing_pdf._native_ruby",
-    "sailing_pdf._native_table_sides",
-    "sailing_pdf._native_text_clusters",
-    "sailing_pdf._native_visibility",
-    "sailing_pdf._reading_order",
-    "sailing_pdf._table_backgrounds",
-    "sailing_pdf._vertical_rule_tables"
+    "pdfnora._form_diagnostics",
+    "pdfnora._horizontal_tables",
+    "pdfnora._human_order",
+    "pdfnora._native_code",
+    "pdfnora._native_curved_lines",
+    "pdfnora._native_geometry",
+    "pdfnora._native_grid_words",
+    "pdfnora._native_hyphens",
+    "pdfnora._native_inline_scripts",
+    "pdfnora._native_math_encoding",
+    "pdfnora._native_math_overlays",
+    "pdfnora._native_math_shapes",
+    "pdfnora._native_math_structure",
+    "pdfnora._native_overprints",
+    "pdfnora._native_panels",
+    "pdfnora._native_paragraphs",
+    "pdfnora._native_plot_panels",
+    "pdfnora._native_ruby",
+    "pdfnora._native_table_sides",
+    "pdfnora._native_text_clusters",
+    "pdfnora._native_visibility",
+    "pdfnora._reading_order",
+    "pdfnora._table_backgrounds",
+    "pdfnora._vertical_rule_tables"
    ]
   },
   "extract_auto": {
    "doc": "irs-1040-2025.pdf",
    "ocr": "auto",
-   "import_sailing_pdf_s_median": 0.08233659993857145,
+   "import_pdfnora_s_median": 0.08233659993857145,
    "first_call_s_median": 0.15011160005815327,
    "warm_call_s_median": 0.12480709992814809,
    "one_off_s_median": 0.02530450013000518,
    "lazy_modules": 39,
    "lazy_sample": [
-    "sailing_pdf._form_diagnostics",
-    "sailing_pdf._horizontal_tables",
-    "sailing_pdf._human_order",
-    "sailing_pdf._native_code",
-    "sailing_pdf._native_curved_lines",
-    "sailing_pdf._native_geometry",
-    "sailing_pdf._native_grid_words",
-    "sailing_pdf._native_hyphens",
-    "sailing_pdf._native_inline_scripts",
-    "sailing_pdf._native_mapping",
-    "sailing_pdf._native_math_encoding",
-    "sailing_pdf._native_math_overlays",
-    "sailing_pdf._native_math_shapes",
-    "sailing_pdf._native_math_structure",
-    "sailing_pdf._native_overprints",
-    "sailing_pdf._native_panels",
-    "sailing_pdf._native_paragraphs",
-    "sailing_pdf._native_plot_panels",
-    "sailing_pdf._native_ruby",
-    "sailing_pdf._native_table_sides",
-    "sailing_pdf._native_text_clusters",
-    "sailing_pdf._native_visibility",
-    "sailing_pdf._ocr",
-    "sailing_pdf._ocr_frames",
-    "sailing_pdf._ocr_objects",
-    "sailing_pdf._reading_order",
-    "sailing_pdf._table_backgrounds",
-    "sailing_pdf._vertical_rule_tables"
+    "pdfnora._form_diagnostics",
+    "pdfnora._horizontal_tables",
+    "pdfnora._human_order",
+    "pdfnora._native_code",
+    "pdfnora._native_curved_lines",
+    "pdfnora._native_geometry",
+    "pdfnora._native_grid_words",
+    "pdfnora._native_hyphens",
+    "pdfnora._native_inline_scripts",
+    "pdfnora._native_mapping",
+    "pdfnora._native_math_encoding",
+    "pdfnora._native_math_overlays",
+    "pdfnora._native_math_shapes",
+    "pdfnora._native_math_structure",
+    "pdfnora._native_overprints",
+    "pdfnora._native_panels",
+    "pdfnora._native_paragraphs",
+    "pdfnora._native_plot_panels",
+    "pdfnora._native_ruby",
+    "pdfnora._native_table_sides",
+    "pdfnora._native_text_clusters",
+    "pdfnora._native_visibility",
+    "pdfnora._ocr",
+    "pdfnora._ocr_frames",
+    "pdfnora._ocr_objects",
+    "pdfnora._reading_order",
+    "pdfnora._table_backgrounds",
+    "pdfnora._vertical_rule_tables"
    ]
   },
   "analyze": {
    "doc": "irs-1040-2025.pdf",
    "ocr": "off",
-   "import_sailing_pdf_s_median": 0.08334120002109557,
+   "import_pdfnora_s_median": 0.08334120002109557,
    "first_call_s_median": 0.1009477999759838,
    "warm_call_s_median": 0.08639030007179826,
    "one_off_s_median": 0.014557499904185534,
    "lazy_modules": 20,
    "lazy_sample": [
-    "sailing_pdf._form_diagnostics",
-    "sailing_pdf._native_code",
-    "sailing_pdf._native_curved_lines",
-    "sailing_pdf._native_geometry",
-    "sailing_pdf._native_hyphens",
-    "sailing_pdf._native_inline_scripts",
-    "sailing_pdf._native_math_encoding",
-    "sailing_pdf._native_math_overlays",
-    "sailing_pdf._native_math_shapes",
-    "sailing_pdf._native_math_structure",
-    "sailing_pdf._native_overprints",
-    "sailing_pdf._native_panels",
-    "sailing_pdf._native_paragraphs",
-    "sailing_pdf._native_plot_panels",
-    "sailing_pdf._native_ruby",
-    "sailing_pdf._native_text_clusters",
-    "sailing_pdf._native_visibility",
-    "sailing_pdf._reading_order"
+    "pdfnora._form_diagnostics",
+    "pdfnora._native_code",
+    "pdfnora._native_curved_lines",
+    "pdfnora._native_geometry",
+    "pdfnora._native_hyphens",
+    "pdfnora._native_inline_scripts",
+    "pdfnora._native_math_encoding",
+    "pdfnora._native_math_overlays",
+    "pdfnora._native_math_shapes",
+    "pdfnora._native_math_structure",
+    "pdfnora._native_overprints",
+    "pdfnora._native_panels",
+    "pdfnora._native_paragraphs",
+    "pdfnora._native_plot_panels",
+    "pdfnora._native_ruby",
+    "pdfnora._native_text_clusters",
+    "pdfnora._native_visibility",
+    "pdfnora._reading_order"
    ]
   }
  },

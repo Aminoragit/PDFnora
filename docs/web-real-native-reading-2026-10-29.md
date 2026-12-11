@@ -128,7 +128,7 @@ python benchmarks/web_corpus.py --benchmark --repeats 2 --output docs/web-real-b
 python benchmarks/web_word_consistency.py --output docs/web-real-words-native-reading.json
 python benchmarks/web_quality.py --ocr auto --output docs/web-real-quality-native-reading.json
 python benchmarks/web_quality.py --manual --output docs/web-real-manual-native-reading.json
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q --durations=5 --tb=short
 ```
 

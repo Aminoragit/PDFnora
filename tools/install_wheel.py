@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Download and install only the sailing_pdf wheel that fits this Python, OS and CPU.
+"""Download and install only the pdfnora wheel that fits this Python, OS and CPU.
 
     python install_wheel.py [--version X.Y.Z] [--source DIR] [--download-only] [--dest DIR]
 
-Run it with the interpreter that should get sailing_pdf (a venv's python, for example).
+Run it with the interpreter that should get pdfnora (a venv's python, for example).
 The wheel is chosen from that interpreter's CPython version, the operating system, the CPU
 and, on Linux and macOS, the glibc and macOS versions. Nothing else is downloaded. A
 stable-ABI wheel (``cp310-abi3``, one per platform from 0.3.3 on) fits CPython 3.10 and later.
@@ -14,7 +14,7 @@ Sources:
   checked against the digest GitHub reports. The repository is private, so the token is
   read from GH_TOKEN (or GITHUB_TOKEN); it is never printed, and it is not sent on to the
   storage host a download redirects to;
-- a local folder (--source DIR, any folder of sailing_pdf wheels): the
+- a local folder (--source DIR, any folder of pdfnora wheels): the
   matching wheel is picked from it, without network access.
 
 The wheel is installed with this interpreter's pip unless --download-only is given.
@@ -40,16 +40,16 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-REPOSITORY = "sailingstone-io/sailing_pdf"
+REPOSITORY = "Aminoragit/PDFnora"
 API_URL = "https://api.github.com"
-PROJECT = "sailing_pdf"
+PROJECT = "pdfnora"
 WHEEL = re.compile(r"^(?P<name>[^-]+)-(?P<version>[^-]+)(?:-\d[^-]*)?-(?P<py>[^-]+)-(?P<abi>[^-]+)"
                    r"-(?P<plat>[^-]+)\.whl$")
 MANYLINUX_ALIASES = {"manylinux1": (2, 5), "manylinux2010": (2, 12), "manylinux2014": (2, 17)}
 
 
 class Unsupported(Exception):
-    """This interpreter or system has no sailing_pdf wheel."""
+    """This interpreter or system has no pdfnora wheel."""
 
 
 @dataclass(frozen=True)
@@ -159,7 +159,7 @@ def pick(filenames, target: Target, version: str | None = None) -> str:
     found = [name for name in filenames if fits(name, target, version)]
     if not found:
         wanted = f" {version}" if version else ""
-        raise Unsupported(f"no sailing_pdf{wanted} wheel fits {target.describe()}")
+        raise Unsupported(f"no pdfnora{wanted} wheel fits {target.describe()}")
     # Newest version first; for one version, a wheel built for this exact Python wins.
     return max(found, key=lambda name: (_version_key(WHEEL.match(name).group("version")),
                                         WHEEL.match(name).group("abi") == target.python))
@@ -180,7 +180,7 @@ _OPENER = urllib.request.build_opener(_DropAuthorizationOnHostChange)
 
 
 def _request(url: str, token: str | None, accept: str):
-    headers = {"Accept": accept, "User-Agent": "sailing_pdf-install-wheel"}
+    headers = {"Accept": accept, "User-Agent": "pdfnora-install-wheel"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     return _OPENER.open(urllib.request.Request(url, headers=headers), timeout=60)
@@ -241,7 +241,7 @@ def install(wheel: Path, pip_args: list[str]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--version", help="sailing_pdf version, e.g. 0.3.4 (default: newest release)")
+    parser.add_argument("--version", help="pdfnora version, e.g. 0.3.4 (default: newest release)")
     parser.add_argument("--source", type=Path, help="pick from this folder of wheels instead of GitHub")
     parser.add_argument("--repository", default=REPOSITORY, help=f"GitHub repository (default {REPOSITORY})")
     parser.add_argument("--api-url", default=API_URL, help=argparse.SUPPRESS)
@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
             tag, assets = release_assets(args.repository, args.version, token, args.api_url)
             name = pick((a["name"] for a in assets), target, args.version)
             asset = next(a for a in assets if a["name"] == name)
-            dest = args.dest or Path(tempfile.mkdtemp(prefix="sailing_pdf-wheel-"))
+            dest = args.dest or Path(tempfile.mkdtemp(prefix="pdfnora-wheel-"))
             print(f"{target.describe()}: {name} ({tag}, {asset.get('size', 0) / 1e6:.1f} MB)")
             wheel = download(asset, dest, token)
     except Unsupported as error:

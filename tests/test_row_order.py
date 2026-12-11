@@ -24,8 +24,8 @@ from pathlib import Path
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf import paper_columnfix as pc
+import pdfnora
+from pdfnora import paper_columnfix as pc
 from cache_files import cached
 
 SHA256 = {  # as pinned in docs/web-real-*.json
@@ -36,7 +36,7 @@ SHA256 = {  # as pinned in docs/web-real-*.json
     "samsung-korean.pdf": "488884ff61339ada35db6dd3c70316ee106d0d315aeac99bdf132474a88baca0",
     "tempo-paired.pdf": "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7",
 }
-OFF = sailing_pdf.Settings(ocr="off")
+OFF = pdfnora.Settings(ocr="off")
 
 
 def corpus_pdf(name: str) -> Path:
@@ -46,12 +46,12 @@ def corpus_pdf(name: str) -> Path:
 
 
 def block_texts(name: str, number: int) -> list[str]:
-    with sailing_pdf.open(corpus_pdf(name), settings=OFF) as document:
+    with pdfnora.open(corpus_pdf(name), settings=OFF) as document:
         return [block.content for block in document[number - 1].extract().blocks]
 
 
 def layout(name: str, number: int) -> pc.LayoutResult:
-    with sailing_pdf.open(corpus_pdf(name), settings=OFF) as document:
+    with pdfnora.open(corpus_pdf(name), settings=OFF) as document:
         page = document._load(number - 1)
         try:
             return pc.analyze_page(page, number, OFF)
@@ -62,7 +62,7 @@ def layout(name: str, number: int) -> pc.LayoutResult:
 # ------------------------------------------------------------- traced rows
 
 def test_running_header_reads_left_to_right_on_every_page():
-    with sailing_pdf.open(corpus_pdf("boe-stability.pdf"), settings=OFF) as document:
+    with pdfnora.open(corpus_pdf("boe-stability.pdf"), settings=OFF) as document:
         count = len(document)
         headers = [document[index].extract().blocks[0].content for index in range(1, count)]
     # "Page N" sits 0.15 pt higher than "Bank of England" and used to come first.
@@ -98,11 +98,11 @@ def test_analyze_lines_keep_a_visual_row_together_left_to_right():
 PURE = """
 import json, sys
 sys.path.insert(0, sys.argv[1])
-import sailing_pdf
-assert sailing_pdf.paper_columnfix._native is None
+import pdfnora
+assert pdfnora.paper_columnfix._native is None
 out = []
 for path, number in zip(sys.argv[2::2], sys.argv[3::2]):
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         out.append([block.content for block in document[int(number) - 1].extract().blocks])
 print(json.dumps(out))
 """
@@ -112,8 +112,8 @@ def test_pure_python_reference_gives_the_same_rows():
     pages = [("boe-stability.pdf", 5), ("dino-iccv2021.pdf", 5), ("kdi-outlook.pdf", 19),
              ("tempo-paired.pdf", 21)]
     arguments = [str(item) for name, number in pages for item in (corpus_pdf(name), number)]
-    env = dict(os.environ, SAILING_PDF_PURE_PYTHON="1")
-    process = subprocess.run([sys.executable, "-c", PURE, str(Path(sailing_pdf.__file__).resolve().parents[1]),
+    env = dict(os.environ, PDFNORA_PURE_PYTHON="1")
+    process = subprocess.run([sys.executable, "-c", PURE, str(Path(pdfnora.__file__).resolve().parents[1]),
                               *arguments], capture_output=True, text=True, encoding="utf-8", env=env,
                              timeout=600, check=True)
     assert json.loads(process.stdout) == [block_texts(name, number) for name, number in pages]
@@ -148,7 +148,7 @@ def test_superscript_does_not_join_its_base_row():
 
 
 def test_two_column_page_keeps_its_column_order():
-    with sailing_pdf.open(corpus_pdf("dino-iccv2021.pdf"), settings=OFF) as document:
+    with pdfnora.open(corpus_pdf("dino-iccv2021.pdf"), settings=OFF) as document:
         result = document[2].extract()
     split = result.diagnostics.split_x
     assert result.diagnostics.kind == "two_column" and split is not None

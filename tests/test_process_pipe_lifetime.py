@@ -8,8 +8,8 @@ import sys
 import time
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _isolated, _process, extraction
+import pdfnora
+from pdfnora import _isolated, _process, extraction
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ def actual_files():
         "628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7"
     )
     assert hashlib.sha256(result.read_bytes()).hexdigest() == (
-        "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
+        "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b"
     )
     return pdf, result
 
@@ -48,7 +48,7 @@ def test_bounded_process_reads_output_while_sending_real_pdf_bytes(actual_files)
 def test_parallel_worker_eof_does_not_skip_exit_deadline(actual_files, monkeypatch, tmp_path):
     pdf, reference = actual_files
     decoded = _isolated._decode_result(
-        json.loads(reference.read_text(encoding="utf-8"))["result"], sailing_pdf.Settings(),
+        json.loads(reference.read_text(encoding="utf-8"))["result"], pdfnora.Settings(),
     )
     payload = tmp_path / "actual-result.json"
     payload.write_text(json.dumps(dict(status="ok", result=json.loads(decoded.to_json()),
@@ -69,7 +69,7 @@ def test_parallel_worker_eof_does_not_skip_exit_deadline(actual_files, monkeypat
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     started = time.monotonic()
     try:
-        with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.4)) as document:
+        with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=.4)) as document:
             with pytest.raises(TimeoutError, match="^worker_timeout$"):
                 extraction._run_workers(document, 2, 96, None, False, False, False)
         assert time.monotonic() - started < 1.4
@@ -96,7 +96,7 @@ def test_partial_worker_launch_failure_reaps_started_process(actual_files, monke
 
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     try:
-        with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=1)) as document:
+        with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=1)) as document:
             with pytest.raises(OSError, match="injected second worker"):
                 extraction._run_workers(document, 2, 96, None, False, False, False)
         assert len(processes) == 1 and processes[0].poll() is not None
@@ -133,7 +133,7 @@ def test_worker_timeout_reaps_grandchildren(actual_files, monkeypatch, tmp_path)
 
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     try:
-        with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.8)) as document:
+        with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=.8)) as document:
             with pytest.raises(TimeoutError, match="^worker_timeout$"):
                 extraction._run_workers(document, 2, 96, None, False, False, False)
         assert len(processes) == 2
@@ -165,8 +165,8 @@ def test_real_single_page_worker_result_matches_direct_api():
     source = next(s for s in manifest["sources"] if "ircc" in s["id"])
     path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
-    settings = sailing_pdf.Settings(ocr="off", worker_timeout=5)
-    with sailing_pdf.open(path, settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off", worker_timeout=5)
+    with pdfnora.open(path, settings=settings) as document:
         # One real page is enough to compare worker serialization and lifecycle;
         # the second worker legitimately has no assigned pages.
         assert len(document) == 1
@@ -211,8 +211,8 @@ def test_parallel_output_overflow_rolls_back_worker_assets(actual_files, monkeyp
 
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     with pytest.raises(ValueError, match="^output_limit_exceeded$"):
-        sailing_pdf.extract(pdf, output, workers=2, render_pages=False,
-                            settings=sailing_pdf.Settings(ocr="off", max_json_bytes=1000, worker_timeout=3))
+        pdfnora.extract(pdf, output, workers=2, render_pages=False,
+                            settings=pdfnora.Settings(ocr="off", max_json_bytes=1000, worker_timeout=3))
     assert len(processes) == 2 and all(p.poll() is not None for p in processes)
     assert all(p.stdin.closed and p.stdout.closed for p in processes)
     assert not output.exists() and not output.parent.exists()
@@ -235,8 +235,8 @@ def test_parallel_cancel_reaps_all_started_workers_and_removes_empty_output(actu
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     monkeypatch.setattr(extraction, "wait", cancelled)
     with pytest.raises(KeyboardInterrupt, match="^injected cancellation$"):
-        sailing_pdf.extract(pdf, output, workers=2, render_pages=False,
-                            settings=sailing_pdf.Settings(ocr="off", worker_timeout=1))
+        pdfnora.extract(pdf, output, workers=2, render_pages=False,
+                            settings=pdfnora.Settings(ocr="off", worker_timeout=1))
     assert len(processes) == 2 and all(p.poll() is not None for p in processes)
     assert all(p.stdin.closed and p.stdout.closed for p in processes)
     assert not output.exists() and not output.parent.exists()
@@ -271,8 +271,8 @@ def test_worker_read_error_unblocks_large_input_writer(actual_files, monkeypatch
     monkeypatch.setattr(extraction.subprocess, "Popen", start)
     started = time.monotonic()
     with pytest.raises(OSError, match="^injected worker pipe read failure$"):
-        sailing_pdf.extract(pdf.read_bytes(), output, workers=2, render_pages=False,
-                            settings=sailing_pdf.Settings(ocr="off", worker_timeout=2))
+        pdfnora.extract(pdf.read_bytes(), output, workers=2, render_pages=False,
+                            settings=pdfnora.Settings(ocr="off", worker_timeout=2))
     assert time.monotonic() - started < 2
     assert len(processes) == 2 and all(p.poll() is not None for p in processes)
     assert all(p.stdin.closed and p.stdout.closed for p in processes)

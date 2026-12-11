@@ -27,21 +27,21 @@ PLATFORMS = ("win_amd64", LINUX.format("x86_64"), LINUX.format("aarch64"),
 
 
 def names(version: str) -> list[str]:
-    return [f"sailing_pdf-{version}-cp3{minor}-cp3{minor}-{plat}.whl"
+    return [f"pdfnora-{version}-cp3{minor}-cp3{minor}-{plat}.whl"
             for minor in range(10, 16) for plat in PLATFORMS]
 
 
-RELEASED = names("0.3.0") + names("0.3.1") + ["sailing_pdf-0.3.1.tar.gz", "other-1.0-py3-none-any.whl"]
+RELEASED = names("0.3.0") + names("0.3.1") + ["pdfnora-0.3.1.tar.gz", "other-1.0-py3-none-any.whl"]
 
 
 @pytest.mark.parametrize("target, expected", [
     (iw.Target("cp311", "linux", "x86_64", glibc=(2, 35)),
-     f"sailing_pdf-0.3.1-cp311-cp311-{LINUX.format('x86_64')}.whl"),
+     f"pdfnora-0.3.1-cp311-cp311-{LINUX.format('x86_64')}.whl"),
     (iw.Target("cp313", "linux", "aarch64", glibc=(2, 17)),
-     f"sailing_pdf-0.3.1-cp313-cp313-{LINUX.format('aarch64')}.whl"),
-    (iw.Target("cp312", "macos", "arm64", macos=(14, 5)), "sailing_pdf-0.3.1-cp312-cp312-macosx_13_0_arm64.whl"),
-    (iw.Target("cp310", "macos", "x86_64", macos=(13, 0)), "sailing_pdf-0.3.1-cp310-cp310-macosx_13_0_x86_64.whl"),
-    (iw.Target("cp315", "windows", "amd64"), "sailing_pdf-0.3.1-cp315-cp315-win_amd64.whl"),
+     f"pdfnora-0.3.1-cp313-cp313-{LINUX.format('aarch64')}.whl"),
+    (iw.Target("cp312", "macos", "arm64", macos=(14, 5)), "pdfnora-0.3.1-cp312-cp312-macosx_13_0_arm64.whl"),
+    (iw.Target("cp310", "macos", "x86_64", macos=(13, 0)), "pdfnora-0.3.1-cp310-cp310-macosx_13_0_x86_64.whl"),
+    (iw.Target("cp315", "windows", "amd64"), "pdfnora-0.3.1-cp315-cp315-win_amd64.whl"),
 ])
 def test_the_one_fitting_wheel_is_picked(target, expected):
     assert iw.pick(RELEASED, target) == expected
@@ -59,31 +59,31 @@ def test_no_wheel_fits(target):
         iw.pick(RELEASED, target)
 
 
-ABI3 = [f"sailing_pdf-0.3.3-cp310-abi3-{plat}.whl" for plat in PLATFORMS]
+ABI3 = [f"pdfnora-0.3.3-cp310-abi3-{plat}.whl" for plat in PLATFORMS]
 
 
 @pytest.mark.parametrize("python", ["cp310", "cp313", "cp315", "cp316"])
 def test_one_stable_abi_wheel_serves_every_later_python(python):
     target = iw.Target(python, "linux", "x86_64", glibc=(2, 35))
-    assert iw.pick(RELEASED + ABI3, target) == f"sailing_pdf-0.3.3-cp310-abi3-{LINUX.format('x86_64')}.whl"
+    assert iw.pick(RELEASED + ABI3, target) == f"pdfnora-0.3.3-cp310-abi3-{LINUX.format('x86_64')}.whl"
     windows = iw.Target(python, "windows", "amd64")
-    assert [n for n in ABI3 if iw.fits(n, windows)] == ["sailing_pdf-0.3.3-cp310-abi3-win_amd64.whl"]
+    assert [n for n in ABI3 if iw.fits(n, windows)] == ["pdfnora-0.3.3-cp310-abi3-win_amd64.whl"]
 
 
 def test_stable_abi_wheels_need_their_python_or_later():
     for target in (iw.Target("cp39", "windows", "amd64"), iw.Target("cp313", "macos", "arm64", macos=(12, 0))):
         with pytest.raises(iw.Unsupported):
             iw.pick(ABI3, target)
-    assert not iw.fits("sailing_pdf-0.3.3-cp312-abi3-win_amd64.whl", iw.Target("cp311", "windows", "amd64"))
+    assert not iw.fits("pdfnora-0.3.3-cp312-abi3-win_amd64.whl", iw.Target("cp311", "windows", "amd64"))
     # An older version-specific wheel stays reachable by version.
     target = iw.Target("cp313", "windows", "amd64")
-    assert iw.pick(RELEASED + ABI3, target, "0.3.1") == "sailing_pdf-0.3.1-cp313-cp313-win_amd64.whl"
+    assert iw.pick(RELEASED + ABI3, target, "0.3.1") == "pdfnora-0.3.1-cp313-cp313-win_amd64.whl"
 
 
 def test_a_version_can_be_chosen():
     target = iw.Target("cp311", "windows", "amd64")
-    assert iw.pick(RELEASED, target, "0.3.0") == "sailing_pdf-0.3.0-cp311-cp311-win_amd64.whl"
-    assert not iw.fits("sailing_pdf-0.3.1-cp311-cp311-win_amd64.whl", target, "0.3.0")
+    assert iw.pick(RELEASED, target, "0.3.0") == "pdfnora-0.3.0-cp311-cp311-win_amd64.whl"
+    assert not iw.fits("pdfnora-0.3.1-cp311-cp311-win_amd64.whl", target, "0.3.0")
 
 
 def test_this_interpreter_is_detected():
@@ -167,7 +167,7 @@ def test_release_download_checks_the_digest_and_keeps_the_token_on_github(tmp_pa
     finally:
         server.close()
     assert tag == "v0.3.1" and path.read_bytes() == payload
-    assert path.name == "sailing_pdf-0.3.1-cp311-cp311-win_amd64.whl"
+    assert path.name == "pdfnora-0.3.1-cp311-cp311-win_amd64.whl"
     assert len(list(tmp_path.iterdir())) == 1  # only the one wheel
     first, blob = next(p for p in server.seen if p.startswith("/assets/")), next(
         p for p in server.seen if p.startswith("/blob/"))

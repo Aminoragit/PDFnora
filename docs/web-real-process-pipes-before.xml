@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.303" timestamp="2026-11-02T16:34:14.271646+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_process_pipe_lifetime" name="test_bounded_process_reads_output_while_sending_real_pdf_bytes" time="3.046"><failure message="TimeoutError: process_timeout">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="5.303" timestamp="2026-11-02T16:34:14.271646+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_process_pipe_lifetime" name="test_bounded_process_reads_output_while_sending_real_pdf_bytes" time="3.046"><failure message="TimeoutError: process_timeout">actual_files = (WindowsPath('D:/pdfnora/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/pdfnora/docs/web-real-worker-result-reference.json'))
 
     def test_bounded_process_reads_output_while_sending_real_pdf_bytes(actual_files):
         pdf, result = actual_files
@@ -30,7 +30,7 @@ timeout = 3, max_bytes = 16626, env = None, memory_mb = 128
         isolated Python launcher calls child_limits; all children share a kill group.
         """
         deadline = time.monotonic() + timeout
-        own_group = os.name != "nt" and os.environ.get("_SAILING_PDF_GROUP") != str(os.getpgrp())
+        own_group = os.name != "nt" and os.environ.get("_PDFNORA_GROUP") != str(os.getpgrp())
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.DEVNULL, env=env,
                                    start_new_session=own_group,
@@ -75,14 +75,14 @@ timeout = 3, max_bytes = 16626, env = None, memory_mb = 128
 &gt;               raise TimeoutError("process_timeout") from None
 E               TimeoutError: process_timeout
 
-sailing_pdf\_process.py:127: TimeoutError</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_parallel_worker_eof_does_not_skip_exit_deadline" time="1.721"><failure message="Failed: DID NOT RAISE TimeoutError">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+pdfnora\_process.py:127: TimeoutError</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_parallel_worker_eof_does_not_skip_exit_deadline" time="1.721"><failure message="Failed: DID NOT RAISE TimeoutError">actual_files = (WindowsPath('D:/pdfnora/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/pdfnora/docs/web-real-worker-result-reference.json'))
 monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019D69A41810&gt;
 tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest-1299/test_parallel_worker_eof_does_0')
 
     def test_parallel_worker_eof_does_not_skip_exit_deadline(actual_files, monkeypatch, tmp_path):
         pdf, reference = actual_files
         decoded = _isolated._decode_result(
-            json.loads(reference.read_text(encoding="utf-8"))["result"], sailing_pdf.Settings(),
+            json.loads(reference.read_text(encoding="utf-8"))["result"], pdfnora.Settings(),
         )
         payload = tmp_path / "actual-result.pickle"
         payload.write_bytes(pickle.dumps(("ok", (list(decoded.pages), [], 0, 0))))
@@ -102,12 +102,12 @@ tmp_path = WindowsPath('C:/Users/wjsxk/AppData/Local/Temp/pytest-of-wjsxk/pytest
         monkeypatch.setattr(extraction.subprocess, "Popen", start)
         started = time.monotonic()
         try:
-            with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.4)) as document:
+            with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=.4)) as document:
 &gt;               with pytest.raises(TimeoutError, match="^worker_timeout$"):
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E               Failed: DID NOT RAISE TimeoutError
 
-tests\test_process_pipe_lifetime.py:72: Failed</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_partial_worker_launch_failure_reaps_started_process" time="0.033"><failure message="AssertionError: assert (1 == 1 and None is not None)&#10; +  where 1 = len([&lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;])&#10; +  and   None = poll()&#10; +    where poll = &lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;.poll">actual_files = (WindowsPath('D:/sailing_pdf/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/sailing_pdf/docs/web-real-worker-result-reference.json'))
+tests\test_process_pipe_lifetime.py:72: Failed</failure></testcase><testcase classname="tests.test_process_pipe_lifetime" name="test_partial_worker_launch_failure_reaps_started_process" time="0.033"><failure message="AssertionError: assert (1 == 1 and None is not None)&#10; +  where 1 = len([&lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;])&#10; +  and   None = poll()&#10; +    where poll = &lt;Popen: returncode: None args: ['C:\\Python315\\python.exe', '-c', 'import t...&gt;.poll">actual_files = (WindowsPath('D:/pdfnora/.venv/web-real-corpus/tempo-paired.pdf'), WindowsPath('D:/pdfnora/docs/web-real-worker-result-reference.json'))
 monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019D69A410F0&gt;
 
     def test_partial_worker_launch_failure_reaps_started_process(actual_files, monkeypatch):
@@ -124,7 +124,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000019D69A410F0&g
     
         monkeypatch.setattr(extraction.subprocess, "Popen", start)
         try:
-            with sailing_pdf.open(pdf, settings=sailing_pdf.Settings(ocr="off", worker_timeout=1)) as document:
+            with pdfnora.open(pdf, settings=pdfnora.Settings(ocr="off", worker_timeout=1)) as document:
                 with pytest.raises(OSError, match="injected second worker"):
                     extraction._run_workers(document, 2, 96, None, False, False, False)
 &gt;           assert len(processes) == 1 and processes[0].poll() is not None

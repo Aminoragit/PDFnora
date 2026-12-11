@@ -1,11 +1,13 @@
 <div align="center">
 
-# sailing_pdf
+<img src="docs/assets/pdfnora-cover.webp" width="960" alt="pdfnora organizes a PDF page into text and tables">
+
+# pdfnora
 
 **Fast, local extraction of text, tables and images from PDFs, in reading order**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](pdfium/README.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
@@ -19,7 +21,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>Private set: 9 public-sector documents (9–940 pages), measured in October 2026 with version 0.2.0; total seconds, lower is better (<a href="docs/benchmarks.en.md">method</a>). On 12 published documents (<a href="docs/performance-audit-2026-11-17.md">2026-11-17 measurement</a>) sailing_pdf was 6.3x faster with tables and 1.6x faster for plain text in content order; PyMuPDF was faster when sailing_pdf also sorts the text into reading order.</sub></p>
+<p align="center"><sub>Private set: 9 public-sector documents (9–940 pages), measured in October 2026 with version 0.2.0; total seconds, lower is better (<a href="docs/benchmarks.en.md">method</a>). On 12 published documents (<a href="docs/performance-audit-2026-11-17.md">2026-11-17 measurement</a>) pdfnora was 6.3x faster with tables and 1.6x faster for plain text in content order; PyMuPDF was faster when pdfnora also sorts the text into reading order.</sub></p>
 
 ## Highlights
 
@@ -38,17 +40,19 @@ It ships with its own PDF engine (a PDFium build patched for text extraction) an
 Requires CPython 3.10–3.15; every version runs the same code and API ([Python versions](docs/guide.en.md#python-versions)). Install version 0.6.1 from GitHub `main`:
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
+
+Git authentication with access to the private repository is required.
 
 **pip includes the OCR engine and Korean/English language data.** Default settings recognize both languages offline after installation. See [supported platforms](docs/guide.en.md#installation).
 
 ## Quick start
 
 ```python
-import sailing_pdf
+import pdfnora
 
-with sailing_pdf.open("document.pdf") as doc:
+with pdfnora.open("document.pdf") as doc:
     page = doc[0]
     print(page.get_text())              # text in reading order
     print(page.get_text("markdown"))    # tables as Markdown tables
@@ -63,10 +67,10 @@ with sailing_pdf.open("document.pdf") as doc:
 Extract a whole document in memory, or export it to a folder:
 
 ```python
-result = sailing_pdf.extract("document.pdf")              # text and tables, no files
+result = pdfnora.extract("document.pdf")              # text and tables, no files
 print(result.markdown)
 
-sailing_pdf.extract("document.pdf", "output", workers=8)  # large documents in parallel
+pdfnora.extract("document.pdf", "output", workers=8)  # large documents in parallel
 ```
 
 ```text
@@ -80,9 +84,9 @@ output/
 It works from the command line too:
 
 ```bash
-sailing-pdf document.pdf                          # Markdown on stdout
-sailing-pdf document.pdf --format json            # structured JSON
-sailing-pdf document.pdf -o output --workers 8    # export to files
+pdfnora document.pdf                          # Markdown on stdout
+pdfnora document.pdf --format json            # structured JSON
+pdfnora document.pdf -o output --workers 8    # export to files
 ```
 
 ## Main methods
@@ -130,32 +134,27 @@ Full-document correctness is not asserted. [Measurement conditions and observed 
 ## Editing, merging and annotations
 
 ```python
-with sailing_pdf.open("report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     page = doc[0]
-    blocks = page.extract().blocks
-    page.add_highlight_annot(blocks[0].rect, content="check")   # extracted coordinates as they are
-    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
-    page.add_text_annot((545, 60), "Recheck the numbers")
-    page.insert_text((60, 450), "Reviewed", fontsize=13)
-
-    doc.insert_pdf("appendix.pdf")       # merge: append the pages of another PDF
-    doc.move_page(-1, 0)
-    doc.delete_page(1)
-    doc.save("reviewed.pdf")             # the input file is never changed
+    page.add_highlight_annot(page.search_for("Quarterly Sales Report"))
+    page.add_rect_annot(page.find_tables()[0].bbox, color=(0.12, 0.44, 0.4))
+    page.insert_text((60, 450), "Reviewed with pdfnora", fontsize=11)
+    doc.save("annotated.pdf")
 ```
 
-<img src="docs/assets/readme-edit.png" width="520" alt="The editing example run on examples/report.pdf and saved: highlighted title, table outline, note icon, inserted line">
+<img src="docs/assets/readme-edit.png" width="660" alt="Annotated sample PDF with a highlighted title, outlined table, and inserted text">
 
 **Replace and delete existing text.** `pages=[0]` selects the first page. Omit `pages` to search every page.
 
 ```python
-with sailing_pdf.open("examples/report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].replace_text("120", "125")
     doc[0].delete_text("strong ")
     doc.save("revised.pdf")
 ```
 
-<img src="docs/assets/readme-text-edit.png" width="520" alt="Saved revised.pdf in full, with the title Quarterly Sales Review and the word strong removed from the body">
+<img src="docs/assets/readme-text-edit.png" width="760" alt="Before and after crops of the title, deleted word, and updated table value">
 
 Positions are visible top-left points, exactly as in `block.rect` and `get_text("words")`, also on rotated pages. Annotations are saved with appearance streams, so every viewer shows them. Text outside Latin-1 (Korean, for example) needs `fontfile=`, a TrueType/OpenType font that is embedded whole.
 
@@ -163,7 +162,7 @@ Positions are visible top-left points, exactly as in `block.rect` and `get_text(
 
 - **[User guide](docs/guide.en.md)**: installation options, API and coordinates, CLI, concurrency, diagnostics, limits
 - **[Benchmarks](docs/benchmarks.en.md)**: how speed and accuracy were measured, with per-document results
-- **[sailing engine](pdfium/README.md)**: the PDFium text-extraction patch and its build
+- **[pdfnora engine](pdfium/README.md)**: the PDFium text-extraction patch and its build
 - **[Changelog](CHANGELOG.md)**: changes per release
 
 ## Limitations

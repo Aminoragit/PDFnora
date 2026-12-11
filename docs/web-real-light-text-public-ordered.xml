@@ -10,7 +10,7 @@
         prefix = external_command()
         assert prefix, "existing external OCR runtime required for actual inference"
         batches = []
-        replay_path = os.environ.get("SAILING_PDF_LIGHT_TEXT_REPLAY")
+        replay_path = os.environ.get("PDFNORA_LIGHT_TEXT_REPLAY")
         replay = json.loads(Path(replay_path).read_text(encoding="utf-8"))["calls"] if replay_path else None
         run = _ocr.run_bounded
         aligned = light.render_aligned
@@ -55,7 +55,7 @@
         affinity = process.cpu_affinity()
         process.cpu_affinity(affinity[:1])
         try:
-            with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+            with pdfnora.open(path, settings=pdfnora.Settings(
                 ocr="auto", ocr_languages="eng", ocr_timeout=10,
                 tesseract_command=prefix[0],
             )) as document:
@@ -65,21 +65,21 @@
 
 tests\test_real_light_text.py:130: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_lock.py:21: in wrapper
+pdfnora\_lock.py:21: in wrapper
     return function(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\document.py:153: in extract
+pdfnora\document.py:153: in extract
     results[dpi] = extract_page(self._document, self.number, dpi, memo=self._memo)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\extraction.py:1129: in extract_page
+pdfnora\extraction.py:1129: in extract_page
     layout = recover(page, layout, prepared[0], settings, memo)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\_ocr.py:790: in recover
+pdfnora\_ocr.py:790: in recover
     lines, light_warnings = refine_light_text(page, lines, dimensions, glyphs, scale, command,
-sailing_pdf\_ocr_light_text.py:160: in refine_light_text
+pdfnora\_ocr_light_text.py:160: in refine_light_text
     return refine_color_text(*args, **kwargs, light=True)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\_ocr_color_text.py:500: in refine_color_text
+pdfnora\_ocr_color_text.py:500: in refine_color_text
     code, data = run(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 

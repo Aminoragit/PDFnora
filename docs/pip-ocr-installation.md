@@ -4,13 +4,13 @@
 PATH 설정, 언어 모델 다운로드 명령은 필요 없습니다.
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
 
 ```python
-import sailing_pdf
+import pdfnora
 
-result = sailing_pdf.extract("scan.pdf")
+result = pdfnora.extract("scan.pdf")
 print(result.markdown)
 ```
 
@@ -19,12 +19,12 @@ print(result.markdown)
 | 구성 | 설치 방식 |
 | --- | --- |
 | Tesseract 5.5.3·Leptonica 1.87.0 | 필수 의존성 `tesserocr==2.12.0`의 사전 빌드 wheel을 pip가 설치 |
-| 한국어·영어 모델 | 공식 tessdata_fast 원본 두 파일을 sailing_pdf wheel·sdist에 포함, 합계 5,790,503바이트 |
+| 한국어·영어 모델 | 공식 tessdata_fast 원본 두 파일을 pdfnora wheel·sdist에 포함, 합계 5,790,503바이트 |
 | 기본 언어 | API와 CLI 모두 `kor+eng` |
 | 인식 실행 | 별도 Python 프로세스, CPU 한 스레드, 기존 시간·픽셀 한도 적용 |
 | 실행 중 네트워크 | 사용하지 않음 |
 
-파일 해시와 출처는 [모델 NOTICE](../sailing_pdf/tessdata/NOTICE), 라이선스는
+파일 해시와 출처는 [모델 NOTICE](../pdfnora/tessdata/NOTICE), 라이선스는
 [제3자 고지](../THIRD_PARTY_NOTICES.md)에 있습니다. 지원 플랫폼은
 [설치 안내](guide.md#설치)를 참고하세요. macOS는 의존성 wheel 제공 여부를
 확인했으며 아래 로컬 실행 검증에는 포함하지 않았습니다.

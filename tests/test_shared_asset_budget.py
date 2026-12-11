@@ -11,10 +11,10 @@ import time
 
 from PIL import Image
 import pytest
-import sailing_pdf
-from sailing_pdf import extraction
-from sailing_pdf import _process
-from sailing_pdf._asset_budget import SharedAssetBudget
+import pdfnora
+from pdfnora import extraction
+from pdfnora import _process
+from pdfnora._asset_budget import SharedAssetBudget
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def poster(monkeypatch):
     reference = dict(size=expected["pixels"], rgb_pixels_sha256=expected["source_rgb_sha256"])
     path = cached("web-real-corpus/dinov2-v2.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             selected = [pair for index, pair in enumerate(extraction.page_objects(
@@ -58,7 +58,7 @@ def _assets(tmp_path, settings, *, max_pixels, max_images):
 def test_second_export_reserves_shared_budget_before_decode(poster, tmp_path, monkeypatch, kind):
     page, reference = poster
     pixels = reference["size"][0] * reference["size"][1]
-    settings = sailing_pdf.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
+    settings = pdfnora.Settings(ocr="off", max_total_pixels=pixels*2, max_images=2)
     assets = _assets(tmp_path, settings, max_pixels=pixels if kind == "pixels" else pixels*2,
                      max_images=1 if kind == "images" else 2)
     decode, calls = extraction._image_bitmap, []
@@ -121,7 +121,7 @@ def test_concurrent_connections_never_oversubscribe_single_real_image_budget(tmp
 def test_failed_decode_releases_reserved_pixels_for_other_worker(poster, tmp_path, monkeypatch):
     page, reference = poster
     pixels = reference["size"][0] * reference["size"][1]
-    settings = sailing_pdf.Settings(ocr="off", max_total_pixels=pixels, max_images=2)
+    settings = pdfnora.Settings(ocr="off", max_total_pixels=pixels, max_images=2)
     assets = _assets(tmp_path, settings, max_pixels=pixels, max_images=2)
     decode = extraction._image_bitmap
 
@@ -181,7 +181,7 @@ def test_actual_worker_render_uses_budget_and_removes_private_state(tmp_path, mo
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
     )
-    settings = sailing_pdf.Settings(ocr="off", worker_timeout=5)
+    settings = pdfnora.Settings(ocr="off", worker_timeout=5)
     output = tmp_path / "output"
     output.mkdir()
     paths = []
@@ -192,7 +192,7 @@ def test_actual_worker_render_uses_budget_and_removes_private_state(tmp_path, mo
         return create(path, **kwargs)
 
     monkeypatch.setattr(SharedAssetBudget, "create", tracked)
-    with sailing_pdf.open(path, settings=settings) as document:
+    with pdfnora.open(path, settings=settings) as document:
         expected = document[0].extract()
         assets = extraction._Assets(output, settings)
         try:
@@ -231,8 +231,8 @@ def test_two_real_workers_share_image_limit_and_rollback_output(tmp_path, monkey
     monkeypatch.setattr(extraction, "_run_worker_group", checked)
     output = tmp_path / "new" / "output"
     with pytest.raises(ValueError, match="^image_limit_exceeded$"):
-        sailing_pdf.extract(path, output, workers=2, dpi=72, render_pages=False, tables=False,
-                            settings=sailing_pdf.Settings(ocr="off", max_images=1, worker_timeout=5))
+        pdfnora.extract(path, output, workers=2, dpi=72, render_pages=False, tables=False,
+                            settings=pdfnora.Settings(ocr="off", max_images=1, worker_timeout=5))
     assert len(snapshots) == 1 and snapshots[0]["used"]["images"] == 1
     assert snapshots[0]["used"]["pixels"] <= snapshots[0]["limits"]["pixels"]
     assert not output.exists() and not output.parent.exists()

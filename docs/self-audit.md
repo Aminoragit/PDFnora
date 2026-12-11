@@ -106,7 +106,7 @@ native 쪽에 OCR을 실행하지는 않습니다. 짧은 한글/영문 스캔�
 
 ```powershell
 python -m pip install -e ".[test]" psutil
-$env:SAILING_PDF_TEST_TESSDATA="D:\sailing_pdf\.venv\tessdata"
+$env:PDFNORA_TEST_TESSDATA="D:\pdfnora\.venv\tessdata"
 python -m pytest -q
 python benchmarks/self_audit.py --output docs/self-audit-after.json --repeats 3
 ```

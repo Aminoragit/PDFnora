@@ -35,18 +35,18 @@ def load(path):
 
 
 def child(args, manifest):
-    import sailing_pdf
+    import pdfnora
     if args.child.startswith("whole-"):
         source_id = args.child.removeprefix("whole-")
         case = {"ocr": "auto", "languages": "kor+eng" if source_id == "krihs" else "eng"}
     else:
         case = next(c for c in manifest["cases"] if c["id"] == args.child)
         source_id = case["source"]
-    settings = sailing_pdf.Settings(ocr=case["ocr"], ocr_languages=case["languages"],
+    settings = pdfnora.Settings(ocr=case["ocr"], ocr_languages=case["languages"],
         tessdata_dir=str(args.tessdata_dir.resolve()) if args.tessdata_dir else None,
         tesseract_command=args.tesseract)
     started = time.perf_counter()
-    with sailing_pdf.open(args.cache / manifest["sources"][source_id]["filename"], settings=settings) as doc:
+    with pdfnora.open(args.cache / manifest["sources"][source_id]["filename"], settings=settings) as doc:
         total = len(doc)
         pages = [doc[case["page"] - 1].extract()] if "page" in case else [p.extract() for p in doc]
     seconds = time.perf_counter() - started
@@ -196,13 +196,13 @@ def overlay(snippet, groups, crop, scale, font_path, strategy):
 
 
 def run(args, manifest):
-    import sailing_pdf
+    import pdfnora
     args.cache.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
     for source in manifest["sources"].values():
         path = args.cache / source["filename"]
         if not path.exists() and args.download:
-            request = urllib.request.Request(source["url"], headers={"User-Agent": "sailing_pdf-real-document-audit/0.4"})
+            request = urllib.request.Request(source["url"], headers={"User-Agent": "pdfnora-real-document-audit/0.4"})
             with urllib.request.urlopen(request, timeout=45) as response:
                 data = response.read(40_000_001)
             if len(data) > 40_000_000 or not data.startswith(b"%PDF"):
@@ -243,7 +243,7 @@ def run(args, manifest):
         source = manifest["sources"][case["source"]]
         crop = case["crop"]
         dpi, scale = 200, 200 / 72
-        with sailing_pdf.open(args.cache / source["filename"], settings=sailing_pdf.Settings(ocr="off")) as doc:
+        with pdfnora.open(args.cache / source["filename"], settings=pdfnora.Settings(ocr="off")) as doc:
             with doc[case["page"] - 1].get_pixmap(dpi=dpi) as pix:
                 image = pix.to_pil()
                 try:
@@ -270,7 +270,7 @@ def run(args, manifest):
         "korean_table_exact": len(tables) == 1 and tables[0]["rows"] == manifest["checks"]["korean_table_rows"],
         "korean_table_header_spans": [[c["row_span"], c["column_span"]] for c in tables[0]["cells"] if c["row"] == 0] if tables else [],
         "archive_excerpt_exact": collapse(archive["displayed_text"]) == manifest["checks"]["archive_excerpt"]}
-    report = {"date": "2026-10-28", "version": sailing_pdf.__version__, "engine": sailing_pdf.engine_info(),
+    report = {"date": "2026-10-28", "version": pdfnora.__version__, "engine": pdfnora.engine_info(),
         "python": platform.python_version(), "platform": platform.platform(), "logical_cpus": os.cpu_count(),
         "repeats": args.repeats, "sources": manifest["sources"],
         "method": "Fresh process per run; imports/downloads/hashing/README PNG rendering excluded; PDF open, selected-page extraction, internal OCR rendering, Tesseract startup/refinement and reading order included. Full-file and one-page timings are separate. Paths coalesce only consecutive actual output blocks. No manual correction of recognized output. Full-document correctness is not asserted.",
@@ -279,7 +279,7 @@ def run(args, manifest):
         "model_sha256": {lang: hashlib.sha256((args.tessdata_dir / (lang + ".traineddata")).read_bytes()).hexdigest()
             for lang in ("eng", "kor") if args.tessdata_dir and (args.tessdata_dir / (lang + ".traineddata")).is_file()},
         "settings": {"ocr_threads": 1, "max_ocr_pixels": 8_000_000, "ocr_refine": True},
-        "source_sha256": {n: hashlib.sha256((ROOT / "sailing_pdf" / n).read_bytes()).hexdigest()
+        "source_sha256": {n: hashlib.sha256((ROOT / "pdfnora" / n).read_bytes()).hexdigest()
             for n in ("_ocr.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py", "_human_order.py",
                       "tables.py", "document.py", "extraction.py")},
         "measurements": measurements, "manual_reference_checks": checks,

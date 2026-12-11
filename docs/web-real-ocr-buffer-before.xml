@@ -48,7 +48,7 @@ path = 'words', outcome = 'ok'
             return 0, b""
     
         lines = [line]
-        settings = sailing_pdf.Settings(ocr_languages="eng", ocr_dpi=300)
+        settings = pdfnora.Settings(ocr_languages="eng", ocr_dpi=300)
         kwargs = dict(run=recognize, settings=settings, env={}, deadline=time.monotonic() + 10)
         command = ["unused-ocr", "--psm", "6"]
         if path == "words":
@@ -58,7 +58,7 @@ path = 'words', outcome = 'ok'
 
 tests\test_ocr_buffer_lifetime.py:94: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_ocr_refine.py:268: in refine_words
+pdfnora\_ocr_refine.py:268: in refine_words
     code, data = run(retry, payload, timeout=remaining,
 tests\test_ocr_buffer_lifetime.py:80: in recognize
     assert_closed(temporaries)

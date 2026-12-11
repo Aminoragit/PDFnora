@@ -5,8 +5,8 @@
     "dinov2-v2": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
   },
   "runtime_sha256": {
-    "sailing_pdf/extraction.py": "746782652a02c4b42fa985623c9c14929057ae88a4aff20bdb4392c82128da3c",
-    "sailing_pdf/_image_orientation.py": "a24737bc25c508a2e1038cba9227e44c0b6d7c2d1921831746ce83620b423c2f"
+    "pdfnora/extraction.py": "746782652a02c4b42fa985623c9c14929057ae88a4aff20bdb4392c82128da3c",
+    "pdfnora/_image_orientation.py": "a24737bc25c508a2e1038cba9227e44c0b6d7c2d1921831746ce83620b423c2f"
   },
   "pytest_execution_counts": {
     "web-real-external-image-initial.xml": 2,

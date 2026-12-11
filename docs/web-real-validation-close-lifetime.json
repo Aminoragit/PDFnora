@@ -12,8 +12,8 @@
   "retained_source_bytes_before": 11982988,
   "retained_source_bytes_after": 0,
   "runtime_sha256": {
-    "sailing_pdf/document.py": "52137ec84f5edb3eab4024359ae2a0e9fd9044cbca1508283504597af88d6f04",
-    "sailing_pdf/paper_columnfix.py": "27d987bfbbe87a31dc3822513bc9854027b432c9846ee4ffa2ddc43ae7f0e8ea"
+    "pdfnora/document.py": "52137ec84f5edb3eab4024359ae2a0e9fd9044cbca1508283504597af88d6f04",
+    "pdfnora/paper_columnfix.py": "27d987bfbbe87a31dc3822513bc9854027b432c9846ee4ffa2ddc43ae7f0e8ea"
   },
   "test_command": "C:\\Python315\\python.exe -m pytest tests/test_document_lifetime.py -q --junitxml=docs/web-real-close-lifetime-tests.xml",
   "report": "web-real-close-lifetime-2026-10-30.md",

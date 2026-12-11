@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _native_regions as regions
-from sailing_pdf.paper_columnfix import median
+import pdfnora
+from pdfnora import _native_regions as regions
+from pdfnora.paper_columnfix import median
 from test_perf_equivalence import real_pdf
 
 
@@ -121,7 +121,7 @@ def test_pruned_region_cut_matches_the_full_search(monkeypatch, source, pages, b
         return result
 
     monkeypatch.setattr(regions, "cut", compared)
-    with sailing_pdf.open(real_pdf(source), settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(real_pdf(source), settings=pdfnora.Settings(ocr="off")) as document:
         for index in pages:
             if index < len(document):
                 document[index].get_text()

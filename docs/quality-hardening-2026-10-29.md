@@ -112,7 +112,7 @@ import 시간과 문서·이미지 내보내기는 제외합니다. RSS를 10ms�
 생성한 PDF의 바이트 해시는 달라질 수 있습니다. 대조 입력은 다른 캐시 폴더에 둡니다.
 
 ```powershell
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q
 python benchmarks/self_audit.py --output docs/quality-layout-2026-10-29.json --holdout --repeats 1
 python benchmarks/adversarial_real.py --output docs/quality-real-2026-10-29.json

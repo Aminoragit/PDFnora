@@ -15,13 +15,13 @@ sys.path.insert(0, str(ROOT))
 
 def hashes():
     return {str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+            for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
 
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _process
+    import pdfnora
+    from pdfnora import _process
     _process.child_limits(512, 120)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -30,16 +30,16 @@ def evaluate(job):
     def no_ocr(*args, **kwargs):
         raise RuntimeError('native_analysis_attempted_ocr')
     _process.run_bounded = no_ocr
-    settings = sailing_pdf.Settings(ocr='off')
+    settings = pdfnora.Settings(ocr='off')
     runtime = hashes()
     started = time.perf_counter()
-    layouts = sailing_pdf.analyze_pdf(job['path'], settings=settings)
+    layouts = pdfnora.analyze_pdf(job['path'], settings=settings)
     native_seconds = time.perf_counter() - started
     rss_after_native = process.memory_info().rss
     pages = []
     started = time.perf_counter()
-    from sailing_pdf.extraction import extract_page
-    with sailing_pdf.open(job['path'], settings=settings) as document:
+    from pdfnora.extraction import extract_page
+    with pdfnora.open(job['path'], settings=settings) as document:
         for i, layout in enumerate(layouts):
             result = extract_page(document, i, 96, tables=False)
             pages.append(dict(page=i + 1, same_text=layout.markdown == result.text,
@@ -65,7 +65,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = json.loads(args.manifest.read_text(encoding='utf-8'))['sources']
     runtime, reports = hashes(), []
     for source in sources:

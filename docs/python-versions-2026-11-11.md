@@ -2,7 +2,7 @@
 
 Question: does one copy of the code and API run on every CPython from 3.10 to 3.15, detect its
 environment and set itself up, and give the same results on each version?
-Machine: Windows 11 x64, 16 CPUs, PowerShell. Package: `sailing_pdf` 0.5.0 from this checkout.
+Machine: Windows 11 x64, 16 CPUs, PowerShell. Package: `pdfnora` 0.5.0 from this checkout.
 Checker: `tools/check_python_versions.py` (new). Scratch data (not versioned): `build/pyenvs/`.
 
 Summary:
@@ -44,15 +44,15 @@ OCR fallback: Tesseract 5.4.0 at `C:\Program Files\Tesseract-OCR`.
 
 | | 3.10 | 3.11 | 3.12 | 3.13 | 3.14 | 3.15 |
 |---|---|---|---|---|---|---|
-| Compile 202 `.py` files (sailing_pdf/, tests/, tools/, benchmarks/) | 0 errors, 0 warnings | same | same | same | same | same |
+| Compile 202 `.py` files (pdfnora/, tests/, tools/, benchmarks/) | 0 errors, 0 warnings | same | same | same | same | same |
 | `engine_info()` default: bundled engine, `native_core`, `text_only_parsing` | True, True, True | same | same | same | same | same |
-| `SAILING_PDF_PURE_PYTHON=1` → `native_core` | False | False | False | False | False | False |
-| `SAILING_PDF_ENGINE=pypdfium2` → engine, `text_only_parsing` | pypdfium2 5.14.0, False | same | same | same | same | same |
+| `PDFNORA_PURE_PYTHON=1` → `native_core` | False | False | False | False | False | False |
+| `PDFNORA_ENGINE=pypdfium2` → engine, `text_only_parsing` | pypdfium2 5.14.0, False | same | same | same | same | same |
 | Native module loaded | `_native.pyd` sha256 `16901300…` | same file | same | same | same | same |
 | Test subset, 368 tests (passed/failed/skipped) | 364/0/4 | 366/0/2 | 364/0/4 | 364/0/4 | 364/0/4 | 366/0/2 |
 | Cross-version extraction, 7 documents × 3 modes (section 3) | identical | identical | identical | identical | identical | identical |
 
-The 2 skips on every version are in `test_ocr.py`: Korean OCR needs `SAILING_PDF_TEST_TESSDATA`
+The 2 skips on every version are in `test_ocr.py`: Korean OCR needs `PDFNORA_TEST_TESSDATA`
 and a Korean font. The other 2 skips on 3.10 and 3.12–3.14 are in `test_ocr_runtime.py`: the host
 application-control policy blocks the OCR dependency DLL.
 
@@ -79,13 +79,13 @@ Between them, these modules cover the native core and pure Python, both engines,
 tesserocr runtime and the external fallback, process isolation, multi-worker extraction, the CLI,
 tables and reading order. Further checks:
 
-- On 3.14 and 3.15 the subset was also run with `-W error::DeprecationWarning:sailing_pdf`
+- On 3.14 and 3.15 the subset was also run with `-W error::DeprecationWarning:pdfnora`
   (and the same for PendingDeprecationWarning and FutureWarning, plus `-W error::SyntaxWarning`).
   The results were unchanged, so no deprecated stdlib API is reached from library code.
-- vermin 1.9.2 over sailing_pdf/, tests/, tools/, benchmarks/ and setup.py: the minimum version
+- vermin 1.9.2 over pdfnora/, tests/, tools/, benchmarks/ and setup.py: the minimum version
   is 3.10. The 3.10-only constructs it found are `bisect(key=)`, `dataclass(slots=)` and
   `TemporaryDirectory(ignore_cleanup_errors=)`.
-- A search of sailing_pdf/ for stdlib APIs newer than 3.10, or removed since 3.12 (`datetime.UTC`,
+- A search of pdfnora/ for stdlib APIs newer than 3.10, or removed since 3.12 (`datetime.UTC`,
   `typing.Self`/`override`, `itertools.batched`, `math.sumprod`, `copy.replace`, `Path.walk`,
   `tomllib`, `ExceptionGroup`, `TaskGroup`, `StrEnum`, `warnings.deprecated`,
   `os.process_cpu_count`, `sys._is_gil_enabled`, `distutils`, `imp`, `imghdr`, ...) found none
@@ -207,10 +207,10 @@ and 13.0.0 do not change the result.
 ## 6. Packaging
 
 - `py -3.10 -m pip wheel . --no-deps` was run from an out-of-tree copy (`build/pyenvs/src`) and
-  produced `sailing_pdf-0.5.0-cp310-abi3-win_amd64.whl` (7.2 MB, `Root-Is-Purelib: false`).
+  produced `pdfnora-0.5.0-cp310-abi3-win_amd64.whl` (7.2 MB, `Root-Is-Purelib: false`).
   - The C core was compiled with `-DPy_LIMITED_API=0x030A0000` (plus setup.py's `/fp:precise`)
     and imports `python3.dll` (checked with dumpbin; the in-place `_native.pyd` does too).
-  - The wheel contains `_pdfium/_raw/sailing_pdfium.dll` and the tessdata; its 81 `.py` files
+  - The wheel contains `_pdfium/_raw/pdfnora_pdfium.dll` and the tessdata; its 81 `.py` files
     equal the checkout's.
   - Metadata: `Requires-Python: >=3.10`; `Requires-Dist: Pillow>=10.0, tesserocr==2.12.0` (no
     pypdfium2, because the engine is bundled); classifiers for 3.10 to 3.15.
@@ -233,7 +233,7 @@ and 13.0.0 do not change the result.
 
 ## 7. Dependency matrix (what pip resolves; `pip install --dry-run --only-binary=:all:`)
 
-| Platform | tesserocr 2.12.0 | Pillow | pypdfium2 (sdist builds only) | sailing-pdf wheel (release.yml) | `pip install sailing-pdf` |
+| Platform | tesserocr 2.12.0 | Pillow | pypdfium2 (sdist builds only) | pdfnora wheel (release.yml) | `pip install pdfnora` |
 |---|---|---|---|---|---|
 | Windows x64, cp310–cp315 | wheel | 12.3.0 / 13.0.0 | wheel | cp310-abi3 | works |
 | manylinux_2_28 x86_64/aarch64 | wheel (manylinux_2_27/2_28) | wheel | wheel | cp310-abi3 | works |
@@ -247,7 +247,7 @@ and 13.0.0 do not change the result.
 | free-threaded 3.14t / 3.15t | wheel (cp314t, cp315t) | wheel | wheel | abi3 not accepted | sdist with pypdfium2 engine and a full-API C build |
 
 Proposal, not applied (the dependencies stay as they are): give tesserocr a marker so that
-sailing-pdf installs where no tesserocr wheel exists, and let OCR use the external Tesseract
+pdfnora installs where no tesserocr wheel exists, and let OCR use the external Tesseract
 fallback (`_ocr_runtime.command`) there:
 
 ```

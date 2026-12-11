@@ -1,6 +1,6 @@
 name: Engine update check
 
-# Manual check: is there a newer PDFium build, do the sailing patches apply to it,
+# Manual check: is there a newer PDFium build, do the pdfnora patches apply to it,
 # and what changed in its public API? A newer build opens an issue once;
 # updating is described in pdfium/README.md.
 on:
@@ -39,9 +39,9 @@ jobs:
           git -C pdfium-src fetch -q --depth 1 origin "chromium/$CURRENT"
           if (
             cd pdfium-src &&
-            patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-extraction.patch &&
-            patch -p1 --fuzz=0 -i ../pdfium/sailing-text-extraction.patch &&
-            patch -p1 --dry-run --fuzz=0 -i ../pdfium/sailing-text-editing.patch
+            patch -p1 --dry-run --fuzz=0 -i ../pdfium/pdfnora-text-extraction.patch &&
+            patch -p1 --fuzz=0 -i ../pdfium/pdfnora-text-extraction.patch &&
+            patch -p1 --dry-run --fuzz=0 -i ../pdfium/pdfnora-text-editing.patch
           ) > patch.log 2>&1; then
             patch_result="applies without fuzz"
           else
@@ -50,9 +50,9 @@ jobs:
           git -C pdfium-src diff FETCH_HEAD HEAD -- public/ > api.diff
           pypdfium2=$(curl -fsSL https://pypi.org/pypi/pypdfium2/json | python3 -c "import json, sys; print(json.load(sys.stdin)['info']['version'])" || echo unknown)
           {
-            echo "pdfium-binaries has PDFium **chromium/$NEWEST**; the sailing engine is built from **chromium/$CURRENT**."
+            echo "pdfium-binaries has PDFium **chromium/$NEWEST**; the pdfnora engine is built from **chromium/$CURRENT**."
             echo
-            echo "- Sailing extraction and editing patch check: $patch_result."
+            echo "- pdfnora extraction and editing patch check: $patch_result."
             echo "- Newest pypdfium2 (source of the bundled bindings): $pypdfium2."
             echo "- PDFium changes since chromium/$CURRENT: $(git -C pdfium-src diff --shortstat FETCH_HEAD HEAD)"
             echo

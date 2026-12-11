@@ -19,20 +19,20 @@ def evaluate(force_probe=False):
     import time
     import weakref
 
-    from sailing_pdf._process import child_limits
+    from pdfnora._process import child_limits
 
     child_limits(512, 15)
     import psutil
     from PIL import Image, ImageChops
-    import sailing_pdf
-    from sailing_pdf import _ocr_geometry as geometry
+    import pdfnora
+    from pdfnora import _ocr_geometry as geometry
 
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
     path = ROOT / ".venv/web-real-corpus/nist-handbook.pdf"
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     assert digest == "2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41"
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(40)
         try:
             bitmap = page.render(scale=2, grayscale=True)
@@ -106,7 +106,7 @@ def evaluate(force_probe=False):
             output_pixels_sha256=hashlib.sha256(cleaned.tobytes()).hexdigest() if cleaned else None,
             allocation_checkpoints=checkpoints,
             runtime_sha256=hashlib.sha256(
-                (ROOT / "sailing_pdf/_ocr_geometry.py").read_bytes()
+                (ROOT / "pdfnora/_ocr_geometry.py").read_bytes()
             ).hexdigest(),
             actual_ocr_processes=0,
         )
@@ -128,7 +128,7 @@ if __name__ == "__main__":
     if args.child:
         print(json.dumps(evaluate(args.force_probe)), flush=True)
     else:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
 
         status, output = run_bounded(
             [

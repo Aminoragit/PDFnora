@@ -1,14 +1,14 @@
-# Releasing sailing_pdf (maintainers)
+# Releasing pdfnora (maintainers)
 
 1. Publish only this folder's source, README files, packaging metadata, license notices,
    tests and benchmarks. Never commit private PDFs, extracted text or images, `.venv`,
    or benchmark outputs from private documents.
 2. Keep `[project.urls]` in `pyproject.toml` pointing at the repository.
-3. Bump `__version__` in `sailing_pdf/__init__.py` and add a `CHANGELOG.md` entry.
+3. Bump `__version__` in `pdfnora/__init__.py` and add a `CHANGELOG.md` entry.
 4. Run the checks locally. There is no automatic CI: GitHub Actions starts nothing on
    pushes, tags, pull requests or schedules (removed in 18310bc; see
    `docs/pdf-completion-contract.md`, section 8).
-   - After any change to `sailing_pdf/_native.c`, rebuild the in-place core first
+   - After any change to `pdfnora/_native.c`, rebuild the in-place core first
      (`python setup.py build_ext --inplace`); otherwise the tests load the old binary.
    - The tests of the changed area, for example `python -m pytest tests/test_cli.py -q`.
    - The full suite: `python -m pip install -e ".[test]"`, then `python -m pytest`.
@@ -25,12 +25,12 @@
    "Engine and wheels", Run workflow. Run it on `main` first: it builds and caches the
    engines and builds and tests every wheel. Then push the tag `vX.Y.Z` and run it again
    with that tag selected: the run reuses the cached engines and attaches wheels, sdist
-   and engine archives to a pre-release. Each wheel bundles the sailing engine and the
+   and engine archives to a pre-release. Each wheel bundles the pdfnora engine and the
    native layout core and requires no pypdfium2; the sdist never contains the engine and
    installs on pypdfium2 (as pure Python where no C compiler is available). For a local
-   Windows x64 wheel, set `SAILING_PDF_ENGINE_BINARY` to the engine (see
-   `pdfium/README.md`) and check that `sailing_pdf/_pdfium/_raw/sailing_pdfium.dll` and
-   `sailing_pdf/_pdfium/licenses/` are in it.
+   Windows x64 wheel, set `PDFNORA_ENGINE_BINARY` to the engine (see
+   `pdfium/README.md`) and check that `pdfnora/_pdfium/_raw/pdfnora_pdfium.dll` and
+   `pdfnora/_pdfium/licenses/` are in it.
    Wheels live on the release page only. Do not commit them: every release would add
    its wheels to the history for good (`wheels/` is ignored, and `MANIFEST.in` prunes it
    from the sdist). Machines that need one take it with `tools/install_wheel.py`.

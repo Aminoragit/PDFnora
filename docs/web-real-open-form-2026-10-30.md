@@ -100,7 +100,7 @@ IRS 2쪽은 0.126/0.132초·최대 50.18MiB이며 이번 변경으로 OCR을 추
 - [최종 요약과 원본·코드·증거 해시](web-real-validation-open-form.json)
 
 ```powershell
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q --durations=5 --tb=short
 python benchmarks/web_word_consistency.py --output docs/web-real-open-reports-words.json
 python benchmarks/web_word_consistency.py --manifest docs/web-real-forms-corpus.json --output docs/web-real-open-forms-words.json

@@ -5,10 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 
-import sailing_pdf
-from sailing_pdf import paper_columnfix as core
-from sailing_pdf import _native_code, _native_inline_scripts, _native_math_encoding
-from sailing_pdf import _native_math_structure as structure
+import pdfnora
+from pdfnora import paper_columnfix as core
+from pdfnora import _native_code, _native_inline_scripts, _native_math_encoding
+from pdfnora import _native_math_structure as structure
 import pytest
 from cache_files import cached
 
@@ -32,7 +32,7 @@ def test_real_algorithm_preserves_grid_and_both_columns_without_changing_words(
     path = cached("web-real-corpus", source["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
     before = json.loads((ROOT / "docs/web-real-two-column-before.json").read_text())
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[2]
         result = page.extract()
         code = [block for block in result.blocks if block.markdown.startswith("```\n")]
@@ -70,7 +70,7 @@ def test_native_analysis_formats_real_algorithm_without_font_queries(monkeypatch
         raise AssertionError("code formatting queried native font metadata")
 
     monkeypatch.setattr(core.pdfium_raw, "FPDFText_GetFontInfo", forbidden)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(2)
         try:
             result = core.analyze_page(page, 3, document.settings)

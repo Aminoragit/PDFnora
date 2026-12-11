@@ -7,7 +7,7 @@
   "source_sha256": "fd386c1be18cd6aea3f2944cb8ae9233ecff6c446cdc4ab7dc12c433dbbfa24b",
   "functions": [
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\_lock.py",
+      "file": "D:\\pdfnora\\pdfnora\\_lock.py",
       "line": 18,
       "function": "wrapper",
       "calls": 7,
@@ -15,7 +15,7 @@
       "cumulative_seconds": 3.7679172000000003
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\extraction.py",
+      "file": "D:\\pdfnora\\pdfnora\\extraction.py",
       "line": 1138,
       "function": "extract",
       "calls": 1,
@@ -23,7 +23,7 @@
       "cumulative_seconds": 3.7679075
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\extraction.py",
+      "file": "D:\\pdfnora\\pdfnora\\extraction.py",
       "line": 1065,
       "function": "extract_document",
       "calls": 1,
@@ -31,7 +31,7 @@
       "cumulative_seconds": 3.7669466000000003
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\extraction.py",
+      "file": "D:\\pdfnora\\pdfnora\\extraction.py",
       "line": 1106,
       "function": "<genexpr>",
       "calls": 2,
@@ -39,7 +39,7 @@
       "cumulative_seconds": 3.7668819000000004
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\extraction.py",
+      "file": "D:\\pdfnora\\pdfnora\\extraction.py",
       "line": 746,
       "function": "extract_page",
       "calls": 1,
@@ -47,7 +47,7 @@
       "cumulative_seconds": 3.7668373
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\extraction.py",
+      "file": "D:\\pdfnora\\pdfnora\\extraction.py",
       "line": 693,
       "function": "page_glyphs",
       "calls": 1,
@@ -55,7 +55,7 @@
       "cumulative_seconds": 3.7593032
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+      "file": "D:\\pdfnora\\pdfnora\\paper_columnfix.py",
       "line": 406,
       "function": "_characters",
       "calls": 1,
@@ -63,7 +63,7 @@
       "cumulative_seconds": 3.7592855000000003
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+      "file": "D:\\pdfnora\\pdfnora\\paper_columnfix.py",
       "line": 1328,
       "function": "get_textpage",
       "calls": 1,
@@ -71,7 +71,7 @@
       "cumulative_seconds": 3.7589978000000004
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\document.py",
+      "file": "D:\\pdfnora\\pdfnora\\document.py",
       "line": 284,
       "function": "_load",
       "calls": 1,
@@ -79,7 +79,7 @@
       "cumulative_seconds": 0.0043430000000000005
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+      "file": "D:\\pdfnora\\pdfnora\\paper_columnfix.py",
       "line": 1371,
       "function": "load",
       "calls": 1,
@@ -87,7 +87,7 @@
       "cumulative_seconds": 0.0043398
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+      "file": "D:\\pdfnora\\pdfnora\\paper_columnfix.py",
       "line": 1340,
       "function": "_load_page",
       "calls": 1,
@@ -95,7 +95,7 @@
       "cumulative_seconds": 0.0043188
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\paper_columnfix.py",
+      "file": "D:\\pdfnora\\pdfnora\\paper_columnfix.py",
       "line": 889,
       "function": "_analyze",
       "calls": 1,
@@ -119,7 +119,7 @@
       "cumulative_seconds": 0.0009962
     },
     {
-      "file": "D:\\sailing_pdf\\sailing_pdf\\document.py",
+      "file": "D:\\pdfnora\\pdfnora\\document.py",
       "line": 266,
       "function": "__init__",
       "calls": 1,
@@ -128,6 +128,6 @@
     }
   ],
   "method": "One CPU-affined cold profile; imports excluded; 384MiB/12s child limit; profiler adds overhead.",
-  "reproduction_python": "import cProfile,hashlib,json,pstats,sys,psutil\nfrom pathlib import Path\nfrom sailing_pdf._process import child_limits\nchild_limits(384,12)\nprocess=psutil.Process(); process.cpu_affinity([process.cpu_affinity()[0]])\nimport sailing_pdf\nfrom sailing_pdf import paper_columnfix\nprofile=cProfile.Profile();profile.enable()\nresult=sailing_pdf.extract(sys.argv[1],settings=sailing_pdf.Settings(ocr=\"off\"),tables=False)\nprofile.disable()\nexpected=\" \".join(f\"Entry {n:03d}. Native words stay in their own column.\" for n in range(1,25))\nassert \" \".join(result.text.split()) == expected\nstats=pstats.Stats(profile)\nfunctions=[dict(file=k[0],line=k[1],function=k[2],calls=v[1],self_seconds=v[2],cumulative_seconds=v[3]) for k,v in stats.stats.items()]\nnative=sum(f[\"self_seconds\"] for f in functions if f[\"function\"]==\"get_textpage\" and f[\"file\"].endswith(\"paper_columnfix.py\"))\nprint(json.dumps(dict(total_profiled_seconds=stats.total_tt,native_textpage_seconds=native,text_exact=True,single_core=True,\n source_pdf_sha256=hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest(),\n source_sha256=hashlib.sha256(Path(paper_columnfix.__file__).read_bytes()).hexdigest(),\n functions=sorted(functions,key=lambda f:f[\"cumulative_seconds\"],reverse=True)[:15])))\n",
-  "source_path": "D:\\sailing_pdf\\.venv\\units-adversarial-current\\geometry_wide_1000000000.pdf"
+  "reproduction_python": "import cProfile,hashlib,json,pstats,sys,psutil\nfrom pathlib import Path\nfrom pdfnora._process import child_limits\nchild_limits(384,12)\nprocess=psutil.Process(); process.cpu_affinity([process.cpu_affinity()[0]])\nimport pdfnora\nfrom pdfnora import paper_columnfix\nprofile=cProfile.Profile();profile.enable()\nresult=pdfnora.extract(sys.argv[1],settings=pdfnora.Settings(ocr=\"off\"),tables=False)\nprofile.disable()\nexpected=\" \".join(f\"Entry {n:03d}. Native words stay in their own column.\" for n in range(1,25))\nassert \" \".join(result.text.split()) == expected\nstats=pstats.Stats(profile)\nfunctions=[dict(file=k[0],line=k[1],function=k[2],calls=v[1],self_seconds=v[2],cumulative_seconds=v[3]) for k,v in stats.stats.items()]\nnative=sum(f[\"self_seconds\"] for f in functions if f[\"function\"]==\"get_textpage\" and f[\"file\"].endswith(\"paper_columnfix.py\"))\nprint(json.dumps(dict(total_profiled_seconds=stats.total_tt,native_textpage_seconds=native,text_exact=True,single_core=True,\n source_pdf_sha256=hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest(),\n source_sha256=hashlib.sha256(Path(paper_columnfix.__file__).read_bytes()).hexdigest(),\n functions=sorted(functions,key=lambda f:f[\"cumulative_seconds\"],reverse=True)[:15])))\n",
+  "source_path": "D:\\pdfnora\\.venv\\units-adversarial-current\\geometry_wide_1000000000.pdf"
 }

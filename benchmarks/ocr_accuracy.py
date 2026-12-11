@@ -21,9 +21,9 @@ sys.path.insert(0, str(ROOT))
 
 def main():
     from PIL import Image
-    import sailing_pdf
-    from sailing_pdf import _ocr
-    from sailing_pdf._process import run_bounded
+    import pdfnora
+    from pdfnora import _ocr
+    from pdfnora._process import run_bounded
     from benchmarks.resilience import _cer
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=ROOT / ".venv" / "audit")
@@ -38,10 +38,10 @@ def main():
         template = "Item {}. 문서의 순서와 내용을 확인합니다." if korean else "Item {}. Read this line in order."
         expected = "\n".join(template.format(i) for i in ids)
         native_dpi = 216 if korean else 72
-        with sailing_pdf.open(args.input_dir / (case + ".pdf")) as document:
+        with pdfnora.open(args.input_dir / (case + ".pdf")) as document:
             with document[0].get_pixmap(dpi=native_dpi) as pixmap:
                 original = pixmap.to_pil().convert("L")
-            settings = sailing_pdf.Settings()
+            settings = pdfnora.Settings()
             for model in ("tessdata", "tessdata-best"):
                 data_dir = ROOT / ".venv" / model
                 if not (data_dir / "eng.traineddata").is_file():
@@ -62,7 +62,7 @@ def main():
                         code, output = run_bounded(command, pixels, timeout=30, max_bytes=2_000_000,
                             env=dict(os.environ, OMP_THREAD_LIMIT="1", OMP_NUM_THREADS="1"))
                         lines, confidence = _ocr._parse_tsv(output, image.size, (600, 800), settings)
-                    from sailing_pdf._human_order import Element, order_elements
+                    from pdfnora._human_order import Element, order_elements
                     order = order_elements([Element(i, line.bbox, line.text) for i, line in enumerate(lines)],
                                            600, 800)
                     text = "\n".join(lines[i].text for i in order.keys)

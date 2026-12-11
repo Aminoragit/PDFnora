@@ -1,5 +1,5 @@
 *** Begin Patch
-*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_refine.py
+*** Update File: D:/pdfnora/pdfnora/_ocr_refine.py
 @@
      if not korean and not low_resolution:
          return lines, ()
@@ -22,7 +22,7 @@
 +            return lines, ("ocr_refinement_timeout",)
 +        with io.BytesIO() as buffer:
              crops[0].save(buffer, format="TIFF", save_all=True, append_images=crops[1:],
-*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_regions.py
+*** Update File: D:/pdfnora/pdfnora/_ocr_regions.py
 @@
      frames, contexts, replacements = [], [], {}
 -    sx, sy = image.width / dimensions[0], image.height / dimensions[1]
@@ -41,7 +41,7 @@
 +            if deadline <= time.monotonic():
 +                return lines, ('ocr_region_timeout',)
              inset = .8 if kind == 'cell' else 0
-*** Update File: D:/sailing_pdf/sailing_pdf/_ocr_axes.py
+*** Update File: D:/pdfnora/pdfnora/_ocr_axes.py
 @@
          if not frames:
              return lines, ('ocr_axis_limit_exceeded',) if work['limited'] else ()

@@ -8,8 +8,8 @@ import time
 import pytest
 from PIL import Image, ImageDraw
 
-from sailing_pdf import Box, Settings, TextLine, Word
-from sailing_pdf._ocr_refine import refine_punctuation, refine_spacing, refine_words
+from pdfnora import Box, Settings, TextLine, Word
+from pdfnora._ocr_refine import refine_punctuation, refine_spacing, refine_words
 from test_ocr import scan_font
 
 
@@ -224,8 +224,8 @@ def test_spacing_requires_visible_blank_columns():
 
 
 def test_cached_page_and_words_share_one_batched_retry(pdf, monkeypatch):
-    import sailing_pdf
-    from sailing_pdf import _ocr, _ocr_runtime
+    import pdfnora
+    from pdfnora import _ocr, _ocr_runtime
     from test_ocr import scanned
     scanned(pdf)
     calls = []
@@ -250,7 +250,7 @@ def test_cached_page_and_words_share_one_batched_retry(pdf, monkeypatch):
         return 0, rows.encode("utf-8")
 
     monkeypatch.setattr(_ocr, "run_bounded", recognition)
-    with sailing_pdf.open(pdf, settings=Settings(ocr_languages="kor+eng", ocr_timeout=3)) as document:
+    with pdfnora.open(pdf, settings=Settings(ocr_languages="kor+eng", ocr_timeout=3)) as document:
         page = document[0]
         first = page.extract()
         words = page.get_text("words")

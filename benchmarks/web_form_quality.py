@@ -15,15 +15,15 @@ sys.path.insert(0, str(ROOT))
 
 def hashes():
     return {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}
+            for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}
 
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _table_backgrounds
-    from sailing_pdf.extraction import _table_strings
-    from sailing_pdf._process import child_limits
+    import pdfnora
+    from pdfnora import _table_backgrounds
+    from pdfnora.extraction import _table_strings
+    from pdfnora._process import child_limits
     child_limits(512, 45)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -34,7 +34,7 @@ def evaluate(job):
     if not job['filter_background']:
         _table_backgrounds.filter_edges = lambda page, glyphs, horizontal, vertical, *a: (horizontal, vertical)
     pages = []
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr_languages='eng')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr_languages='eng')) as document:
         for page in document:
             result = page.extract()
             words = page.get_text('words')
@@ -74,7 +74,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     manifest = ROOT / 'docs/web-real-forms-corpus.json'
     reference = ROOT / 'docs/web-real-forms-labels.json'
     sources = json.loads(manifest.read_text(encoding='utf-8'))['sources']

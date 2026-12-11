@@ -8,13 +8,13 @@ import io
 from PIL import Image, ImageChops, ImageStat
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from test_web_real import real_pdf
 
 
 def test_original_rotated_jpeg_exports_in_independently_rotated_direction(tmp_path, monkeypatch):
-    with sailing_pdf.open(real_pdf("cern-poster"), settings=sailing_pdf.Settings(ocr="off")) as doc:
+    with pdfnora.open(real_pdf("cern-poster"), settings=pdfnora.Settings(ocr="off")) as doc:
         page = doc._load(0)
         assets = extraction._Assets(tmp_path, doc.settings)
         try:
@@ -64,7 +64,7 @@ def test_original_rotated_jpeg_exports_in_independently_rotated_direction(tmp_pa
 
 
 def test_reflection_of_original_opaque_jpeg_uses_rendered_pixels(tmp_path, monkeypatch):
-    with sailing_pdf.open(real_pdf("cern-poster"), settings=sailing_pdf.Settings(ocr="off")) as doc:
+    with pdfnora.open(real_pdf("cern-poster"), settings=pdfnora.Settings(ocr="off")) as doc:
         page = doc._load(0)
         assets = extraction._Assets(tmp_path, doc.settings)
         try:

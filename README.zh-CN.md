@@ -1,11 +1,13 @@
 <div align="center">
 
-# sailing_pdf
+<img src="docs/assets/pdfnora-cover.webp" width="960" alt="pdfnora 将 PDF 中的正文和表格转换为结构化数据">
+
+# pdfnora
 
 **按阅读顺序从 PDF 中提取文本、表格和图片的快速本地库**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](https://github.com/sailingstone-io/sailing_pdf/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555)](pdfium/README.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [한국어](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md)
@@ -19,7 +21,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>非公开文档集：9 份公共文档（9–940 页），2026 年 10 月用 0.2.0 版测得的合计秒数，越短越好（<a href="docs/benchmarks.zh-CN.md">测量方法</a>）。在 12 份公开文档上（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 测量</a>），含表格提取 sailing_pdf 快 6.3 倍，按 PDF 记录顺序的纯文本也快 1.6 倍；若同时按阅读顺序排序，则 PyMuPDF 更快。</sub></p>
+<p align="center"><sub>非公开文档集：9 份公共文档（9–940 页），2026 年 10 月用 0.2.0 版测得的合计秒数，越短越好（<a href="docs/benchmarks.zh-CN.md">测量方法</a>）。在 12 份公开文档上（<a href="docs/performance-audit-2026-11-17.md">2026-11-17 测量</a>），含表格提取 pdfnora 快 6.3 倍，按 PDF 记录顺序的纯文本也快 1.6 倍；若同时按阅读顺序排序，则 PyMuPDF 更快。</sub></p>
 
 ## 特点
 
@@ -38,17 +40,19 @@
 支持 CPython 3.10–3.15，各版本运行同一套代码和 API（[Python 版本](docs/guide.zh-CN.md#python-版本)）。从 GitHub `main` 安装 0.6.1：
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
+
+安装前需要配置有权访问该私有仓库的 Git 身份验证。
 
 **pip 同时安装 OCR 引擎及韩语、英语数据。** 安装后使用默认配置即可离线识别。[支持平台](docs/guide.zh-CN.md#安装)。
 
 ## 快速开始
 
 ```python
-import sailing_pdf
+import pdfnora
 
-with sailing_pdf.open("document.pdf") as doc:
+with pdfnora.open("document.pdf") as doc:
     page = doc[0]
     print(page.get_text())              # 按阅读顺序排列的文本
     print(page.get_text("markdown"))    # 表格输出为 Markdown 表格
@@ -63,10 +67,10 @@ with sailing_pdf.open("document.pdf") as doc:
 可以在内存中提取整个文档，或传入文件夹导出为文件：
 
 ```python
-result = sailing_pdf.extract("document.pdf")              # 只要文本和表格，不创建文件
+result = pdfnora.extract("document.pdf")              # 只要文本和表格，不创建文件
 print(result.markdown)
 
-sailing_pdf.extract("document.pdf", "output", workers=8)  # 大文档并行处理
+pdfnora.extract("document.pdf", "output", workers=8)  # 大文档并行处理
 ```
 
 ```text
@@ -80,9 +84,9 @@ output/
 也可以在命令行使用：
 
 ```bash
-sailing-pdf document.pdf                          # Markdown 输出到 stdout
-sailing-pdf document.pdf --format json            # 结构化 JSON
-sailing-pdf document.pdf -o output --workers 8    # 导出为文件
+pdfnora document.pdf                          # Markdown 输出到 stdout
+pdfnora document.pdf --format json            # 结构化 JSON
+pdfnora document.pdf -o output --workers 8    # 导出为文件
 ```
 
 ## 主要方法
@@ -129,32 +133,27 @@ sailing-pdf document.pdf -o output --workers 8    # 导出为文件
 ## 编辑、合并与注释
 
 ```python
-with sailing_pdf.open("report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     page = doc[0]
-    blocks = page.extract().blocks
-    page.add_highlight_annot(blocks[0].rect, content="确认")   # 直接使用提取坐标
-    page.add_rect_annot(blocks[-1].rect, color=(0, 0, 1), width=2)
-    page.add_text_annot((545, 60), "请复核数字")
-    page.insert_text((60, 450), "Reviewed", fontsize=13)
-
-    doc.insert_pdf("appendix.pdf")       # 合并：把另一个 PDF 的页面追加到末尾
-    doc.move_page(-1, 0)
-    doc.delete_page(1)
-    doc.save("reviewed.pdf")             # 输入文件不会被修改
+    page.add_highlight_annot(page.search_for("Quarterly Sales Report"))
+    page.add_rect_annot(page.find_tables()[0].bbox, color=(0.12, 0.44, 0.4))
+    page.insert_text((60, 450), "Reviewed with pdfnora", fontsize=11)
+    doc.save("annotated.pdf")
 ```
 
-<img src="docs/assets/readme-edit.png" width="520" alt="在 examples/report.pdf 上运行编辑示例并保存的结果：标题高亮、表格边框、便笺图标、插入的文字">
+<img src="docs/assets/readme-edit.png" width="660" alt="添加注释后的示例 PDF，展示标题高亮、表格边框和插入的文字">
 
 **替换和删除现有文本。** `pages=[0]` 选择第一页。省略 `pages` 即搜索所有页面。
 
 ```python
-with sailing_pdf.open("examples/report.pdf") as doc:
+with pdfnora.open("examples/report.pdf") as doc:
     doc.replace_text("Quarterly Sales Report", "Quarterly Sales Review", pages=[0])
+    doc[0].replace_text("120", "125")
     doc[0].delete_text("strong ")
     doc.save("revised.pdf")
 ```
 
-<img src="docs/assets/readme-text-edit.png" width="520" alt="保存后的 revised.pdf 整页。标题改为 Quarterly Sales Review，正文中的 strong 已删除。">
+<img src="docs/assets/readme-text-edit.png" width="760" alt="编辑前后的局部对比，展示标题、删除的词和更新的表格数值">
 
 坐标与 `block.rect`、`get_text("words")` 相同，是以显示页面左上角为原点的点（pt），旋转页面也一样。注释连同外观流一起保存，任何阅读器都能显示。插入 Latin-1 以外的文字（如韩文）需用 `fontfile=` 指定 TrueType/OpenType 字体（整个字体会嵌入）。
 
@@ -162,7 +161,7 @@ with sailing_pdf.open("examples/report.pdf") as doc:
 
 - **[使用指南](docs/guide.zh-CN.md)**：安装选项、API 与坐标、命令行、并发、诊断代码、处理限制
 - **[基准测试](docs/benchmarks.zh-CN.md)**：速度与准确性的测量方法和各文档结果
-- **[sailing 引擎](pdfium/README.md)**：PDFium 文本提取补丁及其构建
+- **[pdfnora 引擎](pdfium/README.md)**：PDFium 文本提取补丁及其构建
 - **[变更记录](CHANGELOG.md)**：各版本的变更
 
 ## 局限

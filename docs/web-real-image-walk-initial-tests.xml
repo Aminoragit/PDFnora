@@ -7,8 +7,8 @@ defect = 'top_count'
     )
     def test_published_form_image_export_faults_are_bounded(tmp_path, monkeypatch, defect):
         raw = core.pdfium_raw
-        with sailing_pdf.open(
-            real_pdf("irs-1040-2025"), settings=sailing_pdf.Settings(ocr="off")
+        with pdfnora.open(
+            real_pdf("irs-1040-2025"), settings=pdfnora.Settings(ocr="off")
         ) as doc:
             page = doc._load(0)
             assets = extraction._Assets(tmp_path, doc.settings)
@@ -32,8 +32,8 @@ defect = 'shared'
     )
     def test_published_form_image_export_faults_are_bounded(tmp_path, monkeypatch, defect):
         raw = core.pdfium_raw
-        with sailing_pdf.open(
-            real_pdf("irs-1040-2025"), settings=sailing_pdf.Settings(ocr="off")
+        with pdfnora.open(
+            real_pdf("irs-1040-2025"), settings=pdfnora.Settings(ocr="off")
         ) as doc:
             page = doc._load(0)
             assets = extraction._Assets(tmp_path, doc.settings)

@@ -4,13 +4,13 @@
   "page": 3,
   "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
   "runtime_sha256": {
-    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
-    "sailing_pdf\\paper_columnfix.py": "1ae55240b91cccbac151c3bf47d0415acc830e88b7d1c9730b306addeb26a2e3",
-    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
-    "sailing_pdf\\_native_math_encoding.py": "2fea260e0888a6be93f8f55600d85c2d34d297c4231a2a0aa78774ba71260a04",
-    "sailing_pdf\\_native_math_shapes.py": "b5ca5b49df5bae287d3d52593c533e2230e38a22ce808ccbb5c568c49c43a6d5",
-    "sailing_pdf\\_native_inline_scripts.py": "f086615ad6b22e0e5a98d6df0fa306a0f1b0dc43d58054fa32fdcfbb04da9b6d",
-    "sailing_pdf\\extraction.py": "a8b3bda70554ff4e89ee4a20b133734cfb0cdd8ce0fccce185ae29bc66c77938"
+    "pdfnora\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "pdfnora\\paper_columnfix.py": "1ae55240b91cccbac151c3bf47d0415acc830e88b7d1c9730b306addeb26a2e3",
+    "pdfnora\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "pdfnora\\_native_math_encoding.py": "2fea260e0888a6be93f8f55600d85c2d34d297c4231a2a0aa78774ba71260a04",
+    "pdfnora\\_native_math_shapes.py": "b5ca5b49df5bae287d3d52593c533e2230e38a22ce808ccbb5c568c49c43a6d5",
+    "pdfnora\\_native_inline_scripts.py": "f086615ad6b22e0e5a98d6df0fa306a0f1b0dc43d58054fa32fdcfbb04da9b6d",
+    "pdfnora\\extraction.py": "a8b3bda70554ff4e89ee4a20b133734cfb0cdd8ce0fccce185ae29bc66c77938"
   },
   "report": "web-real-inline-scripts-2026-11-01.md",
   "restored_detached_glyph_indices": [

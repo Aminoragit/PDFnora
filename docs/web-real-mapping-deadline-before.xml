@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.283" timestamp="2026-10-31T23:47:14.673054+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_mapping_deadline" name="test_real_mapping_preparation_respects_deadline_and_releases_frames[before_encode]" time="0.031"><failure message="AttributeError: &lt;module 'sailing_pdf._native_mapping' from 'D:\\sailing_pdf\\sailing_pdf\\_native_mapping.py'&gt; has no attribute '_frame_words'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002198F900E90&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.283" timestamp="2026-10-31T23:47:14.673054+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_mapping_deadline" name="test_real_mapping_preparation_respects_deadline_and_releases_frames[before_encode]" time="0.031"><failure message="AttributeError: &lt;module 'pdfnora._native_mapping' from 'D:\\pdfnora\\pdfnora\\_native_mapping.py'&gt; has no attribute '_frame_words'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002198F900E90&gt;
 case = 'before_encode'
 
     @pytest.mark.parametrize(
@@ -7,8 +7,8 @@ case = 'before_encode'
     def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
         clock = {"now": 2 if case == "before_command" else 0}
         frames, inks, commands, runs = [], [], [], []
-        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+        settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
             page = document._load(16)
             try:
                 prepared = core._characters(page, settings)
@@ -64,6 +64,6 @@ case = 'before_encode'
     
                 monkeypatch.setattr(_process, "run_bounded", run)
 &gt;               monkeypatch.setattr(mapping, "_frame_words", lambda *_: {})
-E               AttributeError: &lt;module 'sailing_pdf._native_mapping' from 'D:\\sailing_pdf\\sailing_pdf\\_native_mapping.py'&gt; has no attribute '_frame_words'
+E               AttributeError: &lt;module 'pdfnora._native_mapping' from 'D:\\pdfnora\\pdfnora\\_native_mapping.py'&gt; has no attribute '_frame_words'
 
 tests\test_mapping_deadline.py:79: AttributeError</failure></testcase></testsuite></testsuites>

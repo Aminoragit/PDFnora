@@ -122,6 +122,6 @@
     "bytes": 758706
   },
   "runtime_sha256": {
-    "sailing_pdf/extraction.py": "0251649918e826b3ed44d1e1ab5e7bac90ea79cf0d0854d4b41b229f0be1b382"
+    "pdfnora/extraction.py": "0251649918e826b3ed44d1e1ab5e7bac90ea79cf0d0854d4b41b229f0be1b382"
   }
 }

@@ -18,7 +18,7 @@ if EMULATED:
     # Under qemu-user every step takes about ten times as long, so the default OCR
     # deadline cuts work short (an unfinished orientation search keeps a rotated scan
     # unread). Tests that set a deadline themselves are unaffected.
-    from sailing_pdf import Settings
+    from pdfnora import Settings
 
     _init = Settings.__init__
     _names = [parameter.name for parameter in inspect.signature(_init).parameters.values()

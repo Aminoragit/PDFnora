@@ -5601,7 +5601,7 @@
   "seconds": 0.03767390002030879,
   "cpu_affinity_count": 1,
   "runtime_sha256": {
-    "sailing_pdf\\_native_hyphens.py": "3ef0136a226279aeaec081432960717f1b3aa225298f56984c1fb5c391a94a73",
-    "sailing_pdf\\paper_columnfix.py": "e36be1c2a83aa0f8713d0344bde0526b9caff4bda97f09fcf5b7c83914280c41"
+    "pdfnora\\_native_hyphens.py": "3ef0136a226279aeaec081432960717f1b3aa225298f56984c1fb5c391a94a73",
+    "pdfnora\\paper_columnfix.py": "e36be1c2a83aa0f8713d0344bde0526b9caff4bda97f09fcf5b7c83914280c41"
   }
 }

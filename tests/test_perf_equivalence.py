@@ -14,11 +14,11 @@ from pathlib import Path
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _native_visibility, _reading_order, tables
-from sailing_pdf._engine import pdfium_raw as raw
-from sailing_pdf._native_text_clusters import SharedGlyphs
-from sailing_pdf.paper_columnfix import Box, Glyph, _characters, apply_rect, multiply, page_size, visible_matrix
+import pdfnora
+from pdfnora import _native_visibility, _reading_order, tables
+from pdfnora._engine import pdfium_raw as raw
+from pdfnora._native_text_clusters import SharedGlyphs
+from pdfnora.paper_columnfix import Box, Glyph, _characters, apply_rect, multiply, page_size, visible_matrix
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,8 +78,8 @@ def assert_same_clean(reference, result, glyphs):
 
 @pytest.mark.parametrize(('source', 'index'), [('ipcc-synthesis', 21), ('ipcc-synthesis', 70), ('dino-iccv2021', 2)])
 def test_clean_nearby_matches_the_replaced_code_on_published_pages(source, index):
-    settings = sailing_pdf.Settings(ocr='off')
-    with sailing_pdf.open(real_pdf(source), settings=settings) as document:
+    settings = pdfnora.Settings(ocr='off')
+    with pdfnora.open(real_pdf(source), settings=settings) as document:
         page = document._load(index)
         try:
             prepared = _characters(page, settings)
@@ -154,9 +154,9 @@ def reference_edges_rejected(handle, visible, limit_x, limit_y):
 @pytest.mark.parametrize(('source', 'index'), [('kdi-outlook', 7), ('boe-stability', 56), ('cern-poster', 0),
                                                ('irs-1040-2025', 0)])
 def test_bounds_skip_only_paths_that_the_segment_readers_reject(source, index):
-    settings = sailing_pdf.Settings(ocr='off')
+    settings = pdfnora.Settings(ocr='off')
     skipped = 0
-    with sailing_pdf.open(real_pdf(source), settings=settings) as document:
+    with pdfnora.open(real_pdf(source), settings=settings) as document:
         page = document._load(index)
         try:
             visible, (width, height) = visible_matrix(page), page_size(page)
@@ -263,7 +263,7 @@ def reference_candidates(page, glyphs, texts, covers):
 
 @pytest.mark.parametrize(('source', 'index'), [('tempo-paired-pdf', 18), ('nasa-geos', 7), ('kdi-outlook', 7)])
 def test_covered_glyph_candidates_match_the_replaced_loop(monkeypatch, source, index):
-    settings = sailing_pdf.Settings(ocr='off')
+    settings = pdfnora.Settings(ocr='off')
     crops = []
     crop = _native_visibility._Renders.crop
 
@@ -273,7 +273,7 @@ def test_covered_glyph_candidates_match_the_replaced_loop(monkeypatch, source, i
         return crop(self, box, scale, padding)
 
     monkeypatch.setattr(_native_visibility._Renders, 'crop', recorded)
-    with sailing_pdf.open(real_pdf(source), settings=settings) as document:
+    with pdfnora.open(real_pdf(source), settings=settings) as document:
         page = document._load(index)
         try:
             prepared = _characters(page, settings)

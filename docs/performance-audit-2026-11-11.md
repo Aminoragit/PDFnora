@@ -1,6 +1,6 @@
-# sailing_pdf performance audit, 2026-11-11
+# pdfnora performance audit, 2026-11-11
 
-Measurement only. No file under `sailing_pdf/`, `tests/`, `benchmarks/`, `.github/`, README or CHANGELOG was changed.
+Measurement only. No file under `pdfnora/`, `tests/`, `benchmarks/`, `.github/`, README or CHANGELOG was changed.
 Raw numbers (every run, every profile) are in [performance-audit-2026-11-11.json](performance-audit-2026-11-11.json).
 Scratch scripts and intermediate files are in `.venv/perf-audit/`.
 
@@ -13,7 +13,7 @@ fresh process and runs were shuffled within each of the 3 rounds. The median run
 
 Public documents, 12 PDFs of different types, `workers=1`, median of 3 runs:
 
-| Scenario (speed.py definitions) | PyMuPDF 1.28.2 | sailing_pdf, OCR=off | sailing_pdf, default OCR=auto |
+| Scenario (speed.py definitions) | PyMuPDF 1.28.2 | pdfnora, OCR=off | pdfnora, default OCR=auto |
 |---|---:|---:|---:|
 | text: `get_text()` vs `analyze_pdf` | **2.02 s** | 7.15 s (PyMuPDF 3.5x faster; per document 1.06x-6.2x) | 7.65 s |
 | text + tables: `get_text("blocks")`+`find_tables()` vs `extract()` | 71.1 s | **11.0 s (6.5x faster; per document 2.9x-9.6x, geometric mean 5.1x)** | 149.6 s (OCR on image pages) |
@@ -22,10 +22,10 @@ Public documents, 12 PDFs of different types, `workers=1`, median of 3 runs:
 - The README's text claim ("1.8x faster than PyMuPDF") does not hold on these public documents. PyMuPDF is faster on
   all 12. The closest is kdi-outlook (0.57 s vs 0.61 s) and the farthest is ipcc-synthesis (0.60 s vs 3.74 s).
 - The table claim holds in direction but not in size: 6.5x on the summed time (README: 10.7x on 9 private documents).
-- With default settings sailing_pdf OCRs image-dominated pages, which PyMuPDF does not do. It is therefore 2x slower
+- With default settings pdfnora OCRs image-dominated pages, which PyMuPDF does not do. It is therefore 2x slower
   in total, driven by nist-handbook, tempo-paired, nasa-eclipse, boe-stability, samsung-korean and dinov2-v2. That is
   not a like-for-like comparison.
-- Memory, text + tables, OCR off: sailing_pdf peak process-tree RSS is 37-74 MB vs 56-382 MB for PyMuPDF. With OCR
+- Memory, text + tables, OCR off: pdfnora peak process-tree RSS is 37-74 MB vs 56-382 MB for PyMuPDF. With OCR
   the tree peaks at 115-231 MB because of OCR helper processes. `analyze_pdf` keeps one Python object per glyph in
   its result (120 MB RSS on ipcc-synthesis vs 65 MB for `extract`).
 - Speed is not bought with lost text: output character counts match PyMuPDF within 1%. With OCR off, the
@@ -62,7 +62,7 @@ against the original functions on corpus pages. All four gave identical outputs:
 - **Code measured:** a frozen copy of the working tree, `.venv/perf-audit/snapshot/` (git HEAD `3983b65` plus other
   agents' uncommitted edits, mostly in the multi-worker path). Tree hash `3dfb7f9a7287fe26`. The working tree was
   still identical to the snapshot when measurements ended, so every file:line below matches the current files.
-- **Engine:** `sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing` (bundled), C core `_native.pyd` loaded,
+- **Engine:** `pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora` (bundled), C core `_native.pyd` loaded,
   text-only parsing available. Python 3.15.0, Windows, 16 logical CPUs. OCR uses tesserocr through the
   `_tesseract.py` helper process.
 - **Speed runs** (`bench_driver.py` / `bench_child.py`): `bench_child.measure` mirrors `benchmarks/speed.py measure()`
@@ -103,11 +103,11 @@ Documents (PyMuPDF counts):
 
 ## 2. Speed vs PyMuPDF (step 1)
 
-Cells: median wall seconds (min-max of 3 runs). Ratio > 1 means sailing_pdf is faster.
+Cells: median wall seconds (min-max of 3 runs). Ratio > 1 means pdfnora is faster.
 
 ### 2.1 Text
 
-| Document | Pages | PyMuPDF s | sailing OCR=off s | sailing default s | PyMuPDF/off | PyMuPDF/default |
+| Document | Pages | PyMuPDF s | pdfnora OCR=off s | pdfnora default s | PyMuPDF/off | PyMuPDF/default |
 |---|---:|---:|---:|---:|---:|---:|
 | kdi-outlook.pdf | 181 | 0.57 (0.54-0.60) | 0.61 (0.61-0.69) | 0.61 (0.57-0.65) | 0.94x | 0.95x |
 | ipcc-synthesis.pdf | 186 | 0.60 (0.56-0.64) | 3.74 (3.50-3.94) | 4.29 (4.28-5.01) | 0.16x | 0.14x |
@@ -129,7 +129,7 @@ part of the gap is functionality. Sections 3 and 5 show that much of it is avoid
 
 ### 2.2 Text + tables
 
-| Document | Pages | PyMuPDF s | sailing OCR=off s | sailing default s | PyMuPDF/off | PyMuPDF/default |
+| Document | Pages | PyMuPDF s | pdfnora OCR=off s | pdfnora default s | PyMuPDF/off | PyMuPDF/default |
 |---|---:|---:|---:|---:|---:|---:|
 | kdi-outlook.pdf | 181 | 15.97 (15.04-16.34) | 4.14 (3.86-4.32) | 7.54 (6.85-7.82) | 3.85x | 2.12x |
 | ipcc-synthesis.pdf | 186 | 35.90 (31.81-37.47) | 3.75 (3.70-4.46) | 7.17 (6.40-7.31) | 9.57x | 5.01x |
@@ -146,26 +146,26 @@ part of the gap is functionality. Sections 3 and 5 show that much of it is avoid
 | **Sum** | | **71.14** | **10.97** | **149.64** | **6.48x** | **0.48x** |
 
 OCR helper launches per default run (the job counts a python.exe and its conhost.exe per launch): kdi 2, ipcc 5,
-boe 19, samsung 9, dinov2 14, dino 1, nist (24 p.) 29, tempo 45, nasa-eclipse 26. Tables found, PyMuPDF / sailing:
+boe 19, samsung 9, dinov2 14, dino 1, nist (24 p.) 29, tempo 45, nasa-eclipse 26. Tables found, PyMuPDF / pdfnora:
 95/69 (kdi), 69/28 (ipcc), 5/5, 94/57, 3/12, 15/8, 7/4, 10/8, 0/0, 0/0, 9/6, 22/1. Table counts differ by design and
 are not a quality measure here.
 
 ### 2.3 Export (page PNGs at 96 dpi plus embedded images)
 
-| Document | Pages | PyMuPDF s | sailing OCR=off s | sailing default s | peak RSS MB PyMuPDF / off / default |
+| Document | Pages | PyMuPDF s | pdfnora OCR=off s | pdfnora default s | peak RSS MB PyMuPDF / off / default |
 |---|---:|---:|---:|---:|---:|
 | boe-stability.pdf | 100 | 11.29 (10.08-11.93) | 1.81 (1.80-1.88) | 15.83 (14.52-16.28) | 125 / 77 / 184 |
 | dino-iccv2021.pdf | 11 | 2.70 (2.68-3.03) | 0.84 (0.83-0.93) | 1.22 (1.20-1.28) | 123 / 82 / 117 |
 
 ### 2.4 CPU, memory and text conservation
 
-CPU, text + tables (process tree, timed region): PyMuPDF and sailing OCR=off use one core, so CPU ≈ wall (for
+CPU, text + tables (process tree, timed region): PyMuPDF and pdfnora OCR=off use one core, so CPU ≈ wall (for
 example 15.91 s vs 4.22 s on kdi). With OCR the tree CPU includes the helpers: tempo-paired 40.8 s CPU for 40.5 s
 wall, because helpers run one at a time.
 
 Peak process-tree RSS (MB, sampled every 10 ms; median of 3):
 
-| Document | text: PyMuPDF / sailing | tables: PyMuPDF / sailing off / sailing default |
+| Document | text: PyMuPDF / pdfnora | tables: PyMuPDF / pdfnora off / pdfnora default |
 |---|---:|---:|
 | kdi-outlook.pdf | 77 / 72 | 93 / 74 / 201 |
 | ipcc-synthesis.pdf | 70 / **120** | **382** / 65 / 123 |
@@ -180,7 +180,7 @@ Peak process-tree RSS (MB, sampled every 10 ms; median of 3):
 | tempo-paired.pdf | 64 / 41 | 80 / 51 / 224 |
 | nasa-eclipse.pdf | 60 / 39 | 73 / 45 / 171 |
 
-RSS after imports is 33 MB for sailing_pdf and 52 MB for PyMuPDF. The Python heap is small (tracemalloc):
+RSS after imports is 33 MB for pdfnora and 52 MB for PyMuPDF. The Python heap is small (tracemalloc):
 
 - The per-page transient peak has a median of 0.35-0.73 MB and a maximum of 2.2 MB.
 - `extract()` results hold 5.0-5.5 MB for 181-186 pages.
@@ -188,7 +188,7 @@ RSS after imports is 33 MB for sailing_pdf and 52 MB for PyMuPDF. The Python hea
   allocated at `paper_columnfix.py:465` (555,899 objects, about 80 B each). Every `TextLine._groups` keeps its glyphs
   so that `words` can be built lazily.
 
-**Output volume** (non-space characters): PyMuPDF / sailing OCR=off are within 1% on every document, for example
+**Output volume** (non-space characters): PyMuPDF / pdfnora OCR=off are within 1% on every document, for example
 554,962 / 554,925 on ipcc and 106,576 / 105,799 on kdi.
 
 **Conservation** (`benchmarks/conservation.py` logic; lost / repeated glyphs against PDFium's visible glyphs):
@@ -451,7 +451,7 @@ the text, but users who compare it with PyMuPDF's `get_text()` should know.
 - **`_appearance_may_add_text` annotation probe:** under 1%, except the flatten path on forms (#10). XFA checks
   (`full_xfa`, `page_full_xfa`): about 0.
 - **Lazy imports inside the first call:** 15-25 ms once per process (20-39 modules). That is 15% of a 2-page form
-  and negligible otherwise. `import sailing_pdf` takes 83-86 ms and is excluded from speed.py timing.
+  and negligible otherwise. `import pdfnora` takes 83-86 ms and is excluded from speed.py timing.
 - **Glyph post-processing passes** `_native_hyphens.restore`, `_native_text_clusters.prepare` and `_visible_glyphs`:
   0.2-3% each.
 - **Post-layout repair stages** (inline scripts, math overlays, math structure with its bar probe, code, paragraphs,
@@ -471,7 +471,7 @@ the text, but users who compare it with PyMuPDF's `get_text()` should know.
   costs; they were not implemented. Variants #1a, #2, #3 and #5 were run against the originals on corpus pages, not
   through the test suite, which this audit did not run.
 - tracemalloc sees only Python allocations, not PDFium's native heap; RSS covers both.
-- PyMuPDF `find_tables()` and sailing_pdf table detection find different table sets, so the text + tables timing
+- PyMuPDF `find_tables()` and pdfnora table detection find different table sets, so the text + tables timing
   compares the two default pipelines, not equal output.
 
 ## Reproduce

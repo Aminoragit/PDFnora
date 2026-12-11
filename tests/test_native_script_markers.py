@@ -8,11 +8,11 @@ from collections import Counter
 from dataclasses import replace
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_inline_scripts as scripts
-from sailing_pdf import _native_script_markers as markers
-from sailing_pdf import _ocr, _process
-from sailing_pdf import paper_columnfix as core
+import pdfnora
+from pdfnora import _native_inline_scripts as scripts
+from pdfnora import _native_script_markers as markers
+from pdfnora import _ocr, _process
+from pdfnora import paper_columnfix as core
 from cache_files import cached
 
 # Pinned in docs/web-real-two-column-corpus.json and docs/web-real-corpus.json.
@@ -40,7 +40,7 @@ def no_ocr(monkeypatch):
 
 def _page(path, number):
     """Blocks, words and the inline-script work of one page, OCR off."""
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[number - 1]
         result = page.extract()
         words = page.get_text("words")
@@ -106,7 +106,7 @@ def test_restoration_moves_characters_without_changing_them(no_ocr, monkeypatch)
 
 def test_native_analysis_reads_the_same_marks():
     path = _source(DINO)
-    layout = next(iter(sailing_pdf.analyze_pdf(path, sailing_pdf.Settings(ocr="off"))))
+    layout = next(iter(pdfnora.analyze_pdf(path, pdfnora.Settings(ocr="off"))))
     texts = [paragraph.text for paragraph in layout.paragraphs]
     assert "Mathilde Caron1,2 Hugo Touvron1,3" in texts
     assert "2 Inria∗" in texts and "1 Facebook AI Research" in texts

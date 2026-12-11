@@ -12,9 +12,9 @@ from types import SimpleNamespace
 from PIL import Image, ImageOps
 import pytest
 
-import sailing_pdf
-from sailing_pdf import _native_mapping as mapping, _ocr_regions, _ocr_runtime, _process
-from sailing_pdf.paper_columnfix import Glyph
+import pdfnora
+from pdfnora import _native_mapping as mapping, _ocr_regions, _ocr_runtime, _process
+from pdfnora.paper_columnfix import Glyph
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,8 +37,8 @@ def original_word():
     checks = [row for row in replay["checks"] if row["native"] == "DescripFon"]
     assert len(checks) == 2
     assert all(row["recognized"] == "Description" for row in checks)
-    settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-    with sailing_pdf.open(path, settings=settings) as document:
+    settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+    with pdfnora.open(path, settings=settings) as document:
         page = document._load(22)
         try:
             yield page, prepared, group, checks, settings
@@ -114,7 +114,7 @@ def test_encoded_original_word_releases_pixels_before_recognition(
         assert next(g.char for g in revised[0] if g.index == 99) == "ti"
         assert memo["native_mapping_indices"] == frozenset({99})
         assert memo["native_mapping_warnings"] == ("native_mapping_refined",)
-    if target := os.environ.get("SAILING_PDF_MAPPING_RELEASE_EVIDENCE"):
+    if target := os.environ.get("PDFNORA_MAPPING_RELEASE_EVIDENCE"):
         evidence = dict(
             source="tempo-paired-pdf",
             page=23,

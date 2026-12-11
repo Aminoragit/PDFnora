@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 
 def evaluate():
-    from sailing_pdf._process import child_limits
+    from pdfnora._process import child_limits
 
     child_limits(512, 15)
     import psutil
@@ -27,8 +27,8 @@ def evaluate():
     from pypdf import PdfReader
     import tempfile
     import time
-    import sailing_pdf
-    from sailing_pdf import extraction, paper_columnfix as core
+    import pdfnora
+    from pdfnora import extraction, paper_columnfix as core
 
     cv2.setNumThreads(1)
     path = ROOT / ".venv/web-real-corpus/dinov2-v2.pdf"
@@ -54,7 +54,7 @@ def evaluate():
         borderMode=cv2.BORDER_CONSTANT,
         borderValue=(0, 0, 0, 0),
     )
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         obj, _ = next(core.page_objects(page, (core.pdfium_raw.FPDF_PAGEOBJ_IMAGE,)))
         form = obj.container
@@ -108,8 +108,8 @@ def evaluate():
                 runtime_sha256={
                     str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in [
-                        ROOT / "sailing_pdf/extraction.py",
-                        ROOT / "sailing_pdf/_image_orientation.py",
+                        ROOT / "pdfnora/extraction.py",
+                        ROOT / "pdfnora/_image_orientation.py",
                     ]
                 },
             )
@@ -129,7 +129,7 @@ if __name__ == "__main__":
             )
             raise
     else:
-        from sailing_pdf._process import run_bounded
+        from pdfnora._process import run_bounded
 
         env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         status, output = run_bounded(

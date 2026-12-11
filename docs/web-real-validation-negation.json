@@ -5,15 +5,15 @@
   "input_sha256": "fa218769e59512c0f2ffc73f2280ddfa2a2d23821837833082510b51b991daac",
   "report": "web-real-math-negation-2026-11-01.md",
   "runtime_sha256": {
-    "sailing_pdf\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
-    "sailing_pdf\\paper_columnfix.py": "d046d90c7cec08e933f26c77c20caf2a2f111ccf15efd34aa54e025254457228",
-    "sailing_pdf\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
-    "sailing_pdf\\_native_math_encoding.py": "ff77286672f9d6edf76744a56d568f9a43594a545b6d862a492375eb979da10c",
-    "sailing_pdf\\_native_math_shapes.py": "5fa09f7498fcab496563f008edf4a8e5a7ed99516d48cb0476cc7bff53d2394a",
-    "sailing_pdf\\_native_mapping.py": "bb7da7678023f7f6f9519b71ea29027b55265fe3cf468087c62f4571c89c40fe",
-    "sailing_pdf\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
-    "sailing_pdf\\_native_math_overlays.py": "08bb09adf4f938436c94dcf9c9d79d3145dc9324c18e1fc8196cb802b4a7b369",
-    "sailing_pdf\\extraction.py": "7ab2bed2827dcc25ea8c1f11caec211095e1824bf369f1cfb6f89277d51e27e9"
+    "pdfnora\\_human_order.py": "26d0824b25c766c51a7fde0937bd38305d5516043d5dc7bdada9a654481be0bf",
+    "pdfnora\\paper_columnfix.py": "d046d90c7cec08e933f26c77c20caf2a2f111ccf15efd34aa54e025254457228",
+    "pdfnora\\_reading_order.py": "fcd087e55d752139ac186fbc3c3daada0b80160bc9abd600b2e3d210dde095ca",
+    "pdfnora\\_native_math_encoding.py": "ff77286672f9d6edf76744a56d568f9a43594a545b6d862a492375eb979da10c",
+    "pdfnora\\_native_math_shapes.py": "5fa09f7498fcab496563f008edf4a8e5a7ed99516d48cb0476cc7bff53d2394a",
+    "pdfnora\\_native_mapping.py": "bb7da7678023f7f6f9519b71ea29027b55265fe3cf468087c62f4571c89c40fe",
+    "pdfnora\\_native_inline_scripts.py": "e9158d5e75f20c682527bfbee308fe9149d5e7a1057b664d8fdd2376b396399b",
+    "pdfnora\\_native_math_overlays.py": "08bb09adf4f938436c94dcf9c9d79d3145dc9324c18e1fc8196cb802b4a7b369",
+    "pdfnora\\extraction.py": "7ab2bed2827dcc25ea8c1f11caec211095e1824bf369f1cfb6f89277d51e27e9"
   },
   "verified_overlay_pair": [
     4521,

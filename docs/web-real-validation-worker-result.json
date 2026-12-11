@@ -9,13 +9,13 @@
     "ircc-imm5257e": "0dc03b24e7914a178ad29e2cfae811045835a1d36d7a3c35f040251d0aca562e"
   },
   "runtime_source_sha256": {
-    "sailing_pdf/_isolated.py": "8e7d15f0d86430ec7f0239ec6ac242f6895f42ed3d9463b82b1beef294096a3b",
-    "sailing_pdf/_result_validation.py": "19e7daff4d40c18a6b48bc2e101c8a6ad85b7e9d6499ad68a3041ad1c690323d"
+    "pdfnora/_isolated.py": "8e7d15f0d86430ec7f0239ec6ac242f6895f42ed3d9463b82b1beef294096a3b",
+    "pdfnora/_result_validation.py": "19e7daff4d40c18a6b48bc2e101c8a6ad85b7e9d6499ad68a3041ad1c690323d"
   },
   "test_source": "tests/test_real_worker_result_validation.py",
   "test_source_sha256": "d8b486834a6f6f7b449d9b148a30d101fc978fe70284b152628b738a63cfafa8",
   "reference": "web-real-worker-result-reference.json",
-  "reference_sha256": "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab",
+  "reference_sha256": "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b",
   "junit_files": [
     "web-real-worker-validation-before.xml",
     "web-real-worker-validation-after.xml",
@@ -53,8 +53,8 @@
   "invalid_utf8_normalized": true,
   "surrogate_text_rejected": true,
   "prior_runtime_source_sha256_before_shared_deadline": {
-    "sailing_pdf/_isolated.py": "27feea725ec673f4d56eb194c327416f14633667268d1635a6c250e0d9716f09",
-    "sailing_pdf/_result_validation.py": "c0e368aac6f28b219872ecf69d2587c58ac4ff05b1edf0d5fcad57117b797697"
+    "pdfnora/_isolated.py": "27feea725ec673f4d56eb194c327416f14633667268d1635a6c250e0d9716f09",
+    "pdfnora/_result_validation.py": "c0e368aac6f28b219872ecf69d2587c58ac4ff05b1edf0d5fcad57117b797697"
   },
   "followup": "web-real-validation-isolated-publication.json",
   "followup_dpi_consistency_checked": true,

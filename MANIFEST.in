@@ -1,7 +1,7 @@
 include README.md README.en.md README.zh-CN.md README.ja.md CHANGELOG.md
 include LICENSE NOTICE THIRD_PARTY_NOTICES.md
-include sailing_pdf/_native.c
-recursive-include sailing_pdf/tessdata *.traineddata LICENSE NOTICE
+include pdfnora/_native.c
+recursive-include pdfnora/tessdata *.traineddata LICENSE NOTICE
 recursive-include tests *.py
 recursive-include tools *.py
 recursive-include benchmarks *.py

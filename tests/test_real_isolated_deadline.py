@@ -8,8 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _isolated
+import pdfnora
+from pdfnora import _isolated
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def reference():
     path = ROOT / "docs/web-real-worker-result-reference.json"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
-        "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
+        "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b"
     )
     return json.loads(path.read_text(encoding="utf-8"))["result"]
 
@@ -55,7 +55,7 @@ def test_source_preparation_is_deducted_from_worker_timeout(monkeypatch, real_in
 
     monkeypatch.setattr(_isolated, "read_source", prepared)
     monkeypatch.setattr(_isolated, "run_bounded", worker)
-    result = sailing_pdf.extract_isolated(real_input, settings=sailing_pdf.Settings(isolation_timeout=10))
+    result = pdfnora.extract_isolated(real_input, settings=pdfnora.Settings(isolation_timeout=10))
     assert observed == [6.0]
     assert json.loads(result.to_json()) == reference
 
@@ -79,7 +79,7 @@ def test_expired_stream_stops_after_current_read_and_never_starts_worker(monkeyp
 
     monkeypatch.setattr(_isolated, "run_bounded", forbidden)
     with pytest.raises(TimeoutError, match="^isolation_timeout$"):
-        sailing_pdf.extract_isolated(source, settings=sailing_pdf.Settings(isolation_timeout=10))
+        pdfnora.extract_isolated(source, settings=pdfnora.Settings(isolation_timeout=10))
     assert source.calls == 1
     assert not source.closed
 
@@ -113,5 +113,5 @@ def test_expired_parent_stage_does_not_publish(monkeypatch, tmp_path, real_input
     monkeypatch.setattr(_isolated, "run_bounded", worker)
     output = tmp_path / "result"
     with pytest.raises(TimeoutError, match="^isolation_timeout$"):
-        sailing_pdf.extract_isolated(real_input, output, settings=sailing_pdf.Settings(isolation_timeout=10))
+        pdfnora.extract_isolated(real_input, output, settings=pdfnora.Settings(isolation_timeout=10))
     assert not output.exists()

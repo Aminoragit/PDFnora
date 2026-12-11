@@ -21,8 +21,8 @@ def digest(path):
 
 def main():
     from PIL import Image
-    import sailing_pdf
-    from sailing_pdf import _ocr, _ocr_runtime
+    import pdfnora
+    from pdfnora import _ocr, _ocr_runtime
 
     assert sys.platform.startswith("linux")
     output = Path(sys.argv[1])
@@ -40,7 +40,7 @@ def main():
 
     def recognize(command, payload, **kwargs):
         nonlocal total_frames
-        assert command[:2] == [sys.executable, str(ROOT / "sailing_pdf/_tesseract.py")]
+        assert command[:2] == [sys.executable, str(ROOT / "pdfnora/_tesseract.py")]
         geometry, hashes = [], []
         with Image.open(io.BytesIO(payload)) as image:
             for i in range(image.n_frames):
@@ -59,7 +59,7 @@ def main():
 
     _ocr.run_bounded = recognize
     started = time.perf_counter()
-    with sailing_pdf.open(source, settings=sailing_pdf.Settings(
+    with pdfnora.open(source, settings=pdfnora.Settings(
         ocr="force", ocr_languages="kor+eng", ocr_timeout=10,
     )) as document:
         page = document[6]
@@ -72,7 +72,7 @@ def main():
     check = first is not None and first.content == expected
     assert calls and all(row["code"] == 0 for row in calls) and not _ocr_runtime._native_unavailable
     evidence = dict(method=__doc__, source=source.name, source_sha256=digest(source), page=7,
-                    python=sys.version, platform=sys.platform, engine=sailing_pdf.engine_info(),
+                    python=sys.version, platform=sys.platform, engine=pdfnora.engine_info(),
                     runtime="native tesserocr", cpu_affinity_count=1,
                     models={name: digest(_ocr_runtime.TESSDATA / (name + ".traineddata")) for name in ["eng", "kor"]},
                     seconds=time.perf_counter() - started, calls=calls, actual_ocr_calls=len(calls),
@@ -81,7 +81,7 @@ def main():
                     other_sampling_occurrences=result.text.count("(Random Sampling)"),
                     whole_page_accuracy_proven=False, runtime_source_sha256={
                         str(p.relative_to(ROOT)).replace("\\", "/"): digest(p)
-                        for p in (ROOT / "sailing_pdf").glob("*") if p.suffix in (".py", ".c")},
+                        for p in (ROOT / "pdfnora").glob("*") if p.suffix in (".py", ".c")},
                     probe_source_sha256=digest(Path(__file__)))
     output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(first_phrase_correct=check, actual_ocr_calls=len(calls),

@@ -7,31 +7,23 @@
   "released_inputs": {
     "assets": [
       {
-        "browser_download_url": "https://github.com/sailingstone-io/sailing_pdf/releases/download/v0.3.4/sailing-engine-linux-arm64.tar.gz",
-        "digest": "sha256:390bc8619b64645c77df0d6b9e4271425a66dadcc6bfa7bb11e072f358631f5d",
-        "name": "sailing-engine-linux-arm64.tar.gz"
+        "digest": "sha256:390bc8619b64645c77df0d6b9e4271425a66dadcc6bfa7bb11e072f358631f5d"
       },
       {
-        "browser_download_url": "https://github.com/sailingstone-io/sailing_pdf/releases/download/v0.3.4/sailing-engine-linux-x64.tar.gz",
-        "digest": "sha256:1bf2d9229be5ed5fd63d6064d92554eae8a9f79139bd86e307aacf88aff424dd",
-        "name": "sailing-engine-linux-x64.tar.gz"
+        "digest": "sha256:1bf2d9229be5ed5fd63d6064d92554eae8a9f79139bd86e307aacf88aff424dd"
       },
       {
-        "browser_download_url": "https://github.com/sailingstone-io/sailing_pdf/releases/download/v0.3.4/sailing_pdf-0.3.4-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
-        "digest": "sha256:a714e122b0fb332d285db57a9e7aca67ea56c6d93375c10f07ab3f19273129c5",
-        "name": "sailing_pdf-0.3.4-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+        "digest": "sha256:a714e122b0fb332d285db57a9e7aca67ea56c6d93375c10f07ab3f19273129c5"
       },
       {
-        "browser_download_url": "https://github.com/sailingstone-io/sailing_pdf/releases/download/v0.3.4/sailing_pdf-0.3.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-        "digest": "sha256:95831a5eade567d90a13867771d87158915b84d849926d6bca0d586c2005148f",
-        "name": "sailing_pdf-0.3.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+        "digest": "sha256:95831a5eade567d90a13867771d87158915b84d849926d6bca0d586c2005148f"
       }
     ],
-    "html_url": "https://github.com/sailingstone-io/sailing_pdf/releases/tag/v0.3.4",
+    "archive_report": "https://github.com/Aminoragit/PDFnora/blob/e58c4ffdd4f0925ea8048ed9a8e4a4da3d178748/docs/linux-bundled-wheel-validation-2026-11-12.json",
     "tag_name": "v0.3.4"
   },
   "engine_key_file_sha256": {
-    "pdfium/sailing-text-extraction.patch": "223bca7c50d996fb59236120065ca2ab4d16d7285e262ff32a6982d5405a7500",
+    "pdfium/pdfnora-text-extraction.patch": "223bca7c50d996fb59236120065ca2ab4d16d7285e262ff32a6982d5405a7500",
     ".github/scripts/package-engine.sh": "c369ea2eb2536c6cc6347b6b1205b8bf731873cfe0f0e6cb77234c63a1c4d018"
   },
   "line_endings": "git archive on this Windows host applies CRLF to Python/C/setup source; built bytes equal that archive, and LF-normalized bytes equal the pinned Git revision",
@@ -73,7 +65,7 @@
   },
   "builds": {
     "x86_64": {
-      "wheel": "sailing_pdf-0.5.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "wheel": "pdfnora-0.5.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
       "wheel_sha256": "16fa08704db6bd07aabcc676399c7d1acfe8f93003864c37f23b8b34101894cc",
       "requirements": [
         "Pillow>=10.0",
@@ -90,19 +82,19 @@
         "patch": 0,
         "n_commits": 0,
         "hash": null,
-        "origin": "sailing",
+        "origin": "pdfnora",
         "flags": [
-          "sailing-text-extraction"
+          "pdfnora-text-extraction"
         ],
-        "sailing_platform": "linux_x64"
+        "pdfnora_platform": "linux_x64"
       },
       "native_source_sha256": "9acbd8aee3ff9afb4d4f58ad1de11254847d89cb231f908b65f2ead614c1a68f",
       "setup_sha256": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152",
       "compiler": "gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)",
       "build_python": "3.10.22 (main, Nov  6 2026, 20:59:12) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
       "binary_sha256": {
-        "sailing_pdf/_native.abi3.so": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
-        "sailing_pdf/_pdfium/_raw/libsailing_pdfium.so": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d"
+        "pdfnora/_native.abi3.so": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
+        "pdfnora/_pdfium/_raw/libpdfnora_pdfium.so": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d"
       },
       "native_source_git_sha256": "ce0dbbd455cff5c7a0477aa7ce381a17732c5f6442eb62fb38a19aa3104472f7",
       "setup_git_sha256": "fac806cd54686c4e3374634905bcd6955419880855c3c6b9d5389cb84e828aaf",
@@ -117,7 +109,7 @@
       ]
     },
     "aarch64": {
-      "wheel": "sailing_pdf-0.5.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "wheel": "pdfnora-0.5.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
       "wheel_sha256": "32c20cd079fc1b1e8cea6ee39ea41adaed34f7a2841a5741545dc65e465a0db5",
       "requirements": [
         "Pillow>=10.0",
@@ -134,19 +126,19 @@
         "patch": 0,
         "n_commits": 0,
         "hash": null,
-        "origin": "sailing",
+        "origin": "pdfnora",
         "flags": [
-          "sailing-text-extraction"
+          "pdfnora-text-extraction"
         ],
-        "sailing_platform": "linux_arm64"
+        "pdfnora_platform": "linux_arm64"
       },
       "native_source_sha256": "9acbd8aee3ff9afb4d4f58ad1de11254847d89cb231f908b65f2ead614c1a68f",
       "setup_sha256": "6da40f4436306df75777cddcbeb76244739b3977ccbca6462ef88afc81356152",
       "compiler": "gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)",
       "build_python": "3.10.22 (main, Nov  6 2026, 20:58:51) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
       "binary_sha256": {
-        "sailing_pdf/_native.abi3.so": "8480b20cc38d246f903063237d5d686f41901bcdac4f33da1d6664e7b5905928",
-        "sailing_pdf/_pdfium/_raw/libsailing_pdfium.so": "a3695c2a986ea6bc087839eda8de0b5c1937b4968f6b6e295b358de0b20e039c"
+        "pdfnora/_native.abi3.so": "8480b20cc38d246f903063237d5d686f41901bcdac4f33da1d6664e7b5905928",
+        "pdfnora/_pdfium/_raw/libpdfnora_pdfium.so": "a3695c2a986ea6bc087839eda8de0b5c1937b4968f6b6e295b358de0b20e039c"
       },
       "native_source_git_sha256": "ce0dbbd455cff5c7a0477aa7ce381a17732c5f6442eb62fb38a19aa3104472f7",
       "setup_git_sha256": "fac806cd54686c4e3374634905bcd6955419880855c3c6b9d5389cb84e828aaf",
@@ -162,64 +154,64 @@
     }
   },
   "source_modules_sha256": {
-    "sailing_pdf/document.py": "eac46cb55e38b604d0638142157a374f76863fab1b793b68f296cf40609f2a7c",
-    "sailing_pdf/extraction.py": "ed197e952320ebad7dea04b6145b9e832cf23002859513e3f45dc62d61c12813",
-    "sailing_pdf/paper_columnfix.py": "a18b1be7d38fe4a2fef2746b89c8c136ced99078dec902dd54231c62fef5d43d",
-    "sailing_pdf/tables.py": "5af9649a7a20c4da9dd7dd4bfca124f6ab316b2e818e8735cf60587f78e25278",
-    "sailing_pdf/_asset_budget.py": "f12f5d9bbe82df1ac3dbc094b71d7df247e7963f8058cac9c93d8d0700d75da7",
-    "sailing_pdf/_engine.py": "ec9d9e8574c60928d472019e8ec1ee29098068336d04de9d3d3f05599e23bd8e",
-    "sailing_pdf/_form_diagnostics.py": "85290b7232e0f23b1574a68480e7fbcb113a3eb350fec285ae3ae06649c92bb0",
-    "sailing_pdf/_horizontal_tables.py": "2a0e0abb7c54d8eef5c004a63d323d5d833929ecaa59f4c16b56150afdcd5b43",
-    "sailing_pdf/_human_order.py": "307e3f137855ed67d4306294608a213eeffed4fcce2c96bebfdfc35cfd80ec21",
-    "sailing_pdf/_image_orientation.py": "89ca31d7e04e839c523c64de29c0370f9cac17d77d6240d21a300046443a4ef0",
-    "sailing_pdf/_isolated.py": "5e95e193385cbbdff916e34ff0d4721b2819e5b523a5bfffae2640ae9bd930d3",
-    "sailing_pdf/_lock.py": "dfb211ae230c03af194bb9cfff634e5c17139b9ecaddc3549a3998a7dc258f68",
-    "sailing_pdf/_native_cjk_vertical.py": "0a9049d39aed3502002ab50c1b14fa82b410077fe60ca7ca4aa247a0e9d542db",
-    "sailing_pdf/_native_code.py": "1e8d5928d88b929ac8265722f4c54ffc8d079a48102b881ef61a135983cbd95b",
-    "sailing_pdf/_native_curved_lines.py": "aff36ca46c79017b0a78e614a506e5b554536e1d91a33d4623938c36022bd6e6",
-    "sailing_pdf/_native_forms.py": "2b176e636db62871e1b2359f4e949d7cb19229ede7e2cc68e50cb91ad9a0c81c",
-    "sailing_pdf/_native_geometry.py": "44a02af0928c367ceb5a81e58ff8bc74bc827143c63958cb97535e73996f02c2",
-    "sailing_pdf/_native_grid_words.py": "ed49d4489507f66f90babb631161db2b46a0fc1b6bb508a2b730479939fbd73c",
-    "sailing_pdf/_native_hyphens.py": "84c495b58650d7e3000baae1a8ba80f8f5bd4568dbbb43f019167949464cbac0",
-    "sailing_pdf/_native_inline_scripts.py": "fc74eb61bd6bd721533e0a4c231b51d07370fd634378d2f65fceb37a5c9a6aab",
-    "sailing_pdf/_native_mapping.py": "8677e6c7c59803729ff72af754ac336de2604fdeea108a29b23cf49954b4369c",
-    "sailing_pdf/_native_math_encoding.py": "b720f699c9a369cd2ebb885e870f17192022aa0e1b79fea44a31785d769163f4",
-    "sailing_pdf/_native_math_overlays.py": "b547488049594eb97f27ed063276b41bf834600a6d8869dc6df8d002d4021e7b",
-    "sailing_pdf/_native_math_shapes.py": "7e55476c58c13fb5c578dbb9d3fef0a05f2e060f870691f18e1c4bbb7a7dcf53",
-    "sailing_pdf/_native_math_structure.py": "5354a42d7a7d953348329080678c21251bc08e43858d1c60186e7390e24ccf7f",
-    "sailing_pdf/_native_overprints.py": "a91d1fb6094835ed7f50157e2c95ed7d98366ea5e3aca5e417e2430e1569cf10",
-    "sailing_pdf/_native_panels.py": "bbe59cbe9233ca5b4e069fadf343271caa699f8757d092ee2c5504da969a2e13",
-    "sailing_pdf/_native_panel_zones.py": "b25be00ca33d78b21604906843e1e8363b6e744dc839c7952cb6465be047d495",
-    "sailing_pdf/_native_paragraphs.py": "aa0494e971b1c057d41c732af106f9dd83a59c453d3bca127b28532dbf7be417",
-    "sailing_pdf/_native_plot_panels.py": "1b9a2cee5219709812813cf58288ca9e0c8188fa879a42a2c0ebaa5e4d697b77",
-    "sailing_pdf/_native_regions.py": "0430b05acf58b076f234108cf4dff9c925bbbfd28ead193c79c440b4823e7145",
-    "sailing_pdf/_native_ruby.py": "c175b0ecdb49840e025d74c2d1d1adcfede6629b335bb9c6d30e08b2e82ed0bf",
-    "sailing_pdf/_native_script_markers.py": "b64dd8e69190898ce4415fb6825c7e8a24ff769037ac0548c4ee2a9d8e151abc",
-    "sailing_pdf/_native_table_sides.py": "d74cd5bbcc87aeed9fd7cae4eb105b2d45a888686f6ab5a6af16b736deca7f50",
-    "sailing_pdf/_native_text_clusters.py": "27e7280dacd01ca6704607fa11f7c8335ef91b648fc7afaf89d6d5a7c39ccab1",
-    "sailing_pdf/_native_visibility.py": "0a8d648105f095ed08de8d6e57a60af69570abe293ddd96b4ada6f90c2e7ead7",
-    "sailing_pdf/_ocr.py": "43f7a239b412e68ca1b897e235b95598ee642890084a0c52c2eb2af39ce2091f",
-    "sailing_pdf/_ocr_axes.py": "12e04f38389fed84feefe255b6aa56521c2205d59428caeea5f83d68f8d0f0b5",
-    "sailing_pdf/_ocr_color_text.py": "a08665d2c6021e1cb6f85fa644ac2e79e13f0933288a9fb979bc01925ebfef8e",
-    "sailing_pdf/_ocr_frames.py": "12c1ea849f2fe401406142c360cb6e8b2e9eb92cd7331879d3ab4492f7dbad8c",
-    "sailing_pdf/_ocr_geometry.py": "b7de1af37631d582a1cca85f49d18f5c1cb97f1485a5a5dcb34d79a3e96f8b3a",
-    "sailing_pdf/_ocr_light_text.py": "b50866f829d2c5d0deca6b638d05fc70e5bf3a982d812fad55159de4d602e99b",
-    "sailing_pdf/_ocr_noise.py": "3dca87f0c1da495a5870e68662f74a6d7b01db22cbdad93d691109b63151b0f9",
-    "sailing_pdf/_ocr_objects.py": "15ffc8344e96f8cab68614021078f3e26e90419604f7857ffdf14c6f94676d04",
-    "sailing_pdf/_ocr_paragraphs.py": "685f15828228cec1b53c66206e89291db8467475b1e0fe37eda830d509aaab9b",
-    "sailing_pdf/_ocr_refine.py": "259ec00fc547a36f104134aaf31e8c7853af4ff3051504f133fdfa3a11fc77bc",
-    "sailing_pdf/_ocr_regions.py": "6b00e14c6c67b5303da49b57bdadcc386ffd77162389a2d6d05382a719f429c9",
-    "sailing_pdf/_ocr_runtime.py": "60282f0e56accc157bae647c59a2909be822ec32dc9d57026a7357b03e5fe927",
-    "sailing_pdf/_ocr_tables.py": "26336039366f4d14dc82006e6951373b62ca506254bed790589badfd80c3e3bc",
-    "sailing_pdf/_process.py": "6673dff980b4170065ff7f25e1e54a445a21c1f60271bd3abb3af5c55a43c5b3",
-    "sailing_pdf/_reading_order.py": "8f9e39bb096f00bda94d023b7e1d1613ad3c0940a14d2fc3dd1cf88a650edd6a",
-    "sailing_pdf/_result_validation.py": "6a5be78f0a3f51535375bc3005f7d579b99ba4c9502d0ce8b5f95e9b856e02c8",
-    "sailing_pdf/_table_backgrounds.py": "8f97f94ee2a530f6f5404f503130be82005d16ce41b8e2ba428e0103ab46edde",
-    "sailing_pdf/_tesseract.py": "1cf82b27af7791f45908d98c57193d9412c2576fa63aab0c9881b105f31483fd",
-    "sailing_pdf/_vertical_rule_tables.py": "1be72628e6f63c7daeff20fc9be66c8d14b708b92af8c0b890f612cd16c85938",
-    "sailing_pdf/_worker.py": "74be0cb97da66601f0b0490dd95d5b4e4841ff9c9e3f8800e25467a9ecc03dee",
-    "sailing_pdf/__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
-    "sailing_pdf/__main__.py": "11d08ce18e47608be030974eefac3db356c57d6c6bccd75a659c57fc49c049cf"
+    "pdfnora/document.py": "eac46cb55e38b604d0638142157a374f76863fab1b793b68f296cf40609f2a7c",
+    "pdfnora/extraction.py": "ed197e952320ebad7dea04b6145b9e832cf23002859513e3f45dc62d61c12813",
+    "pdfnora/paper_columnfix.py": "a18b1be7d38fe4a2fef2746b89c8c136ced99078dec902dd54231c62fef5d43d",
+    "pdfnora/tables.py": "5af9649a7a20c4da9dd7dd4bfca124f6ab316b2e818e8735cf60587f78e25278",
+    "pdfnora/_asset_budget.py": "f12f5d9bbe82df1ac3dbc094b71d7df247e7963f8058cac9c93d8d0700d75da7",
+    "pdfnora/_engine.py": "ec9d9e8574c60928d472019e8ec1ee29098068336d04de9d3d3f05599e23bd8e",
+    "pdfnora/_form_diagnostics.py": "85290b7232e0f23b1574a68480e7fbcb113a3eb350fec285ae3ae06649c92bb0",
+    "pdfnora/_horizontal_tables.py": "2a0e0abb7c54d8eef5c004a63d323d5d833929ecaa59f4c16b56150afdcd5b43",
+    "pdfnora/_human_order.py": "307e3f137855ed67d4306294608a213eeffed4fcce2c96bebfdfc35cfd80ec21",
+    "pdfnora/_image_orientation.py": "89ca31d7e04e839c523c64de29c0370f9cac17d77d6240d21a300046443a4ef0",
+    "pdfnora/_isolated.py": "5e95e193385cbbdff916e34ff0d4721b2819e5b523a5bfffae2640ae9bd930d3",
+    "pdfnora/_lock.py": "dfb211ae230c03af194bb9cfff634e5c17139b9ecaddc3549a3998a7dc258f68",
+    "pdfnora/_native_cjk_vertical.py": "0a9049d39aed3502002ab50c1b14fa82b410077fe60ca7ca4aa247a0e9d542db",
+    "pdfnora/_native_code.py": "1e8d5928d88b929ac8265722f4c54ffc8d079a48102b881ef61a135983cbd95b",
+    "pdfnora/_native_curved_lines.py": "aff36ca46c79017b0a78e614a506e5b554536e1d91a33d4623938c36022bd6e6",
+    "pdfnora/_native_forms.py": "2b176e636db62871e1b2359f4e949d7cb19229ede7e2cc68e50cb91ad9a0c81c",
+    "pdfnora/_native_geometry.py": "44a02af0928c367ceb5a81e58ff8bc74bc827143c63958cb97535e73996f02c2",
+    "pdfnora/_native_grid_words.py": "ed49d4489507f66f90babb631161db2b46a0fc1b6bb508a2b730479939fbd73c",
+    "pdfnora/_native_hyphens.py": "84c495b58650d7e3000baae1a8ba80f8f5bd4568dbbb43f019167949464cbac0",
+    "pdfnora/_native_inline_scripts.py": "fc74eb61bd6bd721533e0a4c231b51d07370fd634378d2f65fceb37a5c9a6aab",
+    "pdfnora/_native_mapping.py": "8677e6c7c59803729ff72af754ac336de2604fdeea108a29b23cf49954b4369c",
+    "pdfnora/_native_math_encoding.py": "b720f699c9a369cd2ebb885e870f17192022aa0e1b79fea44a31785d769163f4",
+    "pdfnora/_native_math_overlays.py": "b547488049594eb97f27ed063276b41bf834600a6d8869dc6df8d002d4021e7b",
+    "pdfnora/_native_math_shapes.py": "7e55476c58c13fb5c578dbb9d3fef0a05f2e060f870691f18e1c4bbb7a7dcf53",
+    "pdfnora/_native_math_structure.py": "5354a42d7a7d953348329080678c21251bc08e43858d1c60186e7390e24ccf7f",
+    "pdfnora/_native_overprints.py": "a91d1fb6094835ed7f50157e2c95ed7d98366ea5e3aca5e417e2430e1569cf10",
+    "pdfnora/_native_panels.py": "bbe59cbe9233ca5b4e069fadf343271caa699f8757d092ee2c5504da969a2e13",
+    "pdfnora/_native_panel_zones.py": "b25be00ca33d78b21604906843e1e8363b6e744dc839c7952cb6465be047d495",
+    "pdfnora/_native_paragraphs.py": "aa0494e971b1c057d41c732af106f9dd83a59c453d3bca127b28532dbf7be417",
+    "pdfnora/_native_plot_panels.py": "1b9a2cee5219709812813cf58288ca9e0c8188fa879a42a2c0ebaa5e4d697b77",
+    "pdfnora/_native_regions.py": "0430b05acf58b076f234108cf4dff9c925bbbfd28ead193c79c440b4823e7145",
+    "pdfnora/_native_ruby.py": "c175b0ecdb49840e025d74c2d1d1adcfede6629b335bb9c6d30e08b2e82ed0bf",
+    "pdfnora/_native_script_markers.py": "b64dd8e69190898ce4415fb6825c7e8a24ff769037ac0548c4ee2a9d8e151abc",
+    "pdfnora/_native_table_sides.py": "d74cd5bbcc87aeed9fd7cae4eb105b2d45a888686f6ab5a6af16b736deca7f50",
+    "pdfnora/_native_text_clusters.py": "27e7280dacd01ca6704607fa11f7c8335ef91b648fc7afaf89d6d5a7c39ccab1",
+    "pdfnora/_native_visibility.py": "0a8d648105f095ed08de8d6e57a60af69570abe293ddd96b4ada6f90c2e7ead7",
+    "pdfnora/_ocr.py": "43f7a239b412e68ca1b897e235b95598ee642890084a0c52c2eb2af39ce2091f",
+    "pdfnora/_ocr_axes.py": "12e04f38389fed84feefe255b6aa56521c2205d59428caeea5f83d68f8d0f0b5",
+    "pdfnora/_ocr_color_text.py": "a08665d2c6021e1cb6f85fa644ac2e79e13f0933288a9fb979bc01925ebfef8e",
+    "pdfnora/_ocr_frames.py": "12c1ea849f2fe401406142c360cb6e8b2e9eb92cd7331879d3ab4492f7dbad8c",
+    "pdfnora/_ocr_geometry.py": "b7de1af37631d582a1cca85f49d18f5c1cb97f1485a5a5dcb34d79a3e96f8b3a",
+    "pdfnora/_ocr_light_text.py": "b50866f829d2c5d0deca6b638d05fc70e5bf3a982d812fad55159de4d602e99b",
+    "pdfnora/_ocr_noise.py": "3dca87f0c1da495a5870e68662f74a6d7b01db22cbdad93d691109b63151b0f9",
+    "pdfnora/_ocr_objects.py": "15ffc8344e96f8cab68614021078f3e26e90419604f7857ffdf14c6f94676d04",
+    "pdfnora/_ocr_paragraphs.py": "685f15828228cec1b53c66206e89291db8467475b1e0fe37eda830d509aaab9b",
+    "pdfnora/_ocr_refine.py": "259ec00fc547a36f104134aaf31e8c7853af4ff3051504f133fdfa3a11fc77bc",
+    "pdfnora/_ocr_regions.py": "6b00e14c6c67b5303da49b57bdadcc386ffd77162389a2d6d05382a719f429c9",
+    "pdfnora/_ocr_runtime.py": "60282f0e56accc157bae647c59a2909be822ec32dc9d57026a7357b03e5fe927",
+    "pdfnora/_ocr_tables.py": "26336039366f4d14dc82006e6951373b62ca506254bed790589badfd80c3e3bc",
+    "pdfnora/_process.py": "6673dff980b4170065ff7f25e1e54a445a21c1f60271bd3abb3af5c55a43c5b3",
+    "pdfnora/_reading_order.py": "8f9e39bb096f00bda94d023b7e1d1613ad3c0940a14d2fc3dd1cf88a650edd6a",
+    "pdfnora/_result_validation.py": "6a5be78f0a3f51535375bc3005f7d579b99ba4c9502d0ce8b5f95e9b856e02c8",
+    "pdfnora/_table_backgrounds.py": "8f97f94ee2a530f6f5404f503130be82005d16ce41b8e2ba428e0103ab46edde",
+    "pdfnora/_tesseract.py": "1cf82b27af7791f45908d98c57193d9412c2576fa63aab0c9881b105f31483fd",
+    "pdfnora/_vertical_rule_tables.py": "1be72628e6f63c7daeff20fc9be66c8d14b708b92af8c0b890f612cd16c85938",
+    "pdfnora/_worker.py": "74be0cb97da66601f0b0490dd95d5b4e4841ff9c9e3f8800e25467a9ecc03dee",
+    "pdfnora/__init__.py": "19adda76fe8c094d44e0b69e46ba3debeaeb87b17ec026febdf706610d83ce39",
+    "pdfnora/__main__.py": "11d08ce18e47608be030974eefac3db356c57d6c6bccd75a659c57fc49c049cf"
   },
   "build_image_digests": {
     "x86_64": "sha256:9555ba6c479fa69a2aa80ad1dc57154a60d562b19df159361d9379a02beb1e36",
@@ -257,12 +249,12 @@
       "architecture": "aarch64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-clean/lib/python3.12/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-clean/lib/python3.12/site-packages/pdfnora/__init__.py",
       "engine_sha256": "a3695c2a986ea6bc087839eda8de0b5c1937b4968f6b6e295b358de0b20e039c",
       "native_core_sha256": "8480b20cc38d246f903063237d5d686f41901bcdac4f33da1d6664e7b5905928",
       "dependencies": {
@@ -320,12 +312,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-clean/lib/python3.11/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-clean/lib/python3.11/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -383,12 +375,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-310/lib/python3.10/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-310/lib/python3.10/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -415,12 +407,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-311/lib/python3.11/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-311/lib/python3.11/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -447,12 +439,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-312/lib/python3.12/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-312/lib/python3.12/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -479,12 +471,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-313/lib/python3.13/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-313/lib/python3.13/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -511,12 +503,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-314/lib/python3.14/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-314/lib/python3.14/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {
@@ -543,12 +535,12 @@
       "architecture": "x86_64",
       "engine": {
         "version": "0.5.0",
-        "engine": "sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing",
+        "engine": "pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora",
         "bundled_engine": true,
         "native_core": true,
         "text_only_parsing": true
       },
-      "package": "/tmp/sailing-315/lib/python3.15/site-packages/sailing_pdf/__init__.py",
+      "package": "/tmp/pdfnora-315/lib/python3.15/site-packages/pdfnora/__init__.py",
       "engine_sha256": "ff5488053700b28f1611070c82a33678cf92e16b38cadaa0307040913f31b42d",
       "native_core_sha256": "3bab41b424b482a937478d78cf7fd26b665192e74dae0874fe84fab9f787a1b2",
       "dependencies": {

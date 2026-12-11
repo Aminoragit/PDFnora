@@ -4,7 +4,7 @@
   "input_sha256": "6b73ff0186bbc19b8896eff545d4102216987bb34af62794fa0844b611031727",
   "page": 1,
   "selected_native_image_indices": [9, 14],
-  "runtime_sha256": {"sailing_pdf/extraction.py": "fc3e4c73fed53a4bc7150fb34ff4e56de03f3f2a5a945278589eee5976cfeed2"},
+  "runtime_sha256": {"pdfnora/extraction.py": "fc3e4c73fed53a4bc7150fb34ff4e56de03f3f2a5a945278589eee5976cfeed2"},
   "pytest_execution_counts": {
     "web-real-jpeg-color-initial.xml": 2,
     "web-real-jpeg-color-guards.xml": 2,

@@ -16,11 +16,11 @@
     ]
   },
   "runtime_sha256": {
-    "sailing_pdf/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66",
-    "sailing_pdf/_native_mapping.py": "9e5bdf09b96401606a56e8dfd33d86f1a0f94d51b4248d37186e4b50dc1b8a38",
-    "sailing_pdf/_ocr_refine.py": "5899c7222634f6b589e7b31db17b6cb4adabb8782dee21872f896da73794cc53",
-    "sailing_pdf/_ocr_regions.py": "1849948bc08a598f7f2d88c3cc855d07d8920184565e8d30e324c6a4f17760fe",
-    "sailing_pdf/_ocr_axes.py": "49b60e9c6a58c6fa5376e5c9fa7e27e7af40ffaa6afdd4138a13f268168aac0c"
+    "pdfnora/_ocr_frames.py": "b53dcbbe44642cf2221d8343ca488c52bbe6b3a8dfefa4b86a97f48ab7cf7d66",
+    "pdfnora/_native_mapping.py": "9e5bdf09b96401606a56e8dfd33d86f1a0f94d51b4248d37186e4b50dc1b8a38",
+    "pdfnora/_ocr_refine.py": "5899c7222634f6b589e7b31db17b6cb4adabb8782dee21872f896da73794cc53",
+    "pdfnora/_ocr_regions.py": "1849948bc08a598f7f2d88c3cc855d07d8920184565e8d30e324c6a4f17760fe",
+    "pdfnora/_ocr_axes.py": "49b60e9c6a58c6fa5376e5c9fa7e27e7af40ffaa6afdd4138a13f268168aac0c"
   },
   "test_sha256": {
     "tests/test_real_mapping_early_release.py": "166a3324cbb0e826b0137ffe4e2b5cd37ef30b85d89cbd1e623a16564c5ecfb4",

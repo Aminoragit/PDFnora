@@ -12,8 +12,8 @@ from PIL import Image, ImageChops, ImageStat
 from pypdf import PdfReader
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from test_web_real import real_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ def test_original_jpeg_mask_matches_independent_alpha(tmp_path, monkeypatch, ima
     references = json.loads((ROOT / "docs/web-real-jpeg-mask-reference.json").read_text())
     reference = next(r for r in references if r["source"] == "cern-poster" and r["key"] == key)
     assert hashlib.sha256(expected_alpha).hexdigest() == reference["mask_sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, document.settings)
         try:
@@ -66,8 +66,8 @@ def test_original_jpeg_mask_matches_independent_alpha(tmp_path, monkeypatch, ima
 
 
 def test_oversized_real_jpeg_rejects_before_decode_and_stream_copy(tmp_path, monkeypatch):
-    with sailing_pdf.open(
-        real_pdf("cern-poster"), settings=sailing_pdf.Settings(ocr="off", max_image_pixels=100)
+    with pdfnora.open(
+        real_pdf("cern-poster"), settings=pdfnora.Settings(ocr="off", max_image_pixels=100)
     ) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, document.settings)
@@ -90,8 +90,8 @@ def test_oversized_real_jpeg_rejects_before_decode_and_stream_copy(tmp_path, mon
 
 
 def test_original_opaque_jpeg_remains_byte_exact(tmp_path, monkeypatch):
-    with sailing_pdf.open(
-        real_pdf("cern-poster"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("cern-poster"), settings=pdfnora.Settings(ocr="off")
     ) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, document.settings)
@@ -118,8 +118,8 @@ def test_original_opaque_jpeg_remains_byte_exact(tmp_path, monkeypatch):
 
 
 def test_total_pixel_limit_rejects_real_jpeg_before_decode(tmp_path, monkeypatch):
-    settings = sailing_pdf.Settings(ocr="off", max_total_pixels=1)
-    with sailing_pdf.open(real_pdf("cern-poster"), settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off", max_total_pixels=1)
+    with pdfnora.open(real_pdf("cern-poster"), settings=settings) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, settings)
         try:

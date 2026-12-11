@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Measure how PDFium regeneration affects existing page content.
 
-Run with the installed sailing_pdf and pypdf, for example:
+Run with the installed pdfnora and pypdf, for example:
     python -m tools.probe_regeneration --pages 3 examples/report.pdf
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf._cmap import get_encoding
 from pypdf.generic import ContentStream, DecodedStreamObject, DictionaryObject, NameObject
 
-from sailing_pdf._engine import ENGINE_VERSION, pdfium, pdfium_raw as raw
+from pdfnora._engine import ENGINE_VERSION, pdfium, pdfium_raw as raw
 
 
 OPERATORS = b"TJ Tj Tc Tw Tz Ts TL BDC BMC sh BI gs Do W".split()
@@ -211,7 +211,7 @@ def extra_probes(cid_source):
                 print(json.dumps({"drawn_copies": 2, "search_hits": hits,
                                   "extracted_characters": text.count_chars()}))
 
-    marker = b"/SailingOrphanProbe BX EX"
+    marker = b"/PdfnoraOrphanProbe BX EX"
     writer = PdfWriter()
     writer.add_blank_page(200, 200)
     doomed = writer.add_blank_page(200, 200)

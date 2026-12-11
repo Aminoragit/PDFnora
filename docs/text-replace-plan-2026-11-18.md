@@ -45,7 +45,7 @@
 | macOS x64 | macOS 15 Intel GitHub 러너에서 dylib와 x64 휠 빌드 후 설치 | 편집 함수 9개 확인, 5건 통과 |
 
 대표 테스트는 총 24건이 통과했다. macOS는 검증용 워크플로에서 휠의 대상 아키텍처를
-명시했다. Windows 실행 검증은 Wine 환경에서 수행했다. [macOS 빌드 및 테스트 로그](https://github.com/sailingstone-io/sailing_pdf/actions/runs/44245353599)
+명시했다. Windows 실행 검증은 Wine 환경에서 수행했다. macOS 빌드 및 테스트 로그 (workflow run 44245353599, original repository)
 
 ---
 
@@ -59,7 +59,7 @@
 - **이렇게 하는 이유 (확인)**: PDFium의 `FPDFPage_GenerateContent`로 기존 객체를 고친 쪽을 다시
   쓰게 하면, 한글 공공문서에서 굵은 글자가 번져 보이는 손상이 생겼다. 반면 새 객체만 추가하면
   원래 바이트가 그대로 남았고 렌더링도 변하지 않았다(1.1절).
-- **필요한 것**: sailing PDFium 패치에 내보내기 함수 8개를 추가한다. 그래서 이 기능은 **번들
+- **필요한 것**: pdfnora PDFium 패치에 내보내기 함수 8개를 추가한다. 그래서 이 기능은 **번들
   엔진에서만** 동작하고, pypdfium2 대체 엔진에서는 명확한 오류를 낸다.
 - **예상 기간**: 1인 기준 약 12~19 작업일. 엔진 빌드 반복 비용이 가장 큰 변수다.
 
@@ -105,11 +105,11 @@
 | | 객체 정보: `FPDFTextObj_GetText/GetFont/GetFontSize/GetTextRenderMode`, `FPDFPageObj_GetMatrix/GetBounds/GetFillColor/GetStrokeColor/GetStrokeWidth`, `FPDFPageObj_CountMarks/GetMark`, `FPDFPageObjMark_GetName/GetParamStringValue` |
 | | 글꼴: `FPDFFont_GetGlyphWidth/GetGlyphPath/GetIsEmbedded/GetBaseFontName/GetFamilyName/GetAscent/GetDescent`, `FPDFGlyphPath_CountGlyphSegments` |
 | | 새 객체: `FPDFPageObj_CreateTextObj`, `FPDFText_SetText/SetCharcodes`, `FPDFPageObj_SetMatrix/TransformF/SetFillColor/SetStrokeColor/SetStrokeWidth`, `FPDFTextObj_SetTextRenderMode`, `FPDFPage_InsertObject`, `FPDFPage_GenerateContent` |
-| 편집 진입점 | `Page._edit` ([document.py:282](../sailing_pdf/document.py)): 문서 자체의 쪽을 열고(병합용 사본 아님), 끝나면 `_changed()`로 epoch를 올리고 memo를 비운다 |
-| 좌표 변환 | `_edit._Geometry` ([_edit.py:124](../sailing_pdf/_edit.py)): 화면 기준 pt(왼쪽 위 원점) ↔ PDF 원래 좌표 |
+| 편집 진입점 | `Page._edit` ([document.py:282](../pdfnora/document.py)): 문서 자체의 쪽을 열고(병합용 사본 아님), 끝나면 `_changed()`로 epoch를 올리고 memo를 비운다 |
+| 좌표 변환 | `_edit._Geometry` ([_edit.py:124](../pdfnora/_edit.py)): 화면 기준 pt(왼쪽 위 원점) ↔ PDF 원래 좌표 |
 | 입력 검사 | `_edit._text/_number/_box/_color/_wide` |
-| 대체 글꼴 삽입 | `_edit.insert_text` ([_edit.py:327](../sailing_pdf/_edit.py)): `FPDFText_LoadFont`로 TrueType 전체 포함 |
-| 저장 | `Document._serialize`는 `FPDF_NO_INCREMENTAL`로 저장([document.py:446](../sailing_pdf/document.py)). 증분 저장이 아니므로 고친 스트림의 이전 내용이 개정판으로 남지 않는다 |
+| 대체 글꼴 삽입 | `_edit.insert_text` ([_edit.py:327](../pdfnora/_edit.py)): `FPDFText_LoadFont`로 TrueType 전체 포함 |
+| 저장 | `Document._serialize`는 `FPDF_NO_INCREMENTAL`로 저장([document.py:446](../pdfnora/document.py)). 증분 저장이 아니므로 고친 스트림의 이전 내용이 개정판으로 남지 않는다 |
 | 패치 함수 탐지 방식 | `paper_columnfix._text_only_switch()`처럼 `getattr(_engine.LIBRARY, "...", None)`으로 패치 전용 함수를 찾는다. 새 함수도 같은 방식으로 찾는다 |
 
 주의할 점이 하나 있다. 텍스트 전용 파싱(`FPDF_SetTextOnlyParsing`)으로 연 쪽에는 경로와 색이 없다.
@@ -123,12 +123,12 @@
 ### 2.1 공개 API (안)
 
 ```python
-with sailing_pdf.open("invoice.pdf") as doc:
+with pdfnora.open("invoice.pdf") as doc:
     page = doc[0]
     boxes = page.search_for("1,000원")                  # list[Box], 화면 기준 pt
     done = page.replace_text("1,000원", "2,000원")      # list[Replacement]
     page.delete_text("내부용")                          # 글자만 지우고 자리는 비워 둠
-    page.delete_text(sailing_pdf.Box(60, 400, 300, 420))  # 영역 안의 글자 지우기
+    page.delete_text(pdfnora.Box(60, 400, 300, 420))  # 영역 안의 글자 지우기
     doc.replace_text("2025년", "2026년")                # 모든 쪽, {쪽 번호: [Replacement]}
     doc.save("out.pdf")
 ```
@@ -156,7 +156,7 @@ class Replacement:
 
 | 코드 | 언제 |
 | --- | --- |
-| `text_editing_needs_sailing_engine` | 패치 함수가 없는 엔진(pypdfium2 대체 엔진) |
+| `text_editing_needs_pdfnora_engine` | 패치 함수가 없는 엔진(pypdfium2 대체 엔진) |
 | `glyph_missing` | 원래 글꼴에 새 글자가 없고 `fontfile`도 없음. 메시지에 빠진 글자를 넣음 |
 | `fontfile_required_for_text` | 대체 글꼴이 필요한데 Latin-1 밖의 글자 (기존 코드 재사용) |
 | `replacement_too_wide` | `fit="error"`이거나, 압축 하한(0.75)으로도 들어가지 않음 |
@@ -227,11 +227,11 @@ class Replacement:
 
 ### 3.2 PDFium 패치에 추가할 함수
 
-새 패치 파일은 `pdfium/sailing-text-editing.patch`로 하고, 기존 텍스트 추출 패치 위에 적용한다.
+새 패치 파일은 `pdfium/pdfnora-text-editing.patch`로 하고, 기존 텍스트 추출 패치 위에 적용한다.
 
 | 함수 | 하는 일 | PDFium 안 구현 위치 (가설) |
 | --- | --- | --- |
-| `int FPDF_SailingTextEditingVersion()` | 기능 탐지와 버전 (1) | 새 파일 `fpdfsdk/fpdf_sailing_edit.cpp` |
+| `int FPDF_SailingTextEditingVersion()` | 기능 탐지와 버전 (1) | 새 파일 `fpdfsdk/fpdf_pdfnora_edit.cpp` |
 | `FPDF_BOOL FPDFTextObj_GetSourceSpan(obj, int* stream, unsigned long* start, unsigned long* end, int* op)` | 이 객체를 만든 연산자(`Tj`·`TJ`·`'`·`"`)의 바이트 구간. `stream`은 쪽 `/Contents`의 색인이고, Form XObject 안이면 -1 | `CPDF_StreamContentParser`가 연산자마다 피연산자 시작 위치를 기록하고, `AddTextObject`에서 객체에 저장. 여러 스트림을 이어 붙인 오프셋은 기존 세그먼트 오프셋으로 스트림별 오프셋으로 바꿈 |
 | `int FPDFTextObj_CountCodes(obj)` | 자간 표시를 뺀 코드 개수 | `CPDF_TextObject::m_CharCodes` |
 | `FPDF_BOOL FPDFTextObj_GetCodeInfo(obj, int i, uint32_t* code, FS_RECTF* box, float* advance)` | 코드 값, 쪽 좌표 상자, 그 글자 자체의 진행 거리(TJ 단위: 글자 공간의 1/1000, `Tc`·`Tw`·`Tz` 반영, TJ 배열의 자간 숫자는 제외) | `m_CharPos`, `CalcPositionData` |
@@ -243,18 +243,18 @@ class Replacement:
 - 텍스트 전용 파싱 패치는 `TJ` 배열을 객체 없이 처리한다. 구간 기록은 전체 파싱 경로에서만
   보장하고, 텍스트 전용 파싱으로 연 쪽에서는 `GetSourceSpan`이 실패하게 한다.
 - 함수는 한 번에 모두 넣는다. 엔진 빌드가 비싸므로 패치를 여러 번 고쳐 빌드하는 일을 줄인다.
-- sailing_pdf 쪽에서는 `_text_only_switch()`처럼 ctypes 원형을 직접 선언해 `LIBRARY`에서 찾는다.
+- pdfnora 쪽에서는 `_text_only_switch()`처럼 ctypes 원형을 직접 선언해 `LIBRARY`에서 찾는다.
   바인딩 파일(`_pdfium/_raw/bindings.py`)은 vendored 파일이므로 고치지 않는다.
 
 ### 3.3 Python 모듈 구성
 
 | 파일 | 내용 |
 | --- | --- |
-| `sailing_pdf/_content_ops.py` (새로) | 콘텐츠 스트림 일부의 토큰 분석(리터럴 문자열의 이스케이프와 중첩 괄호, 16진 문자열, 배열, 숫자)과 글자 출력 연산자 다시 쓰기. PDFium과 무관한 순수 함수 |
-| `sailing_pdf/_text_edit.py` (새로) | 패치 함수 탐지와 ctypes 원형, 찾기, 글자→코드 연결, 중복 그리기 찾기, 검사, 스트림 수술, 새 글자 배치, `Replacement` |
-| `sailing_pdf/document.py` | `Page.search_for/replace_text/delete_text`, `Document.replace_text`. 쪽을 중간에 다시 열어야 하므로, `_edit`와 같은 무효화를 하되 문서 핸들과 쪽 번호를 넘기는 `_edit_document`를 추가 |
-| `sailing_pdf/__init__.py` | `Replacement` 공개 |
-| `sailing_pdf/_engine.py` | `TEXT_EDITING` (패치 함수 존재 여부) 추가, `engine_info()`에 표시 |
+| `pdfnora/_content_ops.py` (새로) | 콘텐츠 스트림 일부의 토큰 분석(리터럴 문자열의 이스케이프와 중첩 괄호, 16진 문자열, 배열, 숫자)과 글자 출력 연산자 다시 쓰기. PDFium과 무관한 순수 함수 |
+| `pdfnora/_text_edit.py` (새로) | 패치 함수 탐지와 ctypes 원형, 찾기, 글자→코드 연결, 중복 그리기 찾기, 검사, 스트림 수술, 새 글자 배치, `Replacement` |
+| `pdfnora/document.py` | `Page.search_for/replace_text/delete_text`, `Document.replace_text`. 쪽을 중간에 다시 열어야 하므로, `_edit`와 같은 무효화를 하되 문서 핸들과 쪽 번호를 넘기는 `_edit_document`를 추가 |
+| `pdfnora/__init__.py` | `Replacement` 공개 |
+| `pdfnora/_engine.py` | `TEXT_EDITING` (패치 함수 존재 여부) 추가, `engine_info()`에 표시 |
 
 ### 3.4 연산자 다시 쓰기 규칙
 
@@ -389,7 +389,7 @@ class Replacement:
 | 작업 | 완료 기준 |
 | --- | --- |
 | `Page.search_for/replace_text/delete_text`, `Document.replace_text`, `Replacement` 공개 | 2.1절 예제가 그대로 동작 |
-| 오류 코드 연결, `engine_info()`에 `text_editing` 표시 | pypdfium2 대체 엔진에서 `text_editing_needs_sailing_engine` |
+| 오류 코드 연결, `engine_info()`에 `text_editing` 표시 | pypdfium2 대체 엔진에서 `text_editing_needs_pdfnora_engine` |
 | 편집 뒤 같은 `Page`의 추출 결과가 새 텍스트를 반영 | `page.get_text()`에 새 텍스트 |
 
 ### P5. 테스트 (1~2일, 5절)
@@ -437,7 +437,7 @@ class Replacement:
 - 패치 함수가 필요하므로 번들 엔진에서 실행한다.
 - 이 PC에서는 Windows 애플리케이션 제어가 번들 DLL을 막을 때가 있다. 그럴 때는 Linux Docker
   컨테이너(0.5.0 manylinux 휠 + 저장소의 `*.py` + 새로 빌드한 엔진)에서 실행한다.
-- pypdfium2 대체 엔진에서는 `text_editing_needs_sailing_engine` 테스트만 돈다.
+- pypdfium2 대체 엔진에서는 `text_editing_needs_pdfnora_engine` 테스트만 돈다.
 
 ---
 
@@ -461,7 +461,7 @@ class Replacement:
 | 항목 | 권장안 | 다른 안 |
 | --- | --- | --- |
 | 번들 엔진 전용으로 제공 | 예. 대체 엔진에서는 오류 | 대체 엔진에서는 재생성 방식으로 경고와 함께 허용 (한글 굵은 글씨 손상 위험) |
-| 패치 파일 | 새 파일 `sailing-text-editing.patch` | 기존 `sailing-text-extraction.patch`에 합치기 (CI 수정은 적지만 검토가 어려움) |
+| 패치 파일 | 새 파일 `pdfnora-text-editing.patch` | 기존 `pdfnora-text-extraction.patch`에 합치기 (CI 수정은 적지만 검토가 어려움) |
 | `search_for` 대소문자 기본값 | PyMuPDF와 같이 무시 | 교체와 같이 구분 |
 | `fit` 기본값 | `"squeeze"` (하한 0.75) | `"error"` |
 | 1차에 `delete_text` 포함 | 포함 (교체와 같은 코어라 추가 비용이 작음) | 교체만 |

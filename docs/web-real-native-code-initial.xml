@@ -3,7 +3,7 @@
         path = ROOT / '.venv/web-real-corpus' / source['filename']
         assert hashlib.sha256(path.read_bytes()).hexdigest() == source['sha256']
         before = json.loads((ROOT / 'docs/web-real-two-column-before.json').read_text())
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+        with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
             page = document[2]
             result = page.extract()
             code = [block for block in result.blocks if block.markdown.startswith('```\n')]

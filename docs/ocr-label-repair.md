@@ -11,7 +11,7 @@
 
 표는 빈 병합 슬롯과 숫자 범위까지 비교합니다. 문단은 줄바꿈·연속 공백만 정규화하고 대소문자·문장부호·단어 순서를 비교합니다. [평가용 참조](real-document-cases.json)는 추출이 끝난 뒤에만 사용합니다. [수정 전 원자료](assets/real/results-before-0.4.2.json)와 [수정 후 원자료](assets/real/results.json)의 `residual_ocr_checks_before` / `residual_ocr_checks`를 대조할 수 있습니다.
 
-| 원본의 실제 부분 이미지 | sailing_pdf의 실제 출력 |
+| 원본의 실제 부분 이미지 | pdfnora의 실제 출력 |
 | --- | --- |
 | [![국토연구원 한글 점선 표](assets/real/korean-ocr-table.png)](assets/real/korean-ocr-table.png) | `구분 / 지수` · `하강 국면: 3단계 → 2단계 → 1단계` · `보합 국면: 약보합 → 보합 → 강보합` · `상승 국면: 1단계 → 2단계 → 3단계`. [전체 표·원래 쪽 출력](assets/real/korean-ocr-table.md) |
 | [![NBS 타자기 문단](assets/real/archive-typewriter.png)](assets/real/archive-typewriter.png) | `forces at work` · `elements in the equation: some highly`. 두 단어의 앞뒤 문장도 원래 순서로 유지합니다. [쪽 전체 출력](assets/real/archive-typewriter.md) |

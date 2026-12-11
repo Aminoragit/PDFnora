@@ -10,8 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageStat
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from test_web_real import real_pdf
 from cache_files import cached
 
@@ -30,7 +30,7 @@ def original():
 def test_original_complex_jpeg_colors_use_rendered_png(
     original, tmp_path, monkeypatch, index, colorspace
 ):
-    with sailing_pdf.open(original, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(original, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, document.settings)
         try:
@@ -92,8 +92,8 @@ def test_original_complex_jpeg_colors_use_rendered_png(
 def test_failed_color_metadata_preserves_rendered_rgb_instead_of_copying_unknown_jpeg(
     tmp_path, monkeypatch
 ):
-    with sailing_pdf.open(
-        real_pdf("cern-poster"), settings=sailing_pdf.Settings(ocr="off")
+    with pdfnora.open(
+        real_pdf("cern-poster"), settings=pdfnora.Settings(ocr="off")
     ) as document:
         page = document._load(0)
         assets = extraction._Assets(tmp_path, document.settings)

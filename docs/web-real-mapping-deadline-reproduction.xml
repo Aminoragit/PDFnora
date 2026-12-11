@@ -7,8 +7,8 @@ case = 'before_encode'
     def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
         clock = {"now": 2 if case == "before_command" else 0}
         frames, inks, commands, runs = [], [], [], []
-        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+        settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
             page = document._load(16)
             try:
                 prepared = core._characters(page, settings)
@@ -70,7 +70,7 @@ case = 'before_encode'
 
 tests\test_mapping_deadline.py:81: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-sailing_pdf\_native_mapping.py:274: in repair
+pdfnora\_native_mapping.py:274: in repair
     frames[0].save(stream, format='TIFF', save_all=True, append_images=frames[1:], compression='tiff_lzw')
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 

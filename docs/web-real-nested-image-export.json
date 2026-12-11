@@ -478,10 +478,10 @@
   "unique_export_files": 9,
   "text_characters": 3508,
   "seconds": 0.22924800007604063,
-  "output_dir": "D:\\sailing_pdf\\.venv\\web-real-qa\\dinov2-nested-1y1czahc",
+  "output_dir": "D:\\pdfnora\\.venv\\web-real-qa\\dinov2-nested-1y1czahc",
   "cpu_affinity_count": 1,
   "runtime_sha256": {
-    "sailing_pdf\\paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
-    "sailing_pdf\\extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
+    "pdfnora\\paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
+    "pdfnora\\extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
   }
 }

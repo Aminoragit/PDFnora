@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr
+import pdfnora
+from pdfnora import _ocr
 from test_web_real import real_pdf
 
 
@@ -12,7 +12,7 @@ from test_web_real import real_pdf
 @pytest.mark.parametrize('defect', ['top_count', 'negative_top', 'negative_nested', 'cycle', 'shared', 'matrix'])
 def test_published_ocr_object_walk_rejects_limits_before_fetch(monkeypatch, api, defect):
     raw = _ocr.pdfium_raw
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(0)
         try:
             count = raw.FPDFPage_CountObjects(page.raw)
@@ -45,11 +45,11 @@ def test_published_ocr_object_walk_rejects_limits_before_fetch(monkeypatch, api,
             if defect == 'matrix':
                 monkeypatch.setattr(raw, 'FPDFPageObj_GetMatrix', lambda *_: False)
             if defect == 'shared':
-                from sailing_pdf import _ocr_objects
+                from pdfnora import _ocr_objects
                 monkeypatch.setattr(_ocr_objects, 'MAX_OBJECTS', 3)
             memo = {}
             if api == 'probe':
-                assert not _ocr.needs_full_page(page, sailing_pdf.Settings(), memo)
+                assert not _ocr.needs_full_page(page, pdfnora.Settings(), memo)
             else:
                 assert _ocr._scan_scale(page, 300/72, memo=memo) == 300/72
             expected = ('ocr_object_scan_failed' if defect.startswith('negative') or defect == 'matrix'
@@ -70,10 +70,10 @@ def test_published_ocr_object_walk_rejects_limits_before_fetch(monkeypatch, api,
 
 
 def test_published_ocr_probe_warning_reaches_public_tables_and_strict_mode(monkeypatch):
-    from sailing_pdf import _process
+    from pdfnora import _process
     monkeypatch.setattr(_process, 'run_bounded', lambda *_a, **_k: pytest.fail('limited probe started OCR'))
     monkeypatch.setattr(_ocr, 'run_bounded', _process.run_bounded)
-    with sailing_pdf.open(real_pdf('irs-1040-2025'), settings=sailing_pdf.Settings(ocr_refine=False)) as document:
+    with pdfnora.open(real_pdf('irs-1040-2025'), settings=pdfnora.Settings(ocr_refine=False)) as document:
         page = document[0]
         page._memo.update(ocr_has_images=False, ocr_probe_warning='ocr_object_limit_exceeded')
         tables = page.find_tables()

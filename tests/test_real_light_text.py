@@ -11,10 +11,10 @@ from pathlib import Path
 
 from PIL import Image
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr, _ocr_light_text as light
-from sailing_pdf._ocr_runtime import external_command
-from sailing_pdf import Box, Word
+import pdfnora
+from pdfnora import _ocr, _ocr_light_text as light
+from pdfnora._ocr_runtime import external_command
+from pdfnora import Box, Word
 from test_real_color_text import _lines
 from test_real_color_text import original_page as original_page
 from cache_files import cached
@@ -80,9 +80,9 @@ def test_original_poster_white_body_is_recovered_with_native_records_preserved(m
     prefix = external_command()
     assert prefix, "existing external OCR runtime required for actual inference"
     batches = []
-    replay_path = os.environ.get("SAILING_PDF_LIGHT_TEXT_REPLAY")
+    replay_path = os.environ.get("PDFNORA_LIGHT_TEXT_REPLAY")
     replay = json.loads(Path(replay_path).read_text(encoding="utf-8"))["calls"] if replay_path else None
-    fresh_call = os.environ.get("SAILING_PDF_LIGHT_TEXT_FRESH_CALL")
+    fresh_call = os.environ.get("PDFNORA_LIGHT_TEXT_FRESH_CALL")
     fresh_frames = 0
     run = _ocr.run_bounded
     aligned = light.render_aligned
@@ -137,7 +137,7 @@ def test_original_poster_white_body_is_recovered_with_native_records_preserved(m
     affinity = process.cpu_affinity()
     process.cpu_affinity(affinity[:1])
     try:
-        with sailing_pdf.open(path, settings=sailing_pdf.Settings(
+        with pdfnora.open(path, settings=pdfnora.Settings(
             ocr="auto", ocr_languages="eng", ocr_timeout=10,
             tesseract_command=prefix[0],
         )) as document:
@@ -150,7 +150,7 @@ def test_original_poster_white_body_is_recovered_with_native_records_preserved(m
                             words=words, aligned_pixels=aligned_pixels,
                             recognition_mode="sha256_checked_replay_with_selected_actual" if fresh_call else "sha256_checked_replay" if replay else "actual_model",
                             ocr_lines=[l.text for l in page._memo["ocr_lines"][0]])
-            if target := os.environ.get("SAILING_PDF_LIGHT_TEXT_EVIDENCE"):
+            if target := os.environ.get("PDFNORA_LIGHT_TEXT_EVIDENCE"):
                 Path(target).write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             assert " ".join(reference["lines"]) in " ".join(result.text.split())
             keys = {tuple(w[:5]) for w in before["words"]}
@@ -181,7 +181,7 @@ def test_white_refinement_reserves_resources_before_rendering(monkeypatch, origi
     monkeypatch.setattr(light, "render_aligned", forbidden)
     out, warnings = light.refine_light_text(
         page, lines, (792, 612), glyphs, baseline["source_dpi"] / 72,
-        ["unused", "--psm", "3"], run=forbidden, settings=sailing_pdf.Settings(),
+        ["unused", "--psm", "3"], run=forbidden, settings=pdfnora.Settings(),
         env={}, deadline=time.monotonic() + 5,
         frame_budget=3 if guard == "four_frames_required" else 4,
         pixel_budget=100 if guard == "pixel_budget" else 2_000_000,
@@ -233,7 +233,7 @@ def test_white_refinement_closes_all_signal_and_frame_images_before_recognition(
     usage = {}
     out, warnings = light.refine_light_text(
         page, lines, (792, 612), glyphs, before["source_dpi"] / 72,
-        ["unused", "--psm", "3"], run=recognize, settings=sailing_pdf.Settings(),
+        ["unused", "--psm", "3"], run=recognize, settings=pdfnora.Settings(),
         env={}, deadline=time.monotonic() + 5, frame_budget=4,
         pixel_budget=2_000_000, usage=usage,
     )
@@ -255,7 +255,7 @@ def test_actual_white_word_does_not_match_a_continuing_rule():
 
 
 def test_high_confidence_graphic_token_is_left_unchanged(monkeypatch):
-    from sailing_pdf import TextLine
+    from pdfnora import TextLine
 
     row = _read("web-real-light-text-public-ordered-final.json")["words"]
     raw = next(w for w in row if "§" in w[4])
@@ -285,7 +285,7 @@ def test_failed_white_recognition_keeps_existing_symbol_and_words(original_page)
     out, warnings = light.refine_light_text(
         page, lines, (792, 612), glyphs, before["source_dpi"] / 72,
         ["unused", "--psm", "3"], run=lambda *_a, **_k: (1, b""),
-        settings=sailing_pdf.Settings(), env={}, deadline=time.monotonic() + 5,
+        settings=pdfnora.Settings(), env={}, deadline=time.monotonic() + 5,
         frame_budget=4, pixel_budget=2_000_000,
     )
     assert out is lines and warnings == ("ocr_light_text_failed",)

@@ -11,10 +11,10 @@ from PIL import Image
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Settings
-from sailing_pdf import paper_columnfix as core
-from sailing_pdf.extraction import _Assets
+import pdfnora
+from pdfnora import Settings
+from pdfnora import paper_columnfix as core
+from pdfnora.extraction import _Assets
 from test_ocr import executable, scan_font
 from builders import EMULATED
 
@@ -44,7 +44,7 @@ def test_tiled_scans_are_not_mistaken_for_small_logos(pdf, tiles, nested):
             document.doForm('tiles')
         document.save()
     settings = Settings(tesseract_command=command, ocr_languages='eng')
-    result = sailing_pdf.extract(pdf, settings=settings, tables=False)
+    result = pdfnora.extract(pdf, settings=settings, tables=False)
     assert 'ocr_applied' in result.pages[0].diagnostics.warnings
     for row in range(8):
         assert f'Record {row:03d} balance 123.45 units.' in result.text
@@ -71,7 +71,7 @@ def test_short_binary_reads_do_not_truncate_a_pdf(pdf):
     class ShortReads(io.BytesIO):
         def read(self, size=-1):
             return super().read(min(31, size))
-    assert sailing_pdf.extract(ShortReads(pdf.read_bytes())).text == sailing_pdf.extract(pdf).text
+    assert pdfnora.extract(ShortReads(pdf.read_bytes())).text == pdfnora.extract(pdf).text
 
 
 def test_endless_short_stream_stops_at_input_limit():
@@ -153,10 +153,10 @@ def test_stretched_image_budget_is_checked_before_native_render(pdf, tmp_path, m
         document = canvas.Canvas(str(pdf), pagesize=(600, 800))
         document.drawImage(ImageReader(image), 10, 20, width=100, height=100)
         document.save()
-    from sailing_pdf._engine import pdfium
+    from pdfnora._engine import pdfium
     monkeypatch.setattr(pdfium.PdfImage, 'get_bitmap',
                         lambda *a, **k: pytest.fail('stretched bitmap allocated before pixel check'))
-    result = sailing_pdf.extract(pdf, tmp_path / 'out', render_pages=False,
+    result = pdfnora.extract(pdf, tmp_path / 'out', render_pages=False,
                                 settings=Settings(ocr='off', max_image_pixels=20000))
     assert 'image_skipped_pixel_limit' in result.pages[0].diagnostics.warnings
 
@@ -170,15 +170,15 @@ def test_tiny_native_lines_preserve_separate_rows(pdf):
         expected.append(text)
         document.drawString(35, 760 - row * 1.8, text)
     document.save()
-    result = sailing_pdf.extract(pdf, tables=False)
+    result = pdfnora.extract(pdf, tables=False)
     assert ' '.join(result.text.split()) == ' '.join(expected)
 
 
 @pytest.mark.skipif(core._native is None, reason='native core unavailable')
 def test_equal_height_glyphs_do_not_take_quadratic_time():
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     script = (
-        "from sailing_pdf import paper_columnfix as c;"
+        "from pdfnora import paper_columnfix as c;"
         "glyphs=[c.Glyph(i,'M',i%100,i//100*2,i%100+.5,i//100*2+1) for i in range(300000)];"
         "rows=c._text_rows(glyphs);"
         "assert len(rows)==3000 and all(len(row)==100 for row in rows);print('ok')"
@@ -189,21 +189,21 @@ def test_equal_height_glyphs_do_not_take_quadratic_time():
 
 
 def test_blank_scan_never_starts_an_ocr_process(pdf, monkeypatch):
-    from sailing_pdf import _ocr
-    monkeypatch.setattr(sailing_pdf._ocr_runtime, 'command', lambda _: ['unused-ocr-command'])
+    from pdfnora import _ocr
+    monkeypatch.setattr(pdfnora._ocr_runtime, 'command', lambda _: ['unused-ocr-command'])
     with Image.new('L', (1200, 1600), 255) as image:
         document = canvas.Canvas(str(pdf), pagesize=(600, 800))
         document.drawImage(ImageReader(image), 0, 0, width=600, height=800)
         document.save()
     monkeypatch.setattr(_ocr, 'run_bounded', lambda *a, **k: pytest.fail('blank bitmap started OCR'))
-    result = sailing_pdf.extract(pdf, tables=False)
+    result = pdfnora.extract(pdf, tables=False)
     assert result.text == ''
     assert 'ocr_no_text' in result.pages[0].diagnostics.warnings
 
 
 def test_repeated_scan_probes_have_a_glyph_work_budget(monkeypatch):
     from types import SimpleNamespace
-    from sailing_pdf import _ocr
+    from pdfnora import _ocr
     raw = core.pdfium_raw
     page = SimpleNamespace(raw=1, get_bbox=lambda: (0, 0, 600, 800), get_rotation=lambda: 0)
     monkeypatch.setattr(raw, 'FPDFPage_CountObjects', lambda *a: 20000)
@@ -226,7 +226,7 @@ def test_repeated_scan_probes_have_a_glyph_work_budget(monkeypatch):
 
 
 def test_overlapping_distinct_glyphs_preserve_input_when_work_budget_is_spent(monkeypatch):
-    from sailing_pdf import _reading_order
+    from pdfnora import _reading_order
     monkeypatch.setattr(_reading_order, 'MAX_GLYPH_COMPARISONS', 8)
     glyphs = [core.Glyph(i, chr(0x400 + i), 10, 10, 20, 20) for i in range(100)]
     kept, duplicates, overlap = _reading_order.clean_glyphs(glyphs)
@@ -253,7 +253,7 @@ def test_native_median_partitions_match_python(pattern, monkeypatch):
 
 
 def test_sideways_word_boxes_are_flagged_even_with_high_confidence():
-    from sailing_pdf import Box, TextLine, Word, _ocr
+    from pdfnora import Box, TextLine, Word, _ocr
     line = TextLine('Record balance units', Box(10, 10, 70, 100))
     line.__dict__['words'] = tuple(Word(text, Box(10 + i * 20, 10, 20 + i * 20, 100))
                                   for i, text in enumerate(('Record', 'balance', 'units', '12345')))
@@ -264,8 +264,8 @@ def test_sideways_word_boxes_are_flagged_even_with_high_confidence():
 
 
 def test_native_body_does_not_hide_separate_tiled_scan_region(pdf):
-    from sailing_pdf import _ocr
-    from sailing_pdf.extraction import page_glyphs
+    from pdfnora import _ocr
+    from pdfnora.extraction import page_glyphs
     document = canvas.Canvas(str(pdf), pagesize=(600, 800))
     document.setFont('Helvetica', 13)
     for row in range(32):
@@ -274,7 +274,7 @@ def test_native_body_does_not_hide_separate_tiled_scan_region(pdf):
         for index in range(6):
             document.drawImage(ImageReader(tile), 0, index * 50, width=600, height=50)
     document.save()
-    with sailing_pdf.open(pdf) as source:
+    with pdfnora.open(pdf) as source:
         page = source._load(0, text_only=True)
         try:
             glyphs = page_glyphs(page, source.settings, {})[0]

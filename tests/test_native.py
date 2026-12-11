@@ -13,8 +13,8 @@ import pytest
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import paper_columnfix
+import pdfnora
+from pdfnora import paper_columnfix
 from builders import HEIGHT, korean_font, paper, ruled_table, single_column
 
 native = pytest.mark.skipif(paper_columnfix._native is None, reason="native core not built")
@@ -22,33 +22,33 @@ native = pytest.mark.skipif(paper_columnfix._native is None, reason="native core
 SNAPSHOT = """
 import json, sys
 sys.path.insert(0, sys.argv[1])
-import sailing_pdf
+import pdfnora
 
 def box(b):
     return [b.x0, b.y0, b.x1, b.y1]
 
 out = []
 for path in sys.argv[2:]:
-    for page in sailing_pdf.analyze_pdf(path):
+    for page in pdfnora.analyze_pdf(path):
         out.append([page.kind, page.split_x, page.confidence, page.markdown, list(page.warnings),
                     [[line.text, box(line.bbox), [[w.text, box(w.bbox)] for w in line.words]]
                      for line in page.lines],
                     [[p.text, box(p.bbox)] for p in page.paragraphs]])
-    for page in sailing_pdf.extract(path).pages:
+    for page in pdfnora.extract(path).pages:
         out.append([[b.type, b.content, b.rows and [list(r) for r in b.rows], box(b.rect)]
                     for b in page.blocks])
-    with sailing_pdf.open(path) as document:
+    with pdfnora.open(path) as document:
         out.append([document[0].get_text("words")])
-print(json.dumps({"native": sailing_pdf.paper_columnfix._native is not None, "results": out}))
+print(json.dumps({"native": pdfnora.paper_columnfix._native is not None, "results": out}))
 """
 
 
 def snapshot(paths: list[Path], pure: bool) -> list:
     env = dict(os.environ)
-    env.pop("SAILING_PDF_PURE_PYTHON", None)
+    env.pop("PDFNORA_PURE_PYTHON", None)
     if pure:
-        env["SAILING_PDF_PURE_PYTHON"] = "1"
-    package_root = str(Path(sailing_pdf.__file__).resolve().parents[1])
+        env["PDFNORA_PURE_PYTHON"] = "1"
+    package_root = str(Path(pdfnora.__file__).resolve().parents[1])
     process = subprocess.run([sys.executable, "-c", SNAPSHOT, package_root, *map(str, paths)],
                              capture_output=True, text=True, env=env, check=True)
     result = json.loads(process.stdout)

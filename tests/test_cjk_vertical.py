@@ -11,10 +11,10 @@ from types import SimpleNamespace
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf import Settings
-from sailing_pdf.paper_columnfix import Glyph, _analyze
-from sailing_pdf._native_cjk_vertical import paragraphs
+import pdfnora
+from pdfnora import Settings
+from pdfnora.paper_columnfix import Glyph, _analyze
+from pdfnora._native_cjk_vertical import paragraphs
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,14 +140,14 @@ def source(identifier):
 
 
 def test_published_vertical_public_words_and_native_analysis_preserve_one_geometry(monkeypatch):
-    from sailing_pdf import _ocr, _process
-    from sailing_pdf.paper_columnfix import analyze_page
+    from pdfnora import _ocr, _process
+    from pdfnora.paper_columnfix import analyze_page
 
     monkeypatch.setattr(
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("native vertical page started OCR")
     )
     monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
-    with sailing_pdf.open(
+    with pdfnora.open(
         source("jp-constitution-vertical"), settings=Settings(ocr_refine=False)
     ) as document:
         page = document[1]
@@ -166,14 +166,14 @@ def test_published_vertical_public_words_and_native_analysis_preserve_one_geomet
 
 
 def test_published_horizontal_japanese_does_not_enter_vertical_solver(monkeypatch):
-    from sailing_pdf import _native_cjk_vertical
+    from pdfnora import _native_cjk_vertical
 
     monkeypatch.setattr(
         _native_cjk_vertical,
         "paragraphs",
         lambda *_a, **_k: pytest.fail("horizontal text entered vertical layout"),
     )
-    with sailing_pdf.open(source("jp-senate-bill"), settings=Settings(ocr="off")) as document:
+    with pdfnora.open(source("jp-senate-bill"), settings=Settings(ocr="off")) as document:
         result = document[0].extract()
         assert result.diagnostics.kind != "native_vertical_cjk"
         assert "政党助成法を廃止する法律案" in "".join(result.text.split())

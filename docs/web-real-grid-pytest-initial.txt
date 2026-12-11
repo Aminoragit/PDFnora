@@ -14,7 +14,7 @@ tests\test_tables.py:227: in test_glyph_assignment_is_limited_across_the_page_ta
 E   AssertionError: assert 0 == 2
 E    +  where 0 = len(TableList([], warnings=('table_detection_failed',)))
 E    +    where TableList([], warnings=('table_detection_failed',)) = find_tables()
-E    +      where find_tables = <sailing_pdf.document.Page object at 0x000001E8F5D47050>.find_tables
+E    +      where find_tables = <pdfnora.document.Page object at 0x000001E8F5D47050>.find_tables
 ============================= slowest 5 durations =============================
 7.02s call     tests/test_web_real.py::test_published_visible_slide_footer_is_preserved[7]
 6.74s call     tests/test_web_real.py::test_published_hybrid_words_belong_to_their_reconstructed_blocks[samsung-korean-70-text]

@@ -11,8 +11,8 @@ from pathlib import Path
 from PIL import Image
 import pytest
 
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,8 +34,8 @@ def test_original_form_pixels_and_exact_budget_are_preserved(original, tmp_path,
     index = next(i for i, item in enumerate(references) if item["path"][-1] == name)
     expected = references[index]
     width, height = expected["pixels"]
-    settings = sailing_pdf.Settings(ocr="off", max_image_pixels=width * height)
-    with sailing_pdf.open(path, settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off", max_image_pixels=width * height)
+    with pdfnora.open(path, settings=settings) as document:
         page = document._load(3)
         assets = extraction._Assets(tmp_path, settings)
         try:
@@ -72,7 +72,7 @@ def test_original_image_render_failures_restore_or_abort_and_release(
     original, monkeypatch, failure
 ):
     path, _ = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             obj, _ = next(core.page_objects(page, (core.pdfium_raw.FPDF_PAGEOBJ_IMAGE,)))
@@ -122,7 +122,7 @@ def test_original_image_render_failures_restore_or_abort_and_release(
 def test_original_image_retains_translated_clip_during_exact_size_render(original):
     path, _ = original
     raw = core.pdfium_raw
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             obj, _ = next(core.page_objects(page, (raw.FPDF_PAGEOBJ_IMAGE,)))

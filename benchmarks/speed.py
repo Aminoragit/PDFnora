@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Wall-clock comparison on your own PDFs (sailing_pdf vs PyMuPDF, if installed).
+"""Wall-clock comparison on your own PDFs (pdfnora vs PyMuPDF, if installed).
 
 Each measurement runs in a fresh process. Only timings are printed, never content.
 
@@ -7,9 +7,9 @@ Each measurement runs in a fresh process. Only timings are printed, never conten
     pip install pymupdf    # optional comparison
 
 Scenarios:
-  text    - plain text (PyMuPDF get_text / sailing_pdf.analyze_pdf, or
+  text    - plain text (PyMuPDF get_text / pdfnora.analyze_pdf, or
             extract(tables=False, workers=N) when --workers is given)
-  tables  - text and tables (get_text + find_tables / sailing_pdf.extract)
+  tables  - text and tables (get_text + find_tables / pdfnora.extract)
   export  - text, tables, 96 DPI page PNGs and embedded images written to disk
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ def measure(engine: str, scenario: str, path: Path, workers: int) -> float:
         import pymupdf
     else:
         sys.path.insert(0, str(ROOT))
-        import sailing_pdf
+        import pdfnora
     started = time.perf_counter()  # Imports excluded: they are a one-off cost.
     if engine == "pymupdf":
         with pymupdf.open(path) as document, tempfile.TemporaryDirectory() as temporary:
@@ -50,21 +50,21 @@ def measure(engine: str, scenario: str, path: Path, workers: int) -> float:
                     Path(temporary, f"{number}.png").write_bytes(page.get_pixmap(dpi=96).tobytes("png"))
     else:
         if scenario == "text" and workers > 1:
-            sailing_pdf.extract(path, tables=False, workers=workers)
+            pdfnora.extract(path, tables=False, workers=workers)
         elif scenario == "text":
-            sailing_pdf.analyze_pdf(path)
+            pdfnora.analyze_pdf(path)
         elif scenario == "tables":
-            sailing_pdf.extract(path, workers=workers)
+            pdfnora.extract(path, workers=workers)
         else:
             with tempfile.TemporaryDirectory() as temporary:
-                sailing_pdf.extract(path, Path(temporary) / "out", workers=workers)
+                pdfnora.extract(path, Path(temporary) / "out", workers=workers)
     return time.perf_counter() - started
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("pdf", nargs="+", type=Path)
-    parser.add_argument("--workers", type=int, default=1, help="sailing_pdf worker processes")
+    parser.add_argument("--workers", type=int, default=1, help="pdfnora worker processes")
     parser.add_argument("--measure", nargs=3, metavar=("ENGINE", "SCENARIO", "WORKERS"),
                         help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -72,8 +72,8 @@ def main() -> None:
         engine, scenario, workers = args.measure
         print(json.dumps(measure(engine, scenario, args.pdf[0], int(workers))))
         return
-    engines = (["pymupdf", "sailing_pdf"] if importlib.util.find_spec("pymupdf")
-               else ["sailing_pdf"])
+    engines = (["pymupdf", "pdfnora"] if importlib.util.find_spec("pymupdf")
+               else ["pdfnora"])
     print(f"{'file':28} {'scenario':8}" + "".join(f"{engine:>14}" for engine in engines))
     for path in args.pdf:
         for scenario in ("text", "tables", "export"):

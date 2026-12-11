@@ -4,9 +4,9 @@
   "page": 4,
   "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
   "runtime_sha256": {
-    "sailing_pdf/_native_text_clusters.py": "b762d68cbe1e10550136484b0b64085a94b5cd0451e8fa756629048067b152f5",
-    "sailing_pdf/_reading_order.py": "908ea6ccd02a9453714906e5bbc6712a73b69fc9b521193acfcafc08996bb259",
-    "sailing_pdf/paper_columnfix.py": "8b0781479d5e129f134ed74695a110de736e66f5827ba922b519435c0f1a117c"
+    "pdfnora/_native_text_clusters.py": "b762d68cbe1e10550136484b0b64085a94b5cd0451e8fa756629048067b152f5",
+    "pdfnora/_reading_order.py": "908ea6ccd02a9453714906e5bbc6712a73b69fc9b521193acfcafc08996bb259",
+    "pdfnora/paper_columnfix.py": "8b0781479d5e129f134ed74695a110de736e66f5827ba922b519435c0f1a117c"
   },
   "pytest_execution_counts": {
     "web-real-text-clusters-initial.xml": 3,

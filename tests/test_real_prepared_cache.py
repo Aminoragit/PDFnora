@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 import pytest
-import sailing_pdf
-from sailing_pdf import extraction, paper_columnfix as core
+import pdfnora
+from pdfnora import extraction, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +40,7 @@ def _corrected(prepared):
 
 def test_native_line_memo_rebuilds_after_actual_mapping_replacement(prepared):
     assert core._native is not None, "selected native path must execute"
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     old_glyphs, old_raw = prepared
     glyphs, raw = _corrected(prepared)
     memo = {}
@@ -55,7 +55,7 @@ def test_native_line_memo_rebuilds_after_actual_mapping_replacement(prepared):
 def test_python_line_memo_rebuilds_for_nonadjacent_raw_character_change(prepared, monkeypatch):
     glyphs, raw = prepared
     monkeypatch.setattr(core, "_native", None)
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     rows = core._text_rows(glyphs)
     pair = next(
         (a, b) for row in rows for a, b in zip(row, row[1:])
@@ -74,7 +74,7 @@ def test_python_line_memo_rebuilds_for_nonadjacent_raw_character_change(prepared
 
 
 def test_upright_line_cache_follows_prepared_replacement(prepared):
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     memo = {}
     old = extraction.upright_lines(prepared, settings, memo)
     assert extraction.upright_lines(prepared, settings, memo) is old
@@ -100,7 +100,7 @@ def test_shared_actual_page_rows_keep_line_objects_and_full_public_output(monkey
 
     monkeypatch.setattr(core, "_get_lines", counted)
     monkeypatch.setattr(extraction, "_get_lines", counted)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[112]
         result = page.extract()
         assert result.text == reference["text"] and result.markdown == reference["markdown"]
@@ -110,7 +110,7 @@ def test_shared_actual_page_rows_keep_line_objects_and_full_public_output(monkey
 
 def test_line_memo_does_not_retain_replaced_glyph_coordinates(prepared):
     glyphs, raw = prepared
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     memo = {}
     before = core._get_lines(glyphs, raw, settings, memo=memo)
     # Source-coordinate fault injection on actual glyphs, not PDF accuracy data.
@@ -123,9 +123,9 @@ def test_line_memo_does_not_retain_replaced_glyph_coordinates(prepared):
 
 
 def test_visibility_prepared_replacement_drops_dependent_cache_references(prepared, monkeypatch):
-    from sailing_pdf import _native_visibility
+    from pdfnora import _native_visibility
 
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     memo = {"prepared": prepared}
     extraction.upright_lines(prepared, settings, memo)
     keys = ("lines", "lines_prepared", "native_geometry", "tables", "extracted_tables", "words")
@@ -133,7 +133,7 @@ def test_visibility_prepared_replacement_drops_dependent_cache_references(prepar
         memo[key] = object()
     revised = (prepared[0][1:], list(prepared[1]))
     monkeypatch.setattr(_native_visibility, "filter_glyphs", lambda *_args: revised)
-    with sailing_pdf.open(cached("web-real-corpus/tempo-paired.pdf"), settings=settings) as document:
+    with pdfnora.open(cached("web-real-corpus/tempo-paired.pdf"), settings=settings) as document:
         page = document._load(22)
         try:
             assert extraction.page_glyphs(page, settings, memo) is revised

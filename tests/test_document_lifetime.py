@@ -9,8 +9,8 @@ import weakref
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf.paper_columnfix import _map_file
+import pdfnora
+from pdfnora.paper_columnfix import _map_file
 from cache_files import cached
 
 
@@ -30,7 +30,7 @@ def test_closed_document_releases_input_and_page_checks(original, kind):
     if kind == "mapped" and isinstance(source, Path):
         pytest.skip("Memory mapping is unavailable")
     reference = weakref.ref(source) if kind == "mapped" else None
-    document = sailing_pdf.open(source, settings=sailing_pdf.Settings(ocr="off"))
+    document = pdfnora.open(source, settings=pdfnora.Settings(ocr="off"))
     del source
     try:
         page = document[0]
@@ -55,7 +55,7 @@ def test_closed_document_releases_input_and_page_checks(original, kind):
 
 
 def test_scratch_close_failure_still_releases_main_input(original):
-    document = sailing_pdf.open(original.read_bytes(), settings=sailing_pdf.Settings(ocr="off"))
+    document = pdfnora.open(original.read_bytes(), settings=pdfnora.Settings(ocr="off"))
 
     class FailedScratch:
         calls = 0

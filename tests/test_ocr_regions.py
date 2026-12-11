@@ -8,8 +8,8 @@ import time
 import pytest
 from PIL import Image
 
-from sailing_pdf import Box, Settings, TextLine, Word
-from sailing_pdf._ocr_regions import _one_edit, refine_regions
+from pdfnora import Box, Settings, TextLine, Word
+from pdfnora._ocr_regions import _one_edit, refine_regions
 
 
 def word(text, box, confidence):

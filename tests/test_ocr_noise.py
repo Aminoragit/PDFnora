@@ -2,10 +2,10 @@
 """Noise rejection requires shape/mask evidence, including negative controls."""
 import hashlib
 
-import sailing_pdf
-from sailing_pdf import Box
-from sailing_pdf.paper_columnfix import TextLine, Word, _PyGlyph
-from sailing_pdf._ocr_noise import rejected, without_words
+import pdfnora
+from pdfnora import Box
+from pdfnora.paper_columnfix import TextLine, Word, _PyGlyph
+from pdfnora._ocr_noise import rejected, without_words
 from cache_files import cached
 
 
@@ -55,7 +55,7 @@ def test_flat_texture_and_tall_false_ellipsis_keep_genuine_dots():
 
 
 def test_mask_work_budget_keeps_uncertain_words(monkeypatch):
-    from sailing_pdf import _ocr_noise
+    from pdfnora import _ocr_noise
     monkeypatch.setattr(_ocr_noise, 'MAX_OVERLAP_WORK', 0)
     item = word('word', (0, 0, 10, 10))
     glyph = _PyGlyph(0, 'x', 0, 0, 10, 10, True)
@@ -66,6 +66,6 @@ def test_published_tempo_title_stays_separate_from_banner_texture():
     path = cached('web-real-corpus', 'tempo-paired.pdf')
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
         '628567964c4cec8c36fc1fe2a9d10de6321b9a7dbaffd9563bdea7a03caccee7')
-    with sailing_pdf.open(path) as document:
+    with pdfnora.open(path) as document:
         result = document[6].extract()
     assert 'TEMPO footprint (GEO at 100º W)' in [block.content for block in result.blocks]

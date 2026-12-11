@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from PIL import ImageOps
 
-from sailing_pdf import Settings, Box, Word, TextLine, _ocr_refine, _ocr_regions, _ocr_axes
+from pdfnora import Settings, Box, Word, TextLine, _ocr_refine, _ocr_regions, _ocr_axes
 
 
 @pytest.mark.parametrize('case', [

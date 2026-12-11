@@ -12,8 +12,8 @@ import sys
 from PIL import Image
 import pytest
 
-import sailing_pdf
-from sailing_pdf import document as facade, extraction
+import pdfnora
+from pdfnora import document as facade, extraction
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +65,7 @@ def test_actual_png_queue_closes_stream_and_transferred_image(
             raise OSError("injected after actual PNG encoding")
 
         monkeypatch.setattr(Image.Image, "save", failed_save)
-    assets = extraction._Assets(tmp_path, sailing_pdf.Settings(ocr="off"))
+    assets = extraction._Assets(tmp_path, pdfnora.Settings(ocr="off"))
     if failure == "write":
 
         def failed_write(*_args):
@@ -131,7 +131,7 @@ def test_real_pdf_pixmap_remains_usable_after_native_document_closes(monkeypatch
     path = cached("web-real-corpus", source["source"]["filename"])
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["source"]["sha256"]
     streams = _streams(monkeypatch, facade)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         pixmap = document[112].get_pixmap(dpi=72)
     try:
         with closing(pixmap.to_pil()) as detached:
@@ -143,7 +143,7 @@ def test_real_pdf_pixmap_remains_usable_after_native_document_closes(monkeypatch
             with closing(Image.open(io.BytesIO(payload))) as decoded:
                 assert decoded.size == detached.size
                 assert hashlib.sha256(decoded.tobytes()).hexdigest() == expected
-            if target := os.environ.get("SAILING_PDF_PNG_STREAM_EVIDENCE"):
+            if target := os.environ.get("PDFNORA_PNG_STREAM_EVIDENCE"):
                 Path(target).write_text(
                     json.dumps(
                         dict(

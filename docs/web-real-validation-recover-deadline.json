@@ -7,7 +7,7 @@
     "tempo-paired-pptx": "8a74ea4d88a38a57671441adb28c1ac44f45d9d39a2e38276ee234f0aca7845e"
   },
   "page": 2,
-  "runtime_source": "sailing_pdf/_ocr.py",
+  "runtime_source": "pdfnora/_ocr.py",
   "runtime_source_sha256": "453df378914b81f3625939455e29904f03b6dc4c5d7245ac9342ac1af1d46131",
   "test_source": "tests/test_real_recover_deadline.py",
   "test_source_sha256": "87ed801cfa327ca9a59ea32f8672a7bb762fb164939e9d6efa478844c122de50",

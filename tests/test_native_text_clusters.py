@@ -12,9 +12,9 @@ import unicodedata
 from pypdf import PdfReader
 import pytest
 
-import sailing_pdf
-from sailing_pdf._reading_order import clean_glyphs
-from sailing_pdf.paper_columnfix import Glyph
+import pdfnora
+from pdfnora._reading_order import clean_glyphs
+from pdfnora.paper_columnfix import Glyph
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +31,7 @@ def original():
 
 
 def test_original_ligature_name_and_words_match_independent_text_without_ocr(original, monkeypatch):
-    from sailing_pdf import _ocr, _process
+    from pdfnora import _ocr, _process
 
     path, before, _ = original
     independent = unicodedata.normalize("NFKC", PdfReader(path).pages[3].extract_text())
@@ -40,7 +40,7 @@ def test_original_ligature_name_and_words_match_independent_text_without_ocr(ori
         _process, "run_bounded", lambda *_a, **_k: pytest.fail("native ligature started OCR")
     )
     monkeypatch.setattr(_ocr, "run_bounded", _process.run_bounded)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[3]
         result = page.extract()
         expected_text = before["text"].replace("Hénaf et al.", "Hénaff et al.")
@@ -69,7 +69,7 @@ def test_different_native_objects_still_remove_an_actual_geometry_overprint(orig
     first = next(g for g in glyphs if g.index == 524)
     other = next(g for g in glyphs if g.index == 1076)
     moved = Glyph(other.index, other.char, first.x0, first.y0, first.x1, first.y1, first.upright)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             kept, duplicates, overlap = clean_glyphs(
@@ -86,7 +86,7 @@ def test_unrecognized_shared_origin_keeps_characters_and_warns(original):
     altered = [Glyph(g.index, "A", g.x0, g.y0, g.x1, g.y1, g.upright) for g in samples]
     chars = list(before["raw_chars"])
     chars[524] = chars[525] = "A"
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             kept, duplicates, overlap = clean_glyphs(altered, page=page, chars=chars)
@@ -97,12 +97,12 @@ def test_unrecognized_shared_origin_keeps_characters_and_warns(original):
 
 
 def test_native_cluster_metadata_budget_preserves_text_and_fast_path(original, monkeypatch):
-    from sailing_pdf import _native_text_clusters as clusters
+    from pdfnora import _native_text_clusters as clusters
 
     path, before, glyphs = original
     samples = [g for g in glyphs if g.index in (524, 525)]
     ordinary = [g for g in glyphs if g.index in (523, 524)]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             queries = []
@@ -126,12 +126,12 @@ def test_native_cluster_metadata_budget_preserves_text_and_fast_path(original, m
 def test_unavailable_native_cluster_metadata_does_not_delete_a_letter(original, monkeypatch):
     path, before, glyphs = original
     samples = [g for g in glyphs if g.index in (524, 525)]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
 
             def failed_textpage():
-                raise sailing_pdf.paper_columnfix.pdfium.PdfiumError("injected text page failure")
+                raise pdfnora.paper_columnfix.pdfium.PdfiumError("injected text page failure")
 
             monkeypatch.setattr(page, "get_textpage", failed_textpage)
             kept, duplicates, overlap = clean_glyphs(samples, page=page, chars=before["raw_chars"])
@@ -143,7 +143,7 @@ def test_unavailable_native_cluster_metadata_does_not_delete_a_letter(original, 
 def test_three_character_ligature_uses_shared_native_ownership_for_every_piece(
     original, monkeypatch
 ):
-    from sailing_pdf import _native_text_clusters as clusters
+    from pdfnora import _native_text_clusters as clusters
 
     path, before, glyphs = original
     first = next(g for g in glyphs if g.index == 259)
@@ -153,7 +153,7 @@ def test_three_character_ligature_uses_shared_native_ownership_for_every_piece(
     ]
     chars = list(before["raw_chars"])
     chars[259:262] = list("ffi")
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             # Reuse real text-object ownership; move only the third character's

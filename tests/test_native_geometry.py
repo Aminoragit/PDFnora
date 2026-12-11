@@ -9,8 +9,8 @@ import pytest
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Box, Settings, analyze_pdf
+import pdfnora
+from pdfnora import Box, Settings, analyze_pdf
 from builders import EMULATED, article_ids
 
 
@@ -41,7 +41,7 @@ def test_native_rotated_columns_keep_logical_order_and_physical_word_boxes(pdf, 
     assert article_ids(layout.markdown) == expected
     assert layout.markdown.startswith(heading)
     assert layout.kind == 'rotated_text'
-    with sailing_pdf.open(pdf, settings=settings) as document:
+    with pdfnora.open(pdf, settings=settings) as document:
         page = document[0]
         words = page.get_text('words')
         result = page.extract()
@@ -63,10 +63,10 @@ def test_native_rotation_exclusions_use_physical_page_coordinates(pdf):
     writer = PdfWriter()
     writer.add_page(PdfReader(buffer).pages[0]).rotate(90)
     writer.write(pdf)
-    with sailing_pdf.open(pdf, settings=Settings(ocr='off')) as document:
+    with pdfnora.open(pdf, settings=Settings(ocr='off')) as document:
         native = document._load(0)
         try:
-            result = sailing_pdf.analyze_page(native, 1, excluded_boxes=(Box(0, 0, 800, 600),))
+            result = pdfnora.analyze_page(native, 1, excluded_boxes=(Box(0, 0, 800, 600),))
             assert not result.markdown and not result.lines and not result.paragraphs
         finally:
             native.close()
@@ -100,7 +100,7 @@ def test_uniform_coordinate_units_do_not_change_native_reading_order(pdf, scale,
     writer = PdfWriter()
     writer.add_page(PdfReader(buffer).pages[0]).rotate(angle)
     writer.write(pdf)
-    with sailing_pdf.open(pdf, settings=Settings(ocr='off')) as document:
+    with pdfnora.open(pdf, settings=Settings(ocr='off')) as document:
         page = document[0]
         result = page.extract()
         assert result.text.startswith('Summary')
@@ -113,7 +113,7 @@ def test_uniform_coordinate_units_do_not_change_native_reading_order(pdf, scale,
 
 def test_prose_column_sweep_memory_depends_on_lines_not_page_width():
     import tracemalloc
-    from sailing_pdf.paper_columnfix import TextLine, _prose_columns
+    from pdfnora.paper_columnfix import TextLine, _prose_columns
     lines = [TextLine('The original sentence contains enough prose words.',
                      Box(50000 + column * 300000, 20 * row,
                          200000 + column * 300000, 20 * row + 10))
@@ -141,7 +141,7 @@ def test_enormous_native_page_with_stretched_type_stays_bounded_and_intact(pdf, 
     source.save()
     # PDFium builds the text page of the 10^9-point page in about 6 s on a fast desktop;
     # CI runners (macOS ones especially) are slower.
-    result = sailing_pdf.extract(pdf, tables=False, isolated=True,
+    result = pdfnora.extract(pdf, tables=False, isolated=True,
         settings=Settings(ocr='off', isolation_memory_mb=memory_mb,
                           isolation_timeout=300 if EMULATED else 30))
     assert article_ids(result.text) == list(range(1, 37))
@@ -175,7 +175,7 @@ def test_native_table_cells_order_and_coordinates_survive_unit_scale_and_rotatio
         original.cropbox = RectangleObject((10 * scale, 100 * scale, 590 * scale, 790 * scale))
     original.rotate(angle)
     writer.write(pdf)
-    with sailing_pdf.open(pdf, settings=Settings(ocr='off')) as document:
+    with pdfnora.open(pdf, settings=Settings(ocr='off')) as document:
         page = document[0]
         words = page.get_text('words') if words_first else None
         result = page.extract()
@@ -194,8 +194,8 @@ def test_native_table_cells_order_and_coordinates_survive_unit_scale_and_rotatio
 @pytest.mark.parametrize('baseline', [0., math.pi, math.pi / 4])
 def test_quarter_turn_requires_baseline_to_match_advance_direction(monkeypatch, baseline):
     from types import SimpleNamespace
-    from sailing_pdf import _native_geometry
-    from sailing_pdf.paper_columnfix import Glyph
+    from pdfnora import _native_geometry
+    from pdfnora.paper_columnfix import Glyph
     glyphs = [Glyph(i, 'A', 10, i * 12, 18, i * 12 + 10, False) for i in range(64)]
     textpage = SimpleNamespace(raw=None, close=lambda: None)
     page = SimpleNamespace(get_textpage=lambda: textpage, get_rotation=lambda: 0)
@@ -221,7 +221,7 @@ def test_four_single_character_cells_supply_enough_native_rotation_evidence(pdf,
     if flatten:
         rotated.transfer_rotation_to_content()
     writer.write(pdf)
-    with sailing_pdf.open(pdf, settings=Settings(ocr='off')) as document:
+    with pdfnora.open(pdf, settings=Settings(ocr='off')) as document:
         page = document[0]
         assert page.find_tables(strict=True)[0].rows == (('A', 'B'), ('C', 'D'))
         assert [word[4] for word in page.get_text('words')] == ['A', 'B', 'C', 'D']

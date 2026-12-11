@@ -149,7 +149,7 @@ holdout을 포함한 29개 PDF도 다시 처리했습니다. 본문·단어 간�
 ```powershell
 python -m pip install -e ".[test]" psutil
 python setup.py build_ext --inplace
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf/tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora/tessdata).Path
 python -m pytest -q
 python benchmarks/adversarial.py --output docs/adversarial-after.json --single-core --repeats 3
 python benchmarks/self_audit.py --output docs/adversarial-layout-regression.json --holdout --repeats 1

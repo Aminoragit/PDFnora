@@ -11,9 +11,9 @@ import zipfile
 from xml.etree import ElementTree as ET
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _native_mapping as mapping
-from sailing_pdf.paper_columnfix import Glyph
+import pdfnora
+from pdfnora import _native_mapping as mapping
+from pdfnora.paper_columnfix import Glyph
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,9 +50,9 @@ def test_original_initial_ligature_matches_paired_slide():
         "".join(node.text or "" for node in cell.findall(".//a:t", ns))
         for cell in slide.findall(".//a:tc", ns)
     ]
-    with sailing_pdf.open(
+    with pdfnora.open(
         paths["tempo-paired-pdf"],
-        settings=sailing_pdf.Settings(ocr="auto", ocr_languages="eng"),
+        settings=pdfnora.Settings(ocr="auto", ocr_languages="eng"),
     ) as document:
         page = document[22]
         result = page.extract()
@@ -101,7 +101,7 @@ def test_original_initial_ligature_matches_paired_slide():
             glyph_geometry_indices_orientation_preserved=len(glyphs),
             source_character_array_length_preserved=len(chars),
         )
-    if target := os.environ.get("SAILING_PDF_TEMPO_PROSE_EVIDENCE"):
+    if target := os.environ.get("PDFNORA_TEMPO_PROSE_EVIDENCE"):
         Path(target).write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
 
@@ -143,7 +143,7 @@ def test_expired_mapping_does_not_probe_additional_initial_words(monkeypatch):
     monkeypatch.setattr(mapping, "_initial_candidates", forbidden)
     memo = {"ocr_deadline": 1}
     result = mapping.repair(
-        page, prepared, sailing_pdf.Settings(ocr="auto", ocr_languages="eng"), memo
+        page, prepared, pdfnora.Settings(ocr="auto", ocr_languages="eng"), memo
     )
     assert result is prepared and closed == [True]
     assert memo["native_mapping_warnings"] == ("native_mapping_timeout",)

@@ -19,7 +19,7 @@ CASES = [("ipcc-synthesis", 38), ("nasa-geos", 8)]
 def hashes():
     return {
         str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (ROOT / "sailing_pdf").glob("*")
+        for p in (ROOT / "pdfnora").glob("*")
         if p.suffix in (".py", ".c", ".pyd")
     }
 
@@ -32,8 +32,8 @@ def digest(value):
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _vertical_rule_tables, _process
+    import pdfnora
+    from pdfnora import _vertical_rule_tables, _process
 
     _process.child_limits(512, 15)
     p = psutil.Process()
@@ -43,7 +43,7 @@ def evaluate(job):
     path = ROOT / ".venv/web-real-corpus" / job["filename"]
     assert hashlib.sha256(path.read_bytes()).hexdigest() == job["sha256"]
     started = time.perf_counter()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[job["page"] - 1]
         result = page.extract()
         words = page.get_text("words")
@@ -96,7 +96,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
 
     sources = {
         s["id"]: s

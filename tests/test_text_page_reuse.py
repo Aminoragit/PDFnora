@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-import sailing_pdf
-from sailing_pdf import paper_columnfix as core
-from sailing_pdf._native_text_clusters import PreparedCharacters, prepare, SharedGlyphs
+import pdfnora
+from pdfnora import paper_columnfix as core
+from pdfnora._native_text_clusters import PreparedCharacters, prepare, SharedGlyphs
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +46,7 @@ def test_actual_original_opens_text_page_once_and_preserves_all_output(original,
 
     monkeypatch.setattr(raw, "FPDFText_LoadPage", counted_load)
     monkeypatch.setattr(raw, "FPDFText_ClosePage", counted_close)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[3]
         assert page.extract().text == before["text"]
         assert page.get_text("words") == [tuple(w) for w in before["words"]]
@@ -63,7 +63,7 @@ def test_actual_original_opens_text_page_once_and_preserves_all_output(original,
 
 def test_borrowed_text_page_stays_open_until_original_owner_closes_it(original):
     path, _ = original
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(3)
         try:
             prepared = core._characters(page, document.settings)
@@ -84,7 +84,7 @@ def test_borrowed_text_page_stays_open_until_original_owner_closes_it(original):
 
 
 def test_prefill_metadata_failure_preserves_real_text_with_lazy_fallback(original, monkeypatch):
-    from sailing_pdf import _native_text_clusters as clusters
+    from pdfnora import _native_text_clusters as clusters
 
     path, before = original
     get_origin = clusters.raw.FPDFText_GetCharOrigin
@@ -95,7 +95,7 @@ def test_prefill_metadata_failure_preserves_real_text_with_lazy_fallback(origina
         return get_origin(textpage, index, x, y)
 
     monkeypatch.setattr(clusters.raw, "FPDFText_GetCharOrigin", failed_origin)
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document[3]
         result = page.extract()
         assert result.text == before["text"]

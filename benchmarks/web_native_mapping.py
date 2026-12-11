@@ -15,8 +15,8 @@ sys.path.insert(0, str(ROOT))
 
 def evaluate(number):
     import psutil
-    import sailing_pdf
-    from sailing_pdf.paper_columnfix import _characters
+    import pdfnora
+    from pdfnora.paper_columnfix import _characters
     source = next(source for source in json.loads(
         (ROOT / 'docs/web-real-corpus.json').read_text(encoding='utf-8'))['sources']
                   if source['id'] == 'tempo-paired-pdf')
@@ -25,7 +25,7 @@ def evaluate(number):
         raise ValueError('source_hash_changed')
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
         page = document._load(number - 1, text_only=True)
         try:
             glyphs, chars = _characters(page, document.settings)
@@ -33,7 +33,7 @@ def evaluate(number):
         finally:
             page.close()
     started = time.perf_counter()
-    with sailing_pdf.open(path) as document:
+    with pdfnora.open(path) as document:
         page = document[number - 1]
         words = page.get_text('words')
         result = page.extract()
@@ -59,11 +59,11 @@ def main():
     args = parser.parse_args()
     if args.page:
         sys.stdin.buffer.read()  # Parent attaches the Windows job before EOF.
-        from sailing_pdf._process import child_limits
+        from pdfnora._process import child_limits
         child_limits(512, 45)
         print(json.dumps(evaluate(args.page)))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     cases = []
     for number in (17, 19, 22, 23):
         code, data = run_bounded([sys.executable, str(Path(__file__).resolve()), '--page', str(number)],
@@ -74,7 +74,7 @@ def main():
         print(json.dumps(cases[-1]), flush=True)
     args.output.write_text(json.dumps(dict(method=__doc__, cases=cases,
         source_sha256={str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                       for path in (ROOT / 'sailing_pdf').glob('*') if path.suffix in ('.py', '.c')}),
+                       for path in (ROOT / 'pdfnora').glob('*') if path.suffix in ('.py', '.c')}),
         indent=2) + '\n', encoding='utf-8')
 
 

@@ -13,8 +13,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
-import sailing_pdf
-from sailing_pdf import Settings, analyze_pdf
+import pdfnora
+from pdfnora import Settings, analyze_pdf
 from builders import (
     HEIGHT, REPO_ROOT, WIDTH, article_ids, paper, ruled_table, single_column,
 )
@@ -22,7 +22,7 @@ from builders import (
 
 def test_two_column_contract_and_render(pdf, tmp_path):
     paper(pdf)
-    result = sailing_pdf.extract(pdf, tmp_path / "out")
+    result = pdfnora.extract(pdf, tmp_path / "out")
     page = result.pages[0]
     assert result.engine == "pdfium"
     assert page.diagnostics.kind == "two_column"
@@ -41,10 +41,10 @@ def test_block_order_does_not_depend_on_dpi(pdf, tmp_path):
     document.save()
     orders = {}
     for dpi in (72, 96, 150, 300):
-        result = sailing_pdf.extract(pdf, tmp_path / f"out{dpi}", dpi=dpi, render_pages=False)
+        result = pdfnora.extract(pdf, tmp_path / f"out{dpi}", dpi=dpi, render_pages=False)
         orders[dpi] = [b.image_path for b in result.pages[0].blocks]
         assert [b.bbox for b in result.pages[0].blocks] == [
-            sailing_pdf.extraction.bbox_pixels(b.rect, dpi, (result.pages[0].width_px,
+            pdfnora.extraction.bbox_pixels(b.rect, dpi, (result.pages[0].width_px,
                                                              result.pages[0].height_px))
             for b in result.pages[0].blocks]
     assert len(orders[96]) == 2 and all(order == orders[96] for order in orders.values())
@@ -52,16 +52,16 @@ def test_block_order_does_not_depend_on_dpi(pdf, tmp_path):
 
 def test_export_without_document_files(pdf, tmp_path):
     paper(pdf)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         result = document.extract(tmp_path / "out", dpi=150, document_files=False)
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == ["page-0001.png"]
     assert result.pages[0].image_path == "page-0001.png"
-    assert result.text == sailing_pdf.extract(pdf).text
+    assert result.text == pdfnora.extract(pdf).text
 
 
 def test_ruled_table_excluded_from_text(pdf):
     ruled_table(pdf)
-    blocks = sailing_pdf.extract(pdf).pages[0].blocks
+    blocks = pdfnora.extract(pdf).pages[0].blocks
     tables = [block for block in blocks if block.type == "table"]
     assert len(tables) == 1
     assert "Cell-0-0" in tables[0].content
@@ -90,7 +90,7 @@ def test_heading_below_a_centred_table_follows_it(pdf):
         document.drawString(60, HEIGHT - 290 - row * 14,
                             f"Note line {row} runs across the page under the table and the heading.")
     document.save()
-    blocks = sailing_pdf.extract(pdf, render_pages=False, extract_images=False).pages[0].blocks
+    blocks = pdfnora.extract(pdf, render_pages=False, extract_images=False).pages[0].blocks
     order = ["table" if b.type == "table" else b.content.split()[0] for b in blocks]
     assert order.index("Invoice") < order.index("table") < order.index("Notes") < order.index("Note")
 
@@ -103,7 +103,7 @@ def test_slide_frame_keeps_paragraphs_as_text(pdf):
         document.drawString(50, HEIGHT - 80 - row * 20,
                             f"Frame paragraph {row:02d} is ordinary text, not a table.")
     document.save()
-    page = sailing_pdf.extract(pdf).pages[0]
+    page = pdfnora.extract(pdf).pages[0]
     assert not any(block.type == "table" for block in page.blocks)
     assert "Frame paragraph 00" in page.text
 
@@ -113,7 +113,7 @@ def test_partly_clipped_glyphs_have_visible_pixel_boxes(pdf, tmp_path):
     document.setFont("Helvetica", 20)
     document.drawString(-4, 290, "Partly outside page")
     document.save()
-    page = sailing_pdf.extract(pdf, tmp_path / "out").pages[0]
+    page = pdfnora.extract(pdf, tmp_path / "out").pages[0]
     assert page.blocks
     for block in page.blocks:
         box = block.bbox
@@ -128,7 +128,7 @@ def test_repeated_image_is_stored_once(pdf, tmp_path):
         document.drawImage(ImageReader(image), 80, 200, width=24, height=24)
         document.showPage()
     document.save()
-    result = sailing_pdf.extract(pdf, tmp_path / "out")
+    result = pdfnora.extract(pdf, tmp_path / "out")
     first = next(b for b in result.pages[0].blocks if b.type == "image")
     second = next(b for b in result.pages[1].blocks if b.type == "image")
     assert first.image_path == second.image_path
@@ -141,7 +141,7 @@ def test_embedded_jpeg_is_kept_byte_for_byte(pdf, tmp_path):
     document = canvas.Canvas(str(pdf), pagesize=A4)
     document.drawImage(str(photo), 100, 500, width=128, height=96)
     document.save()
-    result = sailing_pdf.extract(pdf, tmp_path / "out", render_pages=False)
+    result = pdfnora.extract(pdf, tmp_path / "out", render_pages=False)
     block = next(b for b in result.pages[0].blocks if b.type == "image")
     assert block.image_path.endswith(".jpg")
     assert (tmp_path / "out" / block.image_path).read_bytes() == photo.read_bytes()
@@ -160,7 +160,7 @@ def test_password_is_required_and_never_decrypted_to_disk(pdf, tmp_path):
     with pytest.raises(ValueError, match="pdf_password_invalid"):
         analyze_pdf(encrypted, password="wrong")
     before = set(tmp_path.iterdir())
-    assert "Paragraph" in sailing_pdf.extract(encrypted, password="test-only-password").text
+    assert "Paragraph" in pdfnora.extract(encrypted, password="test-only-password").text
     assert before == set(tmp_path.iterdir())
 
 
@@ -189,23 +189,23 @@ def test_failed_export_removes_only_its_own_files(pdf, tmp_path):
     document.save()
     output = tmp_path / "out"
     with pytest.raises(ValueError, match="image_limit_exceeded"):
-        sailing_pdf.extract(pdf, output, settings=Settings(max_images=1))
+        pdfnora.extract(pdf, output, settings=Settings(max_images=1))
     assert not output.exists()
     existing = tmp_path / "existing"
     existing.mkdir()
     with pytest.raises(ValueError, match="image_limit_exceeded"):
-        sailing_pdf.extract(pdf, existing, settings=Settings(max_images=1))
+        pdfnora.extract(pdf, existing, settings=Settings(max_images=1))
     assert existing.is_dir() and not any(existing.iterdir())
     nested = tmp_path / "new" / "parents" / "out"
     with pytest.raises(ValueError, match="image_limit_exceeded"):
-        sailing_pdf.extract(pdf, nested, settings=Settings(max_images=1))
+        pdfnora.extract(pdf, nested, settings=Settings(max_images=1))
     assert not (tmp_path / "new").exists()  # parents this call created are removed too
-    sailing_pdf.extract(pdf, nested)
+    pdfnora.extract(pdf, nested)
     assert (nested / "document.json").is_file()
     blocker = tmp_path / "file"
     blocker.write_text("not a directory")
     with pytest.raises(ValueError, match="invalid_output_directory"):
-        sailing_pdf.extract(pdf, blocker / "out")
+        pdfnora.extract(pdf, blocker / "out")
 
 
 def test_output_directory_must_be_new_or_empty(pdf, tmp_path):
@@ -214,13 +214,13 @@ def test_output_directory_must_be_new_or_empty(pdf, tmp_path):
     output.mkdir()
     (output / "keep.txt").write_text("user data")
     with pytest.raises(ValueError, match="output_directory_not_empty"):
-        sailing_pdf.extract(pdf, output)
+        pdfnora.extract(pdf, output)
     assert (output / "keep.txt").read_text() == "user data"
 
 
 def test_page_access(pdf):
     paper(pdf, pages=3)
-    with sailing_pdf.open(pdf) as document:
+    with pdfnora.open(pdf) as document:
         assert len(document) == document.page_count == 3
         assert document[-1].number == 2
         assert [page.number for page in document] == [0, 1, 2]
@@ -234,7 +234,7 @@ def test_page_access(pdf):
 
 def test_cli_errors_never_expose_passwords_or_paths(tmp_path):
     missing = tmp_path / "secret-name.pdf"
-    process = subprocess.run([sys.executable, "-B", "-m", "sailing_pdf", str(missing),
+    process = subprocess.run([sys.executable, "-B", "-m", "pdfnora", str(missing),
                               "--password-stdin"],
                              input=b"DO-NOT-EXPOSE\n", capture_output=True, cwd=REPO_ROOT, timeout=60)
     assert process.returncode == 1
@@ -245,7 +245,7 @@ def test_cli_errors_never_expose_passwords_or_paths(tmp_path):
 
 def test_cli_markdown_output(pdf):
     paper(pdf)
-    process = subprocess.run([sys.executable, "-B", "-m", "sailing_pdf", str(pdf)],
+    process = subprocess.run([sys.executable, "-B", "-m", "pdfnora", str(pdf)],
                              capture_output=True, cwd=REPO_ROOT, timeout=60)
     assert process.returncode == 0, process.stderr
     assert article_ids(process.stdout.decode("utf-8")) == list(range(1, 21))
@@ -253,7 +253,7 @@ def test_cli_markdown_output(pdf):
 
 def test_json_is_built_within_its_byte_limit(pdf, tmp_path):
     from dataclasses import asdict
-    from sailing_pdf import Block, Box, Diagnostics, DocumentResult, PageResult, PixelBox
+    from pdfnora import Block, Box, Diagnostics, DocumentResult, PageResult, PixelBox
     text = "한글 표 ✓ — ascii"
     page = PageResult(1, 100.0, 100.0, 134, 134, 0, text, (
         Block("text", PixelBox(0, 0, 10, 10), text, text, rect=Box(0, 0, 7.5, 7.5)),),
@@ -266,11 +266,11 @@ def test_json_is_built_within_its_byte_limit(pdf, tmp_path):
         with pytest.raises(ValueError, match="output_limit_exceeded"):
             result.to_json(indent=indent, max_bytes=size - 1)
     ruled_table(pdf)
-    extracted = sailing_pdf.extract(pdf, tmp_path / "out")
+    extracted = pdfnora.extract(pdf, tmp_path / "out")
     written = (tmp_path / "out" / "document.json").read_text("utf-8")
     assert written == extracted.to_json() == json.dumps(extracted.to_dict(), ensure_ascii=False, indent=2)
     size = len(written.encode("utf-8"))
-    sailing_pdf.extract(pdf, tmp_path / "fits", settings=Settings(max_json_bytes=size))
+    pdfnora.extract(pdf, tmp_path / "fits", settings=Settings(max_json_bytes=size))
     with pytest.raises(ValueError, match="output_limit_exceeded"):
-        sailing_pdf.extract(pdf, tmp_path / "over", settings=Settings(max_json_bytes=size - 1))
+        pdfnora.extract(pdf, tmp_path / "over", settings=Settings(max_json_bytes=size - 1))
     assert not (tmp_path / "over").exists()  # no partial document.json, no page images

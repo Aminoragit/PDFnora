@@ -10,7 +10,7 @@ import random
 import pytest
 from PIL import Image, ImageDraw
 
-from sailing_pdf import _ocr_tables, tables
+from pdfnora import _ocr_tables, tables
 
 
 def reference_raster_rules(image, dimensions, *, faint=False):

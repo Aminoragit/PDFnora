@@ -22,7 +22,7 @@ Windows 호스트의 tesserocr DLL 차단 정책을 변경하지 않았다. 이�
 ## 내장 실제 인식
 
 컴파일러가 없는 환경의 순수 Python 레이아웃·pypdfium2 엔진 설치본으로 수행했다.
-소스 경로를 import하지 않고 `/work/site/sailing_pdf`를 사용했다. 외부 `tesseract`
+소스 경로를 import하지 않고 `/work/site/pdfnora`를 사용했다. 외부 `tesseract`
 실행 파일이 없음을 확인하고 `_tesseract.py` 자식과 동봉 모델만 사용했다.
 
 | 실제 원본 | 선택 쪽/모드 | 결과 |

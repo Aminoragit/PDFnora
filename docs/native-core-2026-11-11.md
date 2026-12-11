@@ -1,6 +1,6 @@
 # C layout core: build, warnings, differential fuzzing and sanitizers (2026-11-11)
 
-Verification record for `sailing_pdf/_native.c`, the optional C layout core, after this session's
+Verification record for `pdfnora/_native.c`, the optional C layout core, after this session's
 changes. The same binary on CPython 3.10–3.15 and on free-threaded builds is covered by
 [python-versions-2026-11-11.md](python-versions-2026-11-11.md); the last change to `lines()` and
 `paragraph_blocks()` by [row-order-fix-2026-11-11.md](row-order-fix-2026-11-11.md).
@@ -23,8 +23,8 @@ State at 2026-11-11 15:20; any later change to `_native.c` makes this section st
 
 | item | value |
 |---|---|
-| source | `sailing_pdf/_native.c`, 90,468 bytes, SHA-256 `f5c57baaa79bb1b7ced620ac30cda495a29ca31b1f04238f5981a11eb1a5aec3` (the working copy, mixed CRLF and LF line endings; with LF only `ce0dbbd455cff5c7a0477aa7ce381a17732c5f6442eb62fb38a19aa3104472f7`). HEAD `3983b65` plus the fixes in section 4 and the row-order change. |
-| in-place binary | `sailing_pdf/_native.pyd`, 51,712 bytes, SHA-256 `16901300348e123962dad92017071b4cbf33950c9e0c76c3418d4d4fa7df8da4`. Imports `python3.dll` (stable ABI), `KERNEL32.dll`, `VCRUNTIME140.dll`, `api-ms-win-crt-math-l1-1-0.dll` and `api-ms-win-crt-runtime-l1-1-0.dll`; exports only `PyInit__native`. |
+| source | `pdfnora/_native.c`, 90,468 bytes, SHA-256 `f5c57baaa79bb1b7ced620ac30cda495a29ca31b1f04238f5981a11eb1a5aec3` (the working copy, mixed CRLF and LF line endings; with LF only `ce0dbbd455cff5c7a0477aa7ce381a17732c5f6442eb62fb38a19aa3104472f7`). HEAD `3983b65` plus the fixes in section 4 and the row-order change. |
+| in-place binary | `pdfnora/_native.pyd`, 51,712 bytes, SHA-256 `16901300348e123962dad92017071b4cbf33950c9e0c76c3418d4d4fa7df8da4`. Imports `python3.dll` (stable ABI), `KERNEL32.dll`, `VCRUNTIME140.dll`, `api-ms-win-crt-math-l1-1-0.dll` and `api-ms-win-crt-runtime-l1-1-0.dll`; exports only `PyInit__native`. |
 | correspondence | Building that source with the flags below (`build/native-check/build_pyd.py 3.15`) gave `6704a85f4384252e795473e603a203d54b590bc77652b2f0bf45d8ee15f596c1`, 51,712 bytes. The two files differ in 6 bytes, all timestamps: the COFF header TimeDateStamp (file offsets 280–282) and the TimeDateStamp of the POGO debug-directory entry (40244–40246). |
 | toolchain | MSVC cl 19.51.36260 (x64), link 14.51.36260.0, CPython 3.15.0 headers |
 | loaded by | CPython 3.10.11, 3.11.9, 3.12.10, 3.13.16, 3.14.10 and 3.15.0, native and pure-Python results identical on each ([python-versions](python-versions-2026-11-11.md), section 2) |
@@ -73,7 +73,7 @@ in-place binary outside those fields, as above, not by hash.
 
 - Each geometry and text function the C core exports is called twice on the same generated input:
   natively, and through the pure-Python reference (`paper_columnfix._native` cleared, `_PyGlyph`
-  glyphs), as `SAILING_PDF_PURE_PYTHON=1` runs. Results must be identical. Floats are compared by
+  glyphs), as `PDFNORA_PURE_PYTHON=1` runs. Results must be identical. Floats are compared by
   `float.hex`, so `0.0` and `-0.0` differ.
 - Inputs are valid but adversarial: what PDFium and the passes after it can produce (finite
   coordinates; unique char indices where the line memo keys on them), pushed to the edges. That
@@ -84,14 +84,14 @@ in-place binary outside those fields, as above, not by hash.
 - `characters` and `path_rules` read PDFium pages; `tests/test_native.py` compares those on whole
   PDFs.
 - Seeded: every case draws from `random.Random("<seed>:<test>:<number>")`, so a failure names the
-  case that reproduces it. `SAILING_PDF_FUZZ_SEED` changes the seed (default `sailing-native`) and
-  `SAILING_PDF_FUZZ_ITERATIONS=N` multiplies the cases per test.
+  case that reproduces it. `PDFNORA_FUZZ_SEED` changes the seed (default `pdfnora-native`) and
+  `PDFNORA_FUZZ_ITERATIONS=N` multiplies the cases per test.
 
 | run | source | result |
 |---|---|---|
 | default (1 iteration), about 11 s | current | 11 passed on each of CPython 3.10–3.15 |
-| `SAILING_PDF_FUZZ_ITERATIONS=20`, default seed | `4db106ed…` (fixes) | 11 passed in 200 s, about 22,300 cases |
-| `SAILING_PDF_FUZZ_ITERATIONS=20`, seed `rowfix-final-0.5` | current | 11 passed in 217 s |
+| `PDFNORA_FUZZ_ITERATIONS=20`, default seed | `4db106ed…` (fixes) | 11 passed in 200 s, about 22,300 cases |
+| `PDFNORA_FUZZ_ITERATIONS=20`, seed `rowfix-final-0.5` | current | 11 passed in 217 s |
 
 ## 4. Mismatches found and fixed
 
@@ -149,6 +149,6 @@ MSVC's `/fsanitize=address` builds and runs on Windows, but is far too slow for 
 ```
 python setup.py build_ext --inplace        # after any change to _native.c
 python -m pytest tests/test_native.py tests/test_native_differential.py -q
-SAILING_PDF_FUZZ_ITERATIONS=20 SAILING_PDF_FUZZ_SEED=another-seed python -m pytest tests/test_native_differential.py -q
+PDFNORA_FUZZ_ITERATIONS=20 PDFNORA_FUZZ_SEED=another-seed python -m pytest tests/test_native_differential.py -q
 python tools/native_sanitizer.py           # Docker with a Linux engine; --iterations N for more cases
 ```

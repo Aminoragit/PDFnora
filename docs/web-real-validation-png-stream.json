@@ -2,8 +2,8 @@
   "method": "Reuse existing actual TEMPO image and KDI page JUnit evidence; final scoped static checks only. No repeated passed tests.",
   "report": "web-real-png-stream-2026-11-02.md",
   "runtime_source_sha256": {
-    "sailing_pdf/document.py": "cc04e48ee44a9731e4094f3d046f922545cff3f032627ecadf62e49cf83b8cf2",
-    "sailing_pdf/extraction.py": "ef369c0ff770abd99aad9da41388aaa7c98864f6a9932a3cd36a320eaf2fd063"
+    "pdfnora/document.py": "cc04e48ee44a9731e4094f3d046f922545cff3f032627ecadf62e49cf83b8cf2",
+    "pdfnora/extraction.py": "ef369c0ff770abd99aad9da41388aaa7c98864f6a9932a3cd36a320eaf2fd063"
   },
   "test_source": "tests/test_real_png_stream_lifetime.py",
   "test_source_sha256": "6ddcee94c55088d1fc83505f3d1aadcb245250a30e8a3428cfcda38803c13b09",

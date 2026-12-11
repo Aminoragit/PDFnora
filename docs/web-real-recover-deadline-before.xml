@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.286" timestamp="2026-11-01T17:31:11.027096+09:00" hostname="DESKTOP-EFJCJS1"><testcase classname="tests.test_real_recover_deadline" name="test_real_mixed_page_checks_deadline_between_preparation_stages[entry]" time="0.023"><failure message="AssertionError: expired preparation reached runtime&#10;assert 2 &lt; 1&#10; +  where 1 = &lt;built-in method get of dict object at 0x000002574E8AC440&gt;('ocr_deadline', 10)&#10; +    where &lt;built-in method get of dict object at 0x000002574E8AC440&gt; = {'ocr_has_images': True, 'ocr_deadline': 1}.get">tests\test_real_recover_deadline.py:158: in test_real_mixed_page_checks_deadline_between_preparation_stages
     result = _ocr.recover(page, layout, prepared[0], settings, memo)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-sailing_pdf\_ocr.py:555: in recover
+pdfnora\_ocr.py:555: in recover
     prefix = _ocr_runtime.command(settings)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 tests\test_real_recover_deadline.py:63: in command

@@ -212,8 +212,8 @@ def holdout_fixtures(directory, korean_font=None):
 
 def order_cases():
     """Independent randomized geometry variations, no OCR noise in this tier."""
-    from sailing_pdf import Box
-    from sailing_pdf._human_order import Element
+    from pdfnora import Box
+    from pdfnora._human_order import Element
     cases = []
     for seed in range(80):
         rng = random.Random(seed)
@@ -272,12 +272,12 @@ def _cer_with_spaces(expected, actual):
 
 
 def _child(args):
-    import sailing_pdf
-    settings = sailing_pdf.Settings(tesseract_command=args.tesseract,
+    import pdfnora
+    settings = pdfnora.Settings(tesseract_command=args.tesseract,
         tessdata_dir=str(args.tessdata_dir) if args.tessdata_dir else None, ocr_languages=args.languages,
         ocr_refine=not args.no_refine)
     started = time.perf_counter()
-    result = sailing_pdf.extract(args.input, settings=settings, tables=False)
+    result = pdfnora.extract(args.input, settings=settings, tables=False)
     elapsed = time.perf_counter() - started
     print(json.dumps({"seconds": elapsed,
         "text": result.text,
@@ -288,7 +288,7 @@ def _child(args):
 
 def run(args, directory):
     import psutil
-    from sailing_pdf._human_order import order_elements
+    from pdfnora._human_order import order_elements
     from benchmarks.resilience import _cer
     geometry = []
     for name, entries, expected, hints in order_cases():
@@ -364,12 +364,12 @@ def run(args, directory):
             "runs_seconds": [m["seconds"] for m in measurements],
             "median_seconds": statistics.median(m["seconds"] for m in measurements),
             "max_tree_rss_mib": max(m["peak_tree_rss_mib"] for m in measurements)})
-    source_hashes = {name: hashlib.sha256((ROOT / "sailing_pdf" / name).read_bytes()).hexdigest()
+    source_hashes = {name: hashlib.sha256((ROOT / "pdfnora" / name).read_bytes()).hexdigest()
                      for name in ("_human_order.py", "_ocr.py", "_ocr_geometry.py", "_ocr_refine.py", "_ocr_regions.py", "_ocr_tables.py",
                                   "_native.c", "_native_geometry.py", "paper_columnfix.py", "_reading_order.py",
                                   "tables.py", "extraction.py", "document.py", "_ocr_runtime.py", "_tesseract.py")}
-    from sailing_pdf._ocr_runtime import command, TESSDATA
-    from sailing_pdf import Settings
+    from pdfnora._ocr_runtime import command, TESSDATA
+    from pdfnora import Settings
     prefix = command(Settings(tesseract_command=args.tesseract))
     version = subprocess.run([*prefix, "--version"], capture_output=True, timeout=20,
         check=True, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0).stdout.decode().splitlines()[0]
@@ -420,7 +420,7 @@ def main():
         args.keep.mkdir(parents=True, exist_ok=True)
         run(args, args.keep)
     else:
-        with tempfile.TemporaryDirectory(prefix="sailing-audit-") as directory:
+        with tempfile.TemporaryDirectory(prefix="pdfnora-audit-") as directory:
             run(args, Path(directory))
 
 

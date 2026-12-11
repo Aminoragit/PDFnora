@@ -140,6 +140,6 @@ python benchmarks/web_quality.py --ocr auto --output docs/web-real-quality-mappi
 python benchmarks/web_quality.py --manual --output docs/web-real-manual-mapping.json
 python benchmarks/web_native_mapping.py
 python benchmarks/web_corpus.py --benchmark --repeats 2 --output docs/web-real-benchmark-mapping.json
-$env:SAILING_PDF_TEST_TESSDATA=(Resolve-Path sailing_pdf\tessdata).Path
+$env:PDFNORA_TEST_TESSDATA=(Resolve-Path pdfnora\tessdata).Path
 python -m pytest -q
 ```

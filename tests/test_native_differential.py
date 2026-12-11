@@ -3,7 +3,7 @@
 
 Each geometry and text function the native core exports is called twice on the same
 generated input: natively, and with ``paper_columnfix._native`` cleared and ``_PyGlyph``
-glyphs, as SAILING_PDF_PURE_PYTHON=1 runs. Results must be identical, floats bit for
+glyphs, as PDFNORA_PURE_PYTHON=1 runs. Results must be identical, floats bit for
 bit (compared by ``float.hex``, so 0.0 and -0.0 differ). ``characters`` and
 ``path_rules`` read PDFium pages; tests/test_native.py compares them on whole PDFs.
 
@@ -15,8 +15,8 @@ scripts and control characters, many rows and columns, and Settings anywhere ins
 their validation, unbounded ints included. Non-finite coordinates never reach the
 layout; test_non_finite_coordinates records how far the two paths still agree on them.
 
-SAILING_PDF_FUZZ_ITERATIONS multiplies the cases per test (default 1) and
-SAILING_PDF_FUZZ_SEED changes the seed; a failure names the case that reproduces it.
+PDFNORA_FUZZ_ITERATIONS multiplies the cases per test (default 1) and
+PDFNORA_FUZZ_SEED changes the seed; a failure names the case that reproduces it.
 """
 from __future__ import annotations
 
@@ -33,14 +33,14 @@ from pathlib import Path
 
 import pytest
 
-from sailing_pdf import paper_columnfix as pc
-from sailing_pdf.paper_columnfix import Box, Paragraph, Settings, TextLine, _PyGlyph
+from pdfnora import paper_columnfix as pc
+from pdfnora.paper_columnfix import Box, Paragraph, Settings, TextLine, _PyGlyph
 
 NATIVE = pc._native
 pytestmark = pytest.mark.skipif(NATIVE is None, reason="native core not built")
 
-SCALE = max(1, int(os.environ.get("SAILING_PDF_FUZZ_ITERATIONS") or 1))
-SEED = os.environ.get("SAILING_PDF_FUZZ_SEED", "sailing-native")
+SCALE = max(1, int(os.environ.get("PDFNORA_FUZZ_ITERATIONS") or 1))
+SEED = os.environ.get("PDFNORA_FUZZ_SEED", "pdfnora-native")
 SSIZE_MAX = sys.maxsize
 
 if NATIVE is not None:
@@ -79,7 +79,7 @@ def cases(name: str, count: int):
 
 @contextmanager
 def pure():
-    """The pure-Python reference path, as SAILING_PDF_PURE_PYTHON=1 selects it."""
+    """The pure-Python reference path, as PDFNORA_PURE_PYTHON=1 selects it."""
     pc._native = None
     try:
         yield
@@ -656,9 +656,9 @@ def test_settings_counts_beyond_ssize_t():
 def run_isolated(code: str, *, pure_python: bool = False) -> str:
     """Run ``code`` in a fresh interpreter on this package, so a crash fails one test only."""
     env = dict(os.environ)
-    env.pop("SAILING_PDF_PURE_PYTHON", None)
+    env.pop("PDFNORA_PURE_PYTHON", None)
     if pure_python:
-        env["SAILING_PDF_PURE_PYTHON"] = "1"
+        env["PDFNORA_PURE_PYTHON"] = "1"
     paths = [str(Path(pc.__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
     process = subprocess.run([sys.executable, "-c", code, *paths], capture_output=True,
                              text=True, env=env, timeout=300, check=False)
@@ -718,10 +718,10 @@ def test_extreme_indices_match_and_stay_in_bounds():
 
 
 def test_unconfigured_core_raises_instead_of_crashing():
-    """With SAILING_PDF_PURE_PYTHON=1 nothing configures the core; lines() used a NULL class."""
+    """With PDFNORA_PURE_PYTHON=1 nothing configures the core; lines() used a NULL class."""
     output = run_isolated(
         "import sys; sys.path[:0] = sys.argv[1:3]\n"
-        "from sailing_pdf import _native, paper_columnfix as pc\n"
+        "from pdfnora import _native, paper_columnfix as pc\n"
         "assert pc._native is None\n"
         "glyph = _native.Glyph(0, 'a', 0.0, 0.0, 1.0, 1.0)\n"
         "calls = (lambda: _native.lines([[glyph]], ['a'], 4.7, None, (), 15.0, {}, pc.Box,"

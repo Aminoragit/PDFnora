@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
-import sailing_pdf
+import pdfnora
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +24,8 @@ def source():
 
 
 def test_warm_cache_cannot_change_page_identity_or_document_settings(source, monkeypatch):
-    settings = sailing_pdf.Settings(ocr="off")
-    with sailing_pdf.open(source, settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off")
+    with pdfnora.open(source, settings=settings) as document:
         page = document[22]
         first = page.extract()
 
@@ -50,7 +50,7 @@ def test_mutable_caller_buffer_is_snapshot_before_cache_analysis(source):
     expected = json.loads(
         (ROOT / "docs/web-real-worker-result-reference.json").read_text(encoding="utf-8")
     )["result"]["pages"][0]
-    with sailing_pdf.open(buffer, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(buffer, settings=pdfnora.Settings(ocr="off")) as document:
         buffer[:] = b"\x00" * len(buffer)
         page = document[22]
         result = page.extract()
@@ -61,7 +61,7 @@ def test_mutable_caller_buffer_is_snapshot_before_cache_analysis(source):
 
 
 def test_warm_cache_validates_format_and_document_lifetime(source, monkeypatch):
-    document = sailing_pdf.open(source, settings=sailing_pdf.Settings(ocr="off"))
+    document = pdfnora.open(source, settings=pdfnora.Settings(ocr="off"))
     try:
         page = document[22]
         result = page.extract()

@@ -3,7 +3,7 @@
 Both Linux `0.5.0` release-format wheels built from commit `7631122` passed
 the selected installed-package checks. The x86_64 wheel passed on CPython
 3.10–3.15; the aarch64 wheel passed on CPython 3.12 under QEMU. Both include
-the sailing PDFium engine and the compiled `abi3` C core. These are local
+the pdfnora PDFium engine and the compiled `abi3` C core. These are local
 validation artifacts, not newly published GitHub or PyPI releases.
 
 Machine-readable hashes, build inputs and individual runtime results are in
@@ -21,11 +21,11 @@ The wheels and `SHA256SUMS.txt` are in
 
 | Architecture | Wheel | SHA-256 |
 |---|---|---|
-| x86_64 | `sailing_pdf-0.5.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | `16fa08704db6bd07aabcc676399c7d1acfe8f93003864c37f23b8b34101894cc` |
-| aarch64 | `sailing_pdf-0.5.0-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl` | `32c20cd079fc1b1e8cea6ee39ea41adaed34f7a2841a5741545dc65e465a0db5` |
+| x86_64 | `0.5.0 release-format wheel (cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64)` | `16fa08704db6bd07aabcc676399c7d1acfe8f93003864c37f23b8b34101894cc` |
+| aarch64 | `0.5.0 release-format wheel (cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64)` | `32c20cd079fc1b1e8cea6ee39ea41adaed34f7a2841a5741545dc65e465a0db5` |
 
 The engines came from the actual
-[v0.3.4 release](https://github.com/sailingstone-io/sailing_pdf/releases/tag/v0.3.4).
+[archived evidence for the v0.3.4 release](https://github.com/Aminoragit/PDFnora/blob/e58c4ffdd4f0925ea8048ed9a8e4a4da3d178748/docs/linux-bundled-wheel-validation-2026-11-12.json).
 Downloaded engine archives and old release wheels matched the SHA-256 digests
 returned by GitHub. Each old wheel's engine binary also matched its engine
 archive. Import and engine/C-core availability were checked in clean x64 and
@@ -122,7 +122,7 @@ Git source. The wheel was unchanged; these were verification-script issues.
 
 `auditwheel` additionally qualified both binaries for manylinux 2.17, explaining
 the extra filename tags. The selected Pillow/tesserocr wheels require glibc
-2.27 or later; an older wheel tag on sailing_pdf alone does not establish that
+2.27 or later; an older wheel tag on pdfnora alone does not establish that
 the full dependency stack works on an older distribution.
 
 Local orchestration scripts, logs, downloaded dependencies and source archive

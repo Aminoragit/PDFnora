@@ -2429,7 +2429,7 @@
     {
       "command": [
         "C:\\Python315\\python.exe",
-        "D:\\sailing_pdf\\sailing_pdf\\_tesseract.py"
+        "D:\\pdfnora\\pdfnora\\_tesseract.py"
       ],
       "code": 0
     }

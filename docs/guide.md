@@ -20,14 +20,14 @@ CPython **3.10–3.15**. 아직 PyPI에 공개되지 않았습니다.
 **0.6.0**은 다음 한 명령으로 설치합니다. OCR 엔진과 한국어·영어 데이터도 함께 설치되며 기본 설정으로 오프라인 인식합니다.
 
 ```bash
-python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@main"
+python -m pip install "git+https://github.com/Aminoragit/PDFnora.git@main"
 ```
 
 자동 설치 지원: Windows x64, Linux x86_64·aarch64(glibc 2.27 이상), macOS 15 이상(Intel·Apple silicon). OCR 의존성의 사전 빌드 wheel 기준이며 Windows ARM64·32비트와 더 오래된 OS는 자동 설치 지원 대상이 아닙니다. 아래 `0.3.4` 파일명과 플랫폼 태그는 이전 릴리스의 예시입니다.
 
 ### 릴리스 wheel
 
-[GitHub 릴리스](https://github.com/sailingstone-io/sailing_pdf/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). wheel은 저장소에 두지 않습니다.
+[GitHub 릴리스](https://github.com/Aminoragit/PDFnora/releases)에서 플랫폼에 맞는 wheel을 받아 설치합니다(SHA-256은 릴리스 페이지에 있습니다). wheel은 저장소에 두지 않습니다.
 
 | 플랫폼 | 파일 이름에 들어간 태그 |
 | --- | --- |
@@ -41,7 +41,7 @@ python -m pip install "git+https://github.com/sailingstone-io/sailing_pdf.git@ma
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-python -m pip install sailing_pdf-0.3.4-cp310-abi3-win_amd64.whl
+python -m pip install pdfnora-0.3.4-cp310-abi3-win_amd64.whl
 ```
 
 ### 맞는 wheel만 받기: `tools/install_wheel.py`
@@ -61,11 +61,11 @@ python tools/install_wheel.py --show                   # 이 Python이 받을 wh
 
 ### 엔진
 
-현재 설치는 `Pillow>=10.0`과 `tesserocr==2.12.0`에 의존합니다. pip가 Tesseract·Leptonica를 포함한 OCR wheel을 설치하며, 한국어·영어 모델은 sailing_pdf 패키지에 포함됩니다. 별도 실행 파일 설치나 데이터 다운로드는 필요 없습니다.
+현재 설치는 `Pillow>=10.0`과 `tesserocr==2.12.0`에 의존합니다. pip가 Tesseract·Leptonica를 포함한 OCR wheel을 설치하며, 한국어·영어 모델은 pdfnora 패키지에 포함됩니다. 별도 실행 파일 설치나 데이터 다운로드는 필요 없습니다.
 
 - 엔진이 들어 있지 않은 설치(소스 설치, 그 밖의 플랫폼)에는 `pypdfium2`(>=5.0,<6)가 의존성으로 함께 설치되어 그 PDFium을 대체 엔진으로 씁니다. 결과는 같고 텍스트만 추출할 때만 더 느립니다.
-- 사용 중인 엔진은 `sailing_pdf.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `SAILING_PDF_ENGINE=bundled|pypdfium2`로 고를 수 있습니다.
-- C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`sailing_pdf._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`SAILING_PDF_PURE_PYTHON=1`로 강제 가능).
+- 사용 중인 엔진은 `pdfnora.engine_info()`(버전, 엔진, 내장 엔진·네이티브 코어·텍스트 전용 파서 여부)와 결과의 `engine_version`에 나타나고, `PDFNORA_ENGINE=bundled|pypdfium2`로 고를 수 있습니다.
+- C 컴파일러가 있으면 설치 시 레이아웃 계산용 선택적 네이티브 코어(`pdfnora._native`)가 함께 빌드되고, 없으면 같은 결과를 내는 순수 파이썬 코드로 동작합니다(`PDFNORA_PURE_PYTHON=1`로 강제 가능).
 
 엔진 빌드·패치·wheel 포함 방법은 [pdfium/README.md](../pdfium/README.md)에 있습니다.
 
@@ -73,7 +73,7 @@ python tools/install_wheel.py --show                   # 이 Python이 받을 wh
 
 CPython 3.10–3.15는 같은 코드와 API로 동작하며 버전별로 설정할 것이 없습니다. 릴리스 wheel은 플랫폼마다 `cp310-abi3` 하나이고(C 코어가 안정 ABI 사용) 모든 버전에 설치됩니다.
 
-- import할 때 엔진(내장 엔진, 없으면 pypdfium2)을 고르고 C 코어를 불러옵니다. C 코어를 불러오지 못하면 결과가 같은 순수 파이썬 코드로 동작합니다. `sailing_pdf.engine_info()`의 `engine`·`bundled_engine`·`text_only_parsing`·`native_core`가 그 결과입니다.
+- import할 때 엔진(내장 엔진, 없으면 pypdfium2)을 고르고 C 코어를 불러옵니다. C 코어를 불러오지 못하면 결과가 같은 순수 파이썬 코드로 동작합니다. `pdfnora.engine_info()`의 `engine`·`bundled_engine`·`text_only_parsing`·`native_core`가 그 결과입니다.
 - OCR 런타임은 처음 OCR할 때 고릅니다. pip로 설치된 tesserocr를 별도 프로세스에서 쓰고, 불러오지 못하면 설치된 `tesseract` 실행 파일로 대신하며 `ocr_runtime_fallback` 경고를 남깁니다. `engine_info()`에는 나타나지 않습니다.
 - `ocr_noise_words_removed`는 장식 줄무늬나 글자 모양, 기존 텍스트 마스크와의 겹침으로 잡음임을 확인한 OCR 단어를 제외했다는 뜻입니다.
 - free-threaded 빌드(3.13t 이후)는 abi3 wheel을 받지 않고 abi3 C 코어도 불러오지 않습니다. 소스로 설치해 pypdfium2 엔진을 쓰고, 순수 파이썬 경로가 GIL 없이 같은 결과를 냅니다. 컴파일러가 있으면 소스 설치가 그 빌드용 C 코어를 만드는데, 결과는 같지만 불러올 때 GIL을 다시 켭니다(RuntimeWarning).
@@ -91,7 +91,7 @@ python tools/check_python_versions.py --installed --python venv/bin/python   # �
 ## 내보내기 결과
 
 ```python
-result = sailing_pdf.extract("document.pdf", "output", workers=8)
+result = pdfnora.extract("document.pdf", "output", workers=8)
 ```
 
 ```text
@@ -104,7 +104,7 @@ output/
 ```
 
 - `output`은 새 디렉터리이거나 비어 있어야 하고(없는 상위 디렉터리는 만듭니다), 기존 파일을 덮어쓰지 않습니다. 같은 이미지는 문서 내에서 한 번만 저장합니다.
-- 경로 대신 `bytes`나 바이너리 스트림도 받습니다: `sailing_pdf.open(data)`, `sailing_pdf.open(stream=data, filetype="pdf")`, `sailing_pdf.extract(data)`.
+- 경로 대신 `bytes`나 바이너리 스트림도 받습니다: `pdfnora.open(data)`, `pdfnora.open(stream=data, filetype="pdf")`, `pdfnora.extract(data)`.
 - `document_files=False`를 주면 `document.json`·`document.md`를 쓰지 않습니다. 반환된 결과를 직접 쓰고 이미지 파일만 필요할 때(서비스에 붙일 때) 씁니다.
 - 블록 순서는 `dpi`와 관계없이 같고, `dpi`는 픽셀 좌표와 페이지 이미지 크기만 바꿉니다.
 - `document.json`은 쪽 단위로 이어 쓰므로 JSON 전체를 메모리에 만들지 않습니다(940쪽 문서에서 JSON 쓰기의 최대 메모리 69 MiB → 1 MiB, 출력은 바이트 단위로 같음). 한도를 넘으면 즉시 멈추고 쓰던 파일을 지웁니다. 문자열을 돌려주는 `to_json()`은 전체 문자열이 필요하므로 그만큼 메모리를 씁니다.
@@ -190,9 +190,9 @@ for table in page.find_tables():
 
 ### PyMuPDF 대응표
 
-| PyMuPDF | sailing_pdf | 비고 |
+| PyMuPDF | pdfnora | 비고 |
 | --- | --- | --- |
-| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `sailing_pdf.open(path)` / `sailing_pdf.open(stream=data, filetype="pdf")` | 빈 새 문서(`fitz.open()`)는 미지원 |
+| `fitz.open(path)` / `fitz.open(stream=data, filetype="pdf")` | `pdfnora.open(path)` / `pdfnora.open(stream=data, filetype="pdf")` | 빈 새 문서(`fitz.open()`)는 미지원 |
 | `len(doc)`, `doc.page_count`, `doc[i]`, `doc.load_page(i)` | 동일 | 음수 인덱스 지원 |
 | `doc.metadata`, `doc.get_toc()` | 동일 | 같은 키 이름(`format`·`encryption`·`trapped` 제외), TOC는 `[level, title, page]` |
 | `page.get_text()` | 동일 | **읽기 순서로 정렬**, 표 영역은 표 텍스트로 |
@@ -206,7 +206,7 @@ for table in page.find_tables():
 | `doc.insert_pdf`, `new_page`, `delete_page(s)`, `move_page`, `page.set_rotation` | 동일 | `insert_pdf`는 키워드 인수 |
 | `page.add_highlight_annot` 등 `add_*_annot`, `page.annots()`, `page.delete_annot` | 비슷함 | 반환값은 주석 인덱스, `annots()`는 `Annotation` 목록 |
 | `page.insert_text`, `page.insert_image`, `doc.save`, `doc.tobytes` | 비슷함 | 한글은 `fontfile=` 필요, `save`는 기본적으로 덮어쓰지 않음 |
-| [`page.add_redact_annot(text=...)`와 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`, `page.delete_text` | PyMuPDF는 가림 주석을 적용합니다. sailing_pdf는 쪽의 텍스트 출력 연산자를 편집합니다. |
+| [`page.add_redact_annot(text=...)`와 `page.apply_redactions()`](https://pymupdf.readthedocs.io/en/latest/page.html#redactions) | `page.replace_text`, `page.delete_text` | PyMuPDF는 가림 주석을 적용합니다. pdfnora는 쪽의 텍스트 출력 연산자를 편집합니다. |
 | 가림(redaction), 폼 입력, 서명, 암호화 저장, 다른 형식 | 미지원 | |
 
 ### 좌표와 번호
@@ -220,14 +220,14 @@ for table in page.find_tables():
 ## CLI
 
 ```bash
-sailing-pdf document.pdf                         # Markdown을 stdout으로
-sailing-pdf document.pdf --format text           # 일반 텍스트
-sailing-pdf document.pdf --format json           # 구조화된 JSON
-sailing-pdf document.pdf -o output --dpi 144     # Markdown + JSON + PNG/이미지
-sailing-pdf big.pdf -o output --workers 8        # 여러 프로세스로 처리
-sailing-pdf big.pdf --format text --no-tables --workers 8   # 가장 빠른 텍스트 전용
-sailing-pdf protected.pdf --ask-password
-sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 격리 트리에서 문서 전체 30초·1 GiB 제한
+pdfnora document.pdf                         # Markdown을 stdout으로
+pdfnora document.pdf --format text           # 일반 텍스트
+pdfnora document.pdf --format json           # 구조화된 JSON
+pdfnora document.pdf -o output --dpi 144     # Markdown + JSON + PNG/이미지
+pdfnora big.pdf -o output --workers 8        # 여러 프로세스로 처리
+pdfnora big.pdf --format text --no-tables --workers 8   # 가장 빠른 텍스트 전용
+pdfnora protected.pdf --ask-password
+pdfnora upload.pdf --timeout 30 --memory-mb 1024   # 격리 트리에서 문서 전체 30초·1 GiB 제한
 ```
 
 - 자동화에서는 `--password-stdin`으로 UTF-8 비밀번호 한 줄을 전달합니다(명령행 인자로는 받지 않음).
@@ -240,12 +240,12 @@ sailing-pdf upload.pdf --timeout 30 --memory-mb 1024   # 격리 트리에서 문
 
 ## 동시성과 workers
 
-- PDFium은 문서가 달라도 스레드에 안전하지 않습니다. sailing_pdf는 모든 PDFium 호출을 프로세스 전역 락으로 직렬화하므로 스레드풀(FastAPI 등)에서 호출해도 크래시하지 않지만 병렬로 빨라지지는 않습니다. 처리량이 필요하면 `workers=N`을 쓰세요.
+- PDFium은 문서가 달라도 스레드에 안전하지 않습니다. pdfnora는 모든 PDFium 호출을 프로세스 전역 락으로 직렬화하므로 스레드풀(FastAPI 등)에서 호출해도 크래시하지 않지만 병렬로 빨라지지는 않습니다. 처리량이 필요하면 `workers=N`을 쓰세요.
 - 작업 프로세스는 multiprocessing이 아닌 별도 파이썬 하위 프로세스로 시작하므로 `if __name__ == "__main__":` 가드가 필요 없습니다. 쪽 수가 적으면 시작 비용을 피하려고 자동으로 순차 처리합니다.
 - 같은 프로세스에서 pypdfium2를 직접 호출하는 코드는 이 락 밖에 있습니다.
 - `workers`가 2 이상이면 `Settings(worker_timeout=초)`(CLI는 `--worker-timeout`)로 worker 프로세스 전체의 제한 시간을 둘 수 있습니다(기본값은 제한 없음). 넘으면 worker를 종료하고 이 호출이 만든 파일(worker가 이미 쓴 파일 포함)을 지운 뒤 `TimeoutError("worker_timeout")`을 냅니다. 실행 중 중단(Ctrl+C)도 같은 방식으로 정리합니다. worker 단계만 재므로 문서 전체 기한이 필요하면 격리 경로를 쓰세요.
 - worker가 보내는 결과는 합쳐서 `max_json_bytes`를 넘을 수 없고, 넘으면 worker를 멈추고 `output_limit_exceeded`를 냅니다. 결과는 JSON의 절반 정도 크기로 전달되므로 JSON 한도 안의 결과는 모두 통과합니다.
-- worker의 결과는 sailing_pdf 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
+- worker의 결과는 pdfnora 결과 타입만 복원하므로 worker 쪽 파서가 오염되어도 호출한 프로세스에서 코드가 실행되지 않습니다.
 
 ## 읽기 순서
 
@@ -392,8 +392,8 @@ JPEG 원본 바이트 유지는 기본 DeviceRGB·DeviceGray로 확인된 경우
 - 표 탐지는 쪽마다 전체 페이지/Form 탐색 객체 10만 개, 중첩 깊이 15, 선분 25만 개, 괘선 교점 10만 개, 단계별(교점 검사·셀 탐색·글자 배정) 작업 400만 회로 제한합니다. 객체 예산은 텍스트·이미지·빈 Form·빈 핸들도 포함하며 자식 조회 전에 공유 예산에서 차감합니다. 넘거나 객체 수가 음수이면 부분 선 결과를 버리고 `vector_graphics_too_complex_for_tables`(무괘선 표는 `text_too_complex_for_tables`) 경고를 내며, 글자는 본문에 그대로 남습니다. 관측한 일부 문서의 여유를 모든 PDF에 대한 보장으로 해석하지 않습니다.
 
 ```python
-settings = sailing_pdf.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
-result = sailing_pdf.extract("document.pdf", settings=settings)
+settings = pdfnora.Settings(max_pages=100, max_pdf_bytes=50 * 1024 * 1024)
+result = pdfnora.extract("document.pdf", settings=settings)
 ```
 
 신뢰할 수 없는 PDF에는 `extract(..., isolated=True)` 또는 `extract_isolated()`(CLI는 `--isolated`·`--timeout`·`--memory-mb`)를 사용하세요. PDF 열기부터 별도 프로세스에서 실행하고 기본 60초·512 MiB 제한과 프로세스 트리 종료를 적용합니다. 문서 전체 처리 시간을 제한하는 설정은 이 경로의 `isolation_timeout`뿐입니다(`worker_timeout`은 worker 단계만 제한). OS 권한 샌드박스와는 다릅니다([상세](ocr-and-isolation.md)).
@@ -404,29 +404,29 @@ result = sailing_pdf.extract("document.pdf", settings=settings)
 python -m pip install -e ".[test]"
 python setup.py build_ext --inplace   # 선택: 네이티브 코어 (엔진 바이너리가 있으면 함께 배치)
 python -m pytest
-SAILING_PDF_ENGINE=pypdfium2 python -m pytest   # 대체 엔진 경로
+PDFNORA_ENGINE=pypdfium2 python -m pytest   # 대체 엔진 경로
 python benchmarks/reading_order.py
 python benchmarks/tables.py                  # 표 탐지·구조·셀 채점 (--labels 폴더: 직접 라벨한 문서)
 python benchmarks/conservation.py your.pdf   # 글자 손실·중복 검사
 python tools/vendor_pdfium.py   # 엔진 바인딩 재생성 (pypdfium2 5.14.0 기준)
 ```
 
-- 기존 합성 PDF 회귀 검사와 별도로 `tests/test_web_real.py`는 공식 발행처의 원본 PDF를 SHA-256으로 확인해 직접 검사합니다. `python benchmarks/web_corpus.py --download`로 원본 캐시를 준비하며 캐시가 없으면 해당 검사만 건너뜁니다. 새 실문서 정확도·성능 검증은 생성 PDF를 쓰지 않습니다. 한글 회귀 테스트의 폰트는 Windows의 맑은 고딕을 사용하며 다른 OS에서는 `SAILING_PDF_TEST_FONT`로 지정합니다.
+- 기존 합성 PDF 회귀 검사와 별도로 `tests/test_web_real.py`는 공식 발행처의 원본 PDF를 SHA-256으로 확인해 직접 검사합니다. `python benchmarks/web_corpus.py --download`로 원본 캐시를 준비하며 캐시가 없으면 해당 검사만 건너뜁니다. 새 실문서 정확도·성능 검증은 생성 PDF를 쓰지 않습니다. 한글 회귀 테스트의 폰트는 Windows의 맑은 고딕을 사용하며 다른 OS에서는 `PDFNORA_TEST_FONT`로 지정합니다.
 - `tests/test_native.py`는 네이티브 코어와 순수 파이썬의 결과가 같은지 비교합니다.
 - 테스트는 위 명령으로 로컬에서 실행합니다. GitHub Actions는 push·PR·예약 실행 없이 수동 실행만 지원합니다. 플랫폼별 엔진·wheel이 필요할 때 `release.yml`을 직접 실행하며, `v*` 태그를 지정해 수동 실행하면 릴리스에 첨부합니다.
 
 ## 라이선스
 
-**sailing_pdf의 자체 소스 코드는 Apache License 2.0으로 배포합니다**(Copyright 2026 Aminoragit). 전문은 [LICENSE](../LICENSE), 출처는 [NOTICE](../NOTICE), 제3자 구성 요소는 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)를 확인하세요. 법률 자문이 아니므로 배포 형태별 의무는 직접 확인하세요.
+**pdfnora의 자체 소스 코드는 Apache License 2.0으로 배포합니다**(Copyright 2026 Aminoragit). 전문은 [LICENSE](../LICENSE), 출처는 [NOTICE](../NOTICE), 제3자 구성 요소는 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)를 확인하세요. 법률 자문이 아니므로 배포 형태별 의무는 직접 확인하세요.
 
 **향후 버전의 자체 코드 라이선스는 변경될 수 있습니다.** 변경은 해당 버전에 명시하며, 이미 Apache-2.0으로 배포된 버전에서 부여한 권리를 소급 취소하지 않습니다. 변경 가능한 범위는 저작권자가 재라이선스할 권한을 가진 코드에 한합니다. 외부 기여 코드와 제3자 의존성은 각각의 권리와 라이선스를 따릅니다.
 
 | 구성 요소 | 역할 | 원래 라이선스 |
 | --- | --- | --- |
-| sailing_pdf (내부 paper_columnfix, tables 포함) | API·레이아웃·표 탐지 | Apache-2.0 |
-| sailing 엔진: [PDFium](https://pdfium.googlesource.com/pdfium/) + [텍스트 추출 패치](../pdfium/README.md) | 내장 PDF 엔진 (`sailing_pdf/_pdfium`, 릴리스 wheel) | BSD-3-Clause 및 빌드에 포함된 제3자 라이선스 (`sailing_pdf/_pdfium/licenses/pdfium`) |
-| 엔진 바인딩·헬퍼 ([pypdfium2](https://github.com/pypdfium2-team/pypdfium2)에서 가져와 패키지 이름만 바꿈) | `sailing_pdf/_pdfium` | Apache-2.0 OR BSD-3-Clause (`sailing_pdf/_pdfium/licenses/pypdfium2`) |
+| pdfnora (내부 paper_columnfix, tables 포함) | API·레이아웃·표 탐지 | Apache-2.0 |
+| pdfnora 엔진: [PDFium](https://pdfium.googlesource.com/pdfium/) + [텍스트 추출 패치](../pdfium/README.md) | 내장 PDF 엔진 (`pdfnora/_pdfium`, 릴리스 wheel) | BSD-3-Clause 및 빌드에 포함된 제3자 라이선스 (`pdfnora/_pdfium/licenses/pdfium`) |
+| 엔진 바인딩·헬퍼 ([pypdfium2](https://github.com/pypdfium2-team/pypdfium2)에서 가져와 패키지 이름만 바꿈) | `pdfnora/_pdfium` | Apache-2.0 OR BSD-3-Clause (`pdfnora/_pdfium/licenses/pypdfium2`) |
 | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 내장 엔진이 없는 설치의 대체 엔진 | Apache-2.0 OR BSD-3-Clause |
 | [Pillow](https://github.com/python-pillow/Pillow) | 이미지 버퍼·인코딩 | MIT-CMU (HPND 계열) |
 
-표 탐지는 pdfplumber(MIT)가 문서화한 방법을 PDFium 위에 다시 구현했으며 pdfplumber는 의존성이 아닙니다(고지는 THIRD_PARTY_NOTICES.md). 바이너리·wheel·실행 파일·컨테이너로 재배포할 때는 LICENSE/NOTICE와 `sailing_pdf/_pdfium/licenses`의 엔진 고지문을 함께 보존하세요. [pypdfium2 라이선스 안내](https://github.com/pypdfium2-team/pypdfium2#licensing)
+표 탐지는 pdfplumber(MIT)가 문서화한 방법을 PDFium 위에 다시 구현했으며 pdfplumber는 의존성이 아닙니다(고지는 THIRD_PARTY_NOTICES.md). 바이너리·wheel·실행 파일·컨테이너로 재배포할 때는 LICENSE/NOTICE와 `pdfnora/_pdfium/licenses`의 엔진 고지문을 함께 보존하세요. [pypdfium2 라이선스 안내](https://github.com/pypdfium2-team/pypdfium2#licensing)

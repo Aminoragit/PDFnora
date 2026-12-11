@@ -11,17 +11,17 @@
 
 Seconds on 9 distinct real public-sector documents (private, 9–940 pages).
 
-- Environment: Windows 11, Python 3.15, 16 logical cores, sailing engine (based on PDFium 156.0.8076.0), PyMuPDF 1.28.2
+- Environment: Windows 11, Python 3.15, 16 logical cores, pdfnora engine (based on PDFium 156.0.8076.0), PyMuPDF 1.28.2
 - The PC was shared with other work, so numbers are noisy; both engines ran back to back per document, imports excluded.
 - Reproduce with `python benchmarks/speed.py file.pdf --workers 8` (measures PyMuPDF too when installed; prints timings only).
 
 ### Text + tables, export
 
-- **+Tables**: PyMuPDF `get_text("blocks")` + `find_tables()` / sailing_pdf `extract()` (wall time)
-- **Export**: the above plus 96 DPI page PNGs and embedded images written to disk / sailing_pdf `extract(output_dir)`
+- **+Tables**: PyMuPDF `get_text("blocks")` + `find_tables()` / pdfnora `extract()` (wall time)
+- **Export**: the above plus 96 DPI page PNGs and embedded images written to disk / pdfnora `extract(output_dir)`
 - **×8**: `workers=8`
 
-| Document | +Tables PyMuPDF | +Tables sailing | +Tables sailing ×8 | Export PyMuPDF | Export sailing | Export sailing ×8 |
+| Document | +Tables PyMuPDF | +Tables pdfnora | +Tables pdfnora ×8 | Export PyMuPDF | Export pdfnora | Export pdfnora ×8 |
 |---|---:|---:|---:|---:|---:|---:|
 | 940 pp., all `/Rotate` | 34.98 | 3.00 | **1.08** | 92.79 | 47.07 | **14.36** |
 | 651 pp., dotted rules | 100.13 | 7.96 | **2.40** | 122.42 | 16.57 | **5.08** |
@@ -39,9 +39,9 @@ Seconds on 9 distinct real public-sector documents (private, 9–940 pages).
 
 ### Text only
 
-CPU seconds for PyMuPDF `get_text()` and sailing_pdf `analyze_pdf()` (reading-order analysis included) in one process with one worker; each document ran 5 times in fresh processes, alternating engines, and the fastest run is shown.
+CPU seconds for PyMuPDF `get_text()` and pdfnora `analyze_pdf()` (reading-order analysis included) in one process with one worker; each document ran 5 times in fresh processes, alternating engines, and the fastest run is shown.
 
-| Document | PyMuPDF | pure Python (pypdfium2 engine) | native core (pypdfium2 engine) | **sailing_pdf (bundled engine)** |
+| Document | PyMuPDF | pure Python (pypdfium2 engine) | native core (pypdfium2 engine) | **pdfnora (bundled engine)** |
 |---|---:|---:|---:|---:|
 | 940 pp., all `/Rotate` | 1.03 | 4.34 | 1.78 | **0.86** |
 | 651 pp., dotted rules | 2.83 | 6.34 | 3.50 | **1.30** |
@@ -54,23 +54,23 @@ CPU seconds for PyMuPDF `get_text()` and sailing_pdf `analyze_pdf()` (reading-or
 | 9 pp. | **0.02** | 0.03 | **0.02** | **0.02** |
 | **Total** | **5.06** | **13.06** | **6.73** | **2.80** |
 
-- **sailing_pdf (bundled engine)**: **0.55x** in total (median over runs 0.56x), and each of the 9 documents is as fast as PyMuPDF or faster. For calls that need text alone, the bundled engine parses text only and skips paths, colors and image data ([pdfium/](../pdfium/README.md)).
-- **pypdfium2 engine** (installations without the bundled engine): 1.3x PyMuPDF's time with the native core and 2.6x with pure Python (`SAILING_PDF_PURE_PYTHON=1` or no compiler), with results byte-identical to the bundled engine's.
+- **pdfnora (bundled engine)**: **0.55x** in total (median over runs 0.56x), and each of the 9 documents is as fast as PyMuPDF or faster. For calls that need text alone, the bundled engine parses text only and skips paths, colors and image data ([pdfium/](../pdfium/README.md)).
+- **pypdfium2 engine** (installations without the bundled engine): 1.3x PyMuPDF's time with the native core and 2.6x with pure Python (`PDFNORA_PURE_PYTHON=1` or no compiler), with results byte-identical to the bundled engine's.
 - Comparing the engines alone (loading pages and building text pages, C++), stock PDFium takes 1.14x PyMuPDF's whole time and the bundled engine 0.40x (in-memory input, medians). On small documents the difference is about 0.1 s.
 
 ## Accuracy
 
 | Measure | Result | Reproduce |
 | --- | --- | --- |
-| Reading order (synthetic) | on pages drawn in shuffled order, sailing_pdf **1.000**, PyMuPDF 0.230 (`sort=True` 0.549) | `benchmarks/reading_order.py` |
+| Reading order (synthetic) | on pages drawn in shuffled order, pdfnora **1.000**, PyMuPDF 0.230 (`sort=True` 0.549) | `benchmarks/reading_order.py` |
 | Tables (9 real documents) | **458** of the 461 tables pdfplumber finds, **98.9%** identical cell text (PyMuPDF 383, 93.4%) | — |
 | Table structure (synthetic) | detection, structure and cells all **1.0** (0.3.3: 0.875 / 0.5 / 0.72) | `benchmarks/tables.py` |
 | Glyph conservation | **0** lost or repeated glyphs on 2,343 pages of 18 documents | `benchmarks/conservation.py file.pdf` |
 | Robustness | **0** crashes or hangs on the 678-file pdf.js corpus | — |
 
-**Reading order.** Synthetic pages with known order (two columns, full-width headings, narrow gutters, three columns, one column) are drawn twice and scored by LCS ratio. Drawn column by column, PyMuPDF `get_text()` scores 0.997 and sailing_pdf 1.000; drawn in shuffled order, PyMuPDF `get_text()` scores 0.230, `get_text(sort=True)` 0.549 and sailing_pdf 1.000. Synthetic pages do not guarantee accuracy on every real document.
+**Reading order.** Synthetic pages with known order (two columns, full-width headings, narrow gutters, three columns, one column) are drawn twice and scored by LCS ratio. Drawn column by column, PyMuPDF `get_text()` scores 0.997 and pdfnora 1.000; drawn in shuffled order, PyMuPDF `get_text()` scores 0.230, `get_text(sort=True)` 0.549 and pdfnora 1.000. Synthetic pages do not guarantee accuracy on every real document.
 
-**Tables.** On 9 distinct real documents (1,987 pages), sailing_pdf finds 458 of the 461 tables pdfplumber 0.11.9 finds in the same area (IoU 0.9 or more), 456 of them with the same grid, and 98.9% identical cell text. By the same measure PyMuPDF `find_tables()` reaches 383, 335 and 93.4%, and reports 553 tables pdfplumber does not (sailing_pdf: 2). Most remaining differences are overlapping cells, where pdfplumber repeats the same characters in several cells and sailing_pdf puts them in one, and private-use-area symbol glyphs that sailing_pdf drops.
+**Tables.** On 9 distinct real documents (1,987 pages), pdfnora finds 458 of the 461 tables pdfplumber 0.11.9 finds in the same area (IoU 0.9 or more), 456 of them with the same grid, and 98.9% identical cell text. By the same measure PyMuPDF `find_tables()` reaches 383, 335 and 93.4%, and reports 553 tables pdfplumber does not (pdfnora: 2). Most remaining differences are overlapping cells, where pdfplumber repeats the same characters in several cells and pdfnora puts them in one, and private-use-area symbol glyphs that pdfnora drops.
 
 **Table structure.** Detection (precision and recall), structure (the exact grid, merged cells included) and cells (position, span and text) are scored separately, on synthetic tables with known answers (a ruled grid, merged and empty cells, a two-level header, a borderless table, ruled and borderless tables on one page) and on pages that hold none (two-column prose, a diagram or scattered labels beside a ruled table). 0.3.4 scores 1.0 on all 8 tables; by the same measure 0.3.3 reaches recall 0.875, structure 0.5 and cells 0.72. A missed table counts as a failure, never left out of an average. Labelled documents of your own are scored per document family and split (development/test) with `--labels folder` (format in the script).
 

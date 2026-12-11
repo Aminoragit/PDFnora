@@ -12,7 +12,7 @@ import pytest
 from pathlib import Path
 from PIL import Image
 
-from sailing_pdf import _ocr_service, _process
+from pdfnora import _ocr_service, _process
 
 FAKE = r'''
 import importlib.util, sys, time, types
@@ -76,7 +76,7 @@ def fake(tmp_path, monkeypatch):
 
     monkeypatch.setattr(_ocr_service, "_HELPER", str(script))
     monkeypatch.setattr(_ocr_service, "_Helper", Helper)
-    monkeypatch.setenv("SAILING_PDF_OCR_REUSE", "1")
+    monkeypatch.setenv("PDFNORA_OCR_REUSE", "1")
     _ocr_service.close_all()
     yield [sys.executable, str(script)], module
     _ocr_service.close_all()
@@ -92,7 +92,7 @@ def request(prefix, psm, *variables, lang="eng", data=None, timeout=20, max_byte
     command = [*prefix, "stdin", "stdout", "-l", lang, "--oem", "1", "--psm", str(psm), "--dpi", "200"]
     for value in ("tessedit_create_tsv=1", *variables):
         command += ["-c", value]
-    env = dict(os.environ, SAILING_PDF_OCR_PIXEL_LIMIT="4000000")
+    env = dict(os.environ, PDFNORA_OCR_PIXEL_LIMIT="4000000")
     payload = png(40 + psm, 30, 100 + psm) if data is None else data
     served = _ocr_service.run(command, payload, timeout=timeout, max_bytes=max_bytes, env=env)
     return served, (command, payload, env)

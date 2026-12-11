@@ -9,8 +9,8 @@ import shutil
 from types import SimpleNamespace
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _isolated, extraction
+import pdfnora
+from pdfnora import _isolated, extraction
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def staging_bundle(tmp_path):
     reference = ROOT / "docs/web-real-worker-result-reference.json"
     assert hashlib.sha256(reference.read_bytes()).hexdigest() == (
-        "418a2286c178614c74cddb1bde76c3e3c5c109c6424aa50a9f7b679c29f7bdab"
+        "43cc492e8ee82065b76d939f447e4d379df16df0fb10667e8ec29a9a21ddd38b"
     )
     data = deepcopy(json.loads(reference.read_text(encoding="utf-8"))["result"])
     # This PNG is a file-transport payload, not a page-render accuracy reference.
@@ -29,7 +29,7 @@ def staging_bundle(tmp_path):
         "0f1ca706a12d551a1b21a2af991f5d8b4d7ced7e69f06f7b3e21ce6d1589070b"
     )
     data["pages"][0]["image_path"] = "page-0001.png"
-    result = _isolated._decode_result(data, sailing_pdf.Settings())
+    result = _isolated._decode_result(data, pdfnora.Settings())
     staging = tmp_path / "staging"
     staging.mkdir()
     shutil.copyfile(source, staging / "page-0001.png")
@@ -39,7 +39,7 @@ def staging_bundle(tmp_path):
 def test_publication_keeps_real_asset_and_unicode_json_markdown(tmp_path, staging_bundle):
     result, staging, original = staging_bundle
     output = tmp_path / "output"
-    _isolated._publish(result, staging, output, sailing_pdf.Settings(), True)
+    _isolated._publish(result, staging, output, pdfnora.Settings(), True)
     assert (output / "page-0001.png").read_bytes() == original.read_bytes()
     assert json.loads((output / "document.json").read_text(encoding="utf-8")) == json.loads(result.to_json())
     assert (output / "document.md").read_bytes() == (result.markdown + "\n").encode()
@@ -52,7 +52,7 @@ def test_partial_publication_rolls_back_only_call_owned_files(monkeypatch, tmp_p
     output = tmp_path / "new-parent" / "output"
     clock = {"now": 0.0}
     monkeypatch.setattr(_isolated, "time", SimpleNamespace(monotonic=lambda: clock["now"]))
-    settings = sailing_pdf.Settings(max_json_bytes=32) if failure == "json_limit" else sailing_pdf.Settings()
+    settings = pdfnora.Settings(max_json_bytes=32) if failure == "json_limit" else pdfnora.Settings()
     if failure == "copy_cancelled":
 
         def cancelled(source, stream, deadline):
@@ -90,7 +90,7 @@ def test_mid_publication_collision_does_not_remove_other_writer_file(monkeypatch
 
     monkeypatch.setattr(extraction._Assets, "__init__", concurrent_writer)
     with pytest.raises(FileExistsError):
-        _isolated._publish(result, staging, output, sailing_pdf.Settings(), True)
+        _isolated._publish(result, staging, output, pdfnora.Settings(), True)
     assert (output / "page-0001.png").read_bytes() == b"other writer"
     assert sorted(p.name for p in output.iterdir()) == ["page-0001.png"]
 
@@ -102,7 +102,7 @@ def test_asset_path_escape_is_rejected_before_creating_output(tmp_path, staging_
     result = replace(result, pages=(replace(result.pages[0], image_path="../outside.png"),))
     output = tmp_path / "output"
     with pytest.raises(ValueError, match="^worker_result_invalid$"):
-        _isolated._publish(result, staging, output, sailing_pdf.Settings(), True)
+        _isolated._publish(result, staging, output, pdfnora.Settings(), True)
     assert not output.exists()
 
 
@@ -127,11 +127,11 @@ def test_actual_isolated_export_never_opens_pdf_in_parent_and_cleans_staging(mon
         raise AssertionError("parent tried to parse PDF")
 
     monkeypatch.setattr(_isolated.tempfile, "TemporaryDirectory", temporary)
-    monkeypatch.setattr(sailing_pdf.document, "open_pdf", forbidden)
+    monkeypatch.setattr(pdfnora.document, "open_pdf", forbidden)
     output = tmp_path / "result"
-    result = sailing_pdf.extract_isolated(
+    result = pdfnora.extract_isolated(
         source, output, dpi=72, extract_images=False,
-        settings=sailing_pdf.Settings(ocr="off", isolation_timeout=10),
+        settings=pdfnora.Settings(ocr="off", isolation_timeout=10),
     )
     assert len(result.pages) == 1
     page = result.pages[0]

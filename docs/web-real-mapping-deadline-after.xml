@@ -7,8 +7,8 @@ case = 'after_first_frame'
     def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
         clock = {"now": 2 if case == "before_command" else 0}
         frames, inks, commands, runs = [], [], [], []
-        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+        settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
             page = document._load(16)
             try:
                 prepared = core._characters(page, settings)
@@ -90,8 +90,8 @@ case = 'before_encode'
     def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
         clock = {"now": 2 if case == "before_command" else 0}
         frames, inks, commands, runs = [], [], [], []
-        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+        settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
             page = document._load(16)
             try:
                 prepared = core._characters(page, settings)
@@ -173,8 +173,8 @@ case = 'within_deadline'
     def test_real_mapping_preparation_respects_deadline_and_releases_frames(monkeypatch, case):
         clock = {"now": 2 if case == "before_command" else 0}
         frames, inks, commands, runs = [], [], [], []
-        settings = sailing_pdf.Settings(ocr="auto", ocr_languages="eng")
-        with sailing_pdf.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
+        settings = pdfnora.Settings(ocr="auto", ocr_languages="eng")
+        with pdfnora.open(real_pdf("tempo-paired-pdf"), settings=settings) as document:
             page = document._load(16)
             try:
                 prepared = core._characters(page, settings)

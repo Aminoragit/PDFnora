@@ -77,6 +77,6 @@
   "parent_peak_excludes_ocr_children": true,
   "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
   "runtime_sha256": {
-    "sailing_pdf/_human_order.py": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0"
+    "pdfnora/_human_order.py": "6e13b255d67d52c39dfce6b2168f7ae9c0162c85b271669bdcbf2a8b91cf83c0"
   }
 }

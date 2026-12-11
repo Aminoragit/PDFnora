@@ -76,7 +76,7 @@ def native_cases(sp, corpus):
 
 
 def ocr_cases(sp, corpus):
-    from sailing_pdf import _ocr, _ocr_runtime
+    from pdfnora import _ocr, _ocr_runtime
     assert shutil.which('tesseract') is None, 'unexpected system OCR executable'
     cases = [('web-real-corpus/nist-handbook.pdf', 41, 'eng', 'journals',
               '2274bff0b4707f762948f5277eeb2bc2c008f60d66421dd38209bdd1e72fbf41'),
@@ -118,13 +118,13 @@ def main():
     args = parser.parse_args()
     assert sys.platform == 'linux'
     assert importlib.util.find_spec('pypdfium2') is None, 'fallback must be absent'
-    import sailing_pdf as sp
-    from sailing_pdf import _engine, paper_columnfix as core
+    import pdfnora as sp
+    from pdfnora import _engine, paper_columnfix as core
     package = Path(sp.__file__).resolve()
     assert package.is_relative_to(Path(sys.prefix).resolve()), package
     info = sp.engine_info()
     assert info['bundled_engine'] and info['native_core'] and info['text_only_parsing'], info
-    binary = package.parent / '_pdfium/_raw/libsailing_pdfium.so'
+    binary = package.parent / '_pdfium/_raw/libpdfnora_pdfium.so'
     assert binary.is_file() and Path(core._native.__file__).suffix == '.so'
     assert getattr(_engine.LIBRARY, 'FPDF_SetTextOnlyParsing')
     maps = Path('/proc/self/maps').read_text()
@@ -163,7 +163,7 @@ def main():
                     report['checks']['render_sha256'] = digest(image.tobytes())
         isolated = sp.extract(source, settings=sp.Settings(ocr='off'), isolated=True)
         assert isolated.pages[0].text == extracted.pages[0].text
-        command = [sys.executable, '-m', 'sailing_pdf', str(source), '--ocr', 'off',
+        command = [sys.executable, '-m', 'pdfnora', str(source), '--ocr', 'off',
                    '--isolated', '--format', 'json']
         process = subprocess.run(command, capture_output=True, check=True, timeout=120)
         cli = json.loads(process.stdout)

@@ -23,13 +23,13 @@ def digest(value):
 
 def hashes():
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (ROOT / 'sailing_pdf').glob('*') if p.suffix in ('.py', '.c')}
+            for p in (ROOT / 'pdfnora').glob('*') if p.suffix in ('.py', '.c')}
 
 
 def evaluate(job):
     import psutil
-    import sailing_pdf
-    from sailing_pdf import _native_plot_panels, _native_curved_lines, _native_panel_zones, _ocr, _process
+    import pdfnora
+    from pdfnora import _native_plot_panels, _native_curved_lines, _native_panel_zones, _ocr, _process
     _process.child_limits(512, 40)
     process = psutil.Process()
     process.cpu_affinity([process.cpu_affinity()[0]])
@@ -48,7 +48,7 @@ def evaluate(job):
                 return None
             _native_panel_zones.splitter = unchanged
         elif job['feature'] == 'unit_bridge':
-            from sailing_pdf import paper_columnfix
+            from pdfnora import paper_columnfix
             original_side = paper_columnfix._side_paragraphs
             def no_bridge(*a, **k):
                 k['_bridge_budget'] = 0
@@ -62,7 +62,7 @@ def evaluate(job):
     _ocr.run_bounded = forbidden
     runtime = hashes()
     started = time.perf_counter()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr='off')) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr='off')) as document:
         page = document[job['page'] - 1]
         result = page.extract()
         words = page.get_text('words')
@@ -98,7 +98,7 @@ def main():
     if args.child:
         print(json.dumps(evaluate(json.loads(sys.stdin.buffer.read()))))
         return
-    from sailing_pdf._process import run_bounded
+    from pdfnora._process import run_bounded
     sources = {s['id']: s for name in ('web-real-corpus.json', 'web-real-forms-corpus.json')
                for s in json.loads((ROOT / 'docs' / name).read_text(encoding='utf-8'))['sources']}
     runtime, reports = hashes(), []

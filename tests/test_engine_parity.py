@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The bundled sailing engine and the pypdfium2 fallback give identical results.
+"""The bundled pdfnora engine and the pypdfium2 fallback give identical results.
 
-The sailing engine is PDFium with pdfium/sailing-text-extraction.patch: it can parse
+The pdfnora engine is PDFium with pdfium/pdfnora-text-extraction.patch: it can parse
 pages for text only (FPDF_SetTextOnlyParsing) and reads content streams and fonts its
 own way on every page load. Neither may change a result. One process per engine runs
 the same calls on the same files: the text-only paths (``analyze_pdf``, ``extract``
@@ -28,7 +28,7 @@ import pytest
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-from sailing_pdf import _engine
+from pdfnora import _engine
 from builders import HEIGHT, REPO_ROOT, korean_font, paper, ruled_table, single_column
 from cache_files import cache_path
 
@@ -59,15 +59,15 @@ from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, sys.argv[1])
-import sailing_pdf
-from sailing_pdf import _engine, paper_columnfix
+import pdfnora
+from pdfnora import _engine, paper_columnfix
 
 if _engine.BUNDLED:
-    from sailing_pdf._pdfium._raw.version import PDFIUM_INFO
+    from pdfnora._pdfium._raw.version import PDFIUM_INFO
 else:
     from pypdfium2_raw.version import PDFIUM_INFO
 
-SETTINGS = sailing_pdf.Settings(ocr="off")
+SETTINGS = pdfnora.Settings(ocr="off")
 DPI = 36  # the lowest export resolution
 ENGINE_VERSIONS = set()
 TEXT_ONLY_LOADS = [0]  # page loads with FPDF_SetTextOnlyParsing on
@@ -117,43 +117,43 @@ def exported(directory, extracted):
 
 
 def document(path):
-    with sailing_pdf.open(path, settings=SETTINGS) as pdf:
+    with pdfnora.open(path, settings=SETTINGS) as pdf:
         return {"pages": len(pdf), "metadata": pdf.metadata, "toc": pdf.get_toc(),
                 "geometry": [[box(page.rect), page.rotation] for page in pdf]}
 
 
 def analyze(path):
-    return [layout(page) for page in sailing_pdf.analyze_pdf(path, SETTINGS)]
+    return [layout(page) for page in pdfnora.analyze_pdf(path, SETTINGS)]
 
 
 def extract_text_only(path):
-    return result(sailing_pdf.extract(path, settings=SETTINGS, tables=False,
+    return result(pdfnora.extract(path, settings=SETTINGS, tables=False,
                                       render_pages=False, extract_images=False))
 
 
 def extract(path):
-    return result(sailing_pdf.extract(path, settings=SETTINGS))
+    return result(pdfnora.extract(path, settings=SETTINGS))
 
 
 def words(path):
-    with sailing_pdf.open(path, settings=SETTINGS) as pdf:
+    with pdfnora.open(path, settings=SETTINGS) as pdf:
         return [pdf[index].get_text("words") for index in range(len(pdf))]
 
 
 def find_tables(path):
-    with sailing_pdf.open(path, settings=SETTINGS) as pdf:
+    with pdfnora.open(path, settings=SETTINGS) as pdf:
         found = [pdf[index].find_tables() for index in range(len(pdf))]
     return [{"tables": [asdict(table) for table in page], "warnings": list(page.warnings)}
             for page in found]
 
 
 def export(path, directory):
-    return exported(directory, sailing_pdf.extract(path, directory, dpi=DPI, settings=SETTINGS))
+    return exported(directory, pdfnora.extract(path, directory, dpi=DPI, settings=SETTINGS))
 
 
 def export_after_text_only(path, directory):
     # Pages first loaded text-only leave their images unread in the document.
-    with sailing_pdf.open(path, settings=SETTINGS) as pdf:
+    with pdfnora.open(path, settings=SETTINGS) as pdf:
         pdf.extract(tables=False, render_pages=False, extract_images=False)
         return exported(directory, pdf.extract(directory, dpi=DPI))
 
@@ -181,7 +181,7 @@ for name, path in zip(arguments[::2], arguments[1::2]):
     for api, (call, *args) in calls.items():
         documents[name][api], count = run(call, *args)
         loads[api] = loads.get(api, 0) + count
-print(json.dumps({"engine_info": sailing_pdf.engine_info(), "pdfium": PDFIUM_INFO.tag,
+print(json.dumps({"engine_info": pdfnora.engine_info(), "pdfium": PDFIUM_INFO.tag,
                   "engine_versions": sorted(ENGINE_VERSIONS), "text_only_loads": loads,
                   "seconds": round(time.perf_counter() - started, 2), "documents": documents},
                  sort_keys=True))
@@ -219,7 +219,7 @@ def content_streams(path: Path) -> Path:
     """Content-stream syntax that text-only parsing skips or reads its own way.
 
     Page 1 holds enough prose to stay on the text-only path. Page 2 is sparse and
-    rotated, so sailing_pdf reloads it in full, and paints over some of its text.
+    rotated, so pdfnora reloads it in full, and paints over some of its text.
     """
     from PIL import Image
 
@@ -373,7 +373,7 @@ def inputs(tmp_path_factory) -> dict[str, Path | Unavailable]:
     }
     font = korean_font()
     found["korean-ttf"] = (korean_ttf(directory / "korean.pdf", font) if font is not None else
-                           Unavailable("no Korean TrueType font; set SAILING_PDF_TEST_FONT"))
+                           Unavailable("no Korean TrueType font; set PDFNORA_TEST_FONT"))
     for identifier, pages in PUBLISHED.items():
         found[identifier] = published(identifier, pages, directory)
     return found
@@ -385,8 +385,8 @@ def snapshots(inputs, tmp_path_factory) -> dict[str, dict]:
                  for value in (name, str(path))]
 
     def snapshot(engine: str) -> dict:
-        env = dict(os.environ, SAILING_PDF_ENGINE=engine)
-        env.pop("SAILING_PDF_PURE_PYTHON", None)
+        env = dict(os.environ, PDFNORA_ENGINE=engine)
+        env.pop("PDFNORA_PURE_PYTHON", None)
         output = tmp_path_factory.mktemp(f"parity-{engine}")
         process = subprocess.run([sys.executable, "-c", SNAPSHOT, str(REPO_ROOT), str(output), *arguments],
                                  capture_output=True, text=True, env=env, timeout=900)
@@ -433,7 +433,7 @@ def test_engines_report_their_differences(snapshots):
     bundled, fallback = (snapshots[engine] for engine in ENGINES)
     assert bundled["engine_info"]["bundled_engine"] is True
     assert bundled["engine_info"]["text_only_parsing"] is True
-    assert bundled["engine_info"]["engine"].startswith("sailing-pdfium ")
+    assert bundled["engine_info"]["engine"].startswith("pdfnora-pdfium ")
     assert fallback["engine_info"]["bundled_engine"] is False
     assert fallback["engine_info"]["text_only_parsing"] is False
     assert fallback["engine_info"]["text_editing"] is False

@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Cached test inputs that are not in the repository (downloaded published PDFs).
 
-They live under the cache root: ``SAILING_PDF_TEST_CACHE`` if set, else the git-ignored
-``<repo>/.venv``. Pointing ``SAILING_PDF_TEST_CACHE`` to an empty directory simulates a
-fresh checkout. ``SAILING_PDF_WEB_CORPUS``, if set, still names the ``web-real-corpus``
+They live under the cache root: ``PDFNORA_TEST_CACHE`` if set, else the git-ignored
+``<repo>/.venv``. Pointing ``PDFNORA_TEST_CACHE`` to an empty directory simulates a
+fresh checkout. ``PDFNORA_WEB_CORPUS``, if set, still names the ``web-real-corpus``
 directory itself. ``cached`` skips the calling test only when an input is absent; a
 present file is returned unchecked, so a wrong SHA-256 still fails the test.
 """
@@ -19,15 +19,15 @@ CORPUS = "web-real-corpus"  # published PDFs, fetched by benchmarks/web_corpus.p
 
 
 def cache_root() -> Path:
-    """``$SAILING_PDF_TEST_CACHE``, else ``<repo>/.venv``; read at every call."""
-    override = os.environ.get("SAILING_PDF_TEST_CACHE")
+    """``$PDFNORA_TEST_CACHE``, else ``<repo>/.venv``; read at every call."""
+    override = os.environ.get("PDFNORA_TEST_CACHE")
     return Path(os.path.abspath(override)) if override else ROOT / ".venv"
 
 
 def cache_path(*parts: str | os.PathLike[str]) -> Path:
     """Where the cached input ``parts`` (relative to the cache root) belongs; not checked."""
     relative = Path(*parts)
-    corpus = os.environ.get("SAILING_PDF_WEB_CORPUS")
+    corpus = os.environ.get("PDFNORA_WEB_CORPUS")
     if corpus and relative.parts[0] == CORPUS:
         return Path(os.path.abspath(corpus), *relative.parts[1:])
     return cache_root() / relative

@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _ocr, _process, paper_columnfix as core
+import pdfnora
+from pdfnora import _ocr, _process, paper_columnfix as core
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +35,8 @@ def test_original_slide_preserves_explicit_paragraphs(monkeypatch):
 
     monkeypatch.setattr(_process, "run_bounded", forbidden)
     monkeypatch.setattr(_ocr, "run_bounded", forbidden)
-    with sailing_pdf.open(
-        path, settings=sailing_pdf.Settings(ocr="off", ocr_languages="eng")
+    with pdfnora.open(
+        path, settings=pdfnora.Settings(ocr="off", ocr_languages="eng")
     ) as document:
         page = document[1]
         result = page.extract()
@@ -58,7 +58,7 @@ def test_original_slide_preserves_explicit_paragraphs(monkeypatch):
             for group in line._groups
             for g in group
         ) == Counter(g.index for g in glyphs)
-        if target := os.environ.get("SAILING_PDF_PARAGRAPH_EVIDENCE"):
+        if target := os.environ.get("PDFNORA_PARAGRAPH_EVIDENCE"):
             Path(target).write_text(
                 json.dumps(
                     dict(
@@ -122,7 +122,7 @@ def frozen():
 def test_boundary_admission_preserves_uncertain_original_groups(
     monkeypatch, frozen, reason
 ):
-    from sailing_pdf import _native_paragraphs as paragraphs
+    from pdfnora import _native_paragraphs as paragraphs
 
     layout, source = frozen
     block = (
@@ -167,7 +167,7 @@ def test_boundary_admission_preserves_uncertain_original_groups(
 
 
 def test_source_space_is_not_removed_when_rebuilding_list(frozen):
-    from sailing_pdf import _native_paragraphs as paragraphs
+    from pdfnora import _native_paragraphs as paragraphs
 
     layout, source = frozen
     block = layout.paragraphs[4]
@@ -206,7 +206,7 @@ def test_native_analysis_preserves_the_same_original_paragraphs():
     source = json.loads((ROOT / "docs/web-real-tempo-bullets-before.json").read_text())
     path = cached("web-real-corpus/tempo-paired.pdf")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == source["input_sha256"]
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         page = document._load(1)
         try:
             result = core.analyze_page(page, 2, document.settings)
@@ -218,8 +218,8 @@ def test_native_analysis_preserves_the_same_original_paragraphs():
 
 
 def test_rebuilding_real_list_does_not_strip_a_preserved_code_block(frozen):
-    from sailing_pdf import _native_paragraphs as paragraphs
-    from sailing_pdf._native_code import paragraph_markdown
+    from pdfnora import _native_paragraphs as paragraphs
+    from pdfnora._native_code import paragraph_markdown
 
     layout, source = frozen
     snapshot = json.loads(

@@ -21,8 +21,8 @@
   "memory_limit_mb": 512,
   "timeout_seconds": 20,
   "runtime_sha256": {
-    "sailing_pdf/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
-    "sailing_pdf/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
+    "pdfnora/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
+    "pdfnora/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
   },
   "pixel_observation": {"exact_source_rgb_matches": 7, "different_source_rgb": 19, "pixel_identity_claimed": false},
   "report": "web-real-nested-images-2026-10-30.md",

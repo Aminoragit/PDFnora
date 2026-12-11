@@ -9,7 +9,7 @@
   "memory_limit_mb": 512,
   "timeout_seconds": 20,
   "runtime_sha256": {
-    "sailing_pdf\\extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557",
-    "sailing_pdf\\paper_columnfix.py": "55150c3f4cf015e733493cef6d989cf559aecee825291c7ae3794d810b709da8"
+    "pdfnora\\extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557",
+    "pdfnora\\paper_columnfix.py": "55150c3f4cf015e733493cef6d989cf559aecee825291c7ae3794d810b709da8"
   }
 }

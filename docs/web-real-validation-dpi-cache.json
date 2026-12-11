@@ -14,7 +14,7 @@
       2
     ]
   },
-  "runtime_source": "sailing_pdf/document.py",
+  "runtime_source": "pdfnora/document.py",
   "runtime_source_sha256": "33d9b03d27dcca763ca1228a990cc2fc0d5dd4690e08b9cf5d2322dbcc72157f",
   "test_source": "tests/test_real_page_dpi_cache.py",
   "test_source_sha256": "b56c1ac050fc00cb1744dacdb4b27b5980e2bf6c6cc3b3a0e31b75c2c876330b",

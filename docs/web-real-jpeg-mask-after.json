@@ -12,7 +12,7 @@
       "fixed_export_seconds": 0.03619589994195849,
       "original_jpeg_bytes": 30655,
       "output_bytes": 215844,
-      "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-mask-prw0cao2\\image-b5c512b029432b472609e060d49d22a324d5a64e91cf6e409884da1d7fcd5955.png",
+      "path": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-mask-prw0cao2\\image-b5c512b029432b472609e060d49d22a324d5a64e91cf6e409884da1d7fcd5955.png",
       "pixels_accounted": 109200,
       "warnings": [],
       "alpha_range": [
@@ -35,7 +35,7 @@
       "fixed_export_seconds": 0.0021741000236943364,
       "original_jpeg_bytes": 14695,
       "output_bytes": 14695,
-      "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-mask-aq9um83a\\image-72683ddb3f656d759a263c6f7d5cc7303b04bad9e3be75b8002f3e65262fbdf7.jpg",
+      "path": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-mask-aq9um83a\\image-72683ddb3f656d759a263c6f7d5cc7303b04bad9e3be75b8002f3e65262fbdf7.jpg",
       "pixels_accounted": 50625,
       "warnings": [],
       "original_jpeg_exact": true
@@ -46,7 +46,7 @@
       "fixed_export_seconds": 0.019860600004903972,
       "original_jpeg_bytes": 8943,
       "output_bytes": 4509,
-      "path": "D:\\sailing_pdf\\.venv\\web-real-qa\\jpeg-mask-6ffk74df\\image-9d3b49060457201c5e4fd06a7bfcf6491db7e950dd8364479a689920e8038d05.png",
+      "path": "D:\\pdfnora\\.venv\\web-real-qa\\jpeg-mask-6ffk74df\\image-9d3b49060457201c5e4fd06a7bfcf6491db7e950dd8364479a689920e8038d05.png",
       "pixels_accounted": 519036,
       "warnings": [],
       "alpha_range": [
@@ -65,6 +65,6 @@
     }
   ],
   "runtime_sha256": {
-    "sailing_pdf/extraction.py": "39f4756ce749cb2c8f166458fe06803506683f1117ccd0f457efdc38ff52fc8f"
+    "pdfnora/extraction.py": "39f4756ce749cb2c8f166458fe06803506683f1117ccd0f457efdc38ff52fc8f"
   }
 }

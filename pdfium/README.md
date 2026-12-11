@@ -1,12 +1,12 @@
-# The sailing engine
+# The pdfnora engine
 
-sailing_pdf ships its own PDF engine: PDFium built with
-[`sailing-text-extraction.patch`](sailing-text-extraction.patch), which makes
+pdfnora ships its own PDF engine: PDFium built with
+[`pdfnora-text-extraction.patch`](pdfnora-text-extraction.patch), which makes
 single-process text extraction faster than PyMuPDF's `get_text()` while producing the
-same results as stock PDFium. Its Python binding layer is `sailing_pdf/_pdfium`
+same results as stock PDFium. Its Python binding layer is `pdfnora/_pdfium`
 (pypdfium2's bindings and helpers under a private package name, see below), and the
-binary sits next to it as `sailing_pdf/_pdfium/_raw/sailing_pdfium.dll`. Where a package
-carries no engine binary, sailing_pdf runs on an installed pypdfium2 instead, and it also
+binary sits next to it as `pdfnora/_pdfium/_raw/pdfnora_pdfium.dll`. Where a package
+carries no engine binary, pdfnora runs on an installed pypdfium2 instead, and it also
 detects this patch in a pypdfium2 whose library was replaced by such a build.
 
 ## What the patch changes
@@ -22,7 +22,7 @@ detects this patch in a pypdfium2 whose library was replaced by such a build.
 
    Text, image objects, Form XObjects, marked content and the graphics state otherwise
    are parsed as usual. Type3 glyph procedures are always parsed in full, because glyph
-   boxes and widths come from their paths. sailing_pdf turns the switch on only around
+   boxes and widths come from their paths. pdfnora turns the switch on only around
    page loads for text-only work: `analyze_pdf` and
    `extract(tables=False)` without renders or images. Pages loaded this way must not
    be rendered or searched for table rules.
@@ -55,9 +55,9 @@ checkout after pdfium-binaries' patches.
 
 ## Existing-text editing
 
-Apply [`sailing-text-editing.patch`](sailing-text-editing.patch) after the extraction
+Apply [`pdfnora-text-editing.patch`](pdfnora-text-editing.patch) after the extraction
 patch. It records the decoded byte span for each text-showing operator parsed in full,
-and exposes the following functions in `public/fpdf_sailing_edit.h`:
+and exposes the following functions in `public/fpdf_pdfnora_edit.h`:
 
 | Export | Purpose |
 | --- | --- |
@@ -82,7 +82,7 @@ multiples of PyMuPDF `get_text()`'s time:
 | Measured | Stock PDFium | Patched, text-only off | Patched, text-only on |
 |---|---:|---:|---:|
 | PDFium page load + text page only (document in memory) | 1.14x | 0.87x | 0.40x |
-| sailing_pdf `analyze_pdf` (native core) | 1.33x | | 0.56x (fastest runs: 0.55x) |
+| pdfnora `analyze_pdf` (native core) | 1.33x | | 0.56x (fastest runs: 0.55x) |
 
 With the patch every one of the 9 documents is extracted at least as fast as by PyMuPDF.
 On the 651-page document with 7.5 million path segments, page loading and text pages
@@ -107,7 +107,7 @@ images, from 1.44 s to 0.55 s.
 
 ## Engine paths
 
-sailing_pdf runs the same code on the bundled engine and on the pypdfium2 fallback.
+pdfnora runs the same code on the bundled engine and on the pypdfium2 fallback.
 What differs between them:
 
 - **Text-only parsing** needs this patch: the bundled engine, or a pypdfium2 whose
@@ -115,8 +115,8 @@ What differs between them:
   renders or images, and `Page.rect` and `Page.rotation` load pages text-only; on stock
   PDFium the same loads parse the whole page. Tables, words, renders and images always
   use full page loads.
-- **Diagnostics**: `sailing_pdf.engine_info()` reports `engine`
-  (`sailing-pdfium 156.0.8076.0:sailing-text-extraction@sailing` or `pypdfium2 5.14.0`),
+- **Diagnostics**: `pdfnora.engine_info()` reports `engine`
+  (`pdfnora-pdfium 156.0.8076.0:pdfnora-text-extraction@pdfnora` or `pypdfium2 5.14.0`),
   `bundled_engine`, `text_only_parsing` and `text_editing`. `version` and `native_core` do not depend on
   the engine. `DocumentResult.engine_version` and an export's `document.json` carry the
   same engine string. `DocumentResult.engine` is `pdfium` on both.
@@ -147,7 +147,7 @@ builds pypdfium2's binaries:
    `gclient sync -r origin/chromium/8076 --no-history --shallow`.
 3. In `pdfium/`, apply pdfium-binaries' `shared_library.patch` and `public_headers.patch`,
    and in `pdfium/build/` its `clang_rt.patch` (plus `win/build.patch` on Windows).
-4. Apply `sailing-text-extraction.patch` and then `sailing-text-editing.patch` with
+4. Apply `pdfnora-text-extraction.patch` and then `pdfnora-text-editing.patch` with
    `patch -p1 --fuzz=0 -i <patch-path>`.
 5. `gn gen out` with pdfium-binaries' arguments (`is_debug=false`, `pdf_is_standalone=true`,
    `pdf_use_partition_alloc=false`, `pdf_enable_v8=false`, `pdf_enable_xfa=false`,
@@ -166,20 +166,20 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   out of `BUILD.gn` only drops the DLL's version resource.
 - Run ninja with standard input redirected (`< NUL`) when it has no console.
 
-## Shipping it in sailing_pdf
+## Shipping it in pdfnora
 
-- `tools/vendor_pdfium.py` regenerates `sailing_pdf/_pdfium` from pypdfium2 5.14.0 (the
+- `tools/vendor_pdfium.py` regenerates `pdfnora/_pdfium` from pypdfium2 5.14.0 (the
   release whose bindings match PDFium 156.0.8076.0): package names change to
-  `sailing_pdf._pdfium`, the library loads as `sailing_pdfium`, and the license texts of
+  `pdfnora._pdfium`, the library loads as `pdfnora-pdfium`, and the license texts of
   pypdfium2, PDFium and the libraries linked into it are copied to
-  `sailing_pdf/_pdfium/licenses`. The engine never collides with a pypdfium2 that the
+  `pdfnora/_pdfium/licenses`. The engine never collides with a pypdfium2 that the
   application loads itself.
 - The binary is not kept in the repository. `setup.py` puts it into wheels from
-  `SAILING_PDF_ENGINE_BINARY` (or a local build under `build/pdfium/`), and next to the
+  `PDFNORA_ENGINE_BINARY` (or a local build under `build/pdfium/`), and next to the
   bindings for in-place use of a checkout:
 
   ```bash
-  SAILING_PDF_ENGINE_BINARY=path/to/pdfium.dll python -m build
+  PDFNORA_ENGINE_BINARY=path/to/pdfium.dll python -m build
   ```
 
   A wheel with the engine is platform-specific, and the bindings must be generated for
@@ -190,9 +190,9 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
 - Manually run `.github/workflows/release.yml` to do this for every platform. It has no
   push or tag triggers. The `engine` job builds
   PDFium chromium/8076 with pdfium-binaries' steps (revision `5b4d6b2e`), applies both
-  sailing patches after theirs with no fuzz, and packages the library under its own name
-  (`.github/scripts/package-engine.sh`: `sailing_pdfium.dll`, `libsailing_pdfium.so`
-  with that soname, `libsailing_pdfium.dylib` with that install name, ad hoc signed), with
+  pdfnora patches after theirs with no fuzz, and packages the library under its own name
+  (`.github/scripts/package-engine.sh`: `pdfnora_pdfium.dll`, `libpdfnora_pdfium.so`
+  with that soname, `libpdfnora_pdfium.dylib` with that install name, ad hoc signed), with
   its licenses and `args.gn`. Engines are cached by patch and build-script hash
   (recorded in the engine's `key.txt`), so a manual tag run reuses earlier builds; once a cache has
   expired, an engine attached to an earlier release with the same key is used instead of
@@ -204,11 +204,11 @@ Local Windows notes (Visual Studio Build Tools 2026, Windows SDK 10.0.26100):
   macOS arm64 and x86_64. Manually running on a `v*` tag attaches wheels, sdist and
   engine archives to a pre-release (`gh workflow run release.yml --ref vX.Y.Z`).
   Build logs are kept as workflow artifacts.
-- At run time `sailing_pdf._engine` picks the bundled engine when its binary is present,
-  else pypdfium2; `SAILING_PDF_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
+- At run time `pdfnora._engine` picks the bundled engine when its binary is present,
+  else pypdfium2; `PDFNORA_ENGINE=bundled|pypdfium2` forces one. Check which one runs:
 
   ```bash
-  python -c "import sailing_pdf._engine as e; print(e.ENGINE_VERSION)"
+  python -c "import pdfnora._engine as e; print(e.ENGINE_VERSION)"
   ```
 
 ## Updating the engine
@@ -219,7 +219,7 @@ pdfium-binaries has a newer build, it opens an issue that says whether this patc
 applies without fuzz and shows changes to PDFium's public API. It has no schedule. To update:
 
 1. Rebase the patch: apply it to the new branch (`patch -p1 --fuzz=0`), resolve rejected
-   hunks, and regenerate `sailing-text-extraction.patch` from the result.
+   hunks, and regenerate `pdfnora-text-extraction.patch` from the result.
 2. In `.github/workflows/release.yml`, set `PDFium_BRANCH` and `PDFium_VERSION`, and
    `PDFIUM_BINARIES_SHA` to pdfium-binaries' tag for that build, whose patches match the
    branch (the macOS override for 8076 is then no longer needed).

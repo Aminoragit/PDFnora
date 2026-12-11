@@ -55,12 +55,12 @@ def _cer(expected, actual):
 
 
 def _child(args):
-    import sailing_pdf
-    settings = sailing_pdf.Settings(tesseract_command=args.tesseract,
+    import pdfnora
+    settings = pdfnora.Settings(tesseract_command=args.tesseract,
         tessdata_dir=args.tessdata_dir, ocr_languages="kor+eng" if args.case == "korean" else "eng",
         ocr="off" if args.case == "native_off" else "auto")
     started = time.perf_counter()
-    result = sailing_pdf.extract(args.input, settings=settings, tables=False,
+    result = pdfnora.extract(args.input, settings=settings, tables=False,
                                   isolated=args.case == "isolated")
     payload = {"seconds": round(time.perf_counter() - started, 4), "pages": len(result.pages),
                "warnings": sorted({w for page in result.pages for w in page.diagnostics.warnings})}
@@ -83,11 +83,11 @@ def main():
         _child(args)
         return
     import psutil
-    import sailing_pdf
+    import pdfnora
     from reportlab.pdfgen import canvas
 
     rows = []
-    with tempfile.TemporaryDirectory(prefix="sailing-benchmark-") as directory:
+    with tempfile.TemporaryDirectory(prefix="pdfnora-benchmark-") as directory:
         directory = Path(directory)
         native = directory / "native.pdf"
         pdf = canvas.Canvas(str(native))
@@ -137,7 +137,7 @@ def main():
                 models[lang] = hashlib.sha256(path.read_bytes()).hexdigest()
     print(json.dumps({"python": platform.python_version(), "platform": platform.system(),
         "tesseract": version, "model_sha256": models,
-        "machine": platform.machine(), "engine": sailing_pdf.engine_info(),
+        "machine": platform.machine(), "engine": pdfnora.engine_info(),
         "measurement": "10 ms sampled aggregate RSS, cold subprocess per case; synthetic clean scans; "
                        "CER ignores whitespace/case; timings exclude imports but include OCR subprocess startup",
         "cases": rows}, ensure_ascii=False, indent=2))

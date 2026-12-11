@@ -3,7 +3,7 @@
   "source": "dinov2-v2",
   "selected_page": 4,
   "input_sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91",
-  "runtime_sha256": {"sailing_pdf/extraction.py": "cbb4de75d0c5b29bc5e7cfdc02f0dd53766f1b877a146d710266fae0c5247466"},
+  "runtime_sha256": {"pdfnora/extraction.py": "cbb4de75d0c5b29bc5e7cfdc02f0dd53766f1b877a146d710266fae0c5247466"},
   "runtime_note": "After passing executions, only explanatory text and rejection of extents above 2**24 were added. All exercised non-JPEG dimensions are below that bound (DINOv2 axes <=323), so existing evidence is reused. Probe artifacts retain actual execution-time hashes.",
   "pytest_execution_counts": {
     "web-real-image-pixel-initial.xml": 3,

@@ -14,8 +14,8 @@ import time
 import tracemalloc
 
 import pytest
-import sailing_pdf
-from sailing_pdf import _isolated, _process, extraction
+import pdfnora
+from pdfnora import _isolated, _process, extraction
 from cache_files import cached
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +101,7 @@ def _reaped(processes):
 @pytest.mark.parametrize("workers", [2, 3])
 def test_bytes_input_reaches_workers_as_one_private_file(tempo, sent, workers):
     _path, data = tempo
-    with sailing_pdf.open(data, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(data, settings=pdfnora.Settings(ocr="off")) as document:
         expected = [extraction.extract_page(document, index, 96) for index in range(len(document))]
         assert extraction._run_workers(document, workers, 96, None, False, False, True) == expected
     assert len(sent) == workers
@@ -109,13 +109,13 @@ def test_bytes_input_reaches_workers_as_one_private_file(tempo, sent, workers):
     assert all(type(job) is bytes and len(job) < 4096 and b"%PDF" not in job for job, _ in sent)
     assert {digest for _job, digest in sent} == {PINNED["tempo-paired.pdf"]}
     (source,) = {pickle.loads(job)["source"] for job, _digest in sent}
-    assert source.name == "input.pdf" and source.parent.name.startswith("sailing-pdf-workers-")
+    assert source.name == "input.pdf" and source.parent.name.startswith("pdfnora-workers-")
     assert not source.exists() and not source.parent.exists()
 
 
 def test_bytes_export_keeps_input_and_budget_in_one_private_directory(tempo, tmp_path, monkeypatch):
     path, data = tempo
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     group, private = extraction._run_worker_group, []
 
     def checked(*args, **kwargs):
@@ -125,8 +125,8 @@ def test_bytes_export_keeps_input_and_budget_in_one_private_directory(tempo, tmp
         return group(*args, **kwargs)
 
     monkeypatch.setattr(extraction, "_run_worker_group", checked)
-    single = sailing_pdf.extract(path, tmp_path / "one", dpi=36, extract_images=False, settings=settings)
-    parallel = sailing_pdf.extract(data, tmp_path / "three", dpi=36, extract_images=False, workers=3,
+    single = pdfnora.extract(path, tmp_path / "one", dpi=36, extract_images=False, settings=settings)
+    parallel = pdfnora.extract(data, tmp_path / "three", dpi=36, extract_images=False, workers=3,
                                    settings=settings)
     assert parallel.to_dict() == single.to_dict()
     names = sorted(p.name for p in (tmp_path / "one").iterdir())
@@ -144,7 +144,7 @@ def test_unwritable_spill_streams_one_shared_view(tempo, sent, monkeypatch):
         _disk_full()
 
     monkeypatch.setattr(extraction, "_spill", full)
-    with sailing_pdf.open(data, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(data, settings=pdfnora.Settings(ocr="off")) as document:
         source = document._source
         expected = [extraction.extract_page(document, index, 96) for index in range(len(document))]
         tracemalloc.start()
@@ -198,7 +198,7 @@ def test_spill_counts_against_worker_timeout(tempo, monkeypatch):
 
     monkeypatch.setattr(extraction, "_spill", slow_disk)
     monkeypatch.setattr(extraction.subprocess, "Popen", lambda *_a, **_k: pytest.fail("a worker started"))
-    with sailing_pdf.open(data, settings=sailing_pdf.Settings(ocr="off", worker_timeout=.2)) as document:
+    with pdfnora.open(data, settings=pdfnora.Settings(ocr="off", worker_timeout=.2)) as document:
         with pytest.raises(TimeoutError, match="^worker_timeout$"):
             extraction._run_workers(document, 2, 96, None, False, False, True)
     assert 1 <= len(checks) < len(data) >> 20
@@ -208,19 +208,19 @@ def test_spill_counts_against_worker_timeout(tempo, monkeypatch):
 @pytest.mark.parametrize("missing", [0, 1, None], ids=["complete", "one_byte_short", "header_only"])
 def test_worker_reads_exactly_the_streamed_bytes(tempo, missing):
     _path, data = tempo
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     header = pickle.dumps(dict(source=None, source_size=len(data), password="", settings=settings,
                                pages=[0, 1], dpi=96, render_pages=False, extract_images=False,
                                tables=False, asset_budget=None, deadline=None, directory=None))
     body = data[:len(data) - missing] if missing is not None else b""
-    launcher = ("import sys;sys.path.insert(0, {!r});from sailing_pdf._worker import main;main()"
+    launcher = ("import sys;sys.path.insert(0, {!r});from pdfnora._worker import main;main()"
                 .format(str(Path(extraction.__file__).resolve().parents[1])))
     code, output = _process.run_bounded([sys.executable, "-c", launcher], header + body,
                                         timeout=60, max_bytes=1 << 24)
     assert code == 0
     status, value = extraction._worker_result(output, settings, expected_pages=[1, 2])
     if missing == 0:
-        with sailing_pdf.open(data, settings=settings) as document:
+        with pdfnora.open(data, settings=settings) as document:
             expected = [extraction.extract_page(document, index, 96, tables=False) for index in (0, 1)]
         assert status == "ok" and value == (expected, [], 0, 0)
     else:
@@ -243,7 +243,7 @@ def test_first_failure_stops_the_other_workers(tempo, fake_workers, position, sc
     scripts[position] = READ_JOB + script
     processes = fake_workers(*scripts)
     started = time.monotonic()
-    with sailing_pdf.open(path, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(path, settings=pdfnora.Settings(ocr="off")) as document:
         # The busy worker would take 10 s, and there is no worker_timeout to end it.
         with pytest.raises(error, match="^" + code + "$"):
             extraction._run_workers(document, 2, 96, None, False, False, False)
@@ -258,7 +258,7 @@ def test_first_failure_also_unblocks_a_streaming_writer(tempo, fake_workers, mon
     monkeypatch.setattr(extraction, "_spill", _disk_full)
     processes = fake_workers(READ_JOB + f"out.write({ERROR_REPORT!r});out.flush()", BUSY)
     started = time.monotonic()
-    with sailing_pdf.open(data, settings=sailing_pdf.Settings(ocr="off")) as document:
+    with pdfnora.open(data, settings=pdfnora.Settings(ocr="off")) as document:
         # The busy worker never reads the 12 MB after its job: its writer waits on a full pipe.
         with pytest.raises(ValueError, match="^char_limit_exceeded$"):
             extraction._run_workers(document, 2, 96, None, False, False, False)
@@ -270,8 +270,8 @@ def test_output_limit_is_not_taken_for_a_worker_failure(tempo, fake_workers):
     path, _data = tempo
     processes = fake_workers(READ_JOB + "out.write(b'x' * 65536);out.flush()", BUSY)
     started = time.monotonic()
-    settings = sailing_pdf.Settings(ocr="off", max_json_bytes=1000)
-    with sailing_pdf.open(path, settings=settings) as document:
+    settings = pdfnora.Settings(ocr="off", max_json_bytes=1000)
+    with pdfnora.open(path, settings=settings) as document:
         with pytest.raises(ValueError, match="^output_limit_exceeded$"):
             extraction._run_workers(document, 2, 96, None, False, False, False)
     assert time.monotonic() - started < 2
@@ -302,9 +302,9 @@ def test_private_directory_is_removed_on_every_failure(tempo, tmp_path, monkeypa
                       "interrupt": (KeyboardInterrupt, "^injected interrupt$"),
                       "launch": (OSError, "^injected launch failure$")}[failure]
     output = tmp_path / "output"
-    settings = sailing_pdf.Settings(ocr="off", worker_timeout=1 if failure == "timeout" else None)
+    settings = pdfnora.Settings(ocr="off", worker_timeout=1 if failure == "timeout" else None)
     with pytest.raises(error, match=message):
-        sailing_pdf.extract(data, output, workers=2, render_pages=False, settings=settings)
+        pdfnora.extract(data, output, workers=2, render_pages=False, settings=settings)
     assert len(spills) == 1 and not spills[0].parent.exists()
     assert not output.exists()  # with the files the stopped workers had written
     assert len(processes) == (1 if failure == "launch" else 2) and _reaped(processes)
@@ -317,14 +317,14 @@ def test_render_budget_fails_before_any_output_or_worker(tmp_path, monkeypatch, 
     monkeypatch.setattr(extraction.subprocess, "Popen", lambda *_a, **_k: pytest.fail("a worker started"))
     output = tmp_path / "new" / "output"
     with pytest.raises(ValueError, match="^total_pixel_limit_exceeded$"):
-        sailing_pdf.extract(path, output, workers=workers,
-                            settings=sailing_pdf.Settings(ocr="off", max_total_pixels=1000))
+        pdfnora.extract(path, output, workers=workers,
+                            settings=pdfnora.Settings(ocr="off", max_total_pixels=1000))
     assert not output.exists() and not output.parent.exists()
 
 
 def test_render_budget_that_exactly_fits_still_exports(tmp_path, monkeypatch):
     path = _real("nasa-eclipse.pdf")
-    with sailing_pdf.open(path) as document:
+    with pdfnora.open(path) as document:
         renders = [math.ceil(width * 36 / 72) * math.ceil(height * 36 / 72)
                    for width, height in (document._pdf.get_page_size(i) for i in range(len(document)))]
     # 46 pages of 720x405 render to 360x203 pixels at 36 DPI. Its one 612x792 page
@@ -333,9 +333,9 @@ def test_render_budget_that_exactly_fits_still_exports(tmp_path, monkeypatch):
     budget = sum(pixels for pixels in renders if pixels <= limits["max_page_pixels"])
     assert len(renders) == 47 and budget == 46 * 360 * 203
     for workers in (1, 2):
-        result = sailing_pdf.extract(path, tmp_path / f"workers-{workers}", dpi=36, extract_images=False,
+        result = pdfnora.extract(path, tmp_path / f"workers-{workers}", dpi=36, extract_images=False,
                                      workers=workers,
-                                     settings=sailing_pdf.Settings(max_total_pixels=budget, **limits))
+                                     settings=pdfnora.Settings(max_total_pixels=budget, **limits))
         assert sum(page.width_px * page.height_px for page in result.pages if page.image_path) == budget
         assert [page.number for page in result.pages if not page.image_path] == [
             number for number, pixels in enumerate(renders, 1) if pixels > limits["max_page_pixels"]]
@@ -344,14 +344,14 @@ def test_render_budget_that_exactly_fits_still_exports(tmp_path, monkeypatch):
     monkeypatch.setattr(extraction, "extract_page", lambda *_a, **_k: pytest.fail("a page was extracted"))
     output = tmp_path / "one-pixel-short"
     with pytest.raises(ValueError, match="^total_pixel_limit_exceeded$"):
-        sailing_pdf.extract(path, output, dpi=36, extract_images=False,
-                            settings=sailing_pdf.Settings(max_total_pixels=budget - 1, **limits))
+        pdfnora.extract(path, output, dpi=36, extract_images=False,
+                            settings=pdfnora.Settings(max_total_pixels=budget - 1, **limits))
     assert not output.exists()
 
 
 def test_isolated_bytes_input_reaches_the_child_as_a_private_file(tempo, tmp_path, monkeypatch):
     _path, data = tempo
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     bounded, jobs = _isolated.run_bounded, []
 
     def recorded(command, payload, **kwargs):
@@ -364,9 +364,9 @@ def test_isolated_bytes_input_reaches_the_child_as_a_private_file(tempo, tmp_pat
         return bounded(command, payload, **kwargs)
 
     monkeypatch.setattr(_isolated, "run_bounded", recorded)
-    isolated = sailing_pdf.extract_isolated(data, tmp_path / "isolated", dpi=36, extract_images=False,
+    isolated = pdfnora.extract_isolated(data, tmp_path / "isolated", dpi=36, extract_images=False,
                                             settings=settings)
-    direct = sailing_pdf.extract(data, tmp_path / "direct", dpi=36, extract_images=False, settings=settings)
+    direct = pdfnora.extract(data, tmp_path / "direct", dpi=36, extract_images=False, settings=settings)
     assert isolated.to_dict() == direct.to_dict()
     names = sorted(p.name for p in (tmp_path / "direct").iterdir())
     assert len(names) == 26 and names == sorted(p.name for p in (tmp_path / "isolated").iterdir())
@@ -377,7 +377,7 @@ def test_isolated_bytes_input_reaches_the_child_as_a_private_file(tempo, tmp_pat
 
 def test_isolated_spill_failure_still_sends_the_bytes(tempo, monkeypatch):
     _path, data = tempo
-    settings = sailing_pdf.Settings(ocr="off")
+    settings = pdfnora.Settings(ocr="off")
     bounded, sources = _isolated.run_bounded, []
 
     def recorded(command, payload, **kwargs):
@@ -386,6 +386,6 @@ def test_isolated_spill_failure_still_sends_the_bytes(tempo, monkeypatch):
 
     monkeypatch.setattr(extraction, "_spill", _disk_full)
     monkeypatch.setattr(_isolated, "run_bounded", recorded)
-    result = sailing_pdf.extract_isolated(data, settings=settings)
-    assert result.to_dict() == sailing_pdf.extract(data, settings=settings).to_dict()
+    result = pdfnora.extract_isolated(data, settings=settings)
+    assert result.to_dict() == pdfnora.extract(data, settings=settings).to_dict()
     assert sources == [data]

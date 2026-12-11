@@ -6,8 +6,8 @@
     "irs-1040-2025": "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
   },
   "runtime_sha256": {
-    "sailing_pdf/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
-    "sailing_pdf/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
+    "pdfnora/paper_columnfix.py": "b548ccd8a81a3556fc4c022c09202485ad5af488cfa78604b77cf631e2a4d002",
+    "pdfnora/extraction.py": "c4d04f0391641e4268a93f1d21f8ef2152044f1803ce5a8fb92d6cd7e65b4557"
   },
   "runtime_note": "Last paper_columnfix.py change only expands the page_objects docstring. Passing execution evidence is reused; cost JSON retains its actual pre-docstring hash.",
   "unit_execution_counts": {

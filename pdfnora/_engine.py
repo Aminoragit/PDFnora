@@ -50,7 +50,7 @@ LIBRARY = _bindings._libs["pdfium"]  # the loaded engine library (ctypes)
 TEXT_EDITING = BUNDLED and all(
     getattr(LIBRARY, symbol, None) is not None
     for symbol in (
-        "FPDF_SailingTextEditingVersion", "FPDFTextObj_GetSourceSpan",
+        "FPDF_NoraTextEditingVersion", "FPDFTextObj_GetSourceSpan",
         "FPDFTextObj_CountCodes", "FPDFTextObj_GetCodeInfo", "FPDFTextObj_GetCodeBytes",
         "FPDFPage_GetContentStream", "FPDFPage_SetContentStream", "FPDFFont_GetCharcode",
         "FPDFTextObj_CopyEditStyle",

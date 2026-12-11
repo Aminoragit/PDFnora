@@ -391,7 +391,7 @@ index 0000000..269ff6f
 +
 +}  // namespace
 +
-+FPDF_EXPORT int FPDF_CALLCONV FPDF_SailingTextEditingVersion(void) {
++FPDF_EXPORT int FPDF_CALLCONV FPDF_NoraTextEditingVersion(void) {
 +  return 1;
 +}
 +
@@ -652,7 +652,7 @@ index 0000000..02f87c8
 +extern "C" {
 +#endif
 +
-+FPDF_EXPORT int FPDF_CALLCONV FPDF_SailingTextEditingVersion(void);
++FPDF_EXPORT int FPDF_CALLCONV FPDF_NoraTextEditingVersion(void);
 +
 +// Byte extent of the operands and text-showing operator in a decoded stream.
 +// Form XObjects report stream_index -1. Text-only parses and operators split

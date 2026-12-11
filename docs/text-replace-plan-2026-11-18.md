@@ -231,7 +231,7 @@ class Replacement:
 
 | 함수 | 하는 일 | PDFium 안 구현 위치 (가설) |
 | --- | --- | --- |
-| `int FPDF_SailingTextEditingVersion()` | 기능 탐지와 버전 (1) | 새 파일 `fpdfsdk/fpdf_pdfnora_edit.cpp` |
+| `int FPDF_NoraTextEditingVersion()` | 기능 탐지와 버전 (1) | 새 파일 `fpdfsdk/fpdf_pdfnora_edit.cpp` |
 | `FPDF_BOOL FPDFTextObj_GetSourceSpan(obj, int* stream, unsigned long* start, unsigned long* end, int* op)` | 이 객체를 만든 연산자(`Tj`·`TJ`·`'`·`"`)의 바이트 구간. `stream`은 쪽 `/Contents`의 색인이고, Form XObject 안이면 -1 | `CPDF_StreamContentParser`가 연산자마다 피연산자 시작 위치를 기록하고, `AddTextObject`에서 객체에 저장. 여러 스트림을 이어 붙인 오프셋은 기존 세그먼트 오프셋으로 스트림별 오프셋으로 바꿈 |
 | `int FPDFTextObj_CountCodes(obj)` | 자간 표시를 뺀 코드 개수 | `CPDF_TextObject::m_CharCodes` |
 | `FPDF_BOOL FPDFTextObj_GetCodeInfo(obj, int i, uint32_t* code, FS_RECTF* box, float* advance)` | 코드 값, 쪽 좌표 상자, 그 글자 자체의 진행 거리(TJ 단위: 글자 공간의 1/1000, `Tc`·`Tw`·`Tz` 반영, TJ 배열의 자간 숫자는 제외) | `m_CharPos`, `CalcPositionData` |

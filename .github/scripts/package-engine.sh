@@ -37,8 +37,9 @@ case "$OS" in
     ;;
 esac
 
-# The text-only switch is what makes this the pdfnora engine rather than stock PDFium.
-grep -q FPDF_SetTextOnlyParsing "$LIB"
+# Both repository patches must be present before bundling the engine.
+grep -aqF FPDF_SetTextOnlyParsing "$LIB"
+grep -aqF FPDF_NoraTextEditingVersion "$LIB"
 
 cp -R "$STAGING/licenses/." "$OUT/licenses/"
 cp "$STAGING/LICENSE" "$OUT/licenses/pdfium-binaries.txt"

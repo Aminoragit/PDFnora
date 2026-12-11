@@ -51,7 +51,7 @@ _object = raw.FPDF_PAGEOBJECT
 _unsigned = c.c_ulong
 _pointer = c.POINTER
 _bool = raw.FPDF_BOOL
-_version = _bind("FPDF_SailingTextEditingVersion", c.c_int)
+_version = _bind("FPDF_NoraTextEditingVersion", c.c_int)
 _source_span = _bind("FPDFTextObj_GetSourceSpan", _bool, _object, _pointer(c.c_int),
                      _pointer(_unsigned), _pointer(_unsigned), _pointer(c.c_int))
 _count_codes = _bind("FPDFTextObj_CountCodes", c.c_int, _object)

@@ -61,13 +61,15 @@ and exposes the following functions in `public/fpdf_pdfnora_edit.h`:
 
 | Export | Purpose |
 | --- | --- |
-| `FPDF_SailingTextEditingVersion` | Reports editing ABI version 1 |
+| `FPDF_NoraTextEditingVersion` | Reports editing ABI version 1 |
 | `FPDFTextObj_GetSourceSpan` | Stream index and byte range of `Tj`, `TJ`, `'` or `"` and its operands. Forms report index −1 |
 | `FPDFTextObj_CountCodes`, `FPDFTextObj_GetCodeInfo` | Character codes, page-space bounds and advances in TJ units, excluding TJ kerning |
 | `FPDFTextObj_GetCodeBytes` | Font-encoded bytes of one code |
 | `FPDFPage_GetContentStream`, `FPDFPage_SetContentStream` | Read and replace one decoded stream. Writes isolate shared content before changing it |
 | `FPDFFont_GetCharcode` | Unicode-to-code mapping and glyph availability |
 | `FPDFTextObj_CopyEditStyle` | Queries editing restrictions and copies text spacing, clipping paths and stroke transforms to a newly created text object |
+
+Rebuild the bundled PDFium library to pick up the current editing export.
 
 Text-only parses and a show operator split across streams have no editable source span.
 After a stream write, reload the page. PDFium compresses the rewritten data on save.

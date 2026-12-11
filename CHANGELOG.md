@@ -5,6 +5,7 @@
 - Use `pdfnora` as the distribution, Python import, and command name. Build and
   runtime environment variables now use the `PDFNORA_` prefix.
 - Refresh the README and examples for the private PDFnora repository.
+- Export the PDFium text editing ABI as `FPDF_NoraTextEditingVersion`.
 
 ## 0.6.1 — 2026-12-02
 

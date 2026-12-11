@@ -1509,7 +1509,7 @@
   }
  },
  "same_row_scan": {
-  "detector": "consecutive words of one sailing block (words API order) whose boxes overlap vertically by >= 60% of the smaller height with centres within 0.35 x that height, the second word ending left of the first word start: a visual row emitted right part first",
+  "detector": "consecutive words of one Nora block (words API order) whose boxes overlap vertically by >= 60% of the smaller height with centres within 0.35 x that height, the second word ending left of the first word start: a visual row emitted right part first",
   "pages_scanned": 776,
   "pages_with_within_block_jumps": 338,
   "within_block_jumps": 1291,
@@ -19613,7 +19613,7 @@
      "actual": "\"risk is the potential for adverse consequences Global surface temperature change Global Reasons for Concern (RFCs) ...\" (legend + both chart titles in one block); confidence-dot glyphs emitted after the page footer as blocks 23-36"
     }
    ],
-   "scores": "kdi-p19 sailing 73/76 region pairs, line LCS 0.909; ipcc-p33 line LCS 0.719, 96 extra region switches",
+   "scores": "kdi-p19 Nora 73/76 region pairs, line LCS 0.909; ipcc-p33 line LCS 0.719, 96 extra region switches",
    "stage": "column detection (paper-columnfix) on native pages",
    "suspected_code": [
     "pdfnora/paper_columnfix.py:1322-1375 _upright_layout: no split -> paragraph_blocks(lines)",
@@ -19650,7 +19650,7 @@
      "evidence": "row y~3090: gap 45.8 pt < 62.7 pt"
     }
    ],
-   "scores": "cern-poster: sailing line LCS 0.537 / word LCS 0.613 vs stock PDFium 0.839 / 0.866; region pairs 422/467 for both",
+   "scores": "cern-poster: Nora line LCS 0.537 / word LCS 0.613 vs stock PDFium 0.839 / 0.866; region pairs 422/467 for both",
    "stage": "line building, then regional XY cut and THR",
    "suspected_code": [
     "pdfnora/paper_columnfix.py:737 split gap max(20.0, line_gap_factor * median glyph width), line_gap_factor 4.7 (line 146)",
@@ -19678,7 +19678,7 @@
      "evidence": "split_x=547.2 lies between body and org chart; sidebar (x 57-227) and body (x 302-540) share the left column"
     }
    ],
-   "scores": "samsung-p12 sailing 14/15 region pairs, line LCS 0.862, 7 extra switches, 2 intrusions (sidebar links into the goals table)",
+   "scores": "samsung-p12 Nora 14/15 region pairs, line LCS 0.862, 7 extra switches, 2 intrusions (sidebar links into the goals table)",
    "stage": "column detection (one split) and left-column paragraph assembly",
    "suspected_code": [
     "pdfnora/paper_columnfix.py:777 _column_split returns one split",
@@ -19714,7 +19714,7 @@
      "actual": "blocks 24-29: \"Attach Form(s)\", \"W-2 here. Also c Tip income not reported on line 1a ...\", \"attach Forms\", \"W-2G and\", \"1099-R if tax e Taxable dependent care benefits ... was withheld.\""
     }
    ],
-   "scores": "irs-p1 income lines: sailing word LCS 0.826 / line LCS 0.744, 9 intrusions; stock PDFium 0.991 / 0.949",
+   "scores": "irs-p1 income lines: Nora word LCS 0.826 / line LCS 0.744, 9 intrusions; stock PDFium 0.991 / 0.949",
    "stage": "ColumnFix paragraphs, then THR re-ordering of those paragraphs",
    "suspected_code": [
     "extraction.py HEAD:1217-1226 forms rule switches to THR but feeds ColumnFix paragraphs",
@@ -19789,7 +19789,7 @@
      "evidence": "plot-top before plot-bottom: 58.5% of word pairs in order"
     }
    ],
-   "scores": "tempo-s7 sailing 5/6 region pairs; PyMuPDF/PDFium have no text in the raster plots",
+   "scores": "tempo-s7 Nora 5/6 region pairs; PyMuPDF/PDFium have no text in the raster plots",
    "stage": "THR hierarchical ordering (_human_order.order_elements)",
    "suspected_code": [
     "pdfnora/_human_order.py:270-276 the largest x whitespace gap is cut before the y gap (284) whenever it is >= max(5, 0.8% of page width)"
@@ -19826,7 +19826,7 @@
   "One annotator drew every reference from renders; no second reader. Partial orders (ties, relaxed pairs, free regions) encode the ambiguity I saw; a reviewer may draw some boxes differently.",
   "21 pages from 9 documents. 11 are slides with few constraints, so per-page macro means weight slides heavily; the poster contributes 467 of 880 region pairs, so micro totals are dominated by it.",
   "Figure, chart, table and equation internals are mostly \"internal free\" and therefore not scored at line/word level; tables are scored only where rows are single lines (dino p5, boe p5 contents rows).",
-  "OCR text exists only in sailing output (PyMuPDF/PDFium see no raster text), so OCR-only regions are scored for sailing alone.",
+  "OCR text exists only in Nora output (PyMuPDF/PDFium see no raster text), so OCR-only regions are scored for Nora alone.",
   "The PDFium baseline is stock pypdfium2 5.14.0, not pdfnora's bundled engine.",
   "The same-row detector is a heuristic proxy: it also fires for other right-before-left emissions inside one block (for example the Samsung sidebar case); 680 of its 1,291 hits have centre offsets below 0.5 pt.",
   "Root-cause statements are hypotheses from code reading plus the minimized traces listed per case; no library code was changed to confirm a fix."

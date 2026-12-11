@@ -1,0 +1,9 @@
+Nora
+Copyright 2026 Aminoragit.
+
+The Node.js wrapper is distributed under Apache License, Version 2.0. See LICENSE.
+
+Each bundled native engine is based on PDFium (Copyright The PDFium Authors,
+BSD-3-Clause), with the project's extraction and editing patches and the
+pdfium-binaries build patches. The platform-specific notices and licenses for
+PDFium and its linked libraries are in vendor/<platform>-<architecture>/licenses/.

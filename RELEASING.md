@@ -38,6 +38,19 @@
    Confirm that the copyright holders of the adapted code agree to the stated license
    before the first public release.
 
+## Node.js package
+
+From the repository root, pass the `verification.json` that sits alongside the five PDFium engine archives:
+
+```sh
+python npm/prepare_engines.py path/to/verification.json
+npm pack ./npm
+```
+
+Staging validates the archive and binary checksums and copies the platform licenses. Packing checks the staged engines again. The packed `vendor/engines.json` records the engine source revision, build run, and hashes.
+
+Before publishing, install the generated tarball in a clean consumer project and run the README example against a local PDF. The local install command for version 0.6.1 is `npm install ./nora-pdf-0.6.1.tgz`.
+
 ## Engine parity
 
 `tests/test_engine_parity.py` runs the same calls once with the bundled engine and once

@@ -1,0 +1,21 @@
+{
+  "name": "nora-pdf",
+  "version": "0.6.1",
+  "description": "Extract text from PDFs in Node.js with a bundled PDFium engine.",
+  "keywords": ["pdf", "pdfium", "text-extraction", "document-parsing"],
+  "license": "Apache-2.0",
+  "author": "Aminoragit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aminoragit/PDFnora.git",
+    "directory": "npm"
+  },
+  "main": "index.cjs",
+  "exports": "./index.cjs",
+  "files": ["index.cjs", "NOTICE", "vendor"],
+  "engines": { "node": ">=22" },
+  "os": ["win32", "linux", "darwin"],
+  "cpu": ["x64", "arm64"],
+  "scripts": { "prepack": "node check-engines.cjs" },
+  "dependencies": { "koffi": "3.5.0" }
+}

@@ -16,3 +16,5 @@ dist/
 *.dylib
 # Release wheels belong on the release page, not in the history.
 wheels/
+npm/node_modules/
+npm/vendor/

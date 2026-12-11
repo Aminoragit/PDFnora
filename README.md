@@ -10,6 +10,25 @@
 
 ## 설치
 
+### Node.js (npm)
+
+Nora는 검증된 PDFium 엔진을 포함합니다. Node.js 22 이상에서 PDF 파일이나 바이트를 읽어 페이지별 텍스트를 반환하며, Python이나 wheel 설치가 필요 없습니다.
+
+```bash
+npm install nora-pdf
+```
+
+```js
+import { extractText } from 'nora-pdf';
+
+const [firstPage] = extractText('report.pdf');
+console.log(firstPage);
+```
+
+[npm 패키지](https://www.npmjs.com/package/nora-pdf) · [Node.js API와 지원 환경](npm/README.md)
+
+### Python
+
 Windows, Linux, macOS의 CPython 3.10–3.15를 지원합니다. 비공개 저장소에 접근할 수 있는 Git 인증을 준비한 뒤 설치합니다.
 
 ```bash
